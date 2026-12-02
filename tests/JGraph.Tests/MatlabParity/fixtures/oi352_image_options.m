@@ -403,6 +403,8 @@ for k = 1:numel(s)
         if any(strcmp(fn{j}, {'Filename', 'FileModDate', 'FileSize'})), continue; end
         v = s(k).(fn{j});
         if strcmp(fn{j}, 'ColorTable'), v = size(v); end
+        % a GIF comment's CR LF: a raw CR would split the recording's line for the ratchet
+        if ischar(v), v = strrep(v, char(13), '<CR>'); end
         r{end + 1} = sprintf('%d.%s=%s', k, fn{j}, u9b_text(v)); %#ok<AGROW>
     end
 end
