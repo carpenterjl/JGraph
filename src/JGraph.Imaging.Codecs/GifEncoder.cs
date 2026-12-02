@@ -132,30 +132,35 @@ public static class GifEncoder
     /// <param name="loopCount">The Netscape loop count, or -1 for no loop block.</param>
     /// <param name="append">Whether to add a frame to the file rather than write a new one.</param>
     public static void WriteIndexed(
-        string path, byte[] indices, int width, int height, double[,]? table, int delayHundredths, int loopCount, bool append)
+        string path, byte[] indices, int width, int height, double[,]? table, int delayHundredths, int loopCount, bool append) =>
+        WriteMatlab(path, [new GifIndexedFrame(indices, null)], width, height, table,
+            new GifWriteSettings { DelayHundredths = delayHundredths, LoopCount = loopCount }, append);
+
+    /// <summary>
+    /// Writes frames of indices as R2025b's writegif and its wgifc write them (open items 344 and 352,
+    /// ADRs 0380 and 0000), measured byte by byte. A new file is the header with the screen size, a
+    /// packed byte of <c>0xF0</c> and the table's size, the background index and the global table
+    /// (each level <c>floor(255 * x)</c>, padded to its power of two with zeros); then the comment
+    /// block, the Netscape loop block when the count is zero or more, and each frame. A frame is its
+    /// graphic control block (the disposal method in bits 2 to 4, bit 0 when it has a transparent
+    /// index), its descriptor at the given location with a local table when it carries one, and its
+    /// pixels. Appending writes the frames over the file's terminator and uses the file's table for a
+    /// frame without its own; the header, comment and loop block stay as they are.
+    /// </summary>
+    /// <param name="path">Destination path.</param>
+    /// <param name="frames">The frames: indices row by row, and a local table or null for the global one.</param>
+    /// <param name="width">Each frame's width.</param>
+    /// <param name="height">Each frame's height.</param>
+    /// <param name="globalTable">The global table (n-by-3 in [0, 1]); null only when appending.</param>
+    /// <param name="settings">The rest of writegif's options.</param>
+    /// <param name="append">Whether to add the frames to the file rather than write a new one.</param>
+    public static void WriteMatlab(
+        string path, IReadOnlyList<GifIndexedFrame> frames, int width, int height, double[,]? globalTable,
+        GifWriteSettings settings, bool append)
     {
         ArgumentException.ThrowIfNullOrEmpty(path);
-        ArgumentNullException.ThrowIfNull(indices);
-        byte[]? packedTable = null;
-        int bits = 1;
-        if (table is not null)
-        {
-            int entries = Math.Clamp(table.GetLength(0), 1, 256);
-            while (1 << bits < entries)
-            {
-                bits++;
-            }
-
-            packedTable = new byte[(1 << bits) * 3];
-            for (int i = 0; i < entries; i++)
-            {
-                for (int c = 0; c < 3; c++)
-                {
-                    packedTable[(i * 3) + c] = Level(table[i, c]);
-                }
-            }
-        }
-
+        ArgumentNullException.ThrowIfNull(frames);
+        ArgumentNullException.ThrowIfNull(settings);
         if (append && File.Exists(path))
         {
             using var file = new FileStream(path, FileMode.Open, FileAccess.ReadWrite);
@@ -165,22 +170,41 @@ public static class GifEncoder
             file.Position = file.Length - 1;
             int last = file.ReadByte();
             file.Position = last == Terminator ? file.Length - 1 : file.Length;
-            WriteIndexedFrame(file, width, height, indices, packedTable, packedTable is null ? globalBits : bits, delayHundredths);
+            foreach (GifIndexedFrame frame in frames)
+            {
+                WriteMatlabFrame(file, width, height, frame, globalBits, settings, appended: true);
+            }
+
             file.WriteByte(Terminator);
             file.SetLength(file.Position);
             return;
         }
 
-        packedTable ??= new byte[6];
+        (byte[] packedTable, int bits) = FloorTable(globalTable ?? new double[,] { { 0, 0, 0 }, { 0, 0, 0 } });
         using var output = new FileStream(path, FileMode.Create, FileAccess.Write);
         output.Write("GIF89a"u8);
-        WriteUInt16(output, width);
-        WriteUInt16(output, height);
-        output.WriteByte((byte)(0x80 | ((bits - 1) << 4) | (bits - 1)));
-        output.WriteByte(0);
+        WriteUInt16(output, settings.ScreenWidth ?? width);
+        WriteUInt16(output, settings.ScreenHeight ?? height);
+        output.WriteByte((byte)(0xF0 | (bits - 1)));
+        output.WriteByte((byte)(settings.Background & 0xFF));
         output.WriteByte(0);
         output.Write(packedTable);
-        if (loopCount >= 0)
+        if (!string.IsNullOrEmpty(settings.Comment))
+        {
+            output.WriteByte(ExtensionIntroducer);
+            output.WriteByte(0xFE);
+            byte[] text = System.Text.Encoding.Latin1.GetBytes(settings.Comment);
+            for (int at = 0; at < text.Length; at += 255)
+            {
+                int size = Math.Min(255, text.Length - at);
+                output.WriteByte((byte)size);
+                output.Write(text, at, size);
+            }
+
+            output.WriteByte(0);
+        }
+
+        if (settings.LoopCount >= 0)
         {
             output.WriteByte(ExtensionIntroducer);
             output.WriteByte(ApplicationLabel);
@@ -188,28 +212,70 @@ public static class GifEncoder
             output.Write("NETSCAPE2.0"u8);
             output.WriteByte(3);
             output.WriteByte(1);
-            WriteUInt16(output, loopCount);
+            WriteUInt16(output, settings.LoopCount);
             output.WriteByte(0);
         }
 
-        WriteIndexedFrame(output, width, height, indices, null, bits, delayHundredths);
+        foreach (GifIndexedFrame frame in frames)
+        {
+            WriteMatlabFrame(output, width, height, frame, bits, settings, appended: false);
+        }
+
         output.WriteByte(Terminator);
     }
 
-    /// <summary>A frame of indices: its control block, its descriptor (with a local table when given) and its pixels.</summary>
-    private static void WriteIndexedFrame(Stream file, int width, int height, byte[] indices, byte[]? localTable, int bits, int delayHundredths)
+    /// <summary>A table as writegif stores it: each level <c>floor(255 * x)</c>, padded to its power of two (two entries at least).</summary>
+    private static (byte[] Table, int Bits) FloorTable(double[,] table)
+    {
+        int entries = Math.Clamp(table.GetLength(0), 1, 256);
+        int bits = 1;
+        while (1 << bits < entries)
+        {
+            bits++;
+        }
+
+        var packed = new byte[(1 << bits) * 3];
+        for (int i = 0; i < entries; i++)
+        {
+            for (int c = 0; c < 3; c++)
+            {
+                packed[(i * 3) + c] = (byte)Math.Clamp(Math.Floor(table[i, c] * 255), 0, 255);
+            }
+        }
+
+        return (packed, bits);
+    }
+
+    /// <summary>One writegif frame: its control block, its descriptor (with its local table) and its pixels.</summary>
+    private static void WriteMatlabFrame(
+        Stream file, int width, int height, GifIndexedFrame frame, int globalBits, GifWriteSettings settings, bool appended)
     {
         file.WriteByte(ExtensionIntroducer);
         file.WriteByte(GraphicControlLabel);
         file.WriteByte(4);
-        file.WriteByte(0x00);
-        WriteUInt16(file, Math.Clamp(delayHundredths, 0, 65535));
-        file.WriteByte(0);
+        file.WriteByte((byte)(((settings.Disposal & 7) << 2) | (settings.Transparent >= 0 ? 1 : 0)));
+        WriteUInt16(file, Math.Clamp(settings.DelayHundredths, 0, 65535));
+        file.WriteByte(settings.Transparent >= 0 ? (byte)settings.Transparent : (byte)0);
         file.WriteByte(0);
 
+        byte[]? localTable = null;
+        int bits = globalBits;
+        if (frame.LocalTable is not null)
+        {
+            (localTable, bits) = FloorTable(frame.LocalTable);
+        }
+
+        // wgifc codes an appended frame's pixels from eight bits whatever its table (measured).
+        WriteIndexedFrame(file, width, height, frame.Indices, localTable, bits, settings.Left, settings.Top, appended ? 8 : 0);
+    }
+
+    /// <summary>A frame of indices after its control block: its descriptor (with a local table when given) and its pixels.</summary>
+    private static void WriteIndexedFrame(
+        Stream file, int width, int height, byte[] indices, byte[]? localTable, int bits, int left, int top, int minimumCodeBits)
+    {
         file.WriteByte(ImageSeparator);
-        WriteUInt16(file, 0);
-        WriteUInt16(file, 0);
+        WriteUInt16(file, left);
+        WriteUInt16(file, top);
         WriteUInt16(file, width);
         WriteUInt16(file, height);
         file.WriteByte(localTable is null ? (byte)0x00 : (byte)(0x80 | (bits - 1)));
@@ -225,7 +291,7 @@ public static class GifEncoder
             largest = Math.Max(largest, index);
         }
 
-        int codeBits = bits;
+        int codeBits = Math.Max(bits, minimumCodeBits);
         while (1 << codeBits <= largest)
         {
             codeBits++;
@@ -251,7 +317,7 @@ public static class GifEncoder
         file.WriteByte(ExtensionIntroducer);
         file.WriteByte(GraphicControlLabel);
         file.WriteByte(4);
-        file.WriteByte(0x04); // dispose by restoring the background, no transparency
+        file.WriteByte(0x04); // disposal method 1, "do not dispose" (leave in place); no transparency
         WriteUInt16(file, hundredths);
         file.WriteByte(0); // transparent colour index, unused
         file.WriteByte(0);
@@ -389,18 +455,23 @@ public static class GifEncoder
         return (indices, cube, 8);
     }
 
-    /// <summary>One pixel as bytes, whatever the picture's channel count and class.</summary>
+    /// <summary>
+    /// One pixel as bytes, whatever the picture's channel count and class. An <see cref="ImageBuffer"/>
+    /// interleaves its channels (pixel by pixel), so a colour pixel's samples sit side by side; reading
+    /// them as planes scrambled every colour picture written to GIF (open item 352).
+    /// </summary>
     private static (byte R, byte G, byte B) Rgb(ImageBuffer image, int pixel)
     {
         ReadOnlySpan<double> samples = image.Pixels;
-        int plane = image.Width * image.Height;
-        if (image.Channels == 1)
+        int channels = image.Channels;
+        if (channels < 3)
         {
-            byte grey = Level(samples[pixel]);
+            byte grey = Level(samples[pixel * channels]);
             return (grey, grey, grey);
         }
 
-        return (Level(samples[pixel]), Level(samples[plane + pixel]), Level(samples[(2 * plane) + pixel]));
+        int at = pixel * channels;
+        return (Level(samples[at]), Level(samples[at + 1]), Level(samples[at + 2]));
     }
 
     private static byte Level(double sample) => (byte)Math.Clamp((int)Math.Round(sample * 255), 0, 255);
@@ -574,4 +645,43 @@ public static class GifEncoder
             _filled = 0;
         }
     }
+}
+
+/// <summary>One frame for <see cref="GifEncoder.WriteMatlab"/>: its indices row by row, and its own table or null.</summary>
+/// <param name="Indices">One index a pixel, row by row.</param>
+/// <param name="LocalTable">The frame's local table (n-by-3 in [0, 1]), or null to use the global one.</param>
+public sealed record GifIndexedFrame(byte[] Indices, double[,]? LocalTable);
+
+/// <summary>writegif's options as wgifc writes them (open item 352, ADR 0389).</summary>
+public sealed record GifWriteSettings
+{
+    /// <summary>Each frame's delay in hundredths of a second (writegif's default is 50).</summary>
+    public int DelayHundredths { get; init; } = 50;
+
+    /// <summary>The Netscape loop count, or -1 for no loop block.</summary>
+    public int LoopCount { get; init; } = -1;
+
+    /// <summary>The transparent index, or -1 for none.</summary>
+    public int Transparent { get; init; } = -1;
+
+    /// <summary>The background index the header holds (-1 is written as 255).</summary>
+    public int Background { get; init; }
+
+    /// <summary>The disposal method: 0 not specified, 1 leave in place, 2 restore the background, 3 restore the previous.</summary>
+    public int Disposal { get; init; }
+
+    /// <summary>Each frame's left offset.</summary>
+    public int Left { get; init; }
+
+    /// <summary>Each frame's top offset.</summary>
+    public int Top { get; init; }
+
+    /// <summary>The logical screen's width, or null for the frame's.</summary>
+    public int? ScreenWidth { get; init; }
+
+    /// <summary>The logical screen's height, or null for the frame's.</summary>
+    public int? ScreenHeight { get; init; }
+
+    /// <summary>The comment written before the first frame, or null.</summary>
+    public string? Comment { get; init; }
 }

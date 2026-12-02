@@ -97,6 +97,12 @@ internal static partial class JgsBuiltins
 
         define("imwrite", (args, line, col) =>
         {
+            // In MATLAB code a TIFF or GIF takes every option writetif and writegif take (open item 352, ADR 0389).
+            if (dialect.IsMatlab && MatlabImwriteTifOrGif(args, host, line, col))
+            {
+                return JgsValue.Null;
+            }
+
             // imwrite(X, map, filename, ...) is the indexed form, and the colour map has to come out
             // of the argument list before the options are read: it sits between two things the option
             // reader can recognise and is itself a plain matrix, so left in place it made the filename
@@ -173,13 +179,6 @@ internal static partial class JgsBuiltins
                 }
 
                 TiffCodec.Write(path, image, mode.Equals("append", StringComparison.OrdinalIgnoreCase), map);
-                return JgsValue.Null;
-            }
-
-            // In MATLAB code a GIF holds what writegif writes: the samples as indices (open item 344).
-            if (gif && dialect.IsMatlab && positional[0].Type != JgsType.Image
-                && MatlabGifWrite(positional[0], map, path, mode.Equals("append", StringComparison.OrdinalIgnoreCase), parsed, host, line, col))
-            {
                 return JgsValue.Null;
             }
 

@@ -78,6 +78,29 @@ public sealed class JgsImageBuiltinTests : IDisposable
         Assert.True(File.Exists(Path.Combine(_directory, "out.png")));
     }
 
+    /// <summary>
+    /// Open item 352: the GIF writer read a colour picture's interleaved samples as planes, so a JGS
+    /// RGB GIF came back with its colours scrambled. Red, green, blue and white read back as themselves.
+    /// </summary>
+    [Fact]
+    public async Task Imwrite_RgbGif_ThenImread_RoundTripsColours()
+    {
+        string source = WriteRgb();
+        ScriptRunResult result = await Run($"""
+            let a = imread('{source}');
+            imwrite(a, 'out.gif');
+            let b = imread('out.gif');
+            print(b(0, 0, 0))
+            print(b(0, 0, 1))
+            print(b(0, 1, 1))
+            print(b(1, 0, 2))
+            print(b(1, 1, 0) + b(1, 1, 1) + b(1, 1, 2))
+            """);
+
+        Assert.True(result.Success, result.Message);
+        Assert.Equal("1\n0\n1\n1\n3", _output.NormalText.Trim().ReplaceLineEndings("\n"));
+    }
+
     [Fact]
     public async Task Imshow_Rgb_ProducesAnRgbImagePlotWithImshowAxes()
     {

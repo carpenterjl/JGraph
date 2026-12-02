@@ -141,6 +141,61 @@ public sealed class BmpGifFileTests : IDisposable
         }
     }
 
+    /// <summary>
+    /// Open item 352: the JGS GIF writer read an interleaved picture as planes, so every colour came
+    /// out scrambled. A colour picture now reads back as its own colours, and each frame's control
+    /// block says "do not dispose" (method 1, the byte 0x04).
+    /// </summary>
+    [Fact]
+    public void JgsRgbGif_RoundTripsItsColours()
+    {
+        string path = Path.Combine(_directory, "rgb.gif");
+        double[][] colours = [[1, 0, 0], [0, 1, 0], [0, 0, 1], [1, 1, 0], [0, 1, 1], [1, 1, 1]];
+        using var image = new ImageBuffer(2, 3, 3) { Class = ImageClass.UInt8 };
+        for (int p = 0; p < 6; p++)
+        {
+            for (int c = 0; c < 3; c++)
+            {
+                image[p / 3, p % 3, c] = colours[p][c];
+            }
+        }
+
+        GifEncoder.Write(path, image);
+        byte[] bytes = File.ReadAllBytes(path);
+        (ImageBuffer read, double[,] map) = GifFile.Read(bytes, 0);
+        using (read)
+        {
+            for (int p = 0; p < 6; p++)
+            {
+                int index = (int)Math.Round(read[p / 3, p % 3, 0] * 255);
+                Assert.Equal(colours[p], new[] { map[index, 0], map[index, 1], map[index, 2] });
+            }
+        }
+
+        int control = Array.IndexOf(bytes, (byte)0xF9);
+        Assert.Equal(0x04, bytes[control + 2]);
+    }
+
+    /// <summary>
+    /// Open item 352: a recast GIF frame is dithered as R2025b's ditherc dithers (a mid grey between
+    /// black and white is R2025b's checkerboard, starting black).
+    /// </summary>
+    [Fact]
+    public void Dither_MidGreyIsTheMeasuredCheckerboard()
+    {
+        var grey = new int[16, 3];
+        for (int p = 0; p < 16; p++)
+        {
+            grey[p, 0] = grey[p, 1] = grey[p, 2] = 127;
+        }
+
+        int[] indices = GifFile.Dither(grey, 4, 4, new double[,] { { 0, 0, 0 }, { 1, 1, 1 } });
+        for (int p = 0; p < 16; p++)
+        {
+            Assert.Equal(((p / 4) + (p % 4)) % 2, indices[p]);
+        }
+    }
+
     [Fact]
     public void LogicalTiff_IsOneBitAndReadsBackLogical()
     {

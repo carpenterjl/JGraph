@@ -27,52 +27,31 @@ internal static partial class JgsBuiltins
     };
 
     /// <summary>
-    /// imfinfo of a BMP or GIF file in MATLAB code, from the file's own header as imbmpinfo and
-    /// imgifinfo read it: a BMP's BitDepth is its bits a pixel and its ColorType indexed when it holds a
-    /// colour map; a GIF has one entry a frame, indexed, at the depth of the table the frame uses. Null
-    /// for any other file, which the general road describes.
+    /// imfinfo of a BMP, GIF or TIFF file in MATLAB code, with imbmpinfo's, imgifinfo's or imtifinfo's fields
+    /// (open items 344 and 352, ADRs 0380 and 0000). Null for any other file, which the general road
+    /// describes.
     /// </summary>
     private static JgsValue? MatlabImfinfoFromHeader(string path)
     {
         byte[] bytes = File.ReadAllBytes(path);
-        var pages = new List<(int Width, int Height, int BitDepth, string ColorType, int Samples)>();
-        if (BmpFile.ReadHeader(bytes) is { } bmp)
+
+        // imbmpinfo's, imgifinfo's and imtifinfo's whole field lists (open item 352, ADR 0389).
+        if (BmpFile.ReadHeader(bytes) is { } described)
         {
-            string colorType = bmp.ColorType;
-            pages.Add((bmp.Width, Math.Abs(bmp.Height), bmp.BitDepth, colorType, colorType == "truecolor" ? 3 : 1));
-        }
-        else if (GifFile.IsGif(bytes))
-        {
-            foreach (GifFrame frame in GifFile.Parse(bytes).Frames)
-            {
-                pages.Add((frame.Width, frame.Height, frame.BitDepth, "indexed", 1));
-            }
-        }
-        else
-        {
-            return null;
+            return MatlabBmpInfo(path, bytes, described);
         }
 
-        string full = Path.GetFullPath(path);
-        string format = MatlabImageFormat(path);
-        var entries = new Dictionary<string, JgsValue>[pages.Count];
-        for (int i = 0; i < pages.Count; i++)
+        if (GifFile.IsGif(bytes))
         {
-            entries[i] = new Dictionary<string, JgsValue>(StringComparer.Ordinal)
-            {
-                ["Filename"] = JgsValue.Str(full),
-                ["FileSize"] = JgsValue.Number(bytes.Length),
-                ["Format"] = JgsValue.Str(format),
-                ["Width"] = JgsValue.Number(pages[i].Width),
-                ["Height"] = JgsValue.Number(pages[i].Height),
-                ["BitDepth"] = JgsValue.Number(pages[i].BitDepth),
-                ["ColorType"] = JgsValue.Str(pages[i].ColorType),
-                ["NumberOfSamples"] = JgsValue.Number(pages[i].Samples),
-                ["Comment"] = JgsValue.Cell([]),
-            };
+            return MatlabGifInfo(path, bytes);
         }
 
-        return JgsValue.StructArray(new JgsStructArray(entries, [.. entries[0].Keys]), entries.Length, 1);
+        if (IsTiffBytes(bytes))
+        {
+            return MatlabTiffInfo(path, bytes.Length);
+        }
+
+        return null;
     }
 
     /// <summary>
@@ -86,97 +65,6 @@ internal static partial class JgsBuiltins
         {
             Warn(host, "MATLAB:imagesci:imwrite:signedPixelData", "Data loss and unexpected results may occur with signed pixel data.");
         }
-    }
-
-    /// <summary>
-    /// writegif in MATLAB code: the samples are indices (a double one-based, so <c>x - 1</c>; a logical
-    /// or uint8 zero-based), clamped to the map after <c>dataOutOfRange</c> and rounded as uint8; without
-    /// a map a logical picture gets a black-and-white table and anything else a 256-level grey ramp
-    /// (an appended frame without one uses the file's table). A 3-D array is <c>badSize</c>. False for a
-    /// 4-D array, which the general writer takes.
-    /// </summary>
-    private static bool MatlabGifWrite(
-        JgsValue data, double[,]? map, string path, bool appendMode, ParsedArgs parsed, JGraphScriptGlobals host, int line, int col)
-    {
-        ImArray samples = ReadImArray(data);
-        int dimensions = samples.Dims.Length;
-        if (dimensions == 4 || !samples.HasData)
-        {
-            return false;
-        }
-
-        if (dimensions != 2)
-        {
-            throw new JgsRuntimeException(line, col, "MATLAB:imagesci:writegif:badSize",
-                $"{dimensions}-D data is not supported for GIF files. Image data must be either 2-D (single-frame) or 4-D "
-                + "(multi-frame, with third dimension of 1), and either grayscale or indexed.");
-        }
-
-        bool appendExisting = appendMode && File.Exists(path);
-        double[,]? table = map;
-        if (table is null && !appendExisting)
-        {
-            int levels = samples.IsLogical ? 2 : 256;
-            table = new double[levels, 3];
-            for (int i = 0; i < levels; i++)
-            {
-                double level = i / (double)(levels - 1);
-                table[i, 0] = table[i, 1] = table[i, 2] = level;
-            }
-        }
-
-        int tableLength = table?.GetLength(0) ?? 256;
-        bool oneBased = samples.ClassName == "double";
-        int rows = samples.Dims[0];
-        int cols = samples.Dims[1];
-        var indices = new byte[rows * cols];
-        bool outside = false;
-        for (int c = 0; c < cols; c++)
-        {
-            for (int r = 0; r < rows; r++)
-            {
-                double x = samples.Data[(c * rows) + r] - (oneBased ? 1 : 0);
-                if (x >= tableLength)
-                {
-                    x = tableLength - 1;
-                    outside = true;
-                }
-                else if (x < 0)
-                {
-                    x = 0;
-                    outside = true;
-                }
-
-                indices[(r * cols) + c] = (byte)JgsNumericClasses.Convert(x, JgsNumericClass.UInt8);
-            }
-        }
-
-        if (outside)
-        {
-            Warn(host, "MATLAB:imagesci:writegif:dataOutOfRange", GifOutOfRangeText);
-        }
-
-        int delay = parsed.Named("DelayTime") is { } delayValue
-            ? (int)Math.Round(NumOf("imwrite: DelayTime", delayValue, line, col) * 100, MidpointRounding.AwayFromZero)
-            : 50;
-        int loops = -1;
-        if (!appendExisting && parsed.Named("LoopCount") is { } loopValue)
-        {
-            // writegif: 0 plays once (no loop block), Inf loops for ever (a count of 0), n repeats n times.
-            double count = Math.Round(NumOf("imwrite: LoopCount", loopValue, line, col), MidpointRounding.AwayFromZero);
-            loops = double.IsPositiveInfinity(count) ? 0 : count == 0 ? -1 : (int)Math.Clamp(count, 0, 65535);
-        }
-
-        try
-        {
-            GifEncoder.WriteIndexed(path, indices, cols, rows, table, delay, loops, appendExisting);
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
-        {
-            throw new JgsRuntimeException(line, col, $"imwrite: cannot write '{path}': {ex.Message}");
-        }
-
-        return true;
     }
 
     /// <summary>

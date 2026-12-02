@@ -13,9 +13,18 @@ namespace JGraph.Imaging.Codecs;
 /// <param name="BitDepth">The bits of the table the frame uses.</param>
 /// <param name="Transparent">The transparent index, or null when the frame has none.</param>
 /// <param name="Disposal">The disposal method of the frame's graphic control block, or null without one.</param>
+/// <param name="Delay">The delay of the frame's graphic control block in hundredths, or null without one.</param>
+/// <param name="Interlaced">Whether the frame's rows are stored interlaced.</param>
 public sealed record GifFrame(
     int Left, int Top, int Width, int Height, byte[] Indices, double[,] Table, int TableKind, int BitDepth,
-    int? Transparent, int? Disposal);
+    int? Transparent, int? Disposal, int? Delay = null, bool Interlaced = false);
+
+/// <summary>
+/// What imgifinfo reads from a GIF's header and comment blocks (open item 352, ADR 0389): the version,
+/// the background index (null without a global table), the aspect byte, and the comment text as its
+/// loop reads it (the first size byte skipped, then every byte up to a zero).
+/// </summary>
+public sealed record GifHeader(string Signature, string Version, int? Background, int Aspect, string? Comment);
 
 /// <summary>
 /// GIF files read as R2025b's readgif reads them (open item 344, ADR 0380): the frames' indices and the
@@ -60,6 +69,7 @@ public static class GifFile
         var frames = new List<GifFrame>();
         int? pendingTransparent = null;
         int? pendingDisposal = null;
+        int? pendingDelay = null;
         while (at < bytes.Length)
         {
             int separator = bytes[at++];
@@ -81,6 +91,7 @@ public static class GifFile
                     int flags = bytes[at + 1];
                     pendingDisposal = (flags >> 2) & 7;
                     pendingTransparent = (flags & 1) != 0 ? bytes[at + 4] : null;
+                    pendingDelay = BinaryPrimitives.ReadUInt16LittleEndian(bytes.AsSpan(at + 2));
                 }
 
                 SkipBlocks(bytes, ref at);
@@ -141,9 +152,11 @@ public static class GifFile
                 indices = Deinterlace(indices, width, height);
             }
 
-            frames.Add(new GifFrame(left, top, width, height, indices, table, kind, bits, pendingTransparent, pendingDisposal));
+            frames.Add(new GifFrame(left, top, width, height, indices, table, kind, bits, pendingTransparent, pendingDisposal,
+                pendingDelay, (local & 0x40) != 0));
             pendingTransparent = null;
             pendingDisposal = null;
+            pendingDelay = null;
         }
 
         if (frames.Count == 0)
@@ -161,12 +174,124 @@ public static class GifFile
     /// <exception cref="ArgumentOutOfRangeException">The frame is past the file's last.</exception>
     public static (ImageBuffer Indices, double[,] Map) Read(byte[] bytes, int frame)
     {
-        (IReadOnlyList<GifFrame> frames, int? background) = Parse(bytes);
-        if (frame < 0 || frame >= frames.Count)
+        int count = Parse(bytes).Frames.Count;
+        if (frame < 0 || frame >= count)
         {
-            throw new ArgumentOutOfRangeException(nameof(frame), frame, $"The file has {frames.Count} frame(s).");
+            throw new ArgumentOutOfRangeException(nameof(frame), frame, $"The file has {count} frame(s).");
         }
 
+        (IReadOnlyList<byte[]> canvases, double[,] map, int height, int width) = Compose(bytes, frame);
+        return (CanvasImage(canvases[frame], height, width), map);
+    }
+
+    /// <summary>
+    /// readgif's answer for several frames (zero-based, in the order asked, repeats allowed): each
+    /// frame's composed canvas of indices as a uint8 page, the canvas's height and width, and the first
+    /// frame's colour table. The caller checks the frames are in range.
+    /// </summary>
+    public static (IReadOnlyList<ImageBuffer> Pages, double[,] Map) ReadFrames(byte[] bytes, IReadOnlyList<int> frames)
+    {
+        ArgumentNullException.ThrowIfNull(frames);
+        int last = frames.Count == 0 ? 0 : frames.Max();
+        (IReadOnlyList<byte[]> canvases, double[,] map, int height, int width) = Compose(bytes, last);
+        var pages = new List<ImageBuffer>(frames.Count);
+        foreach (int frame in frames)
+        {
+            pages.Add(CanvasImage(canvases[frame], height, width));
+        }
+
+        return (pages, map);
+    }
+
+    /// <summary>The number of frames the file holds.</summary>
+    public static int FrameCount(byte[] bytes) => Parse(bytes).Frames.Count;
+
+    /// <summary>
+    /// imgifinfo's file-level answers: the signature and version, the background index (null without a
+    /// global table), the aspect byte, and the comment text, read as imgifinfo reads a comment block
+    /// (its first size byte skipped, then every byte up to a zero, several blocks joined).
+    /// </summary>
+    public static GifHeader Describe(byte[] bytes)
+    {
+        if (!IsGif(bytes) || bytes.Length < 13)
+        {
+            throw new InvalidDataException("Not a GIF file.");
+        }
+
+        string signature = System.Text.Encoding.Latin1.GetString(bytes, 0, 3);
+        string version = System.Text.Encoding.Latin1.GetString(bytes, 3, 3);
+        int packed = bytes[10];
+        bool hasGlobal = (packed & 0x80) != 0;
+        int at = 13 + (hasGlobal ? 3 * (1 << ((packed & 7) + 1)) : 0);
+        var comment = new System.Text.StringBuilder();
+        bool anyComment = false;
+        while (at < bytes.Length)
+        {
+            int separator = bytes[at++];
+            if (separator == 0x3B)
+            {
+                break;
+            }
+
+            if (separator == 0x21 && at < bytes.Length)
+            {
+                int label = bytes[at++];
+                if (label == 0xFE)
+                {
+                    at++; // imgifinfo's "pointer": the first size byte
+                    while (at < bytes.Length && bytes[at] != 0)
+                    {
+                        comment.Append((char)bytes[at++]);
+                        anyComment = true;
+                    }
+
+                    at++;
+                    continue;
+                }
+
+                SkipBlocks(bytes, ref at);
+                continue;
+            }
+
+            if (separator != 0x2C || at + 9 > bytes.Length)
+            {
+                break;
+            }
+
+            int local = bytes[at + 8];
+            at += 9;
+            if ((local & 0x80) != 0)
+            {
+                at += 3 * (1 << ((local & 7) + 1));
+            }
+
+            at++;
+            SkipBlocks(bytes, ref at);
+        }
+
+        return new GifHeader(signature, version, hasGlobal ? bytes[11] : null, bytes[12], anyComment ? comment.ToString() : null);
+    }
+
+    private static ImageBuffer CanvasImage(byte[] canvas, int height, int width)
+    {
+        var image = new ImageBuffer(height, width, 1) { Class = ImageClass.UInt8 };
+        Span<double> pixels = image.Pixels;
+        for (int p = 0; p < canvas.Length; p++)
+        {
+            pixels[p] = canvas[p] / 255.0;
+        }
+
+        GC.KeepAlive(image);
+        return image;
+    }
+
+    /// <summary>The composed canvases of frames 0 to <paramref name="last"/>, as readgif builds them one after another.</summary>
+    private static (IReadOnlyList<byte[]> Canvases, double[,] Map, int Height, int Width) Compose(byte[] bytes, int last)
+    {
+        (IReadOnlyList<GifFrame> frames, int? backgroundByte) = Parse(bytes);
+
+        // imgifinfo's BackgroundColor is the byte plus one in uint8, which saturates, and readgif takes one away.
+        int? background = backgroundByte is int b ? Math.Min(b + 1, 255) - 1 : null;
         int height = frames.Max(static f => f.Top + f.Height);
         int width = frames.Max(static f => f.Left + f.Width);
         double[,] map = frames[0].Table;
@@ -175,7 +300,8 @@ public static class GifFile
         byte[] previous = new byte[height * width];
         Place(previous, width, frames[0], frames[0].Indices);
         byte[] undisposed = previous;
-        for (int j = 1; j <= frame; j++)
+        var canvases = new List<byte[]> { previous };
+        for (int j = 1; j <= last; j++)
         {
             GifFrame current = frames[j];
             byte[] canvas = new byte[height * width];
@@ -192,7 +318,7 @@ public static class GifFile
 
             if (recast)
             {
-                Recast(canvas, current.Table, map);
+                Recast(canvas, height, width, current.Table, map);
             }
 
             int disposal = current.Disposal is int d and <= 3 ? d : 3;
@@ -239,17 +365,10 @@ public static class GifFile
             }
 
             previous = next;
+            canvases.Add(next);
         }
 
-        var image = new ImageBuffer(height, width, 1) { Class = ImageClass.UInt8 };
-        Span<double> pixels = image.Pixels;
-        for (int p = 0; p < previous.Length; p++)
-        {
-            pixels[p] = previous[p] / 255.0;
-        }
-
-        GC.KeepAlive(image);
-        return (image, map);
+        return (canvases, map, height, width);
     }
 
     private static void Place(byte[] canvas, int canvasWidth, GifFrame frame, byte[] indices)
@@ -261,28 +380,72 @@ public static class GifFile
     }
 
     /// <summary>
-    /// <c>rgb2ind(ind2rgb(X, table), map)</c> for colours the map holds: each index painted through its
-    /// table (clamped to the table's last row) and matched to the nearest map entry, the first of equals.
+    /// <c>rgb2ind(ind2rgb(X, table), map)</c>, which dithers (open item 352, ADR 0389): each index is
+    /// painted through its table (clamped to the table's last row) as eight-bit levels and indexed by
+    /// <see cref="Dither"/>, R2025b's ditherc as measured.
     /// </summary>
-    private static void Recast(byte[] canvas, double[,] table, double[,] map)
+    private static void Recast(byte[] canvas, int height, int width, double[,] table, double[,] map)
     {
-        var memo = new int[256];
-        Array.Fill(memo, -1);
         int last = table.GetLength(0) - 1;
+        var rgb = new int[canvas.Length, 3];
         for (int p = 0; p < canvas.Length; p++)
         {
-            int index = canvas[p];
-            if (memo[index] < 0)
+            int row = Math.Min((int)canvas[p], last);
+            for (int c = 0; c < 3; c++)
             {
-                int row = Math.Min(index, last);
+                rgb[p, c] = (int)Math.Round(table[row, c] * 255, MidpointRounding.AwayFromZero);
+            }
+        }
+
+        int[] indices = Dither(rgb, height, width, map);
+        for (int p = 0; p < canvas.Length; p++)
+        {
+            canvas[p] = (byte)indices[p];
+        }
+    }
+
+    /// <summary>
+    /// R2025b's <c>dither(RGB, map)</c> (ditherc, compiled; its rules fitted to 480 measured pixels over
+    /// four maps and confirmed on readgif's recasts, open item 352): Floyd-Steinberg error diffusion down
+    /// each column in turn, column by column, with the next pixel down taking 7/16 of the error, the
+    /// pixels up, level and down in the next column 3/16, 5/16 and 1/16, each share rounded half away
+    /// from zero to an integer; a pixel plus its error is clamped to [0, 255] and indexed through a
+    /// 32-level inverse colour map (each cell's centre, <c>8 q + 4</c>, matched to the nearest map
+    /// colour, the first of equals), the map's levels <c>round(255 x)</c>.
+    /// </summary>
+    /// <param name="rgb">Eight-bit colours, one row a pixel, row by row.</param>
+    /// <param name="height">The picture's height.</param>
+    /// <param name="width">The picture's width.</param>
+    /// <param name="map">The colour map, n-by-3 in [0, 1].</param>
+    /// <returns>Each pixel's zero-based index, row by row.</returns>
+    public static int[] Dither(int[,] rgb, int height, int width, double[,] map)
+    {
+        ArgumentNullException.ThrowIfNull(rgb);
+        ArgumentNullException.ThrowIfNull(map);
+        int entries = map.GetLength(0);
+        var levels = new int[entries, 3];
+        for (int m = 0; m < entries; m++)
+        {
+            for (int c = 0; c < 3; c++)
+            {
+                levels[m, c] = (int)Math.Round(Math.Clamp(map[m, c], 0, 1) * 255, MidpointRounding.AwayFromZero);
+            }
+        }
+
+        var inverse = new int[32 * 32 * 32];
+        Array.Fill(inverse, -1);
+        int Lookup(int r, int g, int b)
+        {
+            int cell = ((r >> 3) << 10) | ((g >> 3) << 5) | (b >> 3);
+            if (inverse[cell] < 0)
+            {
+                int cr = ((r >> 3) << 3) + 4, cg = ((g >> 3) << 3) + 4, cb = ((b >> 3) << 3) + 4;
                 int best = 0;
-                double bestDistance = double.MaxValue;
-                for (int m = 0; m < map.GetLength(0); m++)
+                long bestDistance = long.MaxValue;
+                for (int m = 0; m < entries; m++)
                 {
-                    double dr = map[m, 0] - table[row, 0];
-                    double dg = map[m, 1] - table[row, 1];
-                    double db = map[m, 2] - table[row, 2];
-                    double distance = (dr * dr) + (dg * dg) + (db * db);
+                    long dr = cr - levels[m, 0], dg = cg - levels[m, 1], db = cb - levels[m, 2];
+                    long distance = (dr * dr) + (dg * dg) + (db * db);
                     if (distance < bestDistance)
                     {
                         bestDistance = distance;
@@ -290,11 +453,46 @@ public static class GifFile
                     }
                 }
 
-                memo[index] = best;
+                inverse[cell] = best;
             }
 
-            canvas[p] = (byte)memo[index];
+            return inverse[cell];
         }
+
+        static int Share(int error, int weight)
+        {
+            int scaled = error * weight;
+            int magnitude = ((Math.Abs(scaled) * 2) + 16) / 32;
+            return scaled < 0 ? -magnitude : magnitude;
+        }
+
+        var error = new int[height + 2, width + 2, 3];
+        var indices = new int[height * width];
+        Span<int> pixel = stackalloc int[3];
+        for (int x = 0; x < width; x++)
+        {
+            for (int y = 0; y < height; y++)
+            {
+                int at = (y * width) + x;
+                for (int c = 0; c < 3; c++)
+                {
+                    pixel[c] = Math.Clamp(rgb[at, c] + error[y + 1, x + 1, c], 0, 255);
+                }
+
+                int index = Lookup(pixel[0], pixel[1], pixel[2]);
+                indices[at] = index;
+                for (int c = 0; c < 3; c++)
+                {
+                    int e = pixel[c] - levels[index, c];
+                    error[y + 2, x + 1, c] += Share(e, 7);
+                    error[y, x + 2, c] += Share(e, 3);
+                    error[y + 1, x + 2, c] += Share(e, 5);
+                    error[y + 2, x + 2, c] += Share(e, 1);
+                }
+            }
+        }
+
+        return indices;
     }
 
     private static double[,] Table(byte[] bytes, ref int at, int bits)

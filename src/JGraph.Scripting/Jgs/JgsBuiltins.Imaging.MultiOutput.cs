@@ -246,6 +246,12 @@ internal static partial class JgsBuiltins
         // non-indexed file and a recorded divergence for a genuinely indexed one.
         Wrap("imread", (args, wanted, line, col) =>
         {
+            // In MATLAB code a GIF takes readgif's Frames and a BMP refuses all but AutoOrient (open item 352, ADR 0389).
+            if (dialect.IsMatlab && MatlabImreadGifOrBmp(args, wanted, host, dialect, line, col) is { } read)
+            {
+                return read;
+            }
+
             var readSpec = new OptionSpec("imread", [], ["PixelRegion", "AutoOrient", "Index"], StringPositionals: 1);
             ParsedArgs readOptions = readSpec.Parse(args, 2, line, col);
             string path = host.Resolve(Str("imread", args, 0, line, col));
@@ -306,6 +312,28 @@ internal static partial class JgsBuiltins
     // three (a CMYK TIFF page) is left a picture, as before.
     private static JgsValue ImreadPicture(ImageBuffer image, JgsRunningDialect dialect)
     {
+        // A CMYK TIFF page is an M-by-N-by-4 array in R2025b (open item 352, ADR 0389).
+        if (dialect.IsMatlab && image.Channels == 4 && image.Class is ImageClass.UInt8 or ImageClass.UInt16)
+        {
+            using (image)
+            {
+                int rows = image.Height, cols = image.Width;
+                var samples = new double[rows * cols * 4];
+                for (int p = 0; p < 4; p++)
+                {
+                    for (int c = 0; c < cols; c++)
+                    {
+                        for (int r = 0; r < rows; r++)
+                        {
+                            samples[(p * rows * cols) + (c * rows) + r] = image.Class.ToNative(image[r, c, p]);
+                        }
+                    }
+                }
+
+                return Stamped(samples, [rows, cols, 4], image.Class == ImageClass.UInt8 ? JgsNumericClass.UInt8 : JgsNumericClass.UInt16);
+            }
+        }
+
         if (!dialect.IsMatlab || image.Channels is not (1 or 3))
         {
             return JgsValue.Image(image);
@@ -335,7 +363,15 @@ internal static partial class JgsBuiltins
     {
         if (TiffCodec.IsTiff(path))
         {
-            return TiffCodec.Read(path, frame);
+            var page = TiffCodec.Read(path, frame);
+
+            // readtif's warning for a CIELab page, whose a* and b* it moves to ICCLab's codes (open item 352).
+            if (matlab && host is not null && TiffCodec.PhotometricOf(path, frame) == 8)
+            {
+                Warn(host, "MATLAB:imagesci:readtif:CielabConversion", "Converting CIELab-encoded TIFF image to ICCLab encoding.");
+            }
+
+            return page;
         }
 
         if (IndexedPng.IsIndexed(path))

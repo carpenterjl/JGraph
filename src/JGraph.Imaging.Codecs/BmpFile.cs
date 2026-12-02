@@ -159,7 +159,10 @@ public static class BmpFile
                 1 or 4 or 8 => Indexed(file, header, width, height, topDown, warnings),
                 16 => Colour16(file, header, width, height, topDown, warnings),
                 24 or 32 => Colour24Or32(file, header, width, height, topDown, warnings),
-                _ => null,
+
+                // readbmpdata's switch has no other case, so X is never assigned (a 2-bit file among them).
+                _ => throw new ImageFileRefusal("MATLAB:unassignedOutputs",
+                    "Output argument \"X\" (and possibly others) not assigned a value in the execution with \"readbmpdata\" function."),
             },
             1 => Rle(file, header, width, height, topDown, rle8: true, warnings),
             2 => Rle(file, header, width, height, topDown, rle8: false, warnings),
@@ -353,11 +356,16 @@ public static class BmpFile
         byte[] input = Data(file, header, count, warnings);
         long total = (long)padded * height;
         var output = new byte[total];
-        int outside = 0;
         long pos = 0;
         long y = 0;
         int i = 0;
         int n = input.Length;
+
+        // bmpdrle warns once for each unit it writes past the rows, with no limit (measured, open item
+        // 352): a pixel of an RLE8 run, a byte (two pixels) of an RLE4 run, and a 16-bit word of an
+        // absolute run (two RLE8 pixels or four RLE4 pixels). A unit counts when any of its pixels falls
+        // past the rows.
+        bool unitOutside = false;
 
         void Put(byte value)
         {
@@ -365,13 +373,23 @@ public static class BmpFile
             {
                 output[pos] = value;
             }
-            else if (outside++ < 100)
+            else
+            {
+                unitOutside = true;
+            }
+
+            pos++;
+        }
+
+        void EndUnit()
+        {
+            if (unitOutside)
             {
                 warnings.Add(new ImageFileWarning("MATLAB:imagesci:bmpdrle:indexExceedsOutputBufferLength",
                     "Apparent RLE decoding failure; BMP file may be corrupt."));
             }
 
-            pos++;
+            unitOutside = false;
         }
 
         void ShortInput()
@@ -400,9 +418,14 @@ public static class BmpFile
             i += 2;
             if (first > 0)
             {
+                int runUnit = rle8 ? 1 : 2;
                 for (int k = 0; k < first; k++)
                 {
                     Put(rle8 ? (byte)second : (byte)(k % 2 == 0 ? second >> 4 : second & 15));
+                    if ((k + 1) % runUnit == 0 || k == first - 1)
+                    {
+                        EndUnit();
+                    }
                 }
 
                 continue;
@@ -444,6 +467,7 @@ public static class BmpFile
             // An absolute run of `second` pixels, its bytes padded to a whole number of 16-bit words.
             int bytes = rle8 ? second : (second + 1) / 2;
             bool cut = false;
+            int absoluteUnit = rle8 ? 2 : 4;
             for (int k = 0; k < second; k++)
             {
                 int at = i + (rle8 ? k : k / 2);
@@ -454,8 +478,13 @@ public static class BmpFile
                 }
 
                 Put(rle8 ? input[at] : (byte)(k % 2 == 0 ? input[at] >> 4 : input[at] & 15));
+                if ((k + 1) % absoluteUnit == 0 || k == second - 1)
+                {
+                    EndUnit();
+                }
             }
 
+            EndUnit();
             if (cut)
             {
                 ShortInput();
