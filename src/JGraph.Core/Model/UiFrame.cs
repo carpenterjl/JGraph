@@ -18,6 +18,9 @@ public interface IUiNodeFrame
 
     /// <summary>The size the node asks for in a <c>'fit'</c> track of a grid (U5).</summary>
     Size2D Fit => default;
+
+    /// <summary>What the node asks for once its cell has a size, when that changes it (open item 312); it reads only what was copied.</summary>
+    Func<Size2D, Size2D>? FitIn => null;
 }
 
 /// <summary>
@@ -166,6 +169,64 @@ public sealed record UiGridFrame(
     public Rect2D Position => new(1, 1, 0, 0);
 
     public UiUnits Units => UiUnits.Pixels;
+
+    /// <summary>The border of the tab group whose tab this grid fills (<see cref="UiGridLayoutModel.TabBorder"/>, open item 312); 0 anywhere else.</summary>
+    public double TabBorder { get; init; }
+
+    /// <summary>Everything placed in the grid as the arithmetic needs it: nodes first, then axes, each with its cell and what it asks for.</summary>
+    public IReadOnlyList<UiGridItem> Items()
+    {
+        var items = new List<UiGridItem>(Children.Count + Axes.Count);
+        foreach (IUiNodeFrame child in Children)
+        {
+            items.Add(new UiGridItem(child.Cell ?? new UiGridCell(1, 1), child.Fit, FitInOf(child)));
+        }
+
+        foreach (UiAxesCellFrame axes in Axes)
+        {
+            items.Add(new UiGridItem(axes.Cell, axes.Fit));
+        }
+
+        return items;
+    }
+
+    /// <summary>
+    /// What a node asks for once its cell has a size, from the frame alone (open item 312, as
+    /// <see cref="UiFit.FitIn"/> answers from the model): a wrapping component's own answer, a
+    /// scrollable grid's fit size with the bars its cell gives it, a panel holding such a grid.
+    /// </summary>
+    public static Func<Size2D, Size2D>? FitInOf(IUiNodeFrame node) => node switch
+    {
+        UiGridFrame { Scrollable: true, DesignTime: false } grid => UiGridMath.ScrollingFitIn(
+            grid.Rows, grid.Columns, grid.Padding, grid.RowSpacing, grid.ColumnSpacing, grid.Items(), grid.Fit, grid.TabBorder),
+        UiPanelFrame panel => PanelFitIn(panel),
+        _ => node.FitIn,
+    };
+
+    private static Func<Size2D, Size2D>? PanelFitIn(UiPanelFrame panel)
+    {
+        foreach (IUiNodeFrame inside in panel.Children)
+        {
+            if (inside is not UiGridFrame { Scrollable: true, DesignTime: false } grid)
+            {
+                continue;
+            }
+
+            Thickness inset = panel.GridInsets ?? panel.Insets;
+            double across = inset.Left + inset.Right;
+            double down = inset.Top + inset.Bottom;
+            Func<Size2D, Size2D> inner = UiGridMath.ScrollingFitIn(
+                grid.Rows, grid.Columns, grid.Padding, grid.RowSpacing, grid.ColumnSpacing, grid.Items(),
+                new Size2D(panel.Fit.Width - across, panel.Fit.Height - down), grid.TabBorder);
+            return cell =>
+            {
+                Size2D asked = inner(new Size2D(System.Math.Max(0, cell.Width - across), System.Math.Max(0, cell.Height - down)));
+                return new Size2D(asked.Width + across, asked.Height + down);
+            };
+        }
+
+        return null;
+    }
 }
 
 /// <summary>
@@ -296,7 +357,7 @@ public sealed class UiFrame
             switch (component)
             {
                 case UiComponentModel leaf:
-                    nodes.Add(leaf.Snapshot() with { Cell = cell, Fit = fit });
+                    nodes.Add(leaf.Snapshot() with { Cell = cell, Fit = fit, FitIn = inGrid ? UiFit.WrapFitIn(leaf) : null });
                     break;
 
                 case UiGridLayoutModel grid:
@@ -318,7 +379,10 @@ public sealed class UiFrame
                         fit,
                         grid.ScrollX,
                         grid.ScrollY,
-                        grid.Figure?.IsDesignTime == true));
+                        grid.Figure?.IsDesignTime == true)
+                    {
+                        TabBorder = grid.TabBorder(),
+                    });
                     break;
 
                 case UiControlModel control:

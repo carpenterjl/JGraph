@@ -100,11 +100,21 @@ public static class UiScrolling
         return Measure(figure.Size, right, top);
     }
 
-    /// <summary>A grid's measure: its tracks against its own rectangle, with its own 17-pixel bars.</summary>
+    /// <summary>
+    /// A grid's measure: its tracks against its own rectangle, with its own 17-pixel bars. The browser
+    /// scrolls whole pixels: content of a fractional size scrolls as far as its size rounded, a half
+    /// up (R2025b, probe <c>p312c</c> of open item 312: 180.25 pixels in a 150-pixel viewport scroll
+    /// 30, 180.5 scroll 31).
+    /// </summary>
     public static UiScrollMeasure MeasureGrid(UiGridLayoutModel grid)
     {
         ArgumentNullException.ThrowIfNull(grid);
         UiGridScrolled scrolled = grid.Scrolled();
-        return new UiScrollMeasure(scrolled.Arrangement.Content, scrolled.Viewport, scrolled.Vertical, scrolled.Horizontal);
+        Size2D content = scrolled.Arrangement.Content;
+        return new UiScrollMeasure(
+            new Size2D(System.Math.Floor(content.Width + 0.5), System.Math.Floor(content.Height + 0.5)),
+            scrolled.Viewport,
+            scrolled.Vertical,
+            scrolled.Horizontal);
     }
 }

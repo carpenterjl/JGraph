@@ -143,6 +143,7 @@
        and scroll decision, run unaltered under node over fixed and seeded-random grids. -->
   <ItemGroup>
     <Content Include="Scripting\GridFitOracle.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Scripting\GridWrapOracle.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>

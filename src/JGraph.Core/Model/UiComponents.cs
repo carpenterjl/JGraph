@@ -1231,6 +1231,9 @@ public sealed record UiComponentFrame : IUiNodeFrame
     /// <summary>The size this component asks for in a <c>'fit'</c> track of a grid.</summary>
     public Size2D Fit { get; init; }
 
+    /// <summary>What it asks for once its cell has a size, when that changes it: a <c>WordWrap</c> component's height (open item 312).</summary>
+    public Func<Size2D, Size2D>? FitIn { get; init; }
+
     /// <summary>Its cell, when its parent is a grid.</summary>
     public UiGridCell? Cell { get; init; }
 

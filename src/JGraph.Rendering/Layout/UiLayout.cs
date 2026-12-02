@@ -333,16 +333,7 @@ public static class UiLayout
 
                     case UiGridFrame grid:
                     {
-                        var items = new List<UiGridItem>(grid.Children.Count + grid.Axes.Count);
-                        foreach (IUiNodeFrame child in grid.Children)
-                        {
-                            items.Add(new UiGridItem(child.Cell ?? new UiGridCell(1, 1), child.Fit));
-                        }
-
-                        foreach (UiAxesCellFrame axes in grid.Axes)
-                        {
-                            items.Add(new UiGridItem(axes.Cell, axes.Fit));
-                        }
+                        IReadOnlyList<UiGridItem> items = grid.Items();
 
                         // A grid that scrolls shows what it holds through a viewport in its top-left
                         // corner, with a bar along each edge it overflows, and is moved under it. At
@@ -350,7 +341,7 @@ public static class UiLayout
                         UiGridScrolled scrolled = grid.Scrollable && !grid.DesignTime
                             ? UiGridMath.ArrangeScrolling(
                                 grid.Rows, grid.Columns, grid.Padding, grid.RowSpacing, grid.ColumnSpacing,
-                                new Size2D(box.Width, box.Height), items)
+                                new Size2D(box.Width, box.Height), items, grid.TabBorder)
                             : new UiGridScrolled(
                                 UiGridMath.Arrange(
                                     grid.Rows, grid.Columns, grid.Padding, grid.RowSpacing, grid.ColumnSpacing,

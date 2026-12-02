@@ -19,7 +19,6 @@ public static class UiFit
 
     /// <summary>A length rounded up to the 64th of a pixel a browser lays text out in.</summary>
     public static double Ceil64(double length) => System.Math.Ceiling((length * 64) - 1e-9) / 64;
-
     /// <summary>The height of one line of text at a font size.</summary>
     /// <summary>
     /// The rectangle a component that keeps its proportions takes of a grid's cell (U9): the
@@ -59,6 +58,207 @@ public static class UiFit
 
         return Ceil64(widest);
     }
+
+    /// <summary>
+    /// How many lines some text takes when a browser wraps it in <paramref name="width"/> pixels, as
+    /// R2025b measures a <c>WordWrap</c> component's text (<c>VisualComponentsUtils
+    /// .getTextPositionWithWordWrap</c>: <c>white-space: pre-wrap</c>, <c>overflow-wrap:
+    /// break-word</c>). Each line of the text is a paragraph; a paragraph breaks after a run of
+    /// spaces, which hang past the edge, or after a hyphen before a letter; a word wider than the
+    /// line on its own is broken between letters. An empty paragraph is a line (open item 312).
+    /// </summary>
+    public static int WrappedLines(IReadOnlyList<string> lines, string fontName, double fontSize, bool bold, bool italic, double width)
+    {
+        ArgumentNullException.ThrowIfNull(lines);
+        int count = 0;
+        foreach (string paragraph in lines.Count == 0 ? [string.Empty] : lines)
+        {
+            // A line from start to end, less the spaces that hang at its end, fits when its text is
+            // no wider than the room and a 64th of a pixel.
+            int length = paragraph.Length;
+            bool Fits(int from, int to)
+            {
+                while (to > from && paragraph[to - 1] == ' ')
+                {
+                    to--;
+                }
+
+                string text = paragraph[from..to];
+                double wide = UiFonts.Measure(text, fontName, fontSize, bold, italic).Width
+                    + UiFonts.Kerning(text, fontName, fontSize, bold, italic);
+                return wide <= width + (1.0 / 64) + 1e-4;
+            }
+
+            int start = 0;
+            do
+            {
+                count++;
+                int end = -1;
+                for (int at = NextBreak(paragraph, start); at <= length; at = NextBreak(paragraph, at))
+                {
+                    if (!Fits(start, at))
+                    {
+                        break;
+                    }
+
+                    end = at;
+                    if (at == length)
+                    {
+                        break;
+                    }
+                }
+
+                if (end < 0)
+                {
+                    // break-word: as much of the first word as fits, and at least a letter.
+                    int word = NextBreak(paragraph, start);
+                    end = start + 1;
+                    while (end < word && paragraph[end] != ' ' && Fits(start, end + 1))
+                    {
+                        end++;
+                    }
+
+                    // The spaces that end the word hang after its last piece.
+                    while (end < word && paragraph[end] == ' ')
+                    {
+                        end++;
+                    }
+                }
+
+                start = end;
+            }
+            while (start < length);
+        }
+
+        return count;
+    }
+
+    /// <summary>Where the next line may begin after <paramref name="from"/>: after a run of spaces, after a hyphen that a letter follows, or the paragraph's end.</summary>
+    private static int NextBreak(string text, int from)
+    {
+        for (int i = from + 1; i < text.Length; i++)
+        {
+            char before = text[i - 1];
+            if ((before == ' ' && text[i] != ' ') || (before == '-' && i >= 2 && char.IsLetter(text[i - 2]) && char.IsLetter(text[i])))
+            {
+                return i;
+            }
+        }
+
+        return text.Length;
+    }
+
+    /// <summary>
+    /// What a child of a grid asks for once its cell has a size, for the children whose answer
+    /// depends on it (open item 312): a <c>WordWrap</c> component's height at its cell's width, a
+    /// scrollable grid's size with the bars its cell gives it, a panel holding such a grid. Null for
+    /// every other child. Script thread: a grid's answer reads its model when it is asked.
+    /// </summary>
+    public static Func<Size2D, Size2D>? FitIn(GraphObject child) => child switch
+    {
+        UiComponentModel component => WrapFitIn(component),
+        UiGridLayoutModel { Scrollable: true } grid when grid.Figure?.IsDesignTime != true => grid.FitIn,
+        UiPanelModel panel => PanelFitIn(panel),
+        _ => null,
+    };
+
+    /// <summary>A panel whose grid scrolls asks for that grid's size in what the panel's border and title leave of its cell, and them.</summary>
+    private static Func<Size2D, Size2D>? PanelFitIn(UiPanelModel panel)
+    {
+        foreach (UiObject inside in panel.Components)
+        {
+            if (inside is UiGridLayoutModel grid)
+            {
+                if (FitIn(grid) is not { } inner)
+                {
+                    return null;
+                }
+
+                Thickness inset = panel.GridInsets();
+                return cell =>
+                {
+                    Size2D asked = inner(new Size2D(
+                        System.Math.Max(0, cell.Width - inset.Left - inset.Right),
+                        System.Math.Max(0, cell.Height - inset.Top - inset.Bottom)));
+                    return new Size2D(asked.Width + inset.Left + inset.Right, asked.Height + inset.Top + inset.Bottom);
+                };
+            }
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    /// A <c>WordWrap</c> component's fit size at a cell's width (open item 312), as R2025b recomputes
+    /// it (<c>recomputeFitHeight</c>): the width it asks for stays its unwrapped text's, and the height
+    /// is its text wrapped in the cell. A label and a hyperlink wrap in the whole cell and add 2 pixels
+    /// (<c>PlainTextStrategy._computeFitHeight</c>, <c>HyperlinkController._getFitHeight</c>); a check
+    /// box wraps in the cell less its 14-pixel box and adds 2 (<c>CheckBoxController._computeFitHeight</c>);
+    /// a button wraps in the whole pixels of the cell less its 10-pixel margins, less the icon and its
+    /// 4-pixel gap beside an icon on the left or the right, and adds 8, and an icon above or below adds
+    /// its height (<c>AbstractButton._getFitHeight</c>). Null for a component that does not wrap, or
+    /// has no text. It copies what it needs, so the window may ask it too.
+    /// </summary>
+    public static Func<Size2D, Size2D>? WrapFitIn(UiComponentModel component)
+    {
+        ArgumentNullException.ThrowIfNull(component);
+        if (component is not UiCaptionModel { WordWrap: true } caption || caption is UiRadioButtonModel or UiToggleButtonModel)
+        {
+            return null;
+        }
+
+        string[] lines = [.. caption.ShownLines];
+        if (lines.Length == 0 || (lines.Length == 1 && lines[0].Length == 0))
+        {
+            return null;
+        }
+
+        double width = Of(caption).Width;
+        string font = caption.FontName;
+        double size = caption.FontSize;
+        bool bold = caption.Bold;
+        bool italic = caption.Italic;
+        double line = LineHeight(size);
+        int Wrapped(double room) => WrappedLines(lines, font, size, bold, italic, room);
+        switch (caption)
+        {
+            case UiLabelModel or UiHyperlinkModel:
+                return cell => new Size2D(width, (Wrapped(cell.Width) * line) + 2);
+
+            case UiCheckBoxModel:
+                return cell => new Size2D(width, (Wrapped(cell.Width - CheckBoxIcon) * line) + 2);
+
+            default: // a push button and a state button
+            {
+                bool icon = caption.Icon is not null || caption.IconSource.Length > 0;
+                string place = caption.IconAlignment;
+                bool beside = icon && place is "left" or "right" or "leftmargin" or "rightmargin";
+                bool stacked = icon && place is "top" or "bottom";
+                double margins = beside ? 10 + 4 + ButtonIcon : 10;
+                return cell =>
+                {
+                    int count = Wrapped(System.Math.Floor(cell.Width - margins));
+                    double height = System.Math.Ceiling((count * 1.23 * size) - 1e-9) + 8;
+                    if (beside)
+                    {
+                        height = System.Math.Max(height, ButtonIcon);
+                    }
+                    else if (stacked)
+                    {
+                        height += ButtonIcon;
+                    }
+
+                    return new Size2D(width, height);
+                };
+            }
+        }
+    }
+
+    /// <summary>A check box's box, which its wrapped text stands beside (R2025b's <c>CHECK_BOX.ICON_NODE_WIDTH</c>).</summary>
+    private const double CheckBoxIcon = 14;
+
+    /// <summary>The icon a button's wrapped text makes room for: R2025b's stock icon size (<c>BUTTON.ENUM_ICON_SIZE</c>), as the button's fit width counts it.</summary>
+    private const double ButtonIcon = 16;
 
     /// <summary>What anything a grid can hold asks for.</summary>
     public static Size2D Of(GraphObject child) => child switch

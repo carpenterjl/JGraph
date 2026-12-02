@@ -41,8 +41,13 @@ public readonly record struct UiGridCell(int Row, int RowEnd, int Column, int Co
     }
 }
 
-/// <summary>One child of a grid, as the arithmetic needs it: its cell and the size it asks for.</summary>
-public readonly record struct UiGridItem(UiGridCell Cell, Size2D Fit);
+/// <summary>
+/// One child of a grid, as the arithmetic needs it: its cell and the size it asks for. <c>FitIn</c>,
+/// when a child has one, is what it asks for once its cell has a given size (open item 312): a
+/// <c>WordWrap</c> component's height at its cell's width, a scrollable grid's size with the bars
+/// that cell gives it. It must read nothing but what it was made from.
+/// </summary>
+public readonly record struct UiGridItem(UiGridCell Cell, Size2D Fit, Func<Size2D, Size2D>? FitIn = null);
 
 /// <summary>
 /// A grid laid out at one size: each track's size, and each child's rectangle as MATLAB's pixel
@@ -115,12 +120,54 @@ public static class UiGridMath
     public const double DesignTimeFit = 10;
 
     /// <summary>
+    /// The border of a tab group (R2025b's <c>gbtcomponents/view/TabGroup</c>: <c>BORDER_WIDTH</c>, 1
+    /// pixel), which a grid in one of its tabs takes off the top and the bottom of its content box
+    /// before its minimum-size test (open item 312).
+    /// </summary>
+    public const double TabGroupBorder = 1;
+
+    /// <summary>
+    /// A scrollable grid's own fit size with the bars it shows (<c>_computeLength</c>: the view's
+    /// insets, which are its scroll bars, on the right and at the bottom; open item 312).
+    /// </summary>
+    public static Size2D WithBars(Size2D own, UiGridScrolled scrolled)
+    {
+        ArgumentNullException.ThrowIfNull(scrolled);
+        return new Size2D(
+            own.Width + (scrolled.Vertical ? ScrollBarSize : 0),
+            own.Height + (scrolled.Horizontal ? ScrollBarSize : 0));
+    }
+
+    /// <summary>
+    /// What a scrollable grid asks for in a cell of another (open item 312): <paramref name="own"/>,
+    /// its fit size, with the bars it shows when it is laid out at the cell's size. The arguments are
+    /// the grid's, as <see cref="ArrangeScrolling"/> takes them.
+    /// </summary>
+    public static Func<Size2D, Size2D> ScrollingFitIn(
+        IReadOnlyList<UiGridTrack> rows,
+        IReadOnlyList<UiGridTrack> columns,
+        IReadOnlyList<double> padding,
+        double rowSpacing,
+        double columnSpacing,
+        IReadOnlyList<UiGridItem> items,
+        Size2D own,
+        double tabBorder = 0) =>
+        cell => WithBars(own, ArrangeScrolling(rows, columns, padding, rowSpacing, columnSpacing, cell, items, tabBorder));
+
+    /// <summary>
     /// Lays out a grid that scrolls: at its size when everything fits, and otherwise in what a
     /// scroll bar along the right, along the bottom or both leave of it. The cells are MATLAB's
     /// pixel rectangles in that viewport, which sits in the grid's top-left corner. R2025b's
     /// <c>calculateScrollableState</c>: the content reaches to the last occupied row and column;
     /// a direction that overflows takes a bar, and the other then takes one only when its minimum
     /// size and the bar do not fit; laid out again with the bars until they settle.
+    /// <para>
+    /// Open item 312: a grid in a tab measures its minimum height against its content box less the
+    /// tab group's <paramref name="tabBorder"/> at the top and the bottom (<c>_contentBoxHackFcn</c>);
+    /// and a child whose fit size depends on its cell (<see cref="UiGridItem.FitIn"/>) asks again
+    /// whenever the bars change its cell, as R2025b's <c>recomputeFitHeight</c> has the children of
+    /// the weighted columns do when a bar comes or goes.
+    /// </para>
     /// </summary>
     public static UiGridScrolled ArrangeScrolling(
         IReadOnlyList<UiGridTrack> rows,
@@ -129,7 +176,8 @@ public static class UiGridMath
         double rowSpacing,
         double columnSpacing,
         Size2D size,
-        IReadOnlyList<UiGridItem> items)
+        IReadOnlyList<UiGridItem> items,
+        double tabBorder = 0)
     {
         ArgumentNullException.ThrowIfNull(rows);
         ArgumentNullException.ThrowIfNull(columns);
@@ -146,25 +194,36 @@ public static class UiGridMath
             lastColumn = System.Math.Max(lastColumn, System.Math.Max(item.Cell.Column, item.Cell.ColumnEnd));
         }
 
-        // _getScrollableContentMinimumSize: the weighted tracks as nothing, every spacing counted.
-        double minimumWidth = 0;
-        double minimumHeight = 0;
-        if (items.Count > 0)
-        {
-            minimumWidth = MinimumLength(columns, items, ColumnSpan, Width, columnSpacing, lastColumn) + left + right + (columnSpacing * (columns.Count - 1));
-            minimumHeight = MinimumLength(rows, items, RowSpan, Height, rowSpacing, lastRow) + top + bottom + (rowSpacing * (rows.Count - 1));
-        }
-
         bool vertical = false;
         bool horizontal = false;
+        IReadOnlyList<UiGridItem> asked = items;
         for (int pass = 0; ; pass++)
         {
             // The view is the grid less its bars (the view's _getScrollInsets).
             double viewWidth = size.Width - (vertical ? ScrollBarSize : 0);
             double viewHeight = size.Height - (horizontal ? ScrollBarSize : 0);
             var view = new Size2D(System.Math.Max(0, viewWidth), System.Math.Max(0, viewHeight));
-            Laid across = LayDirection(columns, items, ColumnSpan, Width, columnSpacing, viewWidth, left + right, designTime: false);
-            Laid down = LayDirection(rows, items, RowSpan, Height, rowSpacing, viewHeight, top + bottom, designTime: false);
+            Laid across;
+            Laid down;
+            for (int refit = 0; ; refit++)
+            {
+                across = LayDirection(columns, asked, ColumnSpan, Width, columnSpacing, viewWidth, left + right, designTime: false);
+                down = LayDirection(rows, asked, RowSpan, Height, rowSpacing, viewHeight, top + bottom, designTime: false);
+                if (refit == RefitPasses || !Refit(asked, Assemble(across, down, padding, view, asked).Cells, out asked))
+                {
+                    break;
+                }
+            }
+
+            // _getScrollableContentMinimumSize: the weighted tracks as nothing, every spacing counted,
+            // from what the children ask for now.
+            double minimumWidth = 0;
+            double minimumHeight = 0;
+            if (asked.Count > 0)
+            {
+                minimumWidth = MinimumLength(columns, asked, ColumnSpan, Width, columnSpacing, lastColumn) + left + right + (columnSpacing * (columns.Count - 1));
+                minimumHeight = MinimumLength(rows, asked, RowSpan, Height, rowSpacing, lastRow) + top + bottom + (rowSpacing * (rows.Count - 1));
+            }
 
             // _getScrollableContentBox: the tracks as far as the last occupied one, and the padding,
             // as a box from the grid's bottom-left corner; R2025b compares its sides exactly, so the
@@ -178,7 +237,9 @@ public static class UiGridMath
             bool tall = boxTop - boxBottom > size.Height;
             if (wide && !tall)
             {
-                if (System.Math.Floor(minimumHeight + ScrollBarSize) <= size.Height)
+                // _contentBoxHackFcn: in a tab, the content box less the tab group's border at
+                // its top and its bottom.
+                if (System.Math.Floor(minimumHeight + ScrollBarSize - (2 * tabBorder)) <= size.Height)
                 {
                     boxTop -= ScrollBarSize;
                 }
@@ -202,7 +263,7 @@ public static class UiGridMath
 
             if ((tall == vertical && wide == horizontal) || pass == 4)
             {
-                UiGridArrangement arrangement = Assemble(across, down, padding, view, items) with
+                UiGridArrangement arrangement = Assemble(across, down, padding, view, asked) with
                 {
                     Content = new Size2D(boxWidth, boxTop - boxBottom),
                 };
@@ -236,9 +297,53 @@ public static class UiGridMath
         ArgumentNullException.ThrowIfNull(padding);
         ArgumentNullException.ThrowIfNull(items);
         (double left, double bottom, double right, double top) = Pad(padding);
-        Laid across = LayDirection(columns, items, ColumnSpan, Width, columnSpacing, size?.Width, left + right, designTime);
-        Laid down = LayDirection(rows, items, RowSpan, Height, rowSpacing, size?.Height, top + bottom, designTime);
-        return Assemble(across, down, padding, size, items);
+        IReadOnlyList<UiGridItem> asked = items;
+        for (int refit = 0; ; refit++)
+        {
+            Laid across = LayDirection(columns, asked, ColumnSpan, Width, columnSpacing, size?.Width, left + right, designTime);
+            Laid down = LayDirection(rows, asked, RowSpan, Height, rowSpacing, size?.Height, top + bottom, designTime);
+            UiGridArrangement arrangement = Assemble(across, down, padding, size, asked);
+            if (refit == RefitPasses || !Refit(asked, arrangement.Cells, out asked))
+            {
+                return arrangement;
+            }
+        }
+    }
+
+    /// <summary>How many times a grid lays its children out again for what they ask for in their cells, at most.</summary>
+    private const int RefitPasses = 4;
+
+    /// <summary>
+    /// What the children ask for in the cells they were given (open item 312: R2025b's
+    /// <c>_updateChildrenFitHeightIfNeeded</c>, which has a child whose column changed recompute its
+    /// fit height, and the grid its rows after it). False when nothing asks for anything new.
+    /// </summary>
+    private static bool Refit(IReadOnlyList<UiGridItem> items, IReadOnlyList<Rect2D> cells, out IReadOnlyList<UiGridItem> asked)
+    {
+        asked = items;
+        UiGridItem[]? changed = null;
+        for (int i = 0; i < items.Count; i++)
+        {
+            if (items[i].FitIn is not { } fitIn)
+            {
+                continue;
+            }
+
+            Size2D fit = fitIn(new Size2D(cells[i].Width, cells[i].Height));
+            if (fit != items[i].Fit)
+            {
+                changed ??= [.. items];
+                changed[i] = items[i] with { Fit = fit };
+            }
+        }
+
+        if (changed is null)
+        {
+            return false;
+        }
+
+        asked = changed;
+        return true;
     }
 
     /// <summary>One direction laid out: each track's pixels, which are weighted, and R2025b's view of them - the tracks with the spacing between.</summary>
@@ -759,16 +864,44 @@ public sealed class UiGridLayoutModel : UiContainerModel
     /// its bars leave, and which bars it shows — what <c>scroll</c> and
     /// <c>ScrollableViewportLocation</c> measure against on the script's side.
     /// </summary>
-    public UiGridScrolled Scrolled()
+    public UiGridScrolled Scrolled() =>
+        UiGridMath.ArrangeScrolling(Rows, Columns, _padding, _rowSpacing, _columnSpacing, OwnSize(), Items(), TabBorder());
+
+    /// <summary>
+    /// The border of the tab group whose tab this grid fills, which R2025b takes off the grid's content
+    /// box before it asks whether a bar along the bottom leaves room (<c>_contentBoxHackFcn</c>, open item
+    /// 312); nothing for a grid anywhere else.
+    /// </summary>
+    public double TabBorder() => Parent is UiTabModel ? UiGridMath.TabGroupBorder : 0;
+
+    /// <summary>
+    /// What this grid asks for in a <c>'fit'</c> track of another when it has a cell of
+    /// <paramref name="cell"/>: its own fit size, and when it scrolls, the bars it shows at that size
+    /// (<c>_computeLength</c> adds the view's insets, which are its bars; open item 312).
+    /// </summary>
+    public Size2D FitIn(Size2D cell)
+    {
+        Size2D own = Arrange(null).Content;
+        if (!Scrollable || Figure?.IsDesignTime == true)
+        {
+            return own;
+        }
+
+        UiGridScrolled scrolled = UiGridMath.ArrangeScrolling(Rows, Columns, _padding, _rowSpacing, _columnSpacing, cell, Items(), TabBorder());
+        return UiGridMath.WithBars(own, scrolled);
+    }
+
+    /// <summary>Everything placed in the grid as the arithmetic needs it: each one's cell, and what it asks for.</summary>
+    public UiGridItem[] Items()
     {
         IReadOnlyList<GraphObject> placed = Placed();
         var items = new UiGridItem[placed.Count];
         for (int i = 0; i < placed.Count; i++)
         {
-            items[i] = new UiGridItem(CellOf(placed[i]), UiFit.Of(placed[i]));
+            items[i] = new UiGridItem(CellOf(placed[i]), UiFit.Of(placed[i]), UiFit.FitIn(placed[i]));
         }
 
-        return UiGridMath.ArrangeScrolling(Rows, Columns, _padding, _rowSpacing, _columnSpacing, OwnSize(), items);
+        return items;
     }
 
     /// <summary>Everything placed in the grid, components first and then axes, each in its own order.</summary>
@@ -968,12 +1101,7 @@ public sealed class UiGridLayoutModel : UiContainerModel
     /// <summary>This grid laid out at a size, or — with none — at the size it asks for.</summary>
     public UiGridArrangement Arrange(Size2D? size)
     {
-        IReadOnlyList<GraphObject> placed = Placed();
-        var items = new UiGridItem[placed.Count];
-        for (int i = 0; i < placed.Count; i++)
-        {
-            items[i] = new UiGridItem(CellOf(placed[i]), UiFit.Of(placed[i]));
-        }
+        UiGridItem[] items = Items();
 
         // At design time a grid draws its empty 'fit' tracks and never scrolls, as App Designer's does.
         bool designTime = Figure?.IsDesignTime == true;
@@ -984,7 +1112,7 @@ public sealed class UiGridLayoutModel : UiContainerModel
 
         // A grid that scrolls lays out in its viewport, which is the top-left of its rectangle: a
         // bar along the bottom lifts every cell by its height.
-        UiGridScrolled scrolled = UiGridMath.ArrangeScrolling(Rows, Columns, _padding, _rowSpacing, _columnSpacing, given, items);
+        UiGridScrolled scrolled = UiGridMath.ArrangeScrolling(Rows, Columns, _padding, _rowSpacing, _columnSpacing, given, items, TabBorder());
         if (!scrolled.Horizontal)
         {
             return scrolled.Arrangement;
