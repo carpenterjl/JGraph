@@ -40,4 +40,17 @@ public class Leftovers9eTests : IDisposable
             """, JgsDialect.Matlab);
         Assert.Equal("1\n1\n0\n", text);
     }
+
+    [Fact]
+    public void RowsOfNothingJoinAsADoubleEmptyNotALogicalOne()
+    {
+        string text = Run("""
+            s = struct('a', {});
+            y = [s.a; s.a];
+            fprintf('%s %d %d\n', class(y), size(y, 1), size(y, 2));
+            z = [true(0, 0); false(0, 0)];
+            fprintf('%s\n', class(z));
+            """, JgsDialect.Matlab);
+        Assert.Equal("double 0 0\nlogical\n", text);
+    }
 }

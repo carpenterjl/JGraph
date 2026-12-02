@@ -4307,7 +4307,7 @@ internal sealed partial class Interpreter
 
         (int height, int width) = MeasureLiteral(rows, shapes, matrix, Dialect.IsMatlab);
         return height == 0 || width == 0
-            ? StampLiteral(EmptyJoin(shapes, Dialect.IsMatlab && rows.All(static r => r.All(JgsBuiltins.IsLogicalValue))), rows, matrix)
+            ? StampLiteral(EmptyJoin(shapes, Dialect.IsMatlab && rows.Any(static r => r.Length > 0) && rows.All(static r => r.All(JgsBuiltins.IsLogicalValue))), rows, matrix)
             : StampLiteral(AssembleLiteral(rows, shapes, height, width), rows, matrix);
     }
 
