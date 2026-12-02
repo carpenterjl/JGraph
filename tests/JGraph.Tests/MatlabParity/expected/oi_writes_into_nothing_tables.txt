@@ -84,6 +84,16 @@ CHK|nw94|ERR MATLAB:badnullindex / Deletion requires an existing variable.|exact
 CHK|nw95|struct [1 1] {a} <a=double:1>|exact
 CHK|nw96|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the indices on the left side are not compatible with the size of the right side.|exact
 CHK|nw97|cell [1 2] {'cell',double:[1 0]}|exact
+CHK|nd1|ERR MATLAB:structRefFromNonStruct / Dot indexing is not supported for variables of this type.|exact
+CHK|nd2|ERR MATLAB:structRefFromNonStruct / Dot indexing is not supported for variables of this type.|exact
+CHK|nd3|ERR MATLAB:nonExistentField / Unrecognized field name "a".|exact
+CHK|nd4|ERR MATLAB:structRefFromNonStruct / Dot indexing is not supported for variables of this type.|exact
+CHK|nd5|ERR MATLAB:nonExistentField / Unrecognized field name "a".|exact
+CHK|nd6|ERR MATLAB:nonExistentField / Unrecognized field name "b".|exact
+CHK|nd7|ERR MATLAB:badsubscript / Array indices must be positive integers or logical values.|exact
+CHK|nd8|ERR MATLAB:structRefFromNonStruct / Dot indexing is not supported for variables of this type.|exact
+CHK|nd9|ERR MATLAB:undefinedVarOrClass / Unable to resolve the name 's.a'.|exact
+CHK|nd10|ERR MATLAB:badnullindex / Deletion requires an existing variable.|exact
 CHK|ne1|ERR MATLAB:undefinedVarOrClass / Unable to resolve the name 's.a'.|exact
 CHK|ne2|ERR MATLAB:lang:EndUsedOutsideIndexingExpression / The end operator must be used within an array index expression.|exact
 CHK|ne3|ERR MATLAB:lang:EndUsedOutsideIndexingExpression / The end operator must be used within an array index expression.|exact

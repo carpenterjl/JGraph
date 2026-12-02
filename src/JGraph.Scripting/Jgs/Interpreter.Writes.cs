@@ -427,7 +427,7 @@ internal sealed partial class Interpreter
                         or JgsType.Number or JgsType.Bool or JgsType.Complex or JgsType.Null
                     && !JgsHandleRegistry.TryGet(owner, out _))
                 {
-                    throw new JgsRuntimeException(member.Line, member.Column,
+                    throw new JgsRuntimeException(member.Line, member.Column, "MATLAB:structRefFromNonStruct",
                         "Dot indexing is not supported for variables of this type.");
                 }
 
@@ -775,6 +775,13 @@ internal sealed partial class Interpreter
             return null;
         }
 
+        // s.a(end) = [] reads s.a for its end first, so R2025b's answer is that read's refusal (dot indexing,
+        // unrecognized field), not badnullindex (probe pdel2, fixture value_isolation_gen_order).
+        if (deletion && AnyMentionsEnd(subscripts))
+        {
+            return null;
+        }
+
         if (deletion)
         {
             throw new JgsRuntimeException(assign.Line, assign.Column, "MATLAB:badnullindex", "Deletion requires an existing variable.");
@@ -825,13 +832,16 @@ internal sealed partial class Interpreter
     /// <summary>A deletion from a container that holds nothing, R2025b's <c>MATLAB:badnullindex</c> (probe p9d3 e34, e35).</summary>
     private void RefuseDeletionOfNothing(Expr target, AssignExpr assign, JgsEnvironment env)
     {
-        Expr? container = target switch
+        (Expr? container, IReadOnlyList<Expr>? subscripts) = target switch
         {
-            CallExpr call => call.Callee,
-            IndexExpr index => index.Target,
-            _ => null,
+            CallExpr call => (call.Callee, call.Arguments),
+            IndexExpr index => (index.Target, index.Indices),
+            _ => ((Expr?)null, (IReadOnlyList<Expr>?)null),
         };
-        if (container is not null && IsDeletionLiteral(assign.Value) && IsNothingThere(container, env))
+
+        // A subscript with end reads the container first: that read's refusal is R2025b's answer (probe pdel2).
+        if (container is not null && subscripts is not null && !AnyMentionsEnd(subscripts)
+            && IsDeletionLiteral(assign.Value) && IsNothingThere(container, env))
         {
             throw new JgsRuntimeException(assign.Line, assign.Column, "MATLAB:badnullindex", "Deletion requires an existing variable.");
         }
