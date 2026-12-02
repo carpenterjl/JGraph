@@ -125,6 +125,12 @@ public sealed class Line3DPlot : PlotObject, I3DDrawable, IHasZData, ILegendItem
     /// <inheritdoc />
     public string LegendLabel => DisplayName;
 
+    /// <summary>
+    /// A line in space drawn into a held flat axes stays where R2025b's <c>plot3</c> leaves it, seen
+    /// from straight above (open item 354, ADR 0395).
+    /// </summary>
+    public bool DrawsInFlatAxes => true;
+
     /// <inheritdoc />
     /// <inheritdoc />
     public override IEnumerable<(double X, double Y, double Z)>? TransformPoints() =>

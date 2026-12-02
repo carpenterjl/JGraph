@@ -56,8 +56,10 @@ internal sealed class JgsAnnotationPane : GraphObject
         // A pane a script deleted is made again by the next axes, not by the ones it stood beside (open
         // item 343, ADR 0376; p7fc's pane_deleted_reset).
         long deletedAt = DeletedAt.TryGetValue(figure, out StrongBox<long>? stamp) ? stamp.Value : 0;
+        // A tiled layout brings it before its first tile does (open item 354, ADR 0395; probe p9cc).
         if (JgsRunningDialect.ThreadIsMatlab && !HadAxes.TryGetValue(figure, out _)
-            && figure.TopLevelAxes().Any(a => a.CreationOrder > deletedAt))
+            && (figure.TopLevelAxes().Any(a => a.CreationOrder > deletedAt)
+                || figure.TiledLayout is { } layout && layout.CreationOrder > deletedAt))
         {
             HadAxes.AddOrUpdate(figure, figure);
         }

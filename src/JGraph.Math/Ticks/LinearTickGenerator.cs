@@ -69,10 +69,18 @@ public sealed class LinearTickGenerator : ITickGenerator
             majors.Add(new Tick(values[i], labels[i]));
         }
 
-        // Minor ticks span the full range, including partial intervals at the ends.
+        // Minor ticks span the full range, including partial intervals at the ends. Counted by index:
+        // on a span of a few ulps (5 to 5 + 1e-14) adding the step to a tick leaves it where it was,
+        // and a loop that added it never ended (open item 354, ADR 0395).
         double minorFirst = System.Math.Ceiling(range.Min / minorStep) * minorStep;
-        for (double value = minorFirst; value <= range.Max + epsilon; value += minorStep)
+        for (long i = 0; ; i++)
         {
+            double value = minorFirst + (i * minorStep);
+            if (!(value <= range.Max + epsilon) || i > 100_000)
+            {
+                break;
+            }
+
             double snapped = Snap(value, minorStep);
             // Skip positions that coincide with a major tick.
             if (System.Math.Abs((snapped / step) - System.Math.Round(snapped / step)) > 1e-6)

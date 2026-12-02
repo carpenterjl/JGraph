@@ -1227,6 +1227,8 @@ internal static partial class JgsGraphicsProperties
             return;
         }
 
+        RememberReplacedPrior354(entry, property); // what a replacing plot puts back (open item 354, ADR 0395)
+
         if (entry.EventListeners is not { Count: > 0 })
         {
             property.Write(entry, value, line, col);

@@ -311,6 +311,7 @@ internal static partial class JgsGraphicsProperties
                     continue;
                 }
 
+                t_quietPriors354++; // a default taken is no script's write (open item 354, ADR 0395)
                 try
                 {
                     Set(entry ??= JgsHandleRegistry.EntryFor(child), held.Property, held.Value, 0, 0);
@@ -318,6 +319,10 @@ internal static partial class JgsGraphicsProperties
                 catch (JgsException)
                 {
                     // A default the object cannot take is not the creating call's failure.
+                }
+                finally
+                {
+                    t_quietPriors354--;
                 }
             }
         }
@@ -352,6 +357,7 @@ internal static partial class JgsGraphicsProperties
         JgsValue? colour = title ? NearestDefault(from, "Text", "Color") : null;
         JgsValue? interpreter = NearestDefault(from, "Text", "Interpreter");
         JgsHandleEntry? entry = null;
+        t_quietPriors354++; // as an object's own defaults: no script's write (open item 354, ADR 0395)
         try
         {
             if (colour is not null)
@@ -367,6 +373,10 @@ internal static partial class JgsGraphicsProperties
         catch (JgsException)
         {
             // As for an object's own defaults: one a label cannot take is passed over.
+        }
+        finally
+        {
+            t_quietPriors354--;
         }
     }
 

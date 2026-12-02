@@ -1,0 +1,194 @@
+CHK|cf_start|logical[1 1] 1|exact
+CHK|cf_set|cell[1 4]{logical[1 1] 1;logical[1 1] 1;onoff off;onoff off}|exact
+CHK|cf_dot|logical[1 1] 1|exact
+CHK|cf_zero|logical[1 1] 1|exact
+CHK|cf_gca_follows|logical[1 1] 1|exact
+CHK|cf_empty|char[1 5]'empty'|exact
+CHK|cf_empty_count|double[1 1] 2|exact
+CHK|cf_axes|MATLAB:root:InvalidCurrentFigureHandle|exact
+CHK|cf_axes_msg|matlab.graphics.axis.Axes handle passed to 'CurrentFigure' property - valid figure handle required|exact
+CHK|cf_num|MATLAB:datatypes:handleoremptydatatype:InvalidHGHandle|exact
+CHK|cf_num_msg|Error setting property 'CurrentFigure' of class 'Root': The value set for this property must be a valid HG handle.|exact
+CHK|cf_text|MATLAB:datatypes:handleoremptydatatype:InvalidHGHandle|exact
+CHK|cf_text_msg|Error setting property 'CurrentFigure' of class 'Root': The value set for this property must be a valid HG handle.|exact
+CHK|cf_deleted|MATLAB:class:InvalidHandle|exact
+CHK|cf_deleted_msg|Invalid or deleted object.|exact
+CHK|cf_still|logical[1 1] 1|exact
+CHK|cf_gobjects|char[1 5]'empty'|exact
+CHK|ro_screensize|MATLAB:class:SetProhibited|exact
+CHK|ro_screensize_msg|Unable to set the 'ScreenSize' property of class ''Root'' because it is read-only.|exact
+CHK|ro_monitor|MATLAB:class:SetProhibited|exact
+CHK|ro_monitor_msg|Unable to set the 'MonitorPositions' property of class ''Root'' because it is read-only.|exact
+CHK|cf_uifig|cell[1 2]{logical[1 1] 0;logical[1 1] 1}|exact
+CHK|np_Color|reset reset|exact
+CHK|np_FontSize|reset reset|exact
+CHK|np_LineWidth|reset reset|exact
+CHK|np_FontName|reset reset|exact
+CHK|np_FontWeight|reset reset|exact
+CHK|np_FontAngle|reset reset|exact
+CHK|np_XColor|reset reset|exact
+CHK|np_YColor|reset reset|exact
+CHK|np_GridColor|reset reset|exact
+CHK|np_GridAlpha|reset reset|exact
+CHK|np_GridLineStyle|reset reset|exact
+CHK|np_XMinorTick|reset reset|exact
+CHK|np_TickDir|reset reset|exact
+CHK|np_TickLength|reset reset|exact
+CHK|np_XLim|other reset|exact
+CHK|np_XScale|reset reset|exact
+CHK|np_XDir|reset reset|exact
+CHK|np_Layer|reset reset|exact
+CHK|np_ColorOrder|reset reset|exact
+CHK|np_LineStyleOrder|reset reset|exact
+CHK|np_CLim|reset reset|exact
+CHK|np_DataAspectRatio|reset reset|exact
+CHK|np_View|reset reset|exact
+CHK|np_Projection|reset reset|exact
+CHK|np_TitleFontSizeMultiplier|reset reset|exact
+CHK|np_LabelFontSizeMultiplier|reset reset|exact
+CHK|np_TitleFontWeight|reset reset|exact
+CHK|np_XAxisLocation|reset reset|exact
+CHK|np_YAxisLocation|reset reset|exact
+CHK|np_Clipping|reset reset|exact
+CHK|np_HitTest|reset reset|exact
+CHK|np_PickableParts|reset reset|exact
+CHK|np_Tag|reset reset|exact
+CHK|np_UserData|reset reset|exact
+CHK|np_Units|kept kept|exact
+CHK|np_XTick|other reset|exact
+CHK|np_XTickLabelRotation|reset reset|exact
+CHK|np_AmbientLightColor|reset reset|exact
+CHK|np_ALim|reset reset|exact
+CHK|np_ColorScale|reset reset|exact
+CHK|np_Visible|reset reset|exact
+CHK|np_HandleVisibility|reset reset|exact
+CHK|np_Interruptible|reset reset|exact
+CHK|np_BusyAction|reset reset|exact
+CHK|np_TickLabelInterpreter|reset reset|exact
+CHK|np_XLimitMethod|reset reset|exact
+CHK|np_XTickLabel|other reset|exact
+CHK|np_XMinorGrid|reset reset|exact
+CHK|np_PositionConstraint|kept kept|exact
+CHK|np_TitleHorizontalAlignment|reset reset|exact
+CHK|np_title|cell[1 4]{char[0 0]'';char[1 5]'fresh';char[1 5]'fresh';char[1 5]'fresh'}|exact
+CHK|np_fs_title|cell[1 3]{char[1 5]'fresh';char[1 5]'fresh';char[1 5]'fresh'}|exact
+CHK|np_ruler|cell[1 2]{char[1 5]'fresh';char[1 5]'fresh'}|exact
+CHK|np_verbs|cell[1 6]{char[1 5]'fresh';onoff off;double[1 2] [1 3];double[1 2] [0 90];char[1 5]'fresh';char[0 0]''}|exact
+CHK|np_held|double[1 1] 20|exact
+CHK|np_after_hold|char[1 5]'fresh'|exact
+CHK|np_plain_cla|double[1 1] 20|exact
+CHK|np_after_cla|char[1 5]'fresh'|exact
+CHK|np_scatter|char[1 5]'fresh'|exact
+CHK|np_line_keeps|double[1 1] 20|exact
+CHK|np_imagesc|cell[1 2]{char[1 5]'fresh';char[1 7]'reverse'}|exact
+CHK|np_surf|cell[1 4]{char[1 5]'fresh';char[1 5]'fresh';char[1 5]'fresh';double[1 2] [-37.5 30]}|exact
+CHK|np_lim_tick|cell[1 3]{char[1 4]'auto';char[1 4]'auto';double[1 2] [1 3]}|exact
+CHK|np_title_mult|cell[1 3]{char[1 5]'fresh';char[1 5]'fresh';char[0 0]''}|exact
+CHK|np_replacechildren|double[1 3] [0 1 0]|exact
+CHK|np_subplot|cell[1 3]{char[1 5]'fresh';char[1 5]'fresh';logical[1 1] 1}|exact
+CHK|np_tile|char[1 5]'fresh'|exact
+CHK|np_ctor_opts|cell[1 2]{char[1 5]'fresh';char[1 5]'fresh'}|exact
+CHK|np_figure_default|double[1 3] [0 1 1]|exact
+CHK|np_root_default|double[1 1] 13|exact
+CHK|np_yyaxis|cell[1 2]{double[1 1] 20;double[1 3] [0 1 0]}|exact
+CHK|np_uiaxes|cell[1 3]{double[1 3] [1 0 0];double[1 1] 20;char[1 15]'replacechildren'}|exact
+CHK|p3_held|cell[1 3]{logical[1 1] 1;double[1 2] [0 90];logical[1 1] 1}|exact
+CHK|p3_held2|logical[1 1] 1|exact
+CHK|p3_sources|cell[1 5]{char[0 0]'';char[1 6]'manual';char[0 0]'';char[1 6]'manual';char[0 0]''}|exact
+CHK|p3_zsrc_set|char[1 2]'zz'|exact
+CHK|p3_zmode_auto|char[1 4]'auto'|exact
+CHK|p3_zmode_manual|char[1 6]'manual'|exact
+CHK|p3_props_z|char[1 27]'ZData ZDataMode ZDataSource'|exact
+CHK|p3_color_get|logical[1 1] 1|exact
+CHK|p3_color_set|double[1 3] [1 0 0]|exact
+CHK|p3_fresh|cell[1 4]{logical[1 1] 1;double[1 2] [-37.5 30];onoff off;onoff off}|exact
+CHK|p2_sources|cell[1 3]{char[0 0]'';char[1 4]'auto';double[1 0]}|exact
+CHK|p3_cell|MATLAB:plot3:InvalidFirstInput|exact
+CHK|p3_cell_msg|Invalid data argument.|exact
+CHK|span_2_0|1 3 |exact
+CHK|span_2_4|1.99999999999975 2.00000000000025 |exact
+CHK|span_2_10|1.99999999999975 2.00000000000025 |exact
+CHK|span_2_100|1.9999999999998 2.00000000000025 |exact
+CHK|span_2_1000|2 2.00000000000045 |exact
+CHK|span_2_10000|2 2.0000000000045 |exact
+CHK|span_3_0|2 4 |exact
+CHK|span_3_4|2.9999999999996 3.0000000000004 |exact
+CHK|span_3_10|2.9999999999996 3.0000000000004 |exact
+CHK|span_3_100|2.9999999999996 3.0000000000004 |exact
+CHK|span_3_1000|2.9999999999998 3.0000000000006 |exact
+CHK|span_3_10000|3 3.0000000000045 |exact
+CHK|span_5_0|4 6 |exact
+CHK|span_5_4|4.9999999999994 5.0000000000006 |exact
+CHK|span_5_10|4.9999999999994 5.0000000000006 |exact
+CHK|span_5_100|4.9999999999994 5.0000000000006 |exact
+CHK|span_5_1000|4.9999999999998 5.000000000001 |exact
+CHK|span_5_10000|5 5.000000000009 |exact
+CHK|span_7_0|6 8 |exact
+CHK|span_7_4|6.9999999999992 7.0000000000008 |exact
+CHK|span_7_10|6.9999999999992 7.0000000000008 |exact
+CHK|span_7_100|6.9999999999992 7.000000000001 |exact
+CHK|span_7_1000|6.9999999999996 7.0000000000014 |exact
+CHK|span_7_10000|7 7.000000000009 |exact
+CHK|span_10_0|9 11 |exact
+CHK|span_10_4|9.9999999999985 10.0000000000015 |exact
+CHK|span_10_10|9.9999999999985 10.0000000000015 |exact
+CHK|span_10_100|9.9999999999985 10.0000000000015 |exact
+CHK|span_10_1000|9.9999999999995 10.000000000002 |exact
+CHK|span_10_10000|10 10.000000000018 |exact
+CHK|span_0.5_0|-0.5 1.5 |exact
+CHK|span_0.5_4|0.49999999999994 0.50000000000006 |exact
+CHK|span_0.5_10|0.49999999999994 0.50000000000006 |exact
+CHK|span_0.5_100|0.49999999999994 0.50000000000008 |exact
+CHK|span_0.5_1000|0.5 0.50000000000012 |exact
+CHK|span_0.5_10000|0.5 0.5000000000012 |exact
+CHK|span_1000_0|999 1001 |exact
+CHK|span_1000_4|999.99999999985 1000.00000000015 |exact
+CHK|span_1000_10|999.99999999985 1000.00000000015 |exact
+CHK|span_1000_100|999.99999999985 1000.00000000015 |exact
+CHK|span_1000_1000|999.9999999999 1000.0000000002 |exact
+CHK|span_1000_10000|1000 1000.0000000012 |exact
+CHK|span_-5_0|-6 -4 |exact
+CHK|span_-5_4|-5.0000000000006 -4.9999999999994 |exact
+CHK|span_-5_10|-5.0000000000006 -4.9999999999994 |exact
+CHK|span_-5_100|-5.0000000000006 -4.9999999999994 |exact
+CHK|span_-5_1000|-5.0000000000002 -4.999999999999 |exact
+CHK|span_-5_10000|-5 -4.999999999991 |exact
+CHK|zero_to_0.009|0 0.009 |exact
+CHK|zero_to_0.7|0 0.7 |exact
+CHK|zero_to_0.3|0 0.3 |exact
+CHK|zero_to_0.35|0 0.35 |exact
+CHK|zero_to_6e-15|0 6e-15 |exact
+CHK|zero_to_1e-14|0 1e-14 |exact
+CHK|zero_to_9e-09|0 9e-09 |exact
+CHK|zero_to_7e-10|0 7e-10 |exact
+CHK|zero_to_3e-09|0 3e-09 |exact
+CHK|zero_to_1.1e-16|0 1.2e-16 |exact
+CHK|zero_to_4e-15|0 4e-15 |exact
+CHK|zero_to_2e-15|0 2e-15 |exact
+CHK|zero_to_3e-16|0 3e-16 |exact
+CHK|zero_to_1.1e-15|0 1.2e-15 |exact
+CHK|zero_to_1.5e-15|0 1.5e-15 |exact
+CHK|ulp_rot45|double[1 4] [0 1.1999999999999998e-16 0 1.5]|div=ADR0395|diverges|double[1 4] [-1 1 0 1.6000000000000001]
+CHK|ulp_rot45_move|double[1 4] [0.49999999999993999 0.50000000000005995 0 1.5]|div=ADR0395|diverges|double[1 4] [-0.5 1.5 0 1.6000000000000001]
+CHK|lt_children_class|char[1 35]'matlab.graphics.GraphicsPlaceholder'|div=ADR0395|diverges|char[1 6]'double'
+CHK|lt_children_size|double[1 2] [0 0]|exact
+CHK|lt_get_children_class|char[1 35]'matlab.graphics.GraphicsPlaceholder'|div=ADR0395|diverges|char[1 6]'double'
+CHK|lt_children_isempty|cell[1 2]{logical[1 1] 1;logical[1 1] 1}|div=ADR0395|diverges|cell[1 2]{logical[1 1] 1;logical[1 1] 0}
+CHK|lt_isnumeric|logical[1 1] 0|div=ADR0395|diverges|logical[1 1] 1
+CHK|lt_isobject|logical[1 1] 1|div=ADR0395|diverges|logical[1 1] 0
+CHK|findall_layout|char[1 150]'annotationpane figure tiledlayout uipushtool uipushtool uipushtool uipushtool uipushtool uitoggletool uitoggletool uitoggletool uitoggletool uitoolbar'|exact
+CHK|findall_layout_tile|char[1 155]'annotationpane axes figure tiledlayout uipushtool uipushtool uipushtool uipushtool uipushtool uitoggletool uitoggletool uitoggletool uitoggletool uitoolbar'|exact
+CHK|findobj_layout_tile|double[1 1] 3|exact
+CHK|tx_tr|logical[1 1] 1|exact
+CHK|tx_tr_ax|logical[1 1] 1|exact
+CHK|tx_tr_count|cell[1 2]{double[1 1] 2;double[1 1] 1}|exact
+CHK|tx_tr_set|cell[1 2]{logical[1 1] 1;double[1 1] 3}|exact
+CHK|st_refuse|MATLAB:histogram:InvalidStairsFaceColor|exact
+CHK|st_refuse_msg|'FaceColor' value must be 'none' when 'DisplayStyle' value is 'stairs'.|exact
+CHK|st_refuse_state|cell[1 4]{double[1 1] 1;char[1 6]'stairs';char[1 4]'none';double[1 3] [1 2 1]}|exact
+CHK|st_refuse2|MATLAB:histogram:InvalidStairsFaceColor|exact
+CHK|st_refuse2_msg|'FaceColor' value must be 'none' when 'DisplayStyle' value is 'stairs'.|exact
+CHK|st_refuse2_state|cell[1 3]{double[1 1] 1;char[1 6]'stairs';char[1 4]'none'}|exact
+CHK|st_set_refuse|MATLAB:histogram:InvalidStairsFaceColor|exact
+CHK|st_set_refuse_msg|'FaceColor' value must be 'none' when 'DisplayStyle' value is 'stairs'.|exact
+CHK|st_set_state|cell[1 3]{double[1 1] 1;logical[1 1] 1;char[1 4]'none'}|exact

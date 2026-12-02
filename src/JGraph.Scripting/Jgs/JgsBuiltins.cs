@@ -4613,11 +4613,12 @@ internal static partial class JgsBuiltins
             JgsGraphicsProperties.HistogramMadeAsStairs348(plot);
         }
 
+        JgsRuntimeException? stairsFace = null;
         if (parsed.Named("FaceColor") is { } face)
         {
             if (JgsRunningDialect.ThreadIsMatlab)
             {
-                JgsGraphicsProperties.WriteHistogramFace348(JgsHandleRegistry.EntryFor(plot), face, line, col);
+                stairsFace = WriteHistogramFaceKept354(plot, face, line, col);
             }
             else
             {
@@ -4635,6 +4636,11 @@ internal static partial class JgsBuiltins
             }
 
             plot.LineWidth = MatlabFactoryEdgeWidth;
+        }
+
+        if (stairsFace is not null)
+        {
+            throw stairsFace; // the histogram stays drawn, as R2025b's does (open item 354, ADR 0395)
         }
 
         if (parsed.Named("EdgeColor") is { } edge)

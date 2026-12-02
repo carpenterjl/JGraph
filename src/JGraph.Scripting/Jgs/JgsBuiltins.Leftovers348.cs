@@ -35,6 +35,7 @@ internal static partial class JgsBuiltins
 
         axes.Tag = string.Empty;
         axes.UserData = null;
+        JgsGraphicsProperties.RestoreReplacedPriors354(axes); // and the rest of what a script wrote (open item 354, ADR 0395)
     }
 
     // --- the names a table's lines take ------------------------------------------------------------------

@@ -106,6 +106,13 @@ internal static partial class JgsBuiltins
     /// </summary>
     private static JgsValue Plot3(IReadOnlyList<JgsValue> args, int line, int col)
     {
+        // A MATLAB-dialect plot3 leaves a held axes' view, grid and box as they were, and a replaced
+        // one 3-D with neither (open item 354, ADR 0395).
+        if (JgsRunningDialect.ThreadIsMatlab && t_plot3Settling354 == 0)
+        {
+            return Plot3Settled354(args, line, col);
+        }
+
         // plot3 of a table in a MATLAB-dialect script (open item 348, ADR 0382).
         if (MatlabTablePlot3_348(args, line, col) is { } fromTable)
         {

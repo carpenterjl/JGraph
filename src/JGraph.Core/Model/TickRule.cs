@@ -406,6 +406,7 @@ public static class TickRule
     /// </summary>
     public static DataRange Align(DataRange data, TickBudget budget)
     {
+        data = WidenTinySpan(data);
         if (!data.IsValid)
         {
             data = AroundValue(data);
@@ -465,7 +466,51 @@ public static class TickRule
             high = data.Max;
         }
 
+        // A tick an ulp or two from the data's own limit is the limit, as R2025b writes it: [0 0.7]
+        // stays 0.69999999999999996 where 7 x 0.1 is 0.70000000000000007 (open item 354, ADR 0395).
+        if (System.Math.Abs(high - data.Max) <= step * 1e-9)
+        {
+            high = data.Max;
+        }
+
+        if (System.Math.Abs(low - data.Min) <= step * 1e-9)
+        {
+            low = data.Min;
+        }
+
         return new DataRange(low, high);
+    }
+
+    /// <summary>
+    /// The smallest span R2025b fits limits around, as a fraction of the larger limit's size: a
+    /// thousand doubles' epsilon (probes p9ce, p9cf: [5, 5 + 100 eps(5)] is drawn over
+    /// [5 - 6e-13, 5 + 6e-13], [1000, 1000 + 1000 eps(1000)] keeps its own width).
+    /// </summary>
+    private const double TinySpanFraction = 1000 * 2.220446049250313e-16;
+
+    /// <summary>
+    /// R2025b's regime for spans too small for their size (open item 354, ADR 0395; probes p9ce,
+    /// p9cf, p9cj): a span under <see cref="TinySpanFraction"/> of its larger limit, down to one
+    /// unit in the last place, is widened about its middle to that fraction, then aligned as any
+    /// other. A span near zero (<c>[0 1e-15]</c>) is not small for its size and is left alone; a
+    /// single value keeps its unit either side (<see cref="AroundValue"/>).
+    /// </summary>
+    public static DataRange WidenTinySpan(DataRange data)
+    {
+        if (!data.IsValid)
+        {
+            return data;
+        }
+
+        double big = System.Math.Max(System.Math.Abs(data.Min), System.Math.Abs(data.Max));
+        double least = TinySpanFraction * big;
+        if (data.Max - data.Min >= least)
+        {
+            return data;
+        }
+
+        double middle = (data.Min / 2) + (data.Max / 2);
+        return new DataRange(middle - (least / 2), middle + (least / 2));
     }
 
     /// <summary>A single value gets a unit either side, as R2025b gives plot(1, 5) the limits [4 6].</summary>

@@ -673,11 +673,13 @@ internal static partial class JgsGraphicsProperties
             (entry, value, line, col) =>
                 JgsHandleRegistry.ShowHiddenHandles = ComponentOnOff(entry, "ShowHiddenHandles", value, line, col));
 
-        // Empty when no figure is current: asking must not make one, as gcf would.
+        // Empty when no figure is current: asking must not make one, as gcf would. A write makes a
+        // figure current without raising or showing it (open item 360, ADR 0395).
         Put(table, "CurrentFigure", static _ =>
             JG.CurrentFigureNumberOrZero > 0 && JG.TryGetFigure(JG.CurrentFigureNumberOrZero, out FigureModel current)
                 ? JgsHandleRegistry.For(current)
-                : JgsMatrix.FromColumnMajor([], 0, 0));
+                : JgsMatrix.FromColumnMajor([], 0, 0),
+            static (entry, value, line, col) => SetRootCurrentFigure360(value, line, col));
         Put(table, "Children", static _ => ChildrenList348(RootFigures(hidden: false))); // a column in the MATLAB dialect (open item 348, ADR 0382)
 
         // Four more R2025b lists (U12): what gcbo answers, read-only; the font a fixed-width text

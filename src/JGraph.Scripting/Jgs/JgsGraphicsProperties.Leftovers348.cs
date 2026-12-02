@@ -45,6 +45,8 @@ internal static partial class JgsGraphicsProperties
             FollowChannelNames348(table, "YVariable");
             RefuseDataUnderVariables348(table, [("XData", "XVariable"), ("YData", "YVariable")]);
         }
+
+        AddLeftovers354(type, table); // open item 354, ADR 0395
     }
 
     // --- a tiled layout's text ------------------------------------------------------------------------

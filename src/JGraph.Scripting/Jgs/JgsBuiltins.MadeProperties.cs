@@ -172,6 +172,10 @@ internal static partial class JgsBuiltins
 
             return made;
         }
+        catch (JgsRuntimeException refusal) when (refusal.Data.Contains(KeepsWhatWasMade354))
+        {
+            throw; // R2025b's refusal after the object was made leaves it drawn (open item 354, ADR 0395)
+        }
         catch (JgsRuntimeException)
         {
             AxesModel? drawnIn = axes ?? LeadingAxes(rest) ?? JG.CurrentAxesOrNull;

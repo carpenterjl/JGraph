@@ -1388,10 +1388,12 @@ internal static partial class JgsBuiltins
         axes.Title = string.Empty;
         axes.Hold = false;
 
-        // ...its NextPlot among them, an axes' 'replace' and a uiaxes' 'replacechildren' (open item 348, ADR 0382).
+        // ...its NextPlot among them, an axes' 'replace' and a uiaxes' 'replacechildren' (open item 348, ADR 0382),
+        // and whatever else the script wrote on it, its rulers and its texts (open item 354, ADR 0395).
         if (JgsRunningDialect.ThreadIsMatlab)
         {
             axes.ReplaceChildrenOnly = axes.IsUiAxes;
+            JgsGraphicsProperties.RestoreReplacedPriors354(axes);
         }
         axes.Colorbar.Visible = false;
 
