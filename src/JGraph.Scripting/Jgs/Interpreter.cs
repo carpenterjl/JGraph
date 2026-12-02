@@ -7008,6 +7008,11 @@ internal sealed partial class Interpreter
         // apart, so the parts are pre-evaluated — once, M15 — only when one of them is not inert;
         // the roads then resolve the target after every part has run (Interpreter.Writes.cs).
         Expr target = assign.Target;
+        if (Dialect.IsMatlab && target is not VariableExpr)
+        {
+            RefuseEndOnNothing(target, env); // x(end+1) = v with no x (open item 356, ADR 0392)
+        }
+
         bool parenOnVariable = IsParenOnVariable(target);
         if (target is not VariableExpr && !parenOnVariable
             && !(IsInert(assign.Value, env) && TargetIsInert(target, env)))
@@ -7051,6 +7056,13 @@ internal sealed partial class Interpreter
         if (AnyNet && target is CallExpr { Callee: MemberExpr netMember })
         {
             RefuseNetTemporary(netMember, env);
+        }
+
+        // x{:} = v with no x, s(2).a{2} = v without a (open item 356, ADR 0392).
+        if (Dialect.IsMatlab && assign.Op == TokenType.Assign && target is not VariableExpr)
+        {
+            target = BraceOnNothing(target, env);
+            RefuseDeletionOfNothing(target, assign, env); // s(2).a(3) = [] with no s, before the element road
         }
 
         // V6: a path through a computed level — a table's variable or its Properties — is get,
@@ -7103,6 +7115,11 @@ internal sealed partial class Interpreter
 
         if (target is MemberExpr member)
         {
+            if (Dialect.IsMatlab)
+            {
+                member = MemberOnNothing(member, env); // x(:).a = v with no x (open item 356, ADR 0392)
+            }
+
             if (assign.Op != TokenType.Assign)
             {
                 JgsValue current = EvaluateMember(member, env);
@@ -7155,6 +7172,10 @@ internal sealed partial class Interpreter
         }
 
         RefuseFieldIndexWrite(container, env); // s.a(3) = v on a number or a struct array (open item 347, ADR 0384)
+        if (Dialect.IsMatlab && assign.Op == TokenType.Assign && WriteIntoNothing(container, subscripts, assign, rhs, env) is { } intoNothing)
+        {
+            return intoNothing; // x(:) = v, x(3) = [] with no x (open item 356, ADR 0392)
+        }
 
         // MATLAB conjures the variable an index write names: x(5) = 1 with no x makes [0 0 0 0 1],
         // the same grow-and-zero-fill an existing array gets. The write starts from [] and the growth
@@ -11159,7 +11180,7 @@ internal sealed partial class Interpreter
                 // dot meets what it is on (open item 130, probe_b22a).
                 if (name.IsStringArray && name.ArrayLength == 1 && name.ElementAt(0).AsString != JgsBuiltins.MissingSentinel)
                 {
-                    return JgsBuiltins.FieldNameWithinLimit(name.ElementAt(0).AsString); // cut past namelengthmax (ADR 0375)
+                    return NameForDot(member, name.ElementAt(0).AsString, env); // cut past namelengthmax (ADR 0375)
                 }
 
                 // A missing string names nothing on anything, a table included; a string array of
@@ -11199,8 +11220,18 @@ internal sealed partial class Interpreter
                 $"A dynamic field name must be a string, but got a {name.TypeName}.");
         }
 
-        return JgsBuiltins.FieldNameWithinLimit(name.AsString); // cut past namelengthmax in the MATLAB dialect (ADR 0375)
+        return NameForDot(member, name.AsString, env); // cut past namelengthmax in the MATLAB dialect (ADR 0375)
     }
+
+    /// <summary>
+    /// A dynamic name past <c>namelengthmax</c>: cut for a struct (ADR 0375), whole for a table variable's dot, which
+    /// R2025b refuses in the table's words (open item 356, ADR 0392; probe p9d2 t1, t17, t21, p9d4 q9).
+    /// </summary>
+    private string NameForDot(MemberExpr member, string text, JgsEnvironment env) =>
+        text.Length > JgsBuiltins.NameLengthMax && Dialect.IsMatlab && member.Target is VariableExpr holder
+            && LookUp(holder.Name, env, out JgsValue held) && held.Type == JgsType.Table
+            ? text
+            : JgsBuiltins.FieldNameWithinLimit(text);
 
     /// <summary>
     /// What <see cref="FieldName"/> answers for a dynamic name that is not text in the MATLAB dialect:

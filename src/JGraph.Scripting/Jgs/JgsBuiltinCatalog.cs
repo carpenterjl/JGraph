@@ -710,6 +710,8 @@ public static class JgsBuiltinCatalog
         // --- Data types and conversions (M43) ---------------------------------------------------
         Add("table", "Builds a table from column variables; a trailing 'VariableNames', {…} names them (default Var1…VarN).", P("var1"), Opt("var2"));
         Add("array2table", "Makes one table variable per input matrix column; supports VariableNames and RowNames.", P("A"), Opt("options"));
+        Add("cell2table", "Makes one table variable per cell column, concatenated down where its cells allow; supports VariableNames, RowNames and DimensionNames.", P("C"), Opt("options"));
+        Add("renamevars", "A table with the named or numbered variables renamed: T = renamevars(T, vars, newnames).", P("T"), P("vars"), P("newnames"));
         Add("table2array", "A table's variables side by side as one array — numbers, or a cell when they are cells.", P("T"));
         Add("addvars", "A table with values added as variables, at the end or 'Before'/'After' a variable; 'NewVariableNames' names them.", P("T"), P("var1"), Opt("options"));
         Add("varfun", "A function applied to each table variable: a table of the answers ('OutputFormat' 'table', 'uniform' or 'cell'); 'InputVariables' picks.", P("func"), P("T"), Opt("options"));

@@ -222,6 +222,7 @@ internal static class JgsBuiltinOutputCounts
         ["cell2mat"] = (1, true),
         ["cell2sos"] = (2, true),
         ["cell2struct"] = (1, false),
+        ["cell2table"] = (1, true),
         ["cellstr"] = (1, true),
         ["cgs"] = (5, true),
         ["char"] = (1, false),

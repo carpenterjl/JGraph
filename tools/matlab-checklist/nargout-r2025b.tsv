@@ -245,6 +245,7 @@ cell	1	5
 cell2mat	1	2
 cell2sos	2	2
 cell2struct	1	5
+cell2table	1	2
 cellfun	-1	5
 cellstr	1	2
 cgs	5	2
@@ -1728,6 +1729,7 @@ remove	ERR:MATLAB:narginout:notValidMfile	0
 removeSecret	0	2
 removeStyle	ERR:MATLAB:narginout:notValidMfile	0
 removeToolbarExplorationButtons	0	6
+renamevars	1	0
 rendererinfo	1	6
 repelem	1	5
 replace	1	2

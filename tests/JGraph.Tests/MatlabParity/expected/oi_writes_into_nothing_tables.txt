@@ -1,0 +1,340 @@
+CHK|nw1|double [1 1] double:1|exact
+CHK|nw2|struct [1 1] {a} <a=double:1>|exact
+CHK|nw3|ERR MATLAB:badnullindex / Deletion requires an existing variable.|exact
+CHK|nw4|ERR MATLAB:badnullindex / Deletion requires an existing variable.|exact
+CHK|nw5|ERR MATLAB:badnullindex / Deletion requires an existing variable.|exact
+CHK|nw6|struct [1 2] {b,a} <b=double:1,a=double:[]> ; <b=double:[],a={double:[],double:1}>|exact
+CHK|nw7|struct [1 2] {a} <a=double:[]> ; <a={double:[],double:1}>|exact
+CHK|nw10|double [2 1] double:[1;2]|exact
+CHK|nw11|double [1 3] double:[1 2 3]|exact
+CHK|nw12|ERR MATLAB:badnullindex / Deletion requires an existing variable.|exact
+CHK|nw13|struct [1 1] {a} <a=double:[1 2]>|exact
+CHK|nw14|cell [1 1] {double:1}|exact
+CHK|nw15|double [1 1] double:1|exact
+CHK|nw18|struct [1 1] {b,a} <b=double:1,a=double:1>|exact
+CHK|nw19|ERR MATLAB:badnullindex / Deletion requires an existing variable.|exact
+CHK|nw20|char [1 1] 'a'|exact
+CHK|nw21|struct [1 1] {a} <a={double:1}>|exact
+CHK|nw22|struct [1 2] {b,a} <b=double:1,a=double:[]> ; <b=double:2,a={double:[],double:1}>|exact
+CHK|nw23|struct [1 2] {a} <a=double:[]> ; <a=double:[0 1]>|exact
+CHK|nw25|struct [1 1] {a} <a='xy'>|exact
+CHK|nw26|int8 [1 1] int8:1|exact
+CHK|nw27|double [0 0] double:[]|exact
+CHK|nw28|struct [1 1] {a} <a=<b=double:1>>|exact
+CHK|nw29|double [1 0] double:zeros(1,0)|exact
+CHK|nw31|double [2 2] double:[1 2;3 4]|exact
+CHK|nw32|cell [1 3] {double:[],double:[],double:[]}|exact
+CHK|nw33|struct [1 1] {a} <a={double:[],double:[],double:[]}>|exact
+CHK|nw34|ERR MATLAB:badnullindex / Deletion requires an existing variable.|exact
+CHK|nw37|cell [1 1] {double:1}|exact
+CHK|nw38|struct [1 1] {a} <a=double:1>|exact
+CHK|nw39|struct [1 2] {a} <a=double:[]> ; <a=double:1>|exact
+CHK|nw40|struct [1 2] {b,a} <b=double:1,a=double:[]> ; <b=double:[],a=double:1>|exact
+CHK|nw41|struct [1 1] {a} <a=double:1>|exact
+CHK|nw42|struct [1 3] {a} <a=double:[]> ; <a=double:[]> ; <a=double:[]>|exact
+CHK|nw43|ERR MATLAB:badnullindex / Deletion requires an existing variable.|exact
+CHK|nw44|ERR MATLAB:badnullindex / Deletion requires an existing variable.|exact
+CHK|nw45|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the indices on the left side are not compatible with the size of the right side.|exact
+CHK|nw46|cell [1 3] {double:[],double:[],{}}|exact
+CHK|nw48|struct [1 2] {a} <a=double:[]> ; <a={double:[],'x'}>|exact
+CHK|nw49|struct [1 1] {b,a} <b=double:1,a={double:[],double:1}>|exact
+CHK|nw50|struct [1 1] {b,a} <b=double:1,a={double:[],double:1}>|exact
+CHK|nw53|struct [1 1] {a} <a=double:[1;2]>|exact
+CHK|nw54|double [1 3] double:[1 2 3]|exact
+CHK|nw55|struct [1 2] {a} <a=double:[]> ; <a={double:[],double:[0 0 1]}>|exact
+CHK|nw56|struct [1 2] {b,a} <b=double:1,a=double:[]> ; <b=double:[],a={double:[],<c=double:1>}>|exact
+CHK|nw57|logical [1 1] logical:true|exact
+CHK|nw58|single [1 1] single:2|exact
+CHK|nw59|string [1 1] "s"|exact
+CHK|nw60|double [1 2] double:[1 2]|exact
+CHK|nw61|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the indices on the left side are not compatible with the size of the right side.|exact
+CHK|nw62|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the indices on the left side are not compatible with the size of the right side.|exact
+CHK|nw63|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the indices on the left side are not compatible with the size of the right side.|exact
+CHK|nw64|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the indices on the left side are not compatible with the size of the right side.|exact
+CHK|nw65|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the indices on the left side are not compatible with the size of the right side.|exact
+CHK|nw66|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the indices on the left side are not compatible with the size of the right side.|exact
+CHK|nw67|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the indices on the left side are not compatible with the size of the right side.|exact
+CHK|nw68|double [1 0] double:zeros(1,0)|exact
+CHK|nw69|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the indices on the left side are not compatible with the size of the right side.|exact
+CHK|nw70|cell [1 2] {double:1,double:2}|exact
+CHK|nw71|struct [1 2] {a} <a=double:1> ; <a=double:2>|exact
+CHK|nw72|cell [1 1] {double:[]}|exact
+CHK|nw73|ERR MATLAB:badnullindex / Deletion requires an existing variable.|exact
+CHK|nw74|double [1 0] double:zeros(1,0)|exact
+CHK|nw75|ERR MATLAB:badnullindex / Deletion requires an existing variable.|exact
+CHK|nw76|ERR MATLAB:badnullindex / Deletion requires an existing variable.|exact
+CHK|nw77|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the indices on the left side are not compatible with the size of the right side.|exact
+CHK|nw78|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the indices on the left side are not compatible with the size of the right side.|exact
+CHK|nw79|cell [1 1] {double:[1 2 3]}|exact
+CHK|nw80|struct [1 2] {a} <a=double:[]> ; <a={double:1}>|exact
+CHK|nw81|char [1 3] 'abc'|exact
+CHK|nw82|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the indices on the left side are not compatible with the size of the right side.|exact
+CHK|nw83|struct [1 3] {b,a} <b=double:1,a=double:[]> ; <b=double:2,a=double:[]> ; <b=double:[],a={double:[],double:1}>|exact
+CHK|nw84|struct [1 2] {a} <a=double:[]> ; <a={double:[],<c=double:[0 0 1]>}>|exact
+CHK|nw85|struct [1 2] {b} <b=double:[]> ; <b=<c={double:[],double:1}>>|exact
+CHK|nw86|cell [1 2] {'cell',double:[1 0]}|exact
+CHK|nw87|ERR MATLAB:badnullindex / Deletion requires an existing variable.|exact
+CHK|nw88|ERR MATLAB:badnullindex / Deletion requires an existing variable.|exact
+CHK|nw89|ERR MATLAB:badnullindex / Deletion requires an existing variable.|exact
+CHK|nw90|struct [1 1] {a} <a=double:5>|exact
+CHK|nw91|double [1 2] double:[1 2]|exact
+CHK|nw92|int8 [1 2] int8:[1 2]|exact
+CHK|nw93|double [1 1] double:5|exact
+CHK|nw94|ERR MATLAB:badnullindex / Deletion requires an existing variable.|exact
+CHK|nw95|struct [1 1] {a} <a=double:1>|exact
+CHK|nw96|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the indices on the left side are not compatible with the size of the right side.|exact
+CHK|nw97|cell [1 2] {'cell',double:[1 0]}|exact
+CHK|ne1|ERR MATLAB:undefinedVarOrClass / Unable to resolve the name 's.a'.|exact
+CHK|ne2|ERR MATLAB:lang:EndUsedOutsideIndexingExpression / The end operator must be used within an array index expression.|exact
+CHK|ne3|ERR MATLAB:lang:EndUsedOutsideIndexingExpression / The end operator must be used within an array index expression.|exact
+CHK|ne4|ERR MATLAB:lang:EndUsedOutsideIndexingExpression / The end operator must be used within an array index expression.|exact
+CHK|ne5|ERR MATLAB:lang:EndUsedOutsideIndexingExpression / The end operator must be used within an array index expression.|exact
+CHK|ne6|ERR MATLAB:lang:EndUsedOutsideIndexingExpression / The end operator must be used within an array index expression.|exact
+CHK|ne7|ERR MATLAB:lang:EndUsedOutsideIndexingExpression / The end operator must be used within an array index expression.|exact
+CHK|ne8|ERR MATLAB:lang:EndUsedOutsideIndexingExpression / The end operator must be used within an array index expression.|exact
+CHK|ne9|ERR MATLAB:undefinedVarOrClass / Unable to resolve the name 's.a'.|exact
+CHK|tn1|cell [1 2] {'R','V'}|exact
+CHK|tn2|cell [1 2] {'R','V'}|exact
+CHK|tn3|ERR MATLAB:table:IncorrectNumberOfDimNames / The DimensionNames property must contain one name for each dimension in the table.|exact
+CHK|tn4|ERR MATLAB:table:DuplicateDimNames / Duplicate table dimension name: 'R'.|exact
+CHK|tn5|ERR MATLAB:table:DuplicateDimNamesVarNames / Duplicate dimension and variable name: 'Var1'.|exact
+CHK|tn6|cell [1 2] {{'R','V'},{'x'}}|exact
+CHK|tn7|cell [1 1] {'a'}|exact
+CHK|tn8|double [1 1] double:1|exact
+CHK|tn9|ERR MATLAB:table:InvalidDimNames / The DimensionNames property must be a string array or a cell array, with each name containing one or more characters.|exact
+CHK|tn10|ERR MATLAB:table:InvalidDimNames / The DimensionNames property must be a string array or a cell array, with each name containing one or more characters.|exact
+CHK|tn11|cell [1 2] {double:[0 0],{'R','V'}}|exact
+CHK|tn12|cell [1 2] {'R','V'}|exact
+CHK|tn13|ERR MATLAB:table:ReservedDimNameConflict / Table dimension name conflicts with reserved name 'Properties'.|exact
+CHK|tn14|ERR MATLAB:table:DimNameLengthMax / '<2049>' is 2049 characters long, which is longer than the maximum allowed length for a table dimension name, 2048 characters.|exact
+CHK|tn15|cell [1 2] {'P','Q'}|exact
+CHK|tn16|cell [1 2] {'R','V'}|exact
+CHK|tn17|ERR MATLAB:table:IncorrectNumberOfDimNames / The DimensionNames property must contain one name for each dimension in the table.|exact
+CHK|tn18|table [1 1] [Var1] dims=R,V rows= : double [1 1] double:1|exact
+CHK|tn19|ERR MATLAB:table:InvalidDimNames / The DimensionNames property must be a string array or a cell array, with each name containing one or more characters.|exact
+CHK|tn20|ERR MATLAB:table:InvalidDimNames / The DimensionNames property must be a string array or a cell array, with each name containing one or more characters.|exact
+CHK|tn21|ERR MATLAB:table:DuplicateDimNamesVarNames / Duplicate dimension and variable name: 'Row'.|exact
+CHK|tn22|table [1 1] [Var1] dims=R,V rows=a : double [1 1] double:1|exact
+CHK|tl1|ERR MATLAB:table:VariableNameLengthMax / '<2049>' is 2049 characters long, which is longer than the maximum allowed length for a table variable name, 2048 characters.|exact
+CHK|tl2|double [1 1] double:2|exact
+CHK|tl3|ERR MATLAB:table:VariableNameLengthMax / '<2049>' is 2049 characters long, which is longer than the maximum allowed length for a table variable name, 2048 characters.|exact
+CHK|tl4|ERR MATLAB:table:VariableNameLengthMax / '<2049>' is 2049 characters long, which is longer than the maximum allowed length for a table variable name, 2048 characters.|exact
+CHK|ta1|table [1 1] [Var1] dims=Row,Variables rows= : double [1 1] double:5|exact
+CHK|ta2|table [1 1] [x] dims=Row,Variables rows= : double [1 1] double:5|exact
+CHK|ta3|table [1 1] [q] dims=Row,Variables rows= : double [1 1] double:5|exact
+CHK|ta4|table [0 0] [] dims=Row,Variables rows= : |exact
+CHK|ta5|table [0 3] [Var1,Var2,Var3] dims=Row,Variables rows= : double [0 1] double:zeros(0,1) ; double [0 1] double:zeros(0,1) ; double [0 1] double:zeros(0,1)|exact
+CHK|ta6|table [1 1] [Var1] dims=Row,Variables rows= : char [1 1] 'a'|exact
+CHK|ta7|table [1 2] [Var1,Var2] dims=Row,Variables rows= : cell [1 1] {double:1} ; cell [1 1] {'a'}|exact
+CHK|ta8|table [1 1] [Var1] dims=Row,Variables rows= : logical [1 1] logical:true|exact
+CHK|ta9|table [1 1] [Var1] dims=Row,Variables rows= : int8 [1 1] int8:5|exact
+CHK|ta10|table [2 2] [Var1,Var2] dims=Row,Variables rows= : double [2 1] double:[1;3] ; double [2 1] double:[2;4]|exact
+CHK|ta11|table [1 1] [Var1] dims=Row,Variables rows=r1 : double [1 1] double:5|exact
+CHK|ta12|cell [1 2] {'R','V'}|exact
+CHK|ta13|table [1 1] [Var1] dims=Row,Variables rows= : string [1 1] "s"|exact
+CHK|ta14|table [1 3] [Var1,Var2,Var3] dims=Row,Variables rows= : double [1 1] double:1 ; double [1 1] double:2 ; double [1 1] double:3|exact
+CHK|ta15|table [1 2] [x1,x2] dims=Row,Variables rows= : double [1 1] double:1 ; double [1 1] double:2|exact
+CHK|ta16|table [1 1] [Var1] dims=Row,Variables rows= : double [1 1] double:NaN|exact
+CHK|ta17|table [1 1] [Var1] dims=Row,Variables rows= : single [1 1] single:2|exact
+CHK|ta18|table [1 1] [Var1] dims=Row,Variables rows= : double [1 1] double:1+2i|exact
+CHK|ta19|table [3 0] [] dims=Row,Variables rows= : |exact
+CHK|ta20|ERR MATLAB:array2table:NDArray / X must be a 2-D matrix.|exact
+CHK|ta21|ERR MATLAB:table:IncorrectNumberOfVarNames / The VariableNames property must contain one name for each variable in the table.|exact
+CHK|ta22|table [2 1] [Var1] dims=Row,Variables rows= : cell [2 1] {double:1,'a'}|exact
+CHK|ta23|ERR MATLAB:table:parseArgs:BadParamName / Invalid parameter name: Foo.|exact
+CHK|tc1|table [2 2] [Var1,Var2] dims=Row,Variables rows= : double [2 1] double:[1;2] ; cell [2 1] {'a','b'}|exact
+CHK|tc2|table [2 2] [c1,c2] dims=Row,Variables rows= : double [2 1] double:[1;2] ; cell [2 1] {'a','b'}|exact
+CHK|tc3|table [2 2] [n,t] dims=Row,Variables rows= : double [2 1] double:[1;2] ; cell [2 1] {'a','b'}|exact
+CHK|tc4|table [2 1] [Var1] dims=Row,Variables rows=x,y : double [2 1] double:[1;2]|exact
+CHK|tc5|cell [1 2] {'R','V'}|exact
+CHK|tc6|table [0 0] [] dims=Row,Variables rows= : |exact
+CHK|tc7|table [2 0] [] dims=Row,Variables rows= : |exact
+CHK|tc8|ERR MATLAB:cell2table:NDCell / C must be a 2-D cell array.|exact
+CHK|tc9|table [2 2] [Var1,Var2] dims=Row,Variables rows= : double [2 1] double:[1;3] ; char [2 1] ''/'x'|exact
+CHK|tc10|table [2 1] [Var1] dims=Row,Variables rows= : double [2 2] double:[1 2;3 4]|exact
+CHK|tc11|table [1 1] [Var1] dims=Row,Variables rows= : cell [1 1] {double:[1;2]}|exact
+CHK|tc12|table [1 3] [Var1,Var2,Var3] dims=Row,Variables rows= : double [1 1] double:1 ; double [1 1] double:2 ; double [1 1] double:3|exact
+CHK|tc13|table [1 1] [Var1] dims=Row,Variables rows= : cell [1 1] {'a'}|exact
+CHK|tc14|table [2 1] [Var1] dims=Row,Variables rows= : int8 [2 1] int8:[1;2]|exact
+CHK|tc15|table [2 1] [Var1] dims=Row,Variables rows= : logical [2 1] logical:[true;false]|exact
+CHK|tc16|table [2 1] [Var1] dims=Row,Variables rows= : string [2 1] "a","b"|exact
+CHK|tc17|datetime [2 1] [01-Jan-2020,01-Jan-2021]|exact
+CHK|tc18|ERR MATLAB:table:IncorrectNumberOfVarNames / The VariableNames property must contain one name for each variable in the table.|exact
+CHK|tc19|table [2 1] [Var1] dims=Row,Variables rows= : struct [2 1] {a} <a=double:1> ; <a=double:2>|exact
+CHK|tc20|table [1 1] [Var1] dims=Row,Variables rows= : double [1 1] double:1|exact
+CHK|tc21|table [3 1] [Var1] dims=Row,Variables rows= : cell [3 1] {double:[],double:[],double:[]}|exact
+CHK|tc22|table [2 1] [Var1] dims=Row,Variables rows= : cell [2 1] {double:1,double:[]}|exact
+CHK|tc23|table [0 2] [Var1,Var2] dims=Row,Variables rows= : double [0 0] double:[] ; double [0 0] double:[]|exact
+CHK|tc24|table [1 1] [x] dims=Row,Variables rows= : double [1 1] double:1|exact
+CHK|tc25|table [2 2] [Var1,Var2] dims=Row,Variables rows= : cell [2 1] {'a','d'} ; cell [2 1] {'bc','e'}|exact
+CHK|tc26|ERR MATLAB:cell2table:NDCell / C must be a 2-D cell array.|exact
+CHK|tc27|ERR MATLAB:table:parseArgs:BadParamName / Invalid parameter name: Foo.|exact
+CHK|tc28|ERR MATLAB:table:DuplicateVarNames / Duplicate table variable name: 'a'.|exact
+CHK|tc29|table [1 2] [a,b] dims=Row,Variables rows= : double [1 1] double:1 ; double [1 1] double:2|exact
+CHK|tc30|table [2 1] [Var1] dims=Row,Variables rows= : char [2 1] ''/'a'|exact
+CHK|tc31|table [2 1] [Var1] dims=Row,Variables rows= : cell [2 1] {double:1,double:2}|exact
+CHK|tc32|table [1 2] [a,b] dims=Row,Variables rows=x : double [1 1] double:1 ; double [1 1] double:2|exact
+CHK|tc33|table [2 1] [Var1] dims=Row,Variables rows= : cell [2 1] {double:[1 2],double:3}|exact
+CHK|tc34|table [2 1] [Var1] dims=Row,Variables rows= : cell [2 1] {'ab','c'}|exact
+CHK|tc35|table [2 1] [Var1] dims=Row,Variables rows= : single [2 1] single:[1;2]|exact
+CHK|tc36|ERR MATLAB:table:InvalidVarNames / To assign multiple variable names, specify nonempty names in a string array or a cell array of character vectors.|exact
+CHK|tc37|table [0 0] [] dims=Row,Variables rows= : |exact
+CHK|tc38|table [2 1] [Var1] dims=Row,Variables rows= : categorical [2 1] [a,b]|exact
+CHK|tc39|table [2 1] [Var1] dims=Row,Variables rows= : duration [2 1] [1 sec,2 sec]|exact
+CHK|tc40|ERR MATLAB:table:ReservedVarNameConflict / Table variable name conflicts with reserved name 'Properties'.|exact
+CHK|tc41|table [1 1] [z] dims=Row,Variables rows= : double [1 1] double:1|exact
+CHK|tc42|ERR MATLAB:table:ZeroLengthVarname / Table variable names must be nonempty text.|exact
+CHK|tc43|ERR MATLAB:table:DuplicateDimNamesVarNames / Duplicate dimension and variable name: 'Row'.|exact
+CHK|tc44|ERR MATLAB:table:IncorrectNumberOfRowNames / The RowNames property must contain one name for each row in the table.|exact
+CHK|tc45|ERR MATLAB:table:ReservedVarNameConflict / Table variable name conflicts with reserved name 'RowNames'.|exact
+CHK|tc46|ERR MATLAB:table:VariableNameLengthMax / '<2049>' is 2049 characters long, which is longer than the maximum allowed length for a table variable name, 2048 characters.|exact
+CHK|tc47|ERR MATLAB:table:parseArgs:WrongNumberArgs / Incorrect number of arguments.|exact
+CHK|tc48|table [1 1] [y] dims=Row,Variables rows= : double [1 1] double:1|exact
+CHK|tc49|table [1 2] [Var1,Var2] dims=Row,Variables rows= : double [1 1] double:1 ; cell [1 1] {'a'}|exact
+CHK|tr1|table [1 2] [x,Var2] dims=Row,Variables rows= : double [1 1] double:1 ; double [1 1] double:2|exact
+CHK|tr2|table [1 2] [Var1,x] dims=Row,Variables rows= : double [1 1] double:1 ; double [1 1] double:2|exact
+CHK|tr3|table [1 2] [a,b] dims=Row,Variables rows= : double [1 1] double:1 ; double [1 1] double:2|exact
+CHK|tr4|table [1 2] [a,b] dims=Row,Variables rows= : double [1 1] double:1 ; double [1 1] double:2|exact
+CHK|tr5|ERR MATLAB:table:UnrecognizedVarName / Unrecognized table variable name 'Var3'.|exact
+CHK|tr6|ERR MATLAB:table:DuplicateVarNames / Duplicate table variable name: 'Var2'.|exact
+CHK|tr7|ERR MATLAB:table:renamevars:NumNamesMismatch / The number of new variable names must match the number of variables specified.|exact
+CHK|tr8|ERR MATLAB:table:renamevars:NamesNotText / New variable names must be text.|exact
+CHK|tr9|ERR MATLAB:table:renamevars:RenameDim / Renaming dimension names is not supported using RENAMEVARS.|exact
+CHK|tr10|table [1 2] [x,Var2] dims=Row,Variables rows= : double [1 1] double:1 ; double [1 1] double:2|exact
+CHK|tr11|ERR MATLAB:table:renamevars:NoLHS / Using RENAMEVARS without assigning to a workspace variable does not modify the table's variable names. Use t = renamevars(t,vars,newnames).|exact
+CHK|tr12|cell [1 1] {'x'}|exact
+CHK|tr13|ERR MATLAB:table:ReservedVarNameConflict / Table variable name conflicts with reserved name 'Properties'.|exact
+CHK|tr14|ERR MATLAB:table:VariableNameLengthMax / '<2049>' is 2049 characters long, which is longer than the maximum allowed length for a table variable name, 2048 characters.|exact
+CHK|tr15|table [1 2] [Var1,Var2] dims=Row,Variables rows= : double [1 1] double:1 ; double [1 1] double:2|exact
+CHK|tr16|ERR MATLAB:table:DuplicateDimNamesVarNames / Duplicate dimension and variable name: 'Row'.|exact
+CHK|tr17|table [1 2] [b,a] dims=Row,Variables rows= : double [1 1] double:1 ; double [1 1] double:2|exact
+CHK|tr18|ERR MATLAB:table:UnrecognizedVarName / Unrecognized table variable name 'var1'.|exact
+CHK|tr19|ERR MATLAB:UndefinedFunction / Undefined function 'renamevars' for input arguments of type 'double'.|exact
+CHK|tr20|ERR MATLAB:table:InvalidVarNames / To assign multiple variable names, specify nonempty names in a string array or a cell array of character vectors.|exact
+CHK|tr21|table [1 3] [a,Var2,c] dims=Row,Variables rows= : double [1 1] double:1 ; double [1 1] double:2 ; double [1 1] double:3|exact
+CHK|tr22|table [1 2] [x,Var2] dims=Row,Variables rows= : double [1 1] double:1 ; double [1 1] double:2|exact
+CHK|tr23|table [1 2] [Var2,Var1] dims=Row,Variables rows= : double [1 1] double:1 ; double [1 1] double:2|exact
+CHK|tr24|ERR MATLAB:table:VarIndexOutOfRange / Variable index exceeds table dimensions.|exact
+CHK|tr25|ERR MATLAB:minrhs / Not enough input arguments.|exact
+CHK|tr26|table [1 1] [x] dims=Row,Variables rows=a : double [1 1] double:1|exact
+CHK|tr27|table [1 2] [x,Var2] dims=Row,Variables rows= : double [1 1] double:1 ; double [1 1] double:2|exact
+CHK|tr28|table [1 2] [1x,Var2] dims=Row,Variables rows= : double [1 1] double:1 ; double [1 1] double:2|exact
+CHK|tr29|table [1 2] [b,Var2] dims=Row,Variables rows= : double [1 1] double:1 ; double [1 1] double:2|exact
+CHK|tr30|table [1 2] [a,b] dims=Row,Variables rows= : double [1 1] double:1 ; double [1 1] double:2|exact
+CHK|tr31|ERR MATLAB:table:ReservedVarNameConflict / Table variable name conflicts with reserved name 'RowNames'.|exact
+CHK|tr32|ERR MATLAB:table:ReservedVarNameConflict / Table variable name conflicts with reserved name 'VariableNames'.|exact
+CHK|tr33|ERR MATLAB:table:ReservedVarNameConflict / Table variable name conflicts with reserved name ':'.|exact
+CHK|cd1|ERR MATLAB:math:mustBeNumericCharOrLogical / Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|cd2|ERR MATLAB:math:mustBeNumericCharOrLogical / Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|cd3|ERR MATLAB:math:mustBeNumericCharOrLogical / Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|cd4|ERR MATLAB:math:mustBeNumericCharOrLogical / Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|cd5|ERR MATLAB:math:mustBeNumericCharOrLogical / Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|cd6|calendarDuration [1 1] [3mo]|exact
+CHK|cd7|calendarDuration [1 1] [3mo]|exact
+CHK|cd8|calendarDuration [1 1] [3mo]|exact
+CHK|cd9|calendarDuration [1 1] [3mo 48h 0m 0s]|exact
+CHK|cd10|calendarDuration [1 2] [3mo,3mo]|exact
+CHK|cd11|calendarDuration [1 1] [3mo 12h 0m 0s]|exact
+CHK|cd12|logical [1 1] logical:true|exact
+CHK|cd13|ERR MATLAB:math:mustBeNumericCharOrLogical / Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|cd14|calendarDuration [1 1] [3mo 24h 0m 0s]|exact
+CHK|cd16|calendarDuration [1 1] [-3mo]|exact
+CHK|cd17|calendarDuration [0 0] []|exact
+CHK|cd18|calendarDuration [1 1] []|exact
+CHK|cd19|ERR MATLAB:math:mustBeNumericCharOrLogical / Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|cd20|ERR MATLAB:math:mustBeNumericCharOrLogical / Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|cd21|calendarDuration [1 1] [2d]|exact
+CHK|cd22|calendarDuration [1 2] [1mo,2mo]|exact
+CHK|cd23|ERR MATLAB:math:mustBeNumericCharOrLogical / Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|cd24|ERR MATLAB:math:mustBeNumericCharOrLogical / Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|cd25|ERR MATLAB:math:mustBeNumericCharOrLogical / Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|cd26|ERR MATLAB:math:mustBeNumericCharOrLogical / Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|cd27|ERR MATLAB:math:mustBeNumericCharOrLogical / Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|cd28|calendarDuration [1 1] [3mo 24h 0m 0s]|exact
+CHK|cd29|calendarDuration [1 1] [3mo -48h 0m 0s]|exact
+CHK|cd30|calendarDuration [1 1] [-3mo 24h 0m 0s]|exact
+CHK|cd31|calendarDuration [1 1] [Inf]|exact
+CHK|cd32|calendarDuration [2 1] [3mo,3mo 24h 0m 0s]|exact
+CHK|cd33|calendarDuration [1 2] [1mo 24h 0m 0s,2mo]|exact
+CHK|cd34|calendarDuration [1 1] [1y 2mo 3d 36h 0m 0s]|exact
+CHK|cd35|ERR MATLAB:calendarDuration:AdditionNotDefined / Addition is not defined between calendarDuration and string arrays.|exact
+CHK|cd36|ERR MATLAB:calendarDuration:AdditionNotDefined / Addition is not defined between calendarDuration and char arrays.|exact
+CHK|cd37|ERR MATLAB:math:mustBeNumericCharOrLogical / Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|cd38|ERR MATLAB:math:mustBeNumericCharOrLogical / Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|cd39|calendarDuration [1 1] [3mo -12h 0m 0s]|exact
+CHK|cd40|ERR MATLAB:math:mustBeNumericCharOrLogical / Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|cd41|ERR MATLAB:calendarDuration:AdditionNotDefined / Addition is not defined between char and calendarDuration arrays.|exact
+CHK|cd42|calendarDuration [2 1] [3mo 24h 0m 0s,3mo 48h 0m 0s]|exact
+CHK|cd43|calendarDuration [2 2] [1mo 24h 0m 0s,1mo 48h 0m 0s,2mo 24h 0m 0s,2mo 48h 0m 0s]|exact
+CHK|cd44|ERR MATLAB:calendarDuration:AdditionNotDefined / Addition is not defined between calendarDuration and single arrays.|exact
+CHK|cd45|calendarDuration [1 1] [3mo -24h 0m 0s]|exact
+CHK|cd46|string [1 1] "Inf"|exact
+CHK|cd47|string [1 1] <missing>|exact
+CHK|cd48|calendarDuration [1 1] [3mo 0h 1m 26.4s]|exact
+CHK|cd49|calendarDuration [1 1] [1d 24h 0m 0s]|exact
+CHK|cd50|calendarDuration [1 1] [25h 0m 0s]|exact
+CHK|cd51|calendarDuration [1 1] [-Inf]|exact
+CHK|cd52|calendarDuration [0 0] []|exact
+CHK|cd53|calendarDuration [1 0] []|exact
+CHK|dt1|datetime [1 1] [Inf]|exact
+CHK|dt2|datetime [1 1] [-Inf]|exact
+CHK|dt3|datetime [1 1] []|exact
+CHK|dt4|datetime [1 1] [Inf]|exact
+CHK|dt5|datetime [1 1] [Inf]|exact
+CHK|dt6|datetime [1 1] [Inf]|exact
+CHK|dt7|datetime [1 1] [Inf]|exact
+CHK|dt8|double [1 1] double:Inf|exact
+CHK|dt9|logical [1 1] logical:true|exact
+CHK|dt10|datetime [1 1] [Inf]|exact
+CHK|dt11|logical [1 1] logical:true|exact
+CHK|dt12|double [1 1] double:Inf|exact
+CHK|dt13|datetime [1 1] [Inf]|exact
+CHK|dt14|datetime [1 1] [Inf]|exact
+CHK|dt15|datetime [1 1] []|exact
+CHK|dt16|logical [1 1] logical:true|exact
+CHK|dt17|double [1 1] double:NaN|exact
+CHK|dt18|char [1 3] 'Inf'|exact
+CHK|dt19|datetime [1 1] [Inf]|exact
+CHK|dt20|datetime [1 1] [-Inf]|exact
+CHK|dt21|logical [1 1] logical:false|exact
+CHK|dt22|datetime [1 2] [01-Jan-2020,Inf]|exact
+CHK|dt23|datetime [1 1] [Inf]|exact
+CHK|dt24|duration [1 1] [Inf]|exact
+CHK|dt25|logical [1 1] logical:false|exact
+CHK|dt26|datetime [1 1] [Inf]|exact
+CHK|dt27|double [1 1] double:NaN|exact
+CHK|dt28|datetime [1 1] [-Inf]|exact
+CHK|dt29|logical [1 1] logical:true|exact
+CHK|dt30|datetime [1 3] [-Inf,01-Jan-2020,Inf]|exact
+CHK|dt32|string [1 1] "Inf"|exact
+CHK|dt33|datetime [1 1] [Inf]|exact
+CHK|dt34|datetime [2 1] [01-Jan-2020,Inf]|exact
+CHK|dt35|datetime [1 1] []|exact
+CHK|dt36|double [1 1] double:NaN|exact
+CHK|dt37|datetime [1 1] [Inf]|exact
+CHK|snw1|double [1 1] double:1|exact
+CHK|snw2|struct [1 1] {a} <a=double:1>|exact
+CHK|snw3|ERR MATLAB:badnullindex / Deletion requires an existing variable.|exact
+CHK|snw4|ERR MATLAB:badnullindex / Deletion requires an existing variable.|exact
+CHK|snw6|struct [1 2] {b,a} <b=double:1,a=double:[]> ; <b=double:[],a={double:[],double:1}>|exact
+CHK|snw12|ERR MATLAB:badnullindex / Deletion requires an existing variable.|exact
+CHK|snw14|cell [1 1] {double:1}|exact
+CHK|snw41|struct [1 1] {a} <a=double:1>|exact
+CHK|snw60|double [1 2] double:[1 2]|exact
+CHK|snw64|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the indices on the left side are not compatible with the size of the right side.|exact
+CHK|snw88|ERR MATLAB:badnullindex / Deletion requires an existing variable.|exact
+CHK|sne1|ERR MATLAB:undefinedVarOrClass / Unable to resolve the name 's.a'.|exact
+CHK|sne2|ERR MATLAB:lang:EndUsedOutsideIndexingExpression / The end operator must be used within an array index expression.|exact
+CHK|sne4|ERR MATLAB:lang:EndUsedOutsideIndexingExpression / The end operator must be used within an array index expression.|exact
+CHK|sne6|ERR MATLAB:lang:EndUsedOutsideIndexingExpression / The end operator must be used within an array index expression.|exact
+CHK|dnw1|double [1 1] double:1|exact
+CHK|dnw2|struct [1 1] {a} <a=double:1>|exact
+CHK|dnw3|ERR MATLAB:badnullindex|exact
+CHK|dnw4|ERR MATLAB:badnullindex|exact
+CHK|dnw7|struct [1 2] {a} <a=double:[]> ; <a={double:[],double:1}>|exact
+CHK|dne1|ERR MATLAB:undefinedVarOrClass|exact
+CHK|dne2|ERR MATLAB:lang:EndUsedOutsideIndexingExpression|exact
+CHK|fnw|double [1 1] double:1 # struct [1 1] {a} <a=double:1> # ERR MATLAB:badnullindex # ERR MATLAB:badnullindex # struct [1 2] {a} <a=double:[]> ; <a={double:[],double:1}> # double [1 2] double:[1 2] # ERR MATLAB:badnullindex / Deletion requires an existing variable.|exact
+CHK|fne|ERR MATLAB:UndefinedFunction / Unrecognized function or variable 'v'. # ERR MATLAB:UndefinedFunction / Unrecognized function or variable 'w'. # ERR MATLAB:UndefinedFunction / Unrecognized function or variable 'q'. # ERR MATLAB:UndefinedFunction / Unrecognized function or variable 'z'. # ERR MATLAB:UndefinedFunction / Unrecognized function or variable 'y'. # ERR MATLAB:UndefinedFunction / Unrecognized function or variable 'k'. # ERR MATLAB:UndefinedFunction / Unrecognized function or variable 'm'. # ERR MATLAB:UndefinedFunction / Unrecognized function or variable 'b'. # ERR MATLAB:UndefinedFunction / Unrecognized function or variable 'c'.|exact
+CHK|fsc|ERR MATLAB:lang:EndUsedOutsideIndexingExpression / The end operator must be used within an array index expression.|exact
+CHK|fev|ERR MATLAB:lang:EndUsedOutsideIndexingExpression / The end operator must be used within an array index expression.|exact

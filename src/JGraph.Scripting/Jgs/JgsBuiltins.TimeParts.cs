@@ -329,7 +329,7 @@ internal static partial class JgsBuiltins
             // zoned datetime stores the instant. An unzoned one is its own wall clock, so nothing
             // that never mentions a zone reads differently.
             JgsTimeTag? tag = moment.TimeTag;
-            return MapMs(moment, ms => read(JgsTime.WallClock(ms, tag, out int cycles), cycles));
+            return MapMs(moment, ms => read(JgsTime.WallClock(ms, tag, out int cycles), cycles), keepsInfinity: name == "year");
         };
 
     /// <summary>
@@ -464,13 +464,16 @@ internal static partial class JgsBuiltins
         value.IsTime ? TimeMs(value) : ToDoubles(name, value, line, col);
 
     /// <summary>Maps every millisecond of a time through <paramref name="read"/>, keeping the shape.</summary>
-    private static JgsValue MapMs(JgsValue time, Func<double, double> read)
+    private static JgsValue MapMs(JgsValue time, Func<double, double> read, bool keepsInfinity = false)
     {
         double[] source = TimeMs(time);
         var values = new double[source.Length];
         for (int i = 0; i < values.Length; i++)
         {
-            values[i] = double.IsNaN(source[i]) ? double.NaN : read(source[i]);
+            // An infinite moment's year is its infinity and every other part NaN, as R2025b's (open item 356, ADR 0392).
+            values[i] = double.IsNaN(source[i]) ? double.NaN
+                : double.IsInfinity(source[i]) ? (keepsInfinity ? source[i] : double.NaN)
+                : read(source[i]);
         }
 
         if (values.Length == 1)

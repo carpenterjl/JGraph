@@ -509,29 +509,39 @@ internal static class JgsRunner
         JgsEnvironment environment, Interpreter interpreter, IScriptOutput output,
         Func<IReadOnlyDictionary<string, JgsValue>> pristine)
     {
-        foreach (string constructor in new[] { "table", "array2table" })
+        foreach (string constructor in new[] { "table", "array2table", "cell2table" })
         {
             if (!environment.TryGet(constructor, out JgsValue existing)) continue;
+            bool byColumn = constructor != "table"; // array2table and cell2table name a matrix's columns (cell2table: open item 356)
+            bool keepsStrings = existing.AsCallable is BuiltinFunction { KeepsStringArguments: true };
             environment.Builtins.Register(constructor, JgsValue.Function(new BuiltinFunction(constructor, (args, line, col) =>
             {
                 var given = args.ToList();
-                if (interpreter.PendingCall is { } call && !args.Any(a => a.Type == JgsType.String && a.AsString == "VariableNames")
+                if (interpreter.PendingCall is { } call
+                    && !args.Any(a => a.Type == JgsType.String && a.AsString.Equals("VariableNames", byColumn ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal))
                     && (constructor != "table" || JgsBuiltins.PreallocationSizeAt(args) is null)) // table('Size', ...) names its own (open item 128)
                 {
-                    int count = constructor == "array2table" ? (args.Count > 0 ? args[0].Cols : 0) : args.Count;
-                    if (constructor == "table") for (int i = 0; i + 1 < args.Count; i++) if (args[i].Type == JgsType.String && args[i].AsString == "RowNames") { count = i; break; }
+                    int count = byColumn ? (args.Count > 0 ? JgsBuiltins.SizeDims(args[0])[1] : 0) : args.Count; // array2table(5) has a column (open item 356)
+                    if (constructor == "table") for (int i = 0; i + 1 < args.Count; i++) if (args[i].Type == JgsType.String && (args[i].AsString == "RowNames" || JgsBuiltins.IsDimensionNamesOption(args[i]))) { count = i; break; }
                     var names = new JgsValue[count];
                     for (int i = 0; i < count; i++)
                     {
-                        string inferred = constructor == "array2table"
-                            ? (call.Arguments.FirstOrDefault() is VariableExpr array ? array.Name : "Var") + (i + 1)
+                        // One column takes the name itself in MATLAB code (R2025b, probe p9d2 a2, c24); a
+                        // function's name (NaN, pi) names nothing there, as inputname's does (a16).
+                        string inferred = byColumn
+                            ? (call.Arguments.FirstOrDefault() is VariableExpr array
+                                && (!JgsRunningDialect.ThreadIsMatlab
+                                    || (interpreter.CurrentFrame.TryGetScope(array.Name, out JgsEnvironment? holder, out JgsValue held)
+                                        && !holder.IsBuiltinLayer && (held.Type != JgsType.Function || !holder.IsFunctionBinding(array.Name))))
+                                ? array.Name + (count == 1 && JgsRunningDialect.ThreadIsMatlab ? "" : (i + 1).ToString(System.Globalization.CultureInfo.InvariantCulture)) : "Var" + (i + 1))
                             : i < call.Arguments.Count && call.Arguments[i] is VariableExpr variable ? variable.Name : "Var" + (i + 1);
                         names[i] = JgsValue.Str(inferred);
                     }
                     given.Add(JgsValue.Str("VariableNames")); given.Add(JgsValue.Cell(names));
                 }
                 return existing.AsCallable.Call(given, line, col);
-            })));
+            })
+            { KeepsStringArguments = keepsStrings }));
         }
 
         IEnumerable<(string Name, JgsValue Value)> UserVariables()

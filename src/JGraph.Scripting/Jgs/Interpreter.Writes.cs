@@ -639,6 +639,246 @@ internal sealed partial class Interpreter
         }
     }
 
+    // ---- writes into nothing (open item 356, ADR 0392) --------------------------------------------
+
+    /// <summary>
+    /// An <c>end</c> in a write whose name holds nothing (open item 356, ADR 0392; probes p9d1 n9, n16, n17,
+    /// n24, n35, n36, n51, n8, p9d3 ff): <c>x(end+1) = v</c>, <c>x{end+1} = v</c>, <c>x(end+1).a = v</c> with no
+    /// <c>x</c> are R2025b's <c>MATLAB:lang:EndUsedOutsideIndexingExpression</c> and <c>s.a{end+1} = v</c> with no
+    /// <c>s</c> its unresolved dotted name, in a script and in eval'd text; in a function's own text every one is
+    /// the name's <c>MATLAB:UndefinedFunction</c>. Asked before the target's parts run.
+    /// </summary>
+    private void RefuseEndOnNothing(Expr target, JgsEnvironment env)
+    {
+        Expr? endLevel = null;
+        Expr node = target;
+        while (true)
+        {
+            IReadOnlyList<Expr>? subscripts = node switch
+            {
+                CallExpr call => call.Arguments,
+                IndexExpr index => index.Indices,
+                BraceIndexExpr brace => brace.Indices,
+                _ => null,
+            };
+            if (subscripts is not null && AnyMentionsEnd(subscripts))
+            {
+                endLevel = node; // the level nearest the name wins
+            }
+
+            if (InnerOf(node) is not { } inner)
+            {
+                break;
+            }
+
+            node = inner;
+        }
+
+        if (endLevel is null || node is not VariableExpr root || LookUp(root.Name, env, out _) || env.IsGlobal(root.Name))
+        {
+            return;
+        }
+
+        if (InFunctionText(env))
+        {
+            throw new JgsRuntimeException(endLevel.Line, endLevel.Column, "MATLAB:UndefinedFunction", $"Unrecognized function or variable '{root.Name}'.");
+        }
+
+        Expr container = InnerOf(endLevel)!;
+        if (container is VariableExpr)
+        {
+            throw new JgsRuntimeException(endLevel.Line, endLevel.Column, "MATLAB:lang:EndUsedOutsideIndexingExpression",
+                "The end operator must be used within an array index expression.");
+        }
+
+        var names = new List<string>();
+        Expr at = container;
+        while (at is MemberExpr { Field: { } field } member)
+        {
+            names.Add(field);
+            at = member.Target;
+        }
+
+        if (names.Count > 0 && at is VariableExpr)
+        {
+            names.Reverse();
+            throw new JgsRuntimeException(endLevel.Line, endLevel.Column, "MATLAB:undefinedVarOrClass",
+                $"Unable to resolve the name '{root.Name}.{string.Join('.', names)}'.");
+        }
+    }
+
+    /// <summary>
+    /// Whether the statement running in <paramref name="env"/> is a function's own text: not eval'd text, not a
+    /// script the function ran (R2025b reads those as a script's, probe p9d3 fs, fe).
+    /// </summary>
+    private bool InFunctionText(JgsEnvironment env)
+    {
+        if (_inScript || _currentFunction is not { } running || !ReferenceEquals(env.EnclosingFunction, running))
+        {
+            return false;
+        }
+
+        for (JgsEnvironment? scope = env; scope is not null && !scope.IsBuiltinLayer; scope = scope.Parent)
+        {
+            if (InEvalText(scope))
+            {
+                return false;
+            }
+
+            if (scope.IsCallBoundary)
+            {
+                break;
+            }
+        }
+
+        return true;
+    }
+
+    /// <summary>Whether a write's container holds nothing yet: a name never bound, or a field <see cref="IsAbsentField"/> finds absent.</summary>
+    private bool IsNothingThere(Expr container, JgsEnvironment env) => container switch
+    {
+        VariableExpr variable => !LookUp(variable.Name, env, out _) && !env.IsGlobal(variable.Name),
+        MemberExpr { Field: not null } member => IsAbsentField(member, env),
+        _ => false,
+    };
+
+    /// <summary>The right-hand sides R2025b reads as a deletion: the literal <c>[]</c> and <c>''</c> (probe p9d3 e1 to e5).</summary>
+    private static bool IsDeletionLiteral(Expr value) =>
+        value is ArrayLiteral { Elements.Count: 0 } or StringLiteral { IsChar: true, Value.Length: 0 }
+        || (value is MatrixLiteral literal && literal.Rows.All(static row => row.Count == 0));
+
+    /// <summary>A value of a built-in kind a colon write takes whole: numbers, text, cells and plain structs.</summary>
+    private static bool IsPlainWriteKind(JgsValue value) =>
+        !value.IsTime && !value.IsCategorical
+        && (value.Type is JgsType.Number or JgsType.Bool or JgsType.Complex or JgsType.String or JgsType.Array or JgsType.Cell
+            || (value.Type == JgsType.Struct && value.ClassName is null && !JgsBuiltins.IsKeyedCollection(value)));
+
+    /// <summary>
+    /// A paren write into a variable or field that holds nothing, in the MATLAB dialect (open item 356, ADR 0392;
+    /// probes p9d1, p9d3, p9d4): a deletion is R2025b's <c>MATLAB:badnullindex</c>; <c>x(:) = v</c> makes
+    /// <c>x</c> the row of <c>v</c>'s elements (a matrix is <c>MATLAB:subsassigndimmismatch</c>); <c>x(3) = e</c>
+    /// with an empty <c>e</c> that is not a deletion is <c>MATLAB:subsassigndimmismatch</c>. Null for every other write.
+    /// </summary>
+    private JgsValue? WriteIntoNothing(Expr container, IReadOnlyList<Expr> subscripts, AssignExpr assign, JgsValue rhs, JgsEnvironment env)
+    {
+        // The shapes asked about, read off the statement before the container is looked up.
+        bool deletion = IsDeletionLiteral(assign.Value);
+        if (!deletion && subscripts is not [AllExpr]
+            && (subscripts is not [NumberLiteral or PreEvaluated { Value.Type: JgsType.Number }] || rhs.Type is JgsType.Number or JgsType.Bool
+                || System.Array.IndexOf(JgsBuiltins.SizeDims(rhs), 0) < 0))
+        {
+            return null;
+        }
+
+        if (!IsNothingThere(container, env))
+        {
+            return null;
+        }
+
+        if (deletion)
+        {
+            throw new JgsRuntimeException(assign.Line, assign.Column, "MATLAB:badnullindex", "Deletion requires an existing variable.");
+        }
+
+        if (!IsPlainWriteKind(rhs))
+        {
+            return null;
+        }
+
+        int[] dims = JgsBuiltins.SizeDims(rhs);
+        long count = 1;
+        foreach (int extent in dims)
+        {
+            count *= extent;
+        }
+
+        if (subscripts is [AllExpr])
+        {
+            if (count > 0 && dims.Count(static d => d != 1) > 1)
+            {
+                throw DimensionMismatch(assign);
+            }
+
+            JgsValue filled = dims.Length == 2 && dims[0] == 1
+                ? CopyForBinding(rhs)
+                : JgsBuiltins.Reshaped(rhs, [1, (int)count], env, assign.Line, assign.Column);
+            if (container is VariableExpr fresh)
+            {
+                ScopeOf(fresh.Name, env).Declare(fresh.Name, filled);
+            }
+            else
+            {
+                AssignToMember((MemberExpr)container, filled, env);
+            }
+
+            return filled;
+        }
+
+        if (count == 0 && subscripts is [NumberLiteral or PreEvaluated { Value.Type: JgsType.Number }])
+        {
+            throw DimensionMismatch(assign);
+        }
+
+        return null;
+    }
+
+    /// <summary>A deletion from a container that holds nothing, R2025b's <c>MATLAB:badnullindex</c> (probe p9d3 e34, e35).</summary>
+    private void RefuseDeletionOfNothing(Expr target, AssignExpr assign, JgsEnvironment env)
+    {
+        Expr? container = target switch
+        {
+            CallExpr call => call.Callee,
+            IndexExpr index => index.Target,
+            _ => null,
+        };
+        if (container is not null && IsDeletionLiteral(assign.Value) && IsNothingThere(container, env))
+        {
+            throw new JgsRuntimeException(assign.Line, assign.Column, "MATLAB:badnullindex", "Deletion requires an existing variable.");
+        }
+    }
+
+    private static JgsRuntimeException DimensionMismatch(Node at) => new(at.Line, at.Column, "MATLAB:subsassigndimmismatch",
+        "Unable to perform assignment because the indices on the left side are not compatible with the size of the right side.");
+
+    /// <summary>
+    /// <c>x{:} = v</c> on nothing is <c>x{1} = v</c> (probe p9d1 n14, n21, p9d3 e12, e23, e24); and
+    /// <c>s(2).a{2} = v</c> on a struct without <c>a</c> creates the field as a cell first (probe p9d1 n6, n22,
+    /// p9d3 e27), where it was <c>cellAssToNonCell</c> (open item 356, ADR 0392).
+    /// </summary>
+    private Expr BraceOnNothing(Expr target, JgsEnvironment env)
+    {
+        for (Expr? level = target; level is not null; level = InnerOf(level))
+        {
+            if (level is BraceIndexExpr { Target: MemberExpr { Field: not null, Target: CallExpr { Callee: VariableExpr owner } } member }
+                && LookUp(owner.Name, env, out JgsValue held) && held.Type == JgsType.Struct && IsAbsentField(member, env))
+            {
+                AssignToMember(member, JgsValue.Cell(System.Array.Empty<JgsValue>()), env);
+                break;
+            }
+        }
+
+        if (target is BraceIndexExpr { Indices: [AllExpr] } brace && IsNothingThere(brace.Target, env))
+        {
+            return new BraceIndexExpr(brace.Target, [new NumberLiteral(1) { Line = brace.Line, Column = brace.Column }])
+            {
+                Line = brace.Line,
+                Column = brace.Column,
+            };
+        }
+
+        return target;
+    }
+
+    /// <summary><c>x(:).a = v</c> on nothing is <c>x(1).a = v</c> (probe p9d1 n41; open item 356, ADR 0392).</summary>
+    private MemberExpr MemberOnNothing(MemberExpr member, JgsEnvironment env) =>
+        member.Target is CallExpr { Callee: VariableExpr fresh, Arguments: [AllExpr] } call
+            && !LookUp(fresh.Name, env, out _) && !env.IsGlobal(fresh.Name)
+            ? new MemberExpr(
+                new CallExpr(fresh, [new NumberLiteral(1) { Line = call.Line, Column = call.Column }]) { Line = call.Line, Column = call.Column },
+                member.Field, member.FieldName)
+            { Line = member.Line, Column = member.Column }
+            : member;
+
     /// <summary>Whether a value a field write lands in has no such field yet: a struct without it, or the [] a struct starts from.</summary>
     private static bool LacksField(JgsValue owner, string field) =>
         (owner.Type == JgsType.Struct && !owner.IsStructArray && !owner.AsStruct.ContainsKey(field))

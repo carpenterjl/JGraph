@@ -30,7 +30,18 @@ internal static partial class JgsBuiltins
     /// which is already the right answer, and the kernel that does it needs no teaching.
     /// </summary>
     internal static bool IsTimeArithmetic(TokenType op, JgsValue left, JgsValue right) =>
-        (left.IsTime || right.IsTime) && IsTimeOperator(op);
+        (left.IsTime || right.IsTime) && (IsTimeOperator(op) || IsCalendarRefusal(op, left, right));
+
+    /// <summary>
+    /// A comparison or a left division with a calendarDuration, which R2025b refuses in MATLAB code as
+    /// <c>MATLAB:math:mustBeNumericCharOrLogical</c> (open item 356, ADR 0392; probe p9d2 k1 to k5, k13, k19 to
+    /// k27, k37, k38, k40), where <c>==</c> compared and <c>\</c> reached the numeric division here.
+    /// </summary>
+    private static bool IsCalendarRefusal(TokenType op, JgsValue left, JgsValue right) =>
+        JgsRunningDialect.ThreadIsMatlab
+        && op is TokenType.Backslash or TokenType.DotBackslash or TokenType.EqualEqual or TokenType.BangEqual
+            or TokenType.Less or TokenType.LessEqual or TokenType.Greater or TokenType.GreaterEqual
+        && (IsCalendarDuration(left) || IsCalendarDuration(right));
 
     /// <summary>
     /// Applies a binary operator to at least one time operand, deciding what kind of thing the

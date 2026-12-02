@@ -377,12 +377,16 @@ public class MatlabM82TimeTests : IDisposable
     [Fact]
     public async Task TheCalendarOperatorsRefuseWhatHasNoMeaning()
     {
+        // R2025b refuses a comparison of calendarDurations as mustBeNumericCharOrLogical, and a number
+        // added is that many days of the time component (open item 356, ADR 0392).
         await RefusesEach(
-            ("x = calmonths(1) < calmonths(2);", "order"),
-            ("x = calmonths(1) > caldays(40);", "order"),
+            ("x = calmonths(1) < calmonths(2);", "Invalid data type"),
+            ("x = calmonths(1) > caldays(40);", "Invalid data type"),
             ("x = datetime(2024,1,1) * calmonths(1);", "cannot combine"),
-            ("x = calmonths(1) * calmonths(2);", "cannot combine"),
-            ("x = calmonths(1) + 3;", "no units of its own"));
+            ("x = calmonths(1) * calmonths(2);", "cannot combine"));
+        ScriptRunResult added = await RunMatlab("x = char(calmonths(1) + 3);");
+        Succeeded(added);
+        Assert.Equal("1mo 72h 0m 0s", Text(added, "x"));
 
         // Adding each to a datetime is the comparison that does have an answer, and the message says so.
         ScriptRunResult result = await RunMatlab(

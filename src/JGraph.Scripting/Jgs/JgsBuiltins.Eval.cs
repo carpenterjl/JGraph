@@ -22,6 +22,9 @@ internal static partial class JgsBuiltins
 
         // Open item 122: the table verbs that convert and join through the interpreter.
         "vartype", "convertvars", "table2cell", "innerjoin", "stack",
+
+        // Open item 356: cell2table and renamevars, which run R2025b's text through the interpreter.
+        "cell2table", "renamevars",
         "exist", "who", "which", "builtin", "narginchk", "nargoutchk", "nargchk",
 
         // P5: edit, silent headless as R2025b's is; the Script Workspace reads it at the prompt.
@@ -188,6 +191,7 @@ internal static partial class JgsBuiltins
         RegisterCodeAnalyzerBuiltins(env, interpreter, host); // App Designer window plan W10
         RegisterFigFileBuiltins(env, interpreter, host); // U11
         RegisterTableVerbs(env, interpreter); // open item 122
+        RegisterTableNameVerbs(env, interpreter); // cell2table, renamevars, array2table in MATLAB code over the line above (open item 356)
         RegisterTableLeftovers(env, interpreter, host); // open item 128: over the missing-value verbs and summary
         JgsCategoricalCharts.Register(env); // open item 120: over every wrapper of the chart verbs
         RegisterBracketVerbs(env, interpreter); // open item 124: last, over every wrapper of the three

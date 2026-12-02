@@ -282,10 +282,19 @@ internal static partial class JgsBuiltins
     {
         string[]? names = null;
         string[]? rowNames = null;
+        string[]? dimensionNames = null;
         int columnCount = args.Count;
         while (columnCount >= 2 && args[columnCount - 2].Type == JgsType.String
-            && args[columnCount - 2].AsString is "VariableNames" or "RowNames")
+            && (args[columnCount - 2].AsString is "VariableNames" or "RowNames" || IsDimensionNamesOption(args[columnCount - 2])))
         {
+            // 'DimensionNames' in MATLAB code, the last one given (open item 356, ADR 0392).
+            if (IsDimensionNamesOption(args[columnCount - 2]))
+            {
+                dimensionNames ??= DimensionNamesOption(args[columnCount - 1], line, col);
+                columnCount -= 2;
+                continue;
+            }
+
             JgsValue nameList = args[columnCount - 1];
             JgsValue[] nameValues = nameList.Type == JgsType.Cell ? nameList.AsCell
                 : nameList.Type == JgsType.Array ? nameList.BoxedElements()
@@ -301,7 +310,7 @@ internal static partial class JgsBuiltins
         // with none arrives as an empty name list.
         if (columnCount == 0 && JgsRunningDialect.ThreadIsMatlab && names is not { Length: > 0 } && rowNames is null)
         {
-            return JgsValue.Table(new Table([])); // table() is R2025b's 0-by-0 table (open item 125)
+            return JgsValue.Table(new Table([]) { DimensionNames = NondefaultDimensions(dimensionNames, timeColumn) }); // table() is R2025b's 0-by-0 table (open item 125)
         }
 
         if (columnCount == 0)
@@ -335,8 +344,67 @@ internal static partial class JgsBuiltins
 
         if (rowNames is not null && (rowNames.Length != rows || rowNames.Distinct().Count() != rows || rowNames.Any(string.IsNullOrEmpty)))
             throw new JgsRuntimeException(line, col, "table: RowNames must contain one unique nonempty name per row.");
-        return JgsValue.Table(new Table(columns) { RowNames = rowNames, RowTimes = timeColumn });
+        if (JgsRunningDialect.ThreadIsMatlab && (dimensionNames is not null || (timeColumn is null && name is "table" or "array2table" or "cell2table")))
+        {
+            RefuseDimensionNameClash(dimensionNames ?? ["Row", "Variables"], columns.Select(static c => c.Name), line, col);
+        }
+
+        return JgsValue.Table(new Table(columns) { RowNames = rowNames, RowTimes = timeColumn, DimensionNames = NondefaultDimensions(dimensionNames, timeColumn) });
     }
+
+    /// <summary>Whether an argument is the <c>'DimensionNames'</c> option, in any case, in MATLAB code (open item 356, ADR 0392).</summary>
+    internal static bool IsDimensionNamesOption(JgsValue value) =>
+        JgsRunningDialect.ThreadIsMatlab && value.Type == JgsType.String && value.AsString.Equals("DimensionNames", StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// A table constructor's <c>'DimensionNames'</c> value, checked in R2025b's words and order (open item 356,
+    /// ADR 0392; probe p9d2 t2 to t24): text in a cell or a string array, each nonempty, two of them, each within
+    /// <c>namelengthmax</c>, distinct, and not the reserved <c>Properties</c>.
+    /// </summary>
+    internal static string[] DimensionNamesOption(JgsValue value, int line, int col)
+    {
+        JgsRuntimeException Invalid() => new(line, col, "MATLAB:table:InvalidDimNames",
+            "The DimensionNames property must be a string array or a cell array, with each name containing one or more characters.");
+        JgsValue[] elements = value.Type == JgsType.Cell ? value.AsCell
+            : value.IsStringArray ? value.BoxedElements()
+            : throw Invalid();
+        string[] names = Array.ConvertAll(elements, element => element.Type == JgsType.String && element.AsString.Length > 0
+            && element.AsString != MissingSentinel ? element.AsString : throw Invalid());
+        if (names.Length != 2)
+        {
+            throw new JgsRuntimeException(line, col, "MATLAB:table:IncorrectNumberOfDimNames",
+                "The DimensionNames property must contain one name for each dimension in the table.");
+        }
+
+        RefuseLongTableNames(names, dimension: true, line, col);
+        if (names[0] == names[1])
+        {
+            throw new JgsRuntimeException(line, col, "MATLAB:table:DuplicateDimNames", $"Duplicate table dimension name: '{names[0]}'.");
+        }
+
+        if (names.FirstOrDefault(static n => n == "Properties") is { } reserved)
+        {
+            throw new JgsRuntimeException(line, col, "MATLAB:table:ReservedDimNameConflict", $"Table dimension name conflicts with reserved name '{reserved}'.");
+        }
+
+        return names;
+    }
+
+    /// <summary>A variable named as a dimension is, R2025b's <c>DuplicateDimNamesVarNames</c> (probe p9d2 t6, r16, p9d4 q32, q41).</summary>
+    internal static void RefuseDimensionNameClash(IReadOnlyList<string> dimensions, IEnumerable<string> variables, int line, int col)
+    {
+        foreach (string variable in variables)
+        {
+            if (dimensions.Contains(variable, StringComparer.Ordinal))
+            {
+                throw new JgsRuntimeException(line, col, "MATLAB:table:DuplicateDimNamesVarNames", $"Duplicate dimension and variable name: '{variable}'.");
+            }
+        }
+    }
+
+    /// <summary>The dimension names a table keeps: null for the default pair, which a table reads as its own.</summary>
+    private static string[]? NondefaultDimensions(string[]? dimensions, TableColumn? timeColumn) =>
+        dimensions is null || (dimensions[0] == (timeColumn is null ? "Row" : "Time") && dimensions[1] == "Variables") ? null : dimensions;
 
     /// <summary>
     /// A script value as the table column <paramref name="columnName"/> — the rule <c>table(…)</c>
@@ -379,8 +447,10 @@ internal static partial class JgsBuiltins
     /// </remarks>
     internal static Table WithColumn(Table table, TableColumn column, bool grows, int line, int col)
     {
+        RefuseLongTableNames([column.Name], dimension: false, line, col); // t.(f) = v past namelengthmax (open item 356, ADR 0392)
+
         // Only a write into part of a variable grows the table; T.Var = column must match.
-        bool replaces = table.Columns.Any(c => string.Equals(c.Name, column.Name, StringComparison.Ordinal));
+        bool replaces =table.Columns.Any(c => string.Equals(c.Name, column.Name, StringComparison.Ordinal));
         if (grows && column.RowCount > table.RowCount && replaces)
         {
             table = GrownTo(table, column.RowCount);

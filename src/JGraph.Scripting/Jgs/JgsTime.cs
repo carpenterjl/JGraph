@@ -261,6 +261,11 @@ internal static class JgsTime
             return ms;
         }
 
+        if (!double.IsFinite(ms))
+        {
+            return 0; // an infinite moment has no offset of its own; any reading leaves it infinite (open item 356)
+        }
+
         double cycle = 146097 * MsPerDay;
         while (ms < earliest)
         {
@@ -307,6 +312,11 @@ internal static class JgsTime
         double earliest = (DateTime.MinValue - Epoch).TotalMilliseconds + MsPerDay;
         double latest = (DateTime.MaxValue - Epoch).TotalMilliseconds - MsPerDay;
         cycles = 0;
+        if (!double.IsFinite(ms))
+        {
+            return DateTime.MinValue; // an infinite moment has no wall clock; its readers answer for it (open item 356)
+        }
+
         while (ms < earliest)
         {
             ms += CycleMs;
@@ -366,6 +376,16 @@ internal static class JgsTime
             return NotATime;
         }
 
+        // An infinite component makes an infinite moment in MATLAB code, of its sign; two of opposite signs NaT
+        // (open item 356, ADR 0392; probe p9d2 d1 to d34, p9d4 q23), where the year was clamped here.
+        if (JgsRunningDialect.ThreadIsMatlab && (double.IsInfinity(year) || double.IsInfinity(month) || double.IsInfinity(day)
+            || double.IsInfinity(hour) || double.IsInfinity(minute) || double.IsInfinity(second)))
+        {
+            double[] parts = [year, month, day, hour, minute, second];
+            bool up = parts.Any(double.IsPositiveInfinity), down = parts.Any(double.IsNegativeInfinity);
+            return up && down ? NotATime : up ? double.PositiveInfinity : double.NegativeInfinity;
+        }
+
         // A year .NET has no DateTime for — 0, which a date picker's lower limit is, or 10000 and
         // beyond — is built four hundred years on or back, which the Gregorian calendar repeats
         // exactly, and moved by that many days (U9).
@@ -412,6 +432,13 @@ internal static class JgsTime
         if (double.IsNaN(ms))
         {
             return "NaT";
+        }
+
+        // An infinite moment writes Inf or -Inf, as R2025b's does (open item 356, ADR 0392); the walk below
+        // never ended on one.
+        if (double.IsInfinity(ms))
+        {
+            return ms > 0 ? "Inf" : "-Inf";
         }
 
         // A moment before year 1, which the lower limit of a date picker is (R2025b reads it as

@@ -434,6 +434,12 @@ internal static partial class JgsBuiltins
         bool leftIsCalendar = IsCalendarDuration(left);
         bool rightIsCalendar = IsCalendarDuration(right);
 
+        // No comparison and no left division takes one in MATLAB code (open item 356, ADR 0392).
+        if (JgsRunningDialect.ThreadIsMatlab && IsCalendarRefusal(op, left, right))
+        {
+            throw new JgsRuntimeException(line, col, "MATLAB:math:mustBeNumericCharOrLogical", "Invalid data type. Argument must be numeric, char, or logical.");
+        }
+
         if (leftIsCalendar && rightIsCalendar)
         {
             if (op is not (TokenType.Plus or TokenType.Minus))
@@ -492,6 +498,13 @@ internal static partial class JgsBuiltins
                 $"'{symbol}' cannot combine a calendarDuration with a {TimeClassName(other)}.");
         }
 
+        // A number added or taken is that many days of the time component in MATLAB code (open item 356, ADR 0392).
+        if (JgsRunningDialect.ThreadIsMatlab && op is TokenType.Plus or TokenType.Minus
+            && CalendarPlusNumbers(op == TokenType.Minus, leftIsCalendar, calendar, other, line, col) is { } shiftedByDays)
+        {
+            return shiftedByDays;
+        }
+
         // R2025b divides no calendarDuration and multiplies one by whole numbers only (open item 347,
         // ADR 0384, probe p8d2 r53, p8d3 u26 to u28); NaN and Inf scale it.
         if (JgsRunningDialect.ThreadIsMatlab && op is TokenType.Slash or TokenType.DotSlash or TokenType.Backslash or TokenType.DotBackslash)
@@ -531,6 +544,65 @@ internal static partial class JgsBuiltins
             + "Scale it by a number, or add a duration to say how much time to add.");
     }
 
+    /// <summary>
+    /// <c>c + x</c>, <c>x + c</c>, <c>c - x</c> and <c>x - c</c> for a double or logical <c>x</c>: R2025b adds
+    /// <c>x</c> days to the time component, elementwise with implicit expansion, a NaN making the element NaN
+    /// (open item 356, ADR 0392; probe p9d2 k6 to k39, p9d4 q10 to q16, q25 to q31, q47 to q49). Text, an
+    /// integer or a single is R2025b's <c>AdditionNotDefined</c> or <c>SubtractionNotDefined</c>. Null for
+    /// anything else, which keeps the refusal below.
+    /// </summary>
+    private static JgsValue? CalendarPlusNumbers(bool minus, bool calendarOnLeft, JgsValue calendar, JgsValue other, int line, int col)
+    {
+        bool text = other.Type == JgsType.String || other.IsStringArray || other.IsCharMatrix;
+        bool numeric = other.Type is JgsType.Number or JgsType.Bool or JgsType.Array && !other.IsStringArray && !other.IsCharMatrix
+            && !other.IsPackedComplex && !other.IsCategorical;
+        if (text || (numeric && other.NumericClass != JgsNumericClass.Double && !IsLogicalValue(other)))
+        {
+            string otherClass = ClassOf(other, JgsDialect.Matlab);
+            string pair = calendarOnLeft ? $"calendarDuration and {otherClass}" : $"{otherClass} and calendarDuration";
+            throw minus
+                ? new JgsRuntimeException(line, col, "MATLAB:calendarDuration:SubtractionNotDefined", $"Subtraction is not defined between {pair} arrays.")
+                : new JgsRuntimeException(line, col, "MATLAB:calendarDuration:AdditionNotDefined", $"Addition is not defined between {pair} arrays.");
+        }
+
+        if (!numeric || (other.Type == JgsType.Array && other.ArrayLength > 0 && other.ElementAt(0).Type == JgsType.Complex))
+        {
+            return null;
+        }
+
+        double[] days = other.Type == JgsType.Array && other.ArrayLength == 0 ? [] : ToDoubles("+", other, line, col);
+        int[] calendarDims = SizeDims(calendar), otherDims = SizeDims(other);
+        if (calendarDims.Length > 2 || otherDims.Length > 2)
+        {
+            return null;
+        }
+
+        int Expanded(int a, int b) => a == b ? a : a == 1 ? b : b == 1 ? a
+            : throw new JgsRuntimeException(line, col, "MATLAB:sizeDimensionsMustMatch", "Arrays have incompatible sizes for this operation.");
+        int rows = Expanded(calendarDims[0], otherDims[0]), cols = Expanded(calendarDims[1], otherDims[1]);
+        JgsStructArray parts = calendar.AsStructArray;
+        var elements = new Dictionary<string, JgsValue>[rows * cols];
+        for (int c = 0; c < cols; c++)
+        {
+            for (int r = 0; r < rows; r++)
+            {
+                int Index(int[] dims) => (dims[0] == 1 ? 0 : r) + ((dims[1] == 1 ? 0 : c) * dims[0]);
+                (double months, double whole, double millis) = ReadCalendar(parts, Index(calendarDims));
+                double added = days[Index(otherDims)] * MsPerDayForCalendar;
+                elements[r + (c * rows)] = double.IsNaN(added)
+                    ? CalendarElement(double.NaN, double.NaN, double.NaN)
+                    : calendarOnLeft
+                        ? CalendarElement(months, whole, minus ? millis - added : millis + added)
+                        : minus ? CalendarElement(-months, -whole, added - millis) : CalendarElement(months, whole, added + millis);
+            }
+        }
+
+        return CalendarValue(elements, JgsMatrix.FromColumnMajorDims(new double[rows * cols], [rows, cols]), calendar.TimeTag?.Format ?? "ymdt");
+    }
+
+    /// <summary>A day of the time component, in its milliseconds.</summary>
+    private const double MsPerDayForCalendar = 86_400_000.0;
+
     /// <summary>Applies a calendar duration to each moment: months, then days, then time.</summary>
     /// <remarks>
     /// The order is what makes the type worth having. Adding a month to the 31st of January is the
@@ -553,6 +625,12 @@ internal static partial class JgsBuiltins
             if (double.IsNaN(ms) || double.IsNaN(months) || double.IsNaN(days) || double.IsNaN(millis))
             {
                 values[i] = double.NaN;
+                continue;
+            }
+
+            if (double.IsInfinity(ms))
+            {
+                values[i] = ms; // an infinite moment stays where it is (open item 356, ADR 0392; probe p9d4 q43)
                 continue;
             }
 
