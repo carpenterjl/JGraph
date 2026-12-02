@@ -138,6 +138,9 @@ internal sealed class ComponentSession
     {
         JgRuntime.LoadedDesktop?.Retire(this);
         _session.DisposeAsync().AsTask().GetAwaiter().GetResult();
+
+        // What its .NET objects and devices queued can no longer run anywhere (ADR 0388).
+        JgsProcessState.AbandonLiveQueues();
         Deployment.Dispose();
     }
 }

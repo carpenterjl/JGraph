@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using System.Runtime.CompilerServices;
 
 namespace JGraph.Scripting.Jgs.Net;
 
@@ -19,6 +20,15 @@ namespace JGraph.Scripting.Jgs.Net;
 /// runs on. A test lane, a batch run and the app's script thread each have their own.
 /// </para>
 /// <para>
+/// <b>Per component (ADR 0388).</b> The JGraph Runtime runs every deployed component on one engine
+/// thread, so the thread's queue is moved out and in with the rest of a component's process-wide
+/// state (<see cref="JgsProcessState"/>, <see cref="TakeCurrent"/> and <see cref="PutCurrent"/>): a
+/// listener or delegate keeps the queue of the component that made it, and a drain empties only the
+/// live component's. Whether the thread is blocked in .NET stays the thread's, shared by every
+/// component's queue on it, so a delegate of one component still gives up on a thread another
+/// component has blocked in .NET. A single-session process never swaps, and has one queue per thread as before.
+/// </para>
+/// <para>
 /// <b>Deadlock.</b> A delegate invoked on another thread blocks that thread until the script thread
 /// drains it. When the script thread is itself blocked inside a .NET call — waiting, most likely, on
 /// that very thread — no drain can come, and R2025b hangs for good. JGraph counts the script
@@ -33,13 +43,22 @@ internal sealed class NetCallbackQueue
     [ThreadStatic]
     private static NetCallbackQueue? t_current;
 
+    /// <summary>The calling thread's depth in .NET calls, shared by every queue made on it (ADR 0388).</summary>
+    [ThreadStatic]
+    private static StrongBox<int>? t_netDepth;
+
     /// <summary>Requests waiting in every queue, for a host deciding whether an idle drain is worth starting.</summary>
     private static int s_pending;
 
     private readonly ConcurrentQueue<Request> _requests = new();
-    private int _netDepth;
+    private readonly StrongBox<int> _netDepth;
+    private bool _abandoned;
 
-    private NetCallbackQueue(int thread) => ScriptThreadId = thread;
+    private NetCallbackQueue(int thread, StrongBox<int> depth)
+    {
+        ScriptThreadId = thread;
+        _netDepth = depth;
+    }
 
     /// <summary>How long a delegate waits on a script thread blocked in .NET before it gives up.</summary>
     public static TimeSpan DeadlockTimeout { get; set; } = TimeSpan.FromSeconds(3);
@@ -55,10 +74,43 @@ internal sealed class NetCallbackQueue
     public static bool CurrentHasWork => t_current is { } queue && !queue._requests.IsEmpty;
 
     /// <summary>The queue of the calling thread, made on first use; the calling thread is its script thread.</summary>
-    public static NetCallbackQueue ForCurrentThread() => t_current ??= new NetCallbackQueue(Environment.CurrentManagedThreadId);
+    public static NetCallbackQueue ForCurrentThread() =>
+        t_current ??= new NetCallbackQueue(Environment.CurrentManagedThreadId, t_netDepth ??= new StrongBox<int>());
 
     /// <summary>Runs what the calling thread's queue holds, when it has one: what every drain point calls.</summary>
     public static void DrainCurrent() => t_current?.Drain();
+
+    /// <summary>
+    /// Moves the calling thread's queue out with a deployed component's state, leaving the thread
+    /// none, so the next component to run makes or gets back its own (ADR 0388). What was queued stays
+    /// in the queue taken, and what its listeners and delegates queue later goes there too.
+    /// </summary>
+    internal static NetCallbackQueue? TakeCurrent()
+    {
+        NetCallbackQueue? taken = t_current;
+        t_current = null;
+        return taken;
+    }
+
+    /// <summary>Makes <paramref name="queue"/>, which <see cref="TakeCurrent"/> moved out, the calling thread's again.</summary>
+    internal static void PutCurrent(NetCallbackQueue? queue) => t_current = queue;
+
+    /// <summary>Whether this queue holds work: a component held aside asks, to be made live and drained.</summary>
+    public bool HasWork => !_requests.IsEmpty;
+
+    /// <summary>
+    /// Drops what this queue holds, its component having ended (ADR 0388): a delegate's thread waiting
+    /// on a request is released with an error rather than left waiting for a drain that cannot come.
+    /// </summary>
+    internal void Abandon()
+    {
+        Volatile.Write(ref _abandoned, true);
+        while (_requests.TryDequeue(out Request? next))
+        {
+            Interlocked.Decrement(ref s_pending);
+            next.Abandon();
+        }
+    }
 
     /// <summary>The thread that makes and drains this queue's work.</summary>
     public int ScriptThreadId { get; }
@@ -67,7 +119,7 @@ internal sealed class NetCallbackQueue
     public bool OnScriptThread => Environment.CurrentManagedThreadId == ScriptThreadId;
 
     /// <summary>Whether the script thread is inside a .NET call and running no script of its own.</summary>
-    public bool BlockedInNet => Volatile.Read(ref _netDepth) > 0;
+    public bool BlockedInNet => Volatile.Read(ref _netDepth.Value) > 0;
 
     /// <summary>
     /// Marks the script thread as inside a .NET call until the result is disposed; a call that is
@@ -80,7 +132,7 @@ internal sealed class NetCallbackQueue
             return default;
         }
 
-        Interlocked.Increment(ref _netDepth);
+        Interlocked.Increment(ref _netDepth.Value);
         return new NetCallScope(this);
     }
 
@@ -90,14 +142,14 @@ internal sealed class NetCallbackQueue
     /// </summary>
     public T RunInline<T>(Func<T> work)
     {
-        int depth = Interlocked.Exchange(ref _netDepth, 0);
+        int depth = Interlocked.Exchange(ref _netDepth.Value, 0);
         try
         {
             return work();
         }
         finally
         {
-            Interlocked.Exchange(ref _netDepth, depth);
+            Interlocked.Exchange(ref _netDepth.Value, depth);
         }
     }
 
@@ -168,6 +220,13 @@ internal sealed class NetCallbackQueue
 
     private void Enqueue(Request request)
     {
+        if (Volatile.Read(ref _abandoned))
+        {
+            // Its component has ended: a .NET object it listened to that outlived it has nothing to run.
+            request.Abandon();
+            return;
+        }
+
         _requests.Enqueue(request);
         Interlocked.Increment(ref s_pending);
         ScriptEventQueue.PokePump();
@@ -180,7 +239,7 @@ internal sealed class NetCallbackQueue
         {
             if (queue is not null)
             {
-                Interlocked.Decrement(ref queue._netDepth);
+                Interlocked.Decrement(ref queue._netDepth.Value);
             }
         }
     }
@@ -210,6 +269,16 @@ internal sealed class NetCallbackQueue
         public bool TryStart() => Interlocked.CompareExchange(ref _state, 1, 0) == 0;
 
         public bool TryWithdraw() => Interlocked.CompareExchange(ref _state, 2, 0) == 0;
+
+        /// <summary>Withdraws the request because its component ended; a thread waiting on it gets the error.</summary>
+        public void Abandon()
+        {
+            if (TryWithdraw())
+            {
+                Fault = new InvalidOperationException("The component the script callback belongs to has ended, so it can no longer run.");
+                Done.Set();
+            }
+        }
 
         public void Run()
         {

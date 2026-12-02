@@ -106,6 +106,10 @@ public static class JgRuntime
             _output = BatchRunner.StartRuntime(Options, console, Environment.CurrentDirectory, out _log);
             _engine = new EngineThread { Idle = RunIdle };
 
+            // .NET's events and delegates from other threads, and a device's callbacks, wake the
+            // engine to be drained in their own component between calls, windows or none (ADR 0388).
+            ScriptEventQueue.InstallWorkPump(Poke);
+
             // A client that never terminates the runtime still gets what terminating does when its
             // process ends: the warning about invisible figures, and the log file closed (stage K5).
             if (!_exitHooked)
@@ -155,6 +159,8 @@ public static class JgRuntime
                 ScriptGraphicsCallbacks.Router = null;
                 ScriptEventQueue.InstallPump(null);
             }
+
+            ScriptEventQueue.InstallWorkPump(null);
 
             // The last component's state goes with it, and the process gets back what it held.
             _ = JgsProcessState.Take();
@@ -411,15 +417,16 @@ public static class JgRuntime
     }
 
     /// <summary>
-    /// The engine's work between calls: each component's queued callbacks and due timers, run with
-    /// its state in place. Answers how long until the next timer is due, or null.
+    /// The engine's work between calls: each component's queued callbacks (its windows', its .NET
+    /// objects' and its devices', ADR 0388) and due timers, run with its state in place. Answers how
+    /// long until the next timer is due, or null.
     /// </summary>
     private static TimeSpan? RunIdle()
     {
         long? next = null;
         foreach (ComponentSession session in Sessions.Values.ToArray())
         {
-            bool waiting = ReferenceEquals(session, _active) ? ScriptEventQueue.Count > 0 : session.Saved is { HasEvents: true };
+            bool waiting = ReferenceEquals(session, _active) ? JgsProcessState.LiveHasEvents : session.Saved is { HasEvents: true };
             long? due = session.NextTimerDue;
             if (waiting || due <= Environment.TickCount64)
             {

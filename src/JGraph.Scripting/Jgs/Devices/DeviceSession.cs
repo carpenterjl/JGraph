@@ -264,7 +264,11 @@ internal sealed class DeviceSession
 /// <c>BytesAvailableFcn</c>, an <c>ErrorOccurredFcn</c>, and later hot-plug and HID reports, posted
 /// from reader threads. R2025b runs them at <c>pause</c> — <c>pause(0)</c> included — at
 /// <c>drawnow</c>, and when MATLAB is idle; never between two statements of a busy loop and never
-/// inside a blocking <c>read</c> (probe_sp_callbacks). One queue per script thread.
+/// inside a blocking <c>read</c> (probe_sp_callbacks). One queue per script thread, and in the JGraph
+/// Runtime, where every deployed component runs on one engine thread, one per component: the
+/// thread's queue is moved out and in with the component's process-wide state
+/// (<see cref="JgsProcessState"/>, ADR 0388), a device object keeps the queue of the component that
+/// made it, and a drain empties only the live component's.
 /// </summary>
 internal sealed class DeviceEventQueue
 {
@@ -296,6 +300,26 @@ internal sealed class DeviceEventQueue
 
     /// <summary>Runs the calling thread's waiting events: what every drain point calls.</summary>
     public static void DrainCurrent() => t_current?.Drain();
+
+    /// <summary>
+    /// Moves the calling thread's queue out with a deployed component's state, leaving the thread
+    /// none (ADR 0388); what its device objects post later still goes to the queue taken.
+    /// </summary>
+    internal static DeviceEventQueue? TakeCurrent()
+    {
+        DeviceEventQueue? taken = t_current;
+        t_current = null;
+        return taken;
+    }
+
+    /// <summary>Makes <paramref name="queue"/>, which <see cref="TakeCurrent"/> moved out, the calling thread's again.</summary>
+    internal static void PutCurrent(DeviceEventQueue? queue) => t_current = queue;
+
+    /// <summary>Whether this queue holds events: a component held aside asks, to be made live and drained.</summary>
+    public bool HasWork => !_work.IsEmpty;
+
+    /// <summary>Whether the calling thread's own queue holds events.</summary>
+    public static bool CurrentHasWork => t_current is { HasWork: true };
 
     /// <summary>Queues an event from any thread.</summary>
     public void Post(Action work)

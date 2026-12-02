@@ -162,6 +162,7 @@ public static class ScriptEventQueue
     private static readonly object Gate = new();
     private static readonly List<GraphicsEvent> Events = new();
     private static Action? _pump;
+    private static Action? _workPump;
 
     /// <summary>Whether a host that can deliver events is present. <c>waitfor</c> reads this to
     /// decide between really waiting and its headless return-at-once contract.</summary>
@@ -180,8 +181,23 @@ public static class ScriptEventQueue
     /// </summary>
     public static bool HasWork => Count > 0 || Jgs.Net.NetCallbackQueue.AnyPending || Jgs.Devices.DeviceEventQueue.AnyPending;
 
-    /// <summary>Tells the host that work arrived from elsewhere than this queue (.NET's, ADR 0178).</summary>
-    internal static void PokePump() => _pump?.Invoke();
+    /// <summary>
+    /// Announces (or, with null, withdraws) a host that wakes for .NET's work and device callbacks
+    /// only, leaving <see cref="PumpInstalled"/> alone: the JGraph Runtime, whose engine drains each
+    /// component's queues between calls whether or not it shows windows (ADR 0388).
+    /// </summary>
+    internal static void InstallWorkPump(Action? pump) => _workPump = pump;
+
+    /// <summary>Tells the host that work arrived from elsewhere than this queue (.NET's, ADR 0178; a device's).</summary>
+    internal static void PokePump()
+    {
+        Action? pump = _pump;
+        pump?.Invoke();
+        if (_workPump is { } work && work != pump)
+        {
+            work();
+        }
+    }
 
     /// <summary>How many events are waiting.</summary>
     public static int Count
