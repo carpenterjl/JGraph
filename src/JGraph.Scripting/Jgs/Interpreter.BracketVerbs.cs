@@ -131,6 +131,17 @@ internal sealed partial class Interpreter
             return pieces[0];
         }
 
+        // Struct arrays past the second dimension (open item 358, ADR 0390).
+        if (dim > 2 && Array.TrueForAll(pieces, IsPlainStruct))
+        {
+            return StructCatAlong(dim, pieces, line, col);
+        }
+
+        if (dim > 2 && StructCatRefusal(pieces, line, col) is { } structRefusal)
+        {
+            throw structRefusal;
+        }
+
         return dim <= 2
             ? JoinAsBracket(pieces, across: dim == 2, line, col)
             : JgsBuiltins.TryMatlabCatAlong(dim, pieces, line, col)
@@ -176,7 +187,7 @@ internal static partial class JgsBuiltins
                 // and a cell of numbers, text or logicals is joined as R2025b's cell2mat.m joins it,
                 // not flattened (open item 341, ADR 0377).
                 if (JgsRunningDialect.ThreadIsMatlab && args.Count == 1 && args[0].Type == JgsType.Cell
-                    && (!args[0].IsNd || Array.TrueForAll(args[0].AsCell, IsMatlabCatPlain)) // an N-D cell of numbers and text (ADR 0386)
+                    && (!args[0].IsNd || Array.TrueForAll(args[0].AsCell, static e => IsMatlabCatPlain(e) || Interpreter.IsPlainStruct(e))) // an N-D cell of numbers and text (ADR 0386) or structs (ADR 0390)
                     && ((Array.Exists(args[0].AsCell, IsZeroImagFlagged) && !Array.Exists(args[0].AsCell, static e => e.Type == JgsType.Cell))
                         || Array.TrueForAll(args[0].AsCell, JoinsAsCellContents)))
                 {
@@ -252,10 +263,33 @@ internal static partial class JgsBuiltins
                             return JgsEmpty.Zero();
                         }
 
+                        // Struct arrays past the second dimension (open item 358, ADR 0390).
+                        if (args[0].Type == JgsType.Number && args[0].AsNumber > 2 && args[0].AsNumber == Math.Floor(args[0].AsNumber)
+                            && args.Count >= 3 && args.Skip(1).All(Interpreter.IsPlainStruct))
+                        {
+                            return interpreter.StructCatAlong((int)args[0].AsNumber, [.. args.Skip(1)], line, col);
+                        }
+
+                        if (args[0].Type == JgsType.Number && args[0].AsNumber > 2
+                            && Interpreter.StructCatRefusal([.. args.Skip(1)], line, col) is { } structRefusal)
+                        {
+                            throw structRefusal;
+                        }
+
                         if (args[0].Type == JgsType.Number && args[0].AsNumber > 2
                             && TryMatlabCatAlong((int)args[0].AsNumber, [.. args.Skip(1)], line, col) is { } along)
                         {
                             return along;
+                        }
+
+                        // cat(1|2, ...) with an empty that is not 0-by-0 leaves out only a 0-by-0 and
+                        // refuses any other disagreement, where the bracket leaves every empty out
+                        // (open item 358, ADR 0390).
+                        if (args.Count >= 3 && args[0].Type == JgsType.Number && args[0].AsNumber is 1 or 2
+                            && CatStrictlyDisagrees((int)args[0].AsNumber, [.. args.Skip(1)]))
+                        {
+                            throw new JgsRuntimeException(line, col, "MATLAB:catenate:dimensionMismatch",
+                                "Dimensions of arrays being concatenated are not consistent.");
                         }
 
                         if (args.Count >= 2 && args[0].Type == JgsType.Number && args[0].AsNumber is 1 or 2)

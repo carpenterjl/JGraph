@@ -219,6 +219,13 @@ internal static partial class JgsBuiltins
 
         JgsValue subject = args[0];
         JgsValue shift = args[1];
+
+        // A categorical or a table is not numeric (open item 355, ADR 0390).
+        if (subject.IsCategorical || shift.IsCategorical || subject.Type == JgsType.Table || shift.Type == JgsType.Table)
+        {
+            throw new JgsRuntimeException(line, col, "MATLAB:bitshift:numericArg", "Inputs must be numeric.");
+        }
+
         static bool Foreign(JgsValue v) => v.Type is JgsType.Sparse or JgsType.Object or JgsType.External or JgsType.Table
             || v.IsTime || v.IsCategorical;
         if (Foreign(subject) || Foreign(shift))
@@ -373,6 +380,19 @@ internal static partial class JgsBuiltins
             throw new JgsRuntimeException(line, col, "MATLAB:kron:TwoDInput", "Inputs must be 2-D.");
         }
 
+        // kron.m reshapes a table before anything else, and multiplies a categorical by
+        // categorical/times (open item 355, ADR 0390).
+        if (left.Type == JgsType.Table || right.Type == JgsType.Table)
+        {
+            throw new JgsRuntimeException(line, col, "MATLAB:table:UndefinedFunction",
+                "Undefined function 'reshape' for input arguments of type 'table'.");
+        }
+
+        if (left.IsCategorical || right.IsCategorical)
+        {
+            return McCategoricalKron(left, right, line, col);
+        }
+
         static bool NotNumericCharOrLogical(JgsValue v) =>
             v.IsStringArray || v.IsDatetime || v.Type is JgsType.Cell or JgsType.Struct or JgsType.Function;
         if (NotNumericCharOrLogical(left) || NotNumericCharOrLogical(right))
@@ -385,6 +405,12 @@ internal static partial class JgsBuiltins
         if (integer && (McAnyComplex(left) || McAnyComplex(right)))
         {
             throw new JgsRuntimeException(line, col, "MATLAB:complexInts", "Complex integer arithmetic is not supported.");
+        }
+
+        // A char matrix beside an integer is a char that is not a scalar (open item 355, ADR 0390).
+        if (integer && (left.IsCharMatrix || right.IsCharMatrix))
+        {
+            throw McMixedClasses(line, col);
         }
 
         if (integer && McOperandOf(left) is { } a && McOperandOf(right) is { } b && McMixesClasses(a, b))
@@ -420,9 +446,16 @@ internal static partial class JgsBuiltins
             return null;
         }
 
+        // atan2 of a table is R2025b's table math, which this engine does not have; it keeps its road
+        // (ADR 0390's Still open). hypot of one, and either of a categorical, is mustBeFloat (open item 355).
+        if (name == "atan2" && args.Any(static v => v.Type == JgsType.Table))
+        {
+            return null;
+        }
+
         foreach (JgsValue arg in args)
         {
-            if (arg.Type == JgsType.Cell || NonFloatClassName(arg) is not null)
+            if (arg.Type is JgsType.Cell or JgsType.Table || arg.IsCategorical || NonFloatClassName(arg) is not null)
             {
                 throw new JgsRuntimeException(line, col, "MATLAB:math:mustBeFloat", "Invalid data type. Argument must be double or single.");
             }

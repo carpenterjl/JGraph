@@ -489,6 +489,30 @@ internal sealed partial class Interpreter
     /// </summary>
     private JgsValue ConcatenateStructs(IReadOnlyList<IReadOnlyList<JgsValue>> rows, Node at)
     {
+        // Nothing but empty struct arrays: the fields agree and the shape is JgsEmpty's, as for numbers
+        // (open item 358, ADR 0390).
+        if (Dialect.IsMatlab && rows.All(static r => r.All(static p => IsPlainStruct(p) && p.AsStructArray.Length == 0 && !p.IsNd)))
+        {
+            var fields = new List<string>();
+            foreach (IReadOnlyList<JgsValue> row in rows)
+            {
+                foreach (JgsValue piece in row)
+                {
+                    JoinFields(fields, piece.AsStructArray.FieldNames, at);
+                }
+            }
+
+            (int r, int c) = EmptyShapeOf(rows);
+            return BuildStructArray([], fields, r, c);
+        }
+
+        // An N-D struct array joins by cat's strict N-D rule (open item 358, ADR 0390).
+        if (Dialect.IsMatlab && rows.Any(static r => r.Any(static p => p.IsNd)) && rows.All(static r => r.All(IsPlainStruct)))
+        {
+            JgsValue[] across = [.. rows.Select(r => r.Count == 1 ? r[0] : StructCatAlong(2, [.. r], at.Line, at.Column))];
+            return across.Length == 1 ? across[0] : StructCatAlong(1, across, at.Line, at.Column);
+        }
+
         var joined = new List<JgsValue>(rows.Count);
         foreach (IReadOnlyList<JgsValue> row in rows)
         {

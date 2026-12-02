@@ -41,6 +41,16 @@ internal sealed partial class Interpreter
     /// <summary>Joins a bracket literal's rows of cells into one cell array.</summary>
     private JgsValue ConcatenateCells(IReadOnlyList<IReadOnlyList<JgsValue>> rows, Node at)
     {
+        // Nothing but empty cells: the shape is JgsEmpty's, as for numbers ([cell(0, 3); cell(1, 0)]
+        // is 0-by-3; open item 358, ADR 0390).
+        if (Dialect.IsMatlab && rows.All(static r => r.All(static p => p.Type == JgsType.Cell && p.AsCell.Length == 0 && !p.IsNd)))
+        {
+            (int r, int c) = EmptyShapeOf(rows);
+            JgsValue none = JgsValue.Cell([]);
+            none.Reshape(r, c);
+            return none;
+        }
+
         var joined = new List<JgsValue>(rows.Count);
         foreach (IReadOnlyList<JgsValue> row in rows)
         {
@@ -171,6 +181,18 @@ internal sealed partial class Interpreter
         }
 
         return ShapedCell([.. stacked], height, cols);
+    }
+
+    /// <summary>The shape a bracket of empty pieces settles on: each row across, then the rows down (ADR 0390).</summary>
+    private static (int Rows, int Cols) EmptyShapeOf(IReadOnlyList<IReadOnlyList<JgsValue>> rows)
+    {
+        var joined = new List<(int Rows, int Cols)>(rows.Count);
+        foreach (IReadOnlyList<JgsValue> row in rows)
+        {
+            joined.Add(JgsEmpty.JoinAcross([.. row.Select(static p => (p.Rows, p.Cols))]));
+        }
+
+        return JgsEmpty.JoinDown(joined);
     }
 
     /// <summary>A cell of the given elements with the given shape; an empty one is 0-by-0.</summary>

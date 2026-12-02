@@ -525,6 +525,12 @@ internal static partial class JgsBuiltins
     /// <summary><c>rem(a, b)</c> or <c>mod(a, b)</c> as R2025b answers it, or null for an operand it leaves to the verb.</summary>
     private static JgsValue? McRemMod(bool modulo, IReadOnlyList<JgsValue> args, int line, int col)
     {
+        // A duration's own rem and mod (open item 355, ADR 0390).
+        if (McDurationRemMod(modulo, args, line, col) is { } durationAnswer)
+        {
+            return durationAnswer;
+        }
+
         if (args.Count != 2)
         {
             return null;

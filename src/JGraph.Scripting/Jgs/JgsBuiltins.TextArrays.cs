@@ -274,6 +274,18 @@ internal static partial class JgsBuiltins
     /// </summary>
     internal static JgsValue ConcatenateStringArrays(List<JgsValue[]> rows, int line, int col)
     {
+        // Nothing but empty string arrays: the shape is JgsEmpty's ([strings(0, 3); strings(1, 0)] is
+        // 0-by-3; open item 358, ADR 0390).
+        if (JgsRunningDialect.ThreadIsMatlab
+            && rows.TrueForAll(static r => Array.TrueForAll(r, static p => p.IsStringArray && p.ArrayLength == 0 && !p.IsNd)))
+        {
+            var across = rows.ConvertAll(static r => JgsEmpty.JoinAcross([.. r.Select(static p => (p.Rows, p.Cols))]));
+            (int height, int width) = JgsEmpty.JoinDown(across);
+            JgsValue none = JgsValue.StringArray([]);
+            none.Reshape(height, width);
+            return none;
+        }
+
         var bands = new List<(int Rows, int Cols, string[] Texts)>(rows.Count);
         foreach (JgsValue[] row in rows)
         {

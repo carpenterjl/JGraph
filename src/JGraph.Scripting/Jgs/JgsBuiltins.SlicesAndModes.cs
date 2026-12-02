@@ -267,7 +267,8 @@ internal static partial class JgsBuiltins
         JgsValue a = args[0];
         bool isCell = a.Type == JgsType.Cell;
         bool isStrings = a.IsStringArray && a.Type == JgsType.Array;
-        bool isStructs = a.Type == JgsType.Struct && a.ClassName is null && args.Count == 2; // one argument keeps its road
+        // One argument keeps its road for a 2-D struct array; an N-D one is cut in its shape (open item 358, ADR 0390).
+        bool isStructs = a.Type == JgsType.Struct && a.ClassName is null && (args.Count == 2 || a.IsNd);
         bool container = isCell || isStrings || isStructs;
         MatlabCatPiece? plain = container ? null : ReadPlain(a);
         if (plain is null && !container)

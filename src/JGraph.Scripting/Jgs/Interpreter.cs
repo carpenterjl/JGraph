@@ -4277,7 +4277,7 @@ internal sealed partial class Interpreter
 
         (int height, int width) = MeasureLiteral(rows, shapes, matrix, Dialect.IsMatlab);
         return height == 0 || width == 0
-            ? StampLiteral(EmptyJoin(shapes), rows, matrix)
+            ? StampLiteral(EmptyJoin(shapes, Dialect.IsMatlab && rows.All(static r => r.All(JgsBuiltins.IsLogicalValue))), rows, matrix)
             : StampLiteral(AssembleLiteral(rows, shapes, height, width), rows, matrix);
     }
 
@@ -4325,7 +4325,7 @@ internal sealed partial class Interpreter
     /// The shape a bracket settles on when every block in it was empty: each row of blocks joins
     /// side by side, and the rows then stack (M96b). <see cref="JgsEmpty"/> owns both rules.
     /// </summary>
-    private static JgsValue EmptyJoin(List<(int Height, int Width)[]> shapes)
+    private static JgsValue EmptyJoin(List<(int Height, int Width)[]> shapes, bool logical = false)
     {
         var joined = new List<(int Rows, int Cols)>(shapes.Count);
         foreach ((int Height, int Width)[] row in shapes)
@@ -4337,7 +4337,9 @@ internal sealed partial class Interpreter
         }
 
         (int rows, int cols) = JgsEmpty.JoinDown(joined);
-        return JgsEmpty.Shaped(rows, cols);
+
+        // Empties that are all logical join as a logical one (open item 358, ADR 0390).
+        return logical ? JgsBuiltins.EmptyLogical(rows, cols) : JgsEmpty.Shaped(rows, cols);
     }
 
     /// <summary>Gives an assembled literal the numeric class its pieces agree on (M47).</summary>
@@ -6149,8 +6151,13 @@ internal sealed partial class Interpreter
             return JgsBuiltins.ConcatenateStrings(left, right, at.Line, at.Column);
         }
 
+        // A flagged operand's -0 imaginary part joins the product or quotient (open item 358, ADR 0390).
+        if (Dialect.IsMatlab && TryFlaggedNegativeZeroBinary(op, left, right, out JgsValue signedZeros))
+        {
+            return signedZeros;
+        }
 
-        // MATLAB implicit expansion: two arrays of different shapes combine by expanding singleton
+        // MATLAB implicit expansion:two arrays of different shapes combine by expanding singleton
         // dimensions (a column plus a row is their outer sum; a 1x1 array behaves as a scalar).
         // The matrix operators resolved above, so everything reaching here is elementwise; nested
         // arrays keep their legacy recursion. Incompatible shapes throw inside Map with both named.

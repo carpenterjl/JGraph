@@ -334,7 +334,7 @@ internal static partial class JgsBuiltins
             return ByReal(x.Imaginary, -x.Real, y.Imaginary);
         }
 
-        Complex smith = x / y;
+        Complex smith = SmithMatlab(x, y);
         double a = x.Real, b = x.Imaginary, c = y.Real, d = y.Imaginary;
         if (!double.IsNaN(smith.Real) || !double.IsNaN(smith.Imaginary)
             || double.IsNaN(a) || double.IsNaN(b) || double.IsNaN(c) || double.IsNaN(d))
@@ -356,6 +356,39 @@ internal static partial class JgsBuiltins
         }
 
         return smith;
+    }
+
+    /// <summary>
+    /// Smith's quotient as R2025b forms it (open item 358, ADR 0390; lane 9E's probe_mul and
+    /// probe_divbits): the d/c branch when <c>|c| &gt; |d|</c>, the c/d branch when
+    /// <c>|c| &lt; |d|</c>, and a tie <c>|c| == |d|</c> as <c>(a·s + b·t) / |c|</c>,
+    /// <c>(b·s - a·t) / |c|</c> with <c>s, t = ±0.5</c> by the signs of c and d. .NET's quotient sent
+    /// a tie down the c/d branch, so <c>(1+1i)/(1-1i)</c> and <c>0/(-1+1i)</c> had a -0 real part.
+    /// Every bit of 400 random quotients and every zero's sign of the finite ones over
+    /// {0, -0, 1, -1, 2} agree.
+    /// </summary>
+    private static Complex SmithMatlab(Complex x, Complex y)
+    {
+        double a = x.Real, b = x.Imaginary, c = y.Real, d = y.Imaginary;
+        double magnitudeRe = System.Math.Abs(c);
+        double magnitudeIm = System.Math.Abs(d);
+        if (magnitudeRe > magnitudeIm)
+        {
+            double s = d / c;
+            double den = c + (s * d);
+            return new Complex((a + (s * b)) / den, (b - (s * a)) / den);
+        }
+
+        if (magnitudeRe == magnitudeIm)
+        {
+            double s = c > 0 ? 0.5 : -0.5;
+            double t = d > 0 ? 0.5 : -0.5;
+            return new Complex(((a * s) + (b * t)) / magnitudeRe, ((b * s) - (a * t)) / magnitudeRe);
+        }
+
+        double r = c / d;
+        double denominator = d + (r * c);
+        return new Complex(((r * a) + b) / denominator, ((r * b) - a) / denominator);
     }
 
     /// <summary>A real number times a complex one with a non-zero imaginary part, as <see cref="MultiplyMatlab"/> describes.</summary>

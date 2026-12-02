@@ -40,54 +40,74 @@ internal static class JgsEmpty
     /// <c>[zeros(2, 0), zeros(0, 3)]</c> does. Those last two are measured behaviour rather than
     /// documented behaviour, and no ordinary script reaches them.
     /// </remarks>
+    /// <remarks>
+    /// The rule, measured in R2025b 25.2 over every pair and triple of the empties 0-by-0, 0-by-1,
+    /// 1-by-0, 0-by-2, 2-by-0, 0-by-3 and 3-by-0 under <c>[a, b]</c>, <c>[a; b]</c>, <c>horzcat</c> and
+    /// <c>vertcat</c> (348 joins, open item 358, ADR 0390; lane 9E's probe_empty), is a left fold of a
+    /// pairwise join: two blocks of one height join; two that are both zero wide take the taller; when
+    /// one of them is a 1-by-0 or 0-by-1 it is left out (<c>[zeros(1, 0), zeros(0, 3)]</c> is 0-by-3,
+    /// both of them 0-by-0); and any other disagreement gives up for good — the whole join is 0-by-0
+    /// whatever follows (<c>[zeros(0, 3); zeros(2, 0); zeros(0, 3)]</c>), where
+    /// <c>[zeros(1, 0); zeros(1, 0); zeros(0, 3)]</c> is 0-by-0 because the first two made a 2-by-0.
+    /// </remarks>
     public static (int Rows, int Cols) JoinAcross(IReadOnlyList<(int Rows, int Cols)> blocks)
     {
-        List<(int Rows, int Cols)> kept = WithoutZeroByZero(blocks);
-        if (kept.Count == 0)
+        var swapped = new List<(int Rows, int Cols)>(blocks.Count);
+        foreach ((int rows, int cols) in blocks)
         {
-            return (0, 0);
+            swapped.Add((cols, rows));
         }
 
-        int rows = kept[0].Rows;
-        int cols = 0;
-        bool agree = true;
-        int tallest = 0;
-        bool allNarrow = true;
-        foreach ((int blockRows, int blockCols) in kept)
-        {
-            agree &= blockRows == rows;
-            cols += blockCols;
-            tallest = Math.Max(tallest, blockRows);
-            allNarrow &= blockCols == 0;
-        }
-
-        return agree ? (rows, cols) : allNarrow ? (tallest, 0) : (0, 0);
+        (int r, int c) = JoinDown(swapped);
+        return (c, r);
     }
 
     /// <summary><see cref="JoinAcross"/> with the two dimensions swapped: stacking, not joining.</summary>
     public static (int Rows, int Cols) JoinDown(IReadOnlyList<(int Rows, int Cols)> blocks)
     {
-        List<(int Rows, int Cols)> kept = WithoutZeroByZero(blocks);
-        if (kept.Count == 0)
+        (int Rows, int Cols)? joined = null;
+        foreach ((int Rows, int Cols) block in blocks)
         {
-            return (0, 0);
+            if (block is (0, 0))
+            {
+                continue; // a 0-by-0 piece is left out before anything is joined
+            }
+
+            if (joined is not { } so)
+            {
+                joined = block;
+            }
+            else if (so.Cols == block.Cols)
+            {
+                joined = (so.Rows + block.Rows, so.Cols);
+            }
+            else if (IsVectorEmpty(so) && IsVectorEmpty(block))
+            {
+                joined = (0, 0); // a 0-by-0 that, unlike a 0-by-0 piece, joins what follows
+            }
+            else if (IsVectorEmpty(block))
+            {
+                // the 1-by-0 or 0-by-1 is left out
+            }
+            else if (IsVectorEmpty(so))
+            {
+                joined = block;
+            }
+            else if (so.Rows == 0 && block.Rows == 0)
+            {
+                joined = (0, Math.Max(so.Cols, block.Cols));
+            }
+            else
+            {
+                return (0, 0); // the give-up: nothing after it changes the answer
+            }
         }
 
-        int cols = kept[0].Cols;
-        int rows = 0;
-        bool agree = true;
-        int widest = 0;
-        bool allShort = true;
-        foreach ((int blockRows, int blockCols) in kept)
-        {
-            agree &= blockCols == cols;
-            rows += blockRows;
-            widest = Math.Max(widest, blockCols);
-            allShort &= blockRows == 0;
-        }
-
-        return agree ? (rows, cols) : allShort ? (0, widest) : (0, 0);
+        return joined ?? (0, 0);
     }
+
+    /// <summary>A 1-by-0 or 0-by-1 block, which a disagreeing join of empties leaves out (ADR 0390).</summary>
+    private static bool IsVectorEmpty((int Rows, int Cols) block) => block is (1, 0) or (0, 1);
 
     /// <summary>
     /// The pieces of a concatenation that actually join — every one that is not an empty array.
@@ -135,19 +155,5 @@ internal static class JgsEmpty
         }
 
         return shapes;
-    }
-
-    private static List<(int Rows, int Cols)> WithoutZeroByZero(IReadOnlyList<(int Rows, int Cols)> blocks)
-    {
-        var kept = new List<(int Rows, int Cols)>(blocks.Count);
-        foreach ((int Rows, int Cols) block in blocks)
-        {
-            if (block is not (0, 0))
-            {
-                kept.Add(block);
-            }
-        }
-
-        return kept;
     }
 }

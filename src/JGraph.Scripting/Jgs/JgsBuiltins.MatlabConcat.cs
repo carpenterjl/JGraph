@@ -298,10 +298,10 @@ internal static partial class JgsBuiltins
         var joinedRows = new List<MatlabCatPiece>(grid.Count);
         foreach (MatlabCatPiece[] row in grid)
         {
-            joinedRows.Add(JoinMatlabCatPieces(ConvertMatlabCatPieces(row, result), 2, anyNd, line, col));
+            joinedRows.Add(JoinMatlabCatPieces(ConvertMatlabCatPieces(row, result), 2, anyNd, line, col, bracket: true));
         }
 
-        MatlabCatPiece whole = joinedRows.Count == 1 ? joinedRows[0] : JoinMatlabCatPieces(joinedRows, 1, anyNd, line, col);
+        MatlabCatPiece whole = joinedRows.Count == 1 ? joinedRows[0] : JoinMatlabCatPieces(joinedRows, 1, anyNd, line, col, bracket: true);
         joined = MatlabCatValue(whole, result);
         return true;
     }
@@ -468,8 +468,28 @@ internal static partial class JgsBuiltins
         return result.Kind == MatlabCatKind.Logical ? x : JgsNumericClasses.Convert(x, result.Class);
     }
 
+    /// <summary>Whether the pieces agree in every dimension but <paramref name="dim"/> (ADR 0390).</summary>
+    private static bool MatlabCatPiecesAgree(List<MatlabCatPiece> pieces, int dim)
+    {
+        int rank = Math.Max(dim, pieces.Max(static p => p.Dims.Length));
+        int[] first = Extend(pieces[0].Dims, rank);
+        foreach (MatlabCatPiece piece in pieces)
+        {
+            int[] dims = Extend(piece.Dims, rank);
+            for (int d = 0; d < rank; d++)
+            {
+                if (d != dim - 1 && dims[d] != first[d])
+                {
+                    return false;
+                }
+            }
+        }
+
+        return true;
+    }
+
     /// <summary>Joins converted pieces along <paramref name="dim"/> by the shape rules in the type's remarks.</summary>
-    private static MatlabCatPiece JoinMatlabCatPieces(List<MatlabCatPiece> pieces, int dim, bool strict, int line, int col)
+    private static MatlabCatPiece JoinMatlabCatPieces(List<MatlabCatPiece> pieces, int dim, bool strict, int line, int col, bool bracket = false)
     {
         static JgsRuntimeException Mismatch(int line, int col) => new(line, col, "MATLAB:catenate:dimensionMismatch",
             "Dimensions of arrays being concatenated are not consistent.");
@@ -482,6 +502,13 @@ internal static partial class JgsBuiltins
             if (kept.Count == 0)
             {
                 kept = pieces;
+            }
+
+            // A bracket of nothing but empties, one of them N-D, that do not agree is R2025b's 0-by-0
+            // (open item 358, ADR 0390): [zeros(0, 1); zeros(1, 1, 0)] is 0-by-0, not a refusal.
+            if (bracket && kept.Count > 1 && kept.TrueForAll(static p => p.Re.Length == 0) && !MatlabCatPiecesAgree(kept, dim))
+            {
+                return new MatlabCatPiece { Kind = pieces[0].Kind, Class = pieces[0].Class, Dims = [0, 0], Im = pieces[0].Im is null ? null : [] };
             }
         }
         else

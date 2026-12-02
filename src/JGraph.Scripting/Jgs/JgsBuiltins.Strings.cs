@@ -994,6 +994,7 @@ internal static partial class JgsBuiltins
         // word can come in either order after the value.
         int precision = 15;
         bool namesClass = false;
+        bool precisionGiven = false;
         for (int i = 1; i < args.Count; i++)
         {
             if (IsTextScalar(args[i]) && TextOf(args[i]).Equals("class", StringComparison.OrdinalIgnoreCase))
@@ -1003,6 +1004,7 @@ internal static partial class JgsBuiltins
             else
             {
                 precision = Count("mat2str", args, i, line, col);
+                precisionGiven = true;
             }
         }
 
@@ -1056,6 +1058,13 @@ internal static partial class JgsBuiltins
                 ? "[]"
                 : "zeros(" + subject.Rows.ToString(CultureInfo.InvariantCulture) + ","
                     + subject.Cols.ToString(CultureInfo.InvariantCulture) + ")"));
+        }
+
+        // int64 and uint64 are written in whole digits, as mat2str.m writes them (open item 358, ADR 0390).
+        if (!logical && subject.NumericClass is JgsNumericClass.Int64 or JgsNumericClass.UInt64
+            && subject.Type is JgsType.Number or JgsType.Array && !HasComplexElements(subject))
+        {
+            return JgsValue.Str(MatStrWideIntegers(subject, precision, precisionGiven, namesClass, line, col));
         }
 
         // A complex value has to be written as one (M81). Before this, mat2str reached JgsMatrix.ToRows,
