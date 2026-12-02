@@ -194,4 +194,36 @@ public class MatlabSparseCompletionTests : IDisposable
         Assert.False(result.Success);
         Assert.Contains("positive definite", result.Message + _output.ErrorText);
     }
+
+    // --- COLAMD (open item 353, ADR 0394) ----------------------------------------------------------
+
+    [Fact]
+    public void SymamdAndColamdOrderALargeGridThroughGarbageCollection()
+    {
+        // A 40-by-40 grid fills COLAMD's elbow room, so the orderings run its garbage collection;
+        // what a script can check is that both stay permutations and the stats vector is 1-by-20.
+        Assert.Equal("1 1 1 20 1\n", RunAndRead("""
+            T = spdiags(ones(40,3), -1:1, 40, 40);
+            A = kron(speye(40), T) + kron(T, speye(40));
+            [p, s] = symamd(A);
+            [q, t] = colamd(A);
+            fprintf('%d %d %d %d %d\n', isequal(sort(p), 1:1600), isequal(sort(q), 1:1600), s(3) >= 0, numel(t), size(t, 1));
+            """));
+    }
+
+    [Fact]
+    public void JgsCodeNumbersColamdFromZeroAndKeepsItsOwnSymamd()
+    {
+        var context = new ScriptContext(_output, (_, figure) => _figures.Add(figure), null);
+        ScriptRunResult result = JgsRunner.Run("""
+            let A = sparse([1, 0, 1; 0, 1, 1]);
+            let p = colamd(A);
+            let q = symamd(sparse([1, 1, 0, 0; 1, 1, 1, 0; 0, 1, 1, 1; 0, 0, 1, 1]));
+            disp([min(p), max(p), numel(q)]);
+            """, context, default, sourceId: "", hook: null, JgsDialect.Jgs);
+        Assert.True(result.Success, result.Message + _output.ErrorText);
+        Assert.Contains("0", _output.NormalText);
+        Assert.Contains("2", _output.NormalText);
+        Assert.Contains("4", _output.NormalText);
+    }
 }

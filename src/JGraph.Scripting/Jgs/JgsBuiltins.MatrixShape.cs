@@ -1643,6 +1643,14 @@ internal static partial class JgsBuiltins
                     return inSingle;
             }
 
+            // A dense single array sums in single, in R2025b's four lanes (open item 353, ADR 0394).
+            if (!sparse && name is "sum" or "mean" && args.Count > 0 && IsDenseSingle(args[0]))
+            {
+                var reduced = Split(args, line, col);
+                if (SingleDenseReduction(name, args, reduced.Dim, reduced.Vecdim, reduced.Extra, reduced.All, reduced.OmitNan, line, col) is { } inSingle)
+                    return inSingle;
+            }
+
             if (sparse && name == "sum" && !args[0].IsComplexSparse)
             {
                 var parsed = Split(args, line, col);

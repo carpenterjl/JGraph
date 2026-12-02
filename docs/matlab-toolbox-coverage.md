@@ -19,7 +19,7 @@ below is — and that is why an entire folder could sit at nought implemented wi
 
 ## Where it stands
 
-**350 of 377 names implemented**, and
+**351 of 377 names implemented**, and
 **724 of 1036 documented syntax forms accepted**.
 
 | Folder | Names | Forms documented | Forms accepted | Names missing |
@@ -27,7 +27,7 @@ below is — and that is why an entire folder could sit at nought implemented wi
 | `strfun` | 40 / 41 | 88 | 69 | 1 |
 | `datafun` | 41 / 41 | 178 | 144 | 0 |
 | `funfun` | 40 / 40 | 123 | 99 | 0 |
-| `sparfun` | 31 / 35 | 185 | 150 | 4 |
+| `sparfun` | 32 / 35 | 185 | 150 | 3 |
 | `polyfun` | 32 / 34 | 94 | 62 | 2 |
 | `elmat` | 33 / 33 | 68 | 59 | 0 |
 | `validators` | 29 / 31 | 33 | 20 | 2 |
@@ -72,9 +72,9 @@ command that quite rightly rejects it.
 
 `boundaryshape` `nsidedpoly`
 
-### `sparfun` — 4
+### `sparfun` — 3
 
-`colamd` `equilibrate` `spparms` `svdsketch`
+`equilibrate` `spparms` `svdsketch`
 
 ### `strfun` — 1
 

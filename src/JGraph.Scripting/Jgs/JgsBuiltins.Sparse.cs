@@ -90,8 +90,16 @@ internal static partial class JgsBuiltins
 
                     int rows = args.Count >= 5 ? Count("sparse", args, 3, line, col) : (i.Length == 0 ? 0 : (int)i.Max());
                     int cols = args.Count >= 5 ? Count("sparse", args, 4, line, col) : (j.Length == 0 ? 0 : (int)j.Max());
+                    // A single matrix sums its duplicates in single, in the order they arrive (open
+                    // item 353, ADR 0394; p9b sp_dup_single*).
+                    bool singleValues = args[2].NumericClass == JgsNumericClass.Single && !IsLogicalValue(args[2]);
                     if (complexValues is not null)
                     {
+                        if (singleValues)
+                        {
+                            (i, j, complexValues) = SingleSummedDuplicates(i, j, complexValues);
+                        }
+
                         return SparseInClassOfDense(ComplexSparseFromTriplets(i, j, complexValues, rows, cols, line, col), args[2]);
                     }
 
@@ -102,6 +110,11 @@ internal static partial class JgsBuiltins
                             || j[t] != Math.Truncate(j[t]) || i[t] < 1 || j[t] < 1 || i[t] > rows || j[t] > cols)
                             throw new JgsRuntimeException(line, col, "sparse indices must be positive integers within the matrix dimensions.");
                         triplets[t] = ((int)i[t] - 1, (int)j[t] - 1, v[t]);
+                    }
+
+                    if (singleValues)
+                    {
+                        triplets = SingleSummedDuplicates(triplets);
                     }
 
                     var matrix = CscMatrix.FromTriplets(rows, cols, triplets);

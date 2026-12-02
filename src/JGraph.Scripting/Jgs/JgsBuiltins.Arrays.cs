@@ -1256,9 +1256,25 @@ internal static partial class JgsBuiltins
 
         IJgsCallable? reducer = args.Count >= 4 && args[3].Type == JgsType.Function ? args[3].AsCallable : null;
         double fill = args.Count >= 5 ? Num("accumarray", args, 4, line, col) : 0;
+
+        // Single values accumulate in single, in arrival order, and answer single; a function sees
+        // each bin as a single column (open item 353, ADR 0394; p9b ac_single*).
+        bool singleValues = args[1].NumericClass == JgsNumericClass.Single && !IsLogicalValue(args[1])
+            && !args[1].IsCharMatrix && args[1].Type != JgsType.String;
+        bool singleAnswer = singleValues;
         var answer = new double[total];
         Array.Fill(answer, fill);
-        if (reducer is null)
+        if (reducer is null && singleValues)
+        {
+            var touched = new bool[total];
+            for (int r = 0; r < count; r++)
+            {
+                int bin = Linear(r);
+                answer[bin] = touched[bin] ? (float)answer[bin] + (float)values[r] : values[r];
+                touched[bin] = true;
+            }
+        }
+        else if (reducer is null)
         {
             var touched = new bool[total];
             for (int r = 0; r < count; r++)
@@ -1266,6 +1282,35 @@ internal static partial class JgsBuiltins
                 int bin = Linear(r);
                 answer[bin] = touched[bin] ? answer[bin] + values[r] : values[r];
                 touched[bin] = true;
+            }
+        }
+        else if (singleValues)
+        {
+            var buckets = new List<double>?[total];
+            for (int r = 0; r < count; r++)
+            {
+                (buckets[Linear(r)] ??= []).Add(values[r]);
+            }
+
+            bool first = true;
+            for (int bin = 0; bin < total; bin++)
+            {
+                if (buckets[bin] is not { } bucket)
+                {
+                    continue;
+                }
+
+                JgsValue column = JgsNumericClasses.Stamp(JgsMatrix.FromColumnMajor([.. bucket], bucket.Count, 1), JgsNumericClass.Single);
+                JgsValue outcome = reducer.Call([column], line, col);
+                if (first)
+                {
+                    singleAnswer = outcome.NumericClass == JgsNumericClass.Single && !IsLogicalValue(outcome);
+                    first = false;
+                }
+
+                answer[bin] = outcome.Type is JgsType.Number or JgsType.Bool
+                    ? outcome.AsNumber
+                    : throw new JgsRuntimeException(line, col, "accumarray: the function must return one number per bin.");
             }
         }
         else
@@ -1290,7 +1335,21 @@ internal static partial class JgsBuiltins
             }
         }
 
-        return JgsMatrix.FromColumnMajorDims(answer, dims);
+        // A fill of another class than the answer's is refused where single meets double (p9b
+        // ac_single_fill): accumarray([1; 3], single([1; 2]), [], [], 7).
+        if (args.Count >= 5 && !(args[4].Type == JgsType.Array && args[4].ArrayLength == 0))
+        {
+            bool singleFill = args[4].NumericClass == JgsNumericClass.Single && !IsLogicalValue(args[4]);
+            if ((singleValues || singleFill) && singleFill != singleAnswer)
+            {
+                string function = reducer is null ? "sum" : SourceTextOf("accumarray", args[3], line, col, matlab: true).TrimStart('@');
+                throw new JgsRuntimeException(line, col, "MATLAB:accumarray:inconsistentFillvalAndFunOutput",
+                    $"Fifth input and output from the function '{function}' did not have the same class.");
+            }
+        }
+
+        JgsValue accumulated = JgsMatrix.FromColumnMajorDims(answer, dims);
+        return singleAnswer ? JgsNumericClasses.Stamp(accumulated, JgsNumericClass.Single) : accumulated;
     }
 
     private static void RegisterRearrangements(Action<string, Func<IReadOnlyList<JgsValue>, int, int, JgsValue>> Define, JgsRunningDialect dialect)

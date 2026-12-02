@@ -26,7 +26,7 @@ namespace JGraph.Scripting.Jgs;
 /// </remarks>
 internal static partial class JgsBuiltins
 {
-    private static void RegisterSparseOrderingBuiltins(JgsEnvironment env, JgsRunningDialect dialect)
+    private static void RegisterSparseOrderingBuiltins(JgsEnvironment env, JgsRunningDialect dialect, JGraphScriptGlobals host)
     {
         void Define(string name, Func<IReadOnlyList<JgsValue>, int, int, JgsValue> body,
             Func<IReadOnlyList<JgsValue>, int, int, int, JgsValue[]>? multi = null) =>
@@ -105,8 +105,17 @@ internal static partial class JgsBuiltins
                 ? AmdOrdering(args, wanted, line, col)
                 : [PermutationValue(MinimumDegree(SymmetricPattern(Sparse("amd", args, line, col))), dialect)]);
 
-        Define("symamd", (args, line, col) =>
-            PermutationValue(MinimumDegree(SymmetricPattern(Sparse("symamd", args, line, col))), dialect));
+        // MATLAB code gets SuiteSparse COLAMD's symamd and colamd, R2025b's orderings (open item 353,
+        // ADR 0394); JGS code keeps the exact minimum-degree symamd and takes colamd as MATLAB's.
+        Define("symamd", (args, line, col) => dialect.IsMatlab
+                ? ColamdOrdering(symmetric: true, args, 1, line, col, host.WriteOut)[0]
+                : PermutationValue(MinimumDegree(SymmetricPattern(Sparse("symamd", args, line, col))), dialect),
+            (args, wanted, line, col) => dialect.IsMatlab
+                ? ColamdOrdering(symmetric: true, args, wanted, line, col, host.WriteOut)
+                : [PermutationValue(MinimumDegree(SymmetricPattern(Sparse("symamd", args, line, col))), dialect)]);
+
+        Define("colamd", (args, line, col) => ColamdOrdering(symmetric: false, args, 1, line, col, host.WriteOut, dialect.IndexBase)[0],
+            (args, wanted, line, col) => ColamdOrdering(symmetric: false, args, wanted, line, col, host.WriteOut, dialect.IndexBase));
 
         Define("dissect", (args, line, col) =>
             PermutationValue(NestedDissection(SymmetricPattern(Sparse("dissect", args, line, col))), dialect));
@@ -168,6 +177,9 @@ internal static partial class JgsBuiltins
         }
 
         Define("ilu", (args, line, col) => IncompleteLu(args, 1, line, col)[0], IncompleteLu);
+
+        // numgrid, nested and delsq, R2025b's .m files (open item 353, ADR 0394).
+        RegisterSparseGridBuiltins(env, dialect);
     }
 
     /// <summary>One argument as a sparse matrix, whether it arrived sparse or dense.</summary>

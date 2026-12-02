@@ -293,6 +293,7 @@ cmunique	2	2
 codeIssues	1	2
 cohere	2	2
 col2im	1	2
+colamd	-2	2
 colfilt	1	2
 collapse	ERR:MATLAB:narginout:notValidMfile	0
 colnames	ERR:MATLAB:narginout:notValidMfile	0
@@ -317,6 +318,7 @@ compiler.build.dotNETAssembly	-1	0
 compiler.build.DotNETAssemblyOptions	1	8
 compiler.build.pythonPackage	-1	0
 compiler.build.PythonPackageOptions	1	8
+delsq	1	2
 mlint	-1	2
 mps.json.encode	1	0
 mps.json.decode	ERR:MATLAB:narginout:notValidMfile	0
@@ -1422,6 +1424,7 @@ ne	1	5
 nearcorr	ERR:MATLAB:narginout:notValidMfile	0
 NegativeBinomialDistribution	ERR:MATLAB:narginout:notValidMfile	0
 negloglik	ERR:MATLAB:narginout:notValidMfile	0
+nested	1	2
 newplot	1	2
 nextpow2	1	2
 nexttile	1	6
@@ -1460,6 +1463,7 @@ num2ruler	1	2
 num2str	1	2
 numel	1	5
 numEntries	ERR:MATLAB:narginout:notValidMfile	0
+numgrid	1	2
 nuttallwin	1	2
 nzmax	1	5
 obliqueslice	4	2

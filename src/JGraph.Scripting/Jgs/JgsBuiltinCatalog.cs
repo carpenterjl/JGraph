@@ -1573,8 +1573,12 @@ public static class JgsBuiltinCatalog
         Add("nzmax", "How much room the stored entries take; here always the nonzero count itself.", P("S"));
         Add("symrcm", "The reverse Cuthill-McKee ordering, which gathers the nonzeros towards the diagonal.", P("S"));
         Add("amd", "A minimum-degree ordering, which keeps elimination fill small: SuiteSparse AMD in MATLAB code.", P("S"), Opt("opts"));
-        Add("symamd", "A minimum-degree ordering of a symmetric matrix: JGraph's exact one, which amd answers in JGS code.", P("S"));
+        Add("symamd", "A minimum-degree ordering of a symmetric matrix: SuiteSparse COLAMD's symamd in MATLAB code, JGraph's exact one in JGS code.", P("S"), Opt("knobs"));
+        Add("colamd", "A column minimum-degree ordering, which keeps the LU factors of S(:,p) sparse: SuiteSparse COLAMD, [p, stats] = colamd(S, knobs).", P("S"), Opt("knobs"));
         Add("dissect", "A nested-dissection ordering: each half first, the separator between them last.", P("S"));
+        Add("numgrid", "Numbers the points of a region of an n-by-n grid down the columns: 'S', 'L', 'C', 'D', 'A', 'H', 'B' or 'N'.", P("region"), P("n"));
+        Add("nested", "A nested-dissection numbering of the interior of an n-by-n grid.", P("n"));
+        Add("delsq", "The five-point negative Laplacian, sparse, on a grid numbered by numgrid.", P("G"));
         Add("dmperm", "A row permutation putting nonzeros on the diagonal, from a maximum matching; 0 where a column has none.", P("S"));
         Add("etree", "The elimination tree: [parent, postorder] = etree(S), with 0 marking a root.", P("S"));
         Add("symbfact", "How many nonzeros each column of the Cholesky factor will hold, counted without forming it.", P("S"));

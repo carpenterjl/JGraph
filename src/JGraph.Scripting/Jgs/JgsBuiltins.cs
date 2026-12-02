@@ -2745,7 +2745,7 @@ internal static partial class JgsBuiltins
         RegisterLinearAlgebraBuiltins(env, dialect, host);
         RegisterMatrixFunctionBuiltins(env);
         RegisterSparseBuiltins(env, random);
-        RegisterSparseOrderingBuiltins(env, dialect);
+        RegisterSparseOrderingBuiltins(env, dialect, host);
         RegisterGeneralizedBuiltins(env);
         RegisterDataTypeBuiltins(env, dialect);
         RegisterFileIoBuiltins(env, host);
@@ -2959,6 +2959,8 @@ internal static partial class JgsBuiltins
         WrapComplexFlagVerbs(env, dialect); // the zero-imaginary flag's verbs and ADR 0365's refusals (open items 330, 333)
         WrapMixedClassVerbs(env, dialect); // max/min/rem/mod/bit verbs/idivide's class rules, logical of a NaN (open items 340, 341; ADR 0379)
         WrapSparseFunctions(env); // the elementwise family and the class conversions over a sparse argument (open item 331)
+        WrapMembershipFlags(env, dialect); // ismember's 'legacy' and 'R2012a' flags and 'rows' of a scalar (open item 353, ADR 0394)
+        WrapSparseStringSizes(env, dialect); // sparse refuses a string as a size (open item 353, ADR 0394)
         WrapCalendarVerbs(env, dialect); // repmat, isnan, isinf, isfinite and ismissing of a calendarDuration (open item 347, ADR 0384)
         RefuseGroupsAtAxesVerbs(env); // last, round whatever each axes verb ended up as (open item 168)
         RefuseDeadTargetsAtAxesVerbs(env); // and a deleted object first (open item 313)
