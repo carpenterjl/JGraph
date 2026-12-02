@@ -124,6 +124,21 @@ public sealed class ScriptContext
     public int? ConsoleWidth { get; init; }
 
     /// <summary>
+    /// The height in lines of the console the run writes to, or null for a host with none: the second
+    /// element of <c>get(0, 'CommandWindowSize')</c> and <c>matlab.desktop.commandwindow.size</c>, 45 under
+    /// R2025b's <c>-batch</c> (measured; open item 357, ADR 0391).
+    /// </summary>
+    public int? ConsoleHeight { get; init; }
+
+    /// <summary>
+    /// Whether the run prints as R2025b's <c>matlab -batch</c> does (open item 357, ADR 0391): an error no
+    /// catch took is written as its report (the message, the "Error in" blocks and their carets), and a
+    /// warning on standard output, wrapped at <see cref="ConsoleWidth"/> with its backtrace under it. Only
+    /// the <c>-batch</c> runner sets it.
+    /// </summary>
+    public bool BatchConsole { get; init; }
+
+    /// <summary>
     /// The workspace path resolver script file access flows through, or null to resolve against
     /// <see cref="WorkingDirectory"/>. Invoked on the engine's background thread.
     /// </summary>

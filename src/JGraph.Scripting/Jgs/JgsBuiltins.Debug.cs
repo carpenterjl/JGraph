@@ -505,6 +505,34 @@ internal static partial class JgsBuiltins
         return (completeNames, skip ?? 0);
     }
 
+    /// <summary>
+    /// The backtrace R2025b's <c>-batch</c> prints under a warning raised at <paramref name="line"/> (open item
+    /// 357, ADR 0391, measured): the running frames as <c>dbstack</c> prints them, <c>&gt; In b3helper&gt;b3sub (line 7)</c>
+    /// then <c>In b3helper (line 3)</c>; null at the base, where no file is running.
+    /// </summary>
+    internal static string? WarningBacktraceText(Interpreter interpreter, int line)
+    {
+        List<(string Name, string File, int Line)> frames = interpreter.CurrentStack(line);
+        if (frames.Count == 0)
+        {
+            return null;
+        }
+
+        var text = new StringBuilder();
+        foreach ((string name, string file, int at) in frames)
+        {
+            bool anonymous = name.StartsWith('@');
+            text.Append(text.Length == 0 ? "> In " : "\nIn ")
+                .Append(anonymous ? AnonymousFrameName(name, file) : interpreter.PrintedFrameName(name, file));
+            if (!anonymous)
+            {
+                text.Append($" (line {at})");
+            }
+        }
+
+        return text.ToString();
+    }
+
     /// <summary>An anonymous function's frame as dbstack prints it: <c>file&gt;@()body</c>, by the file that wrote it (and its package).</summary>
     private static string AnonymousFrameName(string text, string file) =>
         file.Length > 0 ? $"{JgsCodeTree.PackagePrefix(file)}{Path.GetFileNameWithoutExtension(file)}>{text}" : text;

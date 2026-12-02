@@ -2844,6 +2844,35 @@ internal sealed partial class Interpreter
         or IndexOutOfRangeException or NullReferenceException or InvalidOperationException
         or ArgumentException or FormatException or OverflowException or KeyNotFoundException;
 
+    /// <summary>
+    /// The report R2025b's <c>-batch</c> prints for an error no catch took (open item 357, ADR 0391): what
+    /// <c>getReport</c> answers for it caught where the run began, wrapped at <paramref name="width"/>; null when
+    /// it left no file frame (an error in the JGS command itself keeps its own diagnostic).
+    /// </summary>
+    internal string? UncaughtReport(JgsRuntimeException error, int? width)
+    {
+        JgsValue stack = StackOf(error, out ReportInfo report);
+        if (stack.Type != JgsType.Struct || stack.AsStructArray.Length == 0)
+        {
+            return null;
+        }
+
+        JgsValue caught = error.Carried is JgsValue carried
+            ? JgsBuiltins.CaughtException(carried, error.KeepsStack ? null : stack)
+            : JgsBuiltins.MakeException(error.Identifier, error.Message, stack);
+        JgsBuiltins.NoteReport(caught, report);
+        if (error.Raised)
+        {
+            JgsBuiltins.MarkRaised(caught);
+        }
+        else if (error.UsingName is { } refused)
+        {
+            JgsBuiltins.MarkUsing(caught, refused);
+        }
+
+        return JgsBuiltins.MatlabReport(caught, width);
+    }
+
     private Completion ExecuteHandler(TryStmt statement, JgsRuntimeException error, JgsEnvironment env)
     {
         // MATLAB remembers the last caught error for lasterr/lasterror, and this is where the
@@ -2862,6 +2891,7 @@ internal sealed partial class Interpreter
                 ? JgsBuiltins.CaughtException(carried, error.KeepsStack ? null : stack)
                 : JgsBuiltins.MakeException(error.Identifier, error.Message, stack);
             JgsBuiltins.NoteReport(caught, report); // getReport's "Error in" lines (open item 336)
+            JgsBuiltins.MarkCaught(caught); // rethrow takes only a caught one (open item 357)
             if (error.Raised)
             {
                 JgsBuiltins.MarkRaised(caught);
@@ -11014,6 +11044,18 @@ internal sealed partial class Interpreter
             && JgsBuiltins.MetadataMember(target, field, this, member.Line, member.Column) is { } metadata)
         {
             return metadata;
+        }
+
+        // me.addCause(c), me.getReport, me.throw(): an MException's methods with a dot (open item 357, ADR 0391).
+        if (Dialect.IsMatlab && JgsBuiltins.ExceptionDotMethod(target, field, Globals.Builtins, member.Line, member.Column) is { } exceptionMethod)
+        {
+            var bound = new BoundMethod(exceptionMethod, target);
+            return autoCall ? bound.Call([], member.Line, member.Column) : JgsValue.Function(bound);
+        }
+
+        if (Dialect.IsMatlab && JgsBuiltins.ExceptionDotRefusal(target, field, member.Line, member.Column) is { } noMember)
+        {
+            throw noMember;
         }
 
         // S.field on an array reads that field across every element (M65). A 1-by-1 falls through to

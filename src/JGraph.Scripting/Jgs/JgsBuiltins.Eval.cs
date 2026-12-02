@@ -165,6 +165,7 @@ internal static partial class JgsBuiltins
         // output count, the statement form, the call site — is the target's (M145, step 7).
         env.Builtins.Register("builtin", JgsValue.Function(new JgsBuiltinForwarder(interpreter)));
         RegisterErrorObjects(Define, interpreter, env, host, dialect);
+        host.WarningBacktrace = at => WarningBacktraceText(interpreter, at); // a -batch warning's backtrace (open item 357, ADR 0391)
         RegisterIntrospection(Define, DefineBare, interpreter, host);
         RegisterLegacyFunctionPlotBuiltins(env, interpreter);
         RegisterClassBuiltins(env, interpreter);

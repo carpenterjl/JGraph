@@ -196,7 +196,8 @@ internal static partial class JgsBuiltins
         else if (size is { Length: 2 })
         {
             rows = (int)size[0];
-            limit = double.IsInfinity(size[1]) ? int.MaxValue : rows * (int)size[1];
+            limit = rows == 0 && JgsRunningDialect.ThreadIsMatlab ? 0 // [0 Inf] reads nothing (open item 357, measured)
+                : double.IsInfinity(size[1]) ? int.MaxValue : rows * (int)size[1];
         }
 
         var values = new List<double>();
@@ -232,7 +233,21 @@ internal static partial class JgsBuiltins
 
         // MATLAB answers a column, and shapes it into rows when a size said how many.
         JgsValue answer = Numbers([.. values]);
-        if (rows > 0 && values.Count > 0)
+        bool matlabShapes = JgsRunningDialect.ThreadIsMatlab;
+        if (matlabShapes && values.Count == 0)
+        {
+            // Nothing read is a 0-by-0 of the class kept, whatever the size asked (open item 357, ADR 0391, measured).
+            answer = JgsEmpty.Zero();
+        }
+        else if (matlabShapes && rows > 0 && values.Count < rows)
+        {
+            // Fewer than a column's rows is a column of what was read, not padded (measured: [6 1] of 5 is 5-by-1).
+            if (values.Count > 1)
+            {
+                answer.Reshape(values.Count, 1);
+            }
+        }
+        else if (rows > 0 && values.Count > 0)
         {
             int columns = (values.Count + rows - 1) / rows;
             var padded = new double[rows * columns];
@@ -249,7 +264,7 @@ internal static partial class JgsBuiltins
         // (open item 34, measured: 8-by-1, 1-by-8 and 2-by-2 for the three sizes).
         if (target.Equals("char", StringComparison.OrdinalIgnoreCase))
         {
-            int down = rows > 0 && values.Count > 0 ? rows : values.Count;
+            int down = rows > 0 && values.Count > 0 && !(matlabShapes && values.Count < rows) ? rows : values.Count;
             int across = down == 0 ? 0 : (values.Count + down - 1) / down;
             if (down <= 1 || across == 0)
             {
@@ -513,6 +528,12 @@ internal static partial class JgsBuiltins
 
         if (size.Length == 2 && double.IsInfinity(size[0]))
         {
+            // R2025b's words for [Inf 1] and [Inf Inf] (open item 357, ADR 0391, measured).
+            if (JgsRunningDialect.ThreadIsMatlab && name == "fread")
+            {
+                throw new JgsRuntimeException(line, col, "MATLAB:badsize_mx", "Invalid size.");
+            }
+
             throw new JgsRuntimeException(line, col,
                 $"{name}: only the second of a size pair may be Inf.");
         }

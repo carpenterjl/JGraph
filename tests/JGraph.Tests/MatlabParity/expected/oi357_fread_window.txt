@@ -1,0 +1,257 @@
+CHK|nothing_empty_none_|double [0 0] 0|exact
+CHK|nothing_eof_none_|double [0 0] 0|exact
+CHK|nothing_empty_none_double|double [0 0] 0|exact
+CHK|nothing_eof_none_double|double [0 0] 0|exact
+CHK|nothing_empty_none_keep_uint8|uint8 [0 0] 0|exact
+CHK|nothing_eof_none_keep_uint8|uint8 [0 0] 0|exact
+CHK|nothing_empty_none_uint8_to_char|char [0 0] 0|exact
+CHK|nothing_eof_none_uint8_to_char|char [0 0] 0|exact
+CHK|nothing_empty_none_keep_char|char [0 0] 0|exact
+CHK|nothing_eof_none_keep_char|char [0 0] 0|exact
+CHK|nothing_empty_none_char|double [0 0] 0|exact
+CHK|nothing_eof_none_char|double [0 0] 0|exact
+CHK|nothing_empty_none_int16_to_int16|int16 [0 0] 0|exact
+CHK|nothing_eof_none_int16_to_int16|int16 [0 0] 0|exact
+CHK|nothing_empty_none_char_to_uint8|uint8 [0 0] 0|exact
+CHK|nothing_eof_none_char_to_uint8|uint8 [0 0] 0|exact
+CHK|nothing_empty_none_keep_single|single [0 0] 0|exact
+CHK|nothing_eof_none_keep_single|single [0 0] 0|exact
+CHK|nothing_empty_none_int32|double [0 0] 0|exact
+CHK|nothing_eof_none_int32|double [0 0] 0|exact
+CHK|nothing_empty_2_|double [0 0] 0|exact
+CHK|nothing_eof_2_|double [0 0] 0|exact
+CHK|nothing_empty_2_double|double [0 0] 0|exact
+CHK|nothing_eof_2_double|double [0 0] 0|exact
+CHK|nothing_empty_2_keep_uint8|uint8 [0 0] 0|exact
+CHK|nothing_eof_2_keep_uint8|uint8 [0 0] 0|exact
+CHK|nothing_empty_2_uint8_to_char|char [0 0] 0|exact
+CHK|nothing_eof_2_uint8_to_char|char [0 0] 0|exact
+CHK|nothing_empty_2_keep_char|char [0 0] 0|exact
+CHK|nothing_eof_2_keep_char|char [0 0] 0|exact
+CHK|nothing_empty_2_char|double [0 0] 0|exact
+CHK|nothing_eof_2_char|double [0 0] 0|exact
+CHK|nothing_empty_2_int16_to_int16|int16 [0 0] 0|exact
+CHK|nothing_eof_2_int16_to_int16|int16 [0 0] 0|exact
+CHK|nothing_empty_2_char_to_uint8|uint8 [0 0] 0|exact
+CHK|nothing_eof_2_char_to_uint8|uint8 [0 0] 0|exact
+CHK|nothing_empty_2_keep_single|single [0 0] 0|exact
+CHK|nothing_eof_2_keep_single|single [0 0] 0|exact
+CHK|nothing_empty_2_int32|double [0 0] 0|exact
+CHK|nothing_eof_2_int32|double [0 0] 0|exact
+CHK|nothing_empty_Inf_|double [0 0] 0|exact
+CHK|nothing_eof_Inf_|double [0 0] 0|exact
+CHK|nothing_empty_Inf_double|double [0 0] 0|exact
+CHK|nothing_eof_Inf_double|double [0 0] 0|exact
+CHK|nothing_empty_Inf_keep_uint8|uint8 [0 0] 0|exact
+CHK|nothing_eof_Inf_keep_uint8|uint8 [0 0] 0|exact
+CHK|nothing_empty_Inf_uint8_to_char|char [0 0] 0|exact
+CHK|nothing_eof_Inf_uint8_to_char|char [0 0] 0|exact
+CHK|nothing_empty_Inf_keep_char|char [0 0] 0|exact
+CHK|nothing_eof_Inf_keep_char|char [0 0] 0|exact
+CHK|nothing_empty_Inf_char|double [0 0] 0|exact
+CHK|nothing_eof_Inf_char|double [0 0] 0|exact
+CHK|nothing_empty_Inf_int16_to_int16|int16 [0 0] 0|exact
+CHK|nothing_eof_Inf_int16_to_int16|int16 [0 0] 0|exact
+CHK|nothing_empty_Inf_char_to_uint8|uint8 [0 0] 0|exact
+CHK|nothing_eof_Inf_char_to_uint8|uint8 [0 0] 0|exact
+CHK|nothing_empty_Inf_keep_single|single [0 0] 0|exact
+CHK|nothing_eof_Inf_keep_single|single [0 0] 0|exact
+CHK|nothing_empty_Inf_int32|double [0 0] 0|exact
+CHK|nothing_eof_Inf_int32|double [0 0] 0|exact
+CHK|nothing_empty_0_|double [0 0] 0|exact
+CHK|nothing_eof_0_|double [0 0] 0|exact
+CHK|nothing_empty_0_double|double [0 0] 0|exact
+CHK|nothing_eof_0_double|double [0 0] 0|exact
+CHK|nothing_empty_0_keep_uint8|uint8 [0 0] 0|exact
+CHK|nothing_eof_0_keep_uint8|uint8 [0 0] 0|exact
+CHK|nothing_empty_0_uint8_to_char|char [0 0] 0|exact
+CHK|nothing_eof_0_uint8_to_char|char [0 0] 0|exact
+CHK|nothing_empty_0_keep_char|char [0 0] 0|exact
+CHK|nothing_eof_0_keep_char|char [0 0] 0|exact
+CHK|nothing_empty_0_char|double [0 0] 0|exact
+CHK|nothing_eof_0_char|double [0 0] 0|exact
+CHK|nothing_empty_0_int16_to_int16|int16 [0 0] 0|exact
+CHK|nothing_eof_0_int16_to_int16|int16 [0 0] 0|exact
+CHK|nothing_empty_0_char_to_uint8|uint8 [0 0] 0|exact
+CHK|nothing_eof_0_char_to_uint8|uint8 [0 0] 0|exact
+CHK|nothing_empty_0_keep_single|single [0 0] 0|exact
+CHK|nothing_eof_0_keep_single|single [0 0] 0|exact
+CHK|nothing_empty_0_int32|double [0 0] 0|exact
+CHK|nothing_eof_0_int32|double [0 0] 0|exact
+CHK|nothing_empty_2x3_|double [0 0] 0|exact
+CHK|nothing_eof_2x3_|double [0 0] 0|exact
+CHK|nothing_empty_2x3_double|double [0 0] 0|exact
+CHK|nothing_eof_2x3_double|double [0 0] 0|exact
+CHK|nothing_empty_2x3_keep_uint8|uint8 [0 0] 0|exact
+CHK|nothing_eof_2x3_keep_uint8|uint8 [0 0] 0|exact
+CHK|nothing_empty_2x3_uint8_to_char|char [0 0] 0|exact
+CHK|nothing_eof_2x3_uint8_to_char|char [0 0] 0|exact
+CHK|nothing_empty_2x3_keep_char|char [0 0] 0|exact
+CHK|nothing_eof_2x3_keep_char|char [0 0] 0|exact
+CHK|nothing_empty_2x3_char|double [0 0] 0|exact
+CHK|nothing_eof_2x3_char|double [0 0] 0|exact
+CHK|nothing_empty_2x3_int16_to_int16|int16 [0 0] 0|exact
+CHK|nothing_eof_2x3_int16_to_int16|int16 [0 0] 0|exact
+CHK|nothing_empty_2x3_char_to_uint8|uint8 [0 0] 0|exact
+CHK|nothing_eof_2x3_char_to_uint8|uint8 [0 0] 0|exact
+CHK|nothing_empty_2x3_keep_single|single [0 0] 0|exact
+CHK|nothing_eof_2x3_keep_single|single [0 0] 0|exact
+CHK|nothing_empty_2x3_int32|double [0 0] 0|exact
+CHK|nothing_eof_2x3_int32|double [0 0] 0|exact
+CHK|nothing_empty_2xInf_|double [0 0] 0|exact
+CHK|nothing_eof_2xInf_|double [0 0] 0|exact
+CHK|nothing_empty_2xInf_double|double [0 0] 0|exact
+CHK|nothing_eof_2xInf_double|double [0 0] 0|exact
+CHK|nothing_empty_2xInf_keep_uint8|uint8 [0 0] 0|exact
+CHK|nothing_eof_2xInf_keep_uint8|uint8 [0 0] 0|exact
+CHK|nothing_empty_2xInf_uint8_to_char|char [0 0] 0|exact
+CHK|nothing_eof_2xInf_uint8_to_char|char [0 0] 0|exact
+CHK|nothing_empty_2xInf_keep_char|char [0 0] 0|exact
+CHK|nothing_eof_2xInf_keep_char|char [0 0] 0|exact
+CHK|nothing_empty_2xInf_char|double [0 0] 0|exact
+CHK|nothing_eof_2xInf_char|double [0 0] 0|exact
+CHK|nothing_empty_2xInf_int16_to_int16|int16 [0 0] 0|exact
+CHK|nothing_eof_2xInf_int16_to_int16|int16 [0 0] 0|exact
+CHK|nothing_empty_2xInf_char_to_uint8|uint8 [0 0] 0|exact
+CHK|nothing_eof_2xInf_char_to_uint8|uint8 [0 0] 0|exact
+CHK|nothing_empty_2xInf_keep_single|single [0 0] 0|exact
+CHK|nothing_eof_2xInf_keep_single|single [0 0] 0|exact
+CHK|nothing_empty_2xInf_int32|double [0 0] 0|exact
+CHK|nothing_eof_2xInf_int32|double [0 0] 0|exact
+CHK|nothing_empty_0x3_|double [0 0] 0|exact
+CHK|nothing_eof_0x3_|double [0 0] 0|exact
+CHK|nothing_empty_0x3_double|double [0 0] 0|exact
+CHK|nothing_eof_0x3_double|double [0 0] 0|exact
+CHK|nothing_empty_0x3_keep_uint8|uint8 [0 0] 0|exact
+CHK|nothing_eof_0x3_keep_uint8|uint8 [0 0] 0|exact
+CHK|nothing_empty_0x3_uint8_to_char|char [0 0] 0|exact
+CHK|nothing_eof_0x3_uint8_to_char|char [0 0] 0|exact
+CHK|nothing_empty_0x3_keep_char|char [0 0] 0|exact
+CHK|nothing_eof_0x3_keep_char|char [0 0] 0|exact
+CHK|nothing_empty_0x3_char|double [0 0] 0|exact
+CHK|nothing_eof_0x3_char|double [0 0] 0|exact
+CHK|nothing_empty_0x3_int16_to_int16|int16 [0 0] 0|exact
+CHK|nothing_eof_0x3_int16_to_int16|int16 [0 0] 0|exact
+CHK|nothing_empty_0x3_char_to_uint8|uint8 [0 0] 0|exact
+CHK|nothing_eof_0x3_char_to_uint8|uint8 [0 0] 0|exact
+CHK|nothing_empty_0x3_keep_single|single [0 0] 0|exact
+CHK|nothing_eof_0x3_keep_single|single [0 0] 0|exact
+CHK|nothing_empty_0x3_int32|double [0 0] 0|exact
+CHK|nothing_eof_0x3_int32|double [0 0] 0|exact
+CHK|nothing_empty_3x0_|double [0 0] 0|exact
+CHK|nothing_eof_3x0_|double [0 0] 0|exact
+CHK|nothing_empty_3x0_double|double [0 0] 0|exact
+CHK|nothing_eof_3x0_double|double [0 0] 0|exact
+CHK|nothing_empty_3x0_keep_uint8|uint8 [0 0] 0|exact
+CHK|nothing_eof_3x0_keep_uint8|uint8 [0 0] 0|exact
+CHK|nothing_empty_3x0_uint8_to_char|char [0 0] 0|exact
+CHK|nothing_eof_3x0_uint8_to_char|char [0 0] 0|exact
+CHK|nothing_empty_3x0_keep_char|char [0 0] 0|exact
+CHK|nothing_eof_3x0_keep_char|char [0 0] 0|exact
+CHK|nothing_empty_3x0_char|double [0 0] 0|exact
+CHK|nothing_eof_3x0_char|double [0 0] 0|exact
+CHK|nothing_empty_3x0_int16_to_int16|int16 [0 0] 0|exact
+CHK|nothing_eof_3x0_int16_to_int16|int16 [0 0] 0|exact
+CHK|nothing_empty_3x0_char_to_uint8|uint8 [0 0] 0|exact
+CHK|nothing_eof_3x0_char_to_uint8|uint8 [0 0] 0|exact
+CHK|nothing_empty_3x0_keep_single|single [0 0] 0|exact
+CHK|nothing_eof_3x0_keep_single|single [0 0] 0|exact
+CHK|nothing_empty_3x0_int32|double [0 0] 0|exact
+CHK|nothing_eof_3x0_int32|double [0 0] 0|exact
+CHK|nothing_empty_1xInf_|double [0 0] 0|exact
+CHK|nothing_eof_1xInf_|double [0 0] 0|exact
+CHK|nothing_empty_1xInf_double|double [0 0] 0|exact
+CHK|nothing_eof_1xInf_double|double [0 0] 0|exact
+CHK|nothing_empty_1xInf_keep_uint8|uint8 [0 0] 0|exact
+CHK|nothing_eof_1xInf_keep_uint8|uint8 [0 0] 0|exact
+CHK|nothing_empty_1xInf_uint8_to_char|char [0 0] 0|exact
+CHK|nothing_eof_1xInf_uint8_to_char|char [0 0] 0|exact
+CHK|nothing_empty_1xInf_keep_char|char [0 0] 0|exact
+CHK|nothing_eof_1xInf_keep_char|char [0 0] 0|exact
+CHK|nothing_empty_1xInf_char|double [0 0] 0|exact
+CHK|nothing_eof_1xInf_char|double [0 0] 0|exact
+CHK|nothing_empty_1xInf_int16_to_int16|int16 [0 0] 0|exact
+CHK|nothing_eof_1xInf_int16_to_int16|int16 [0 0] 0|exact
+CHK|nothing_empty_1xInf_char_to_uint8|uint8 [0 0] 0|exact
+CHK|nothing_eof_1xInf_char_to_uint8|uint8 [0 0] 0|exact
+CHK|nothing_empty_1xInf_keep_single|single [0 0] 0|exact
+CHK|nothing_eof_1xInf_keep_single|single [0 0] 0|exact
+CHK|nothing_empty_1xInf_int32|double [0 0] 0|exact
+CHK|nothing_eof_1xInf_int32|double [0 0] 0|exact
+CHK|nothing_empty_0xInf_|double [0 0] 0|exact
+CHK|nothing_eof_0xInf_|double [0 0] 0|exact
+CHK|nothing_empty_0xInf_double|double [0 0] 0|exact
+CHK|nothing_eof_0xInf_double|double [0 0] 0|exact
+CHK|nothing_empty_0xInf_keep_uint8|uint8 [0 0] 0|exact
+CHK|nothing_eof_0xInf_keep_uint8|uint8 [0 0] 0|exact
+CHK|nothing_empty_0xInf_uint8_to_char|char [0 0] 0|exact
+CHK|nothing_eof_0xInf_uint8_to_char|char [0 0] 0|exact
+CHK|nothing_empty_0xInf_keep_char|char [0 0] 0|exact
+CHK|nothing_eof_0xInf_keep_char|char [0 0] 0|exact
+CHK|nothing_empty_0xInf_char|double [0 0] 0|exact
+CHK|nothing_eof_0xInf_char|double [0 0] 0|exact
+CHK|nothing_empty_0xInf_int16_to_int16|int16 [0 0] 0|exact
+CHK|nothing_eof_0xInf_int16_to_int16|int16 [0 0] 0|exact
+CHK|nothing_empty_0xInf_char_to_uint8|uint8 [0 0] 0|exact
+CHK|nothing_eof_0xInf_char_to_uint8|uint8 [0 0] 0|exact
+CHK|nothing_empty_0xInf_keep_single|single [0 0] 0|exact
+CHK|nothing_eof_0xInf_keep_single|single [0 0] 0|exact
+CHK|nothing_empty_0xInf_int32|double [0 0] 0|exact
+CHK|nothing_eof_0xInf_int32|double [0 0] 0|exact
+CHK|shape_[3xI]_0|double [3 2] 5 [1 4;2 5;3 0]|exact
+CHK|shape_[3xI]_1|char [3 2] 5 [1 4;2 5;3 0]|exact
+CHK|shape_[3x2]_0|double [3 2] 5 [1 4;2 5;3 0]|exact
+CHK|shape_[3x2]_1|char [3 2] 5 [1 4;2 5;3 0]|exact
+CHK|shape_[2x3]_0|double [2 3] 5 [1 3 5;2 4 0]|exact
+CHK|shape_[2x3]_1|char [2 3] 5 [1 3 5;2 4 0]|exact
+CHK|shape_[4x1]_0|double [4 1] 4 [1;2;3;4]|exact
+CHK|shape_[4x1]_1|char [4 1] 4 [1;2;3;4]|exact
+CHK|shape_[1x4]_0|double [1 4] 4 [1 2 3 4]|exact
+CHK|shape_[1x4]_1|char [1 4] 4 [1 2 3 4]|exact
+CHK|shape_[6x1]_0|double [5 1] 5 [1;2;3;4;5]|exact
+CHK|shape_[6x1]_1|char [5 1] 5 [1;2;3;4;5]|exact
+CHK|shape_[1x6]_0|double [1 5] 5 [1 2 3 4 5]|exact
+CHK|shape_[1x6]_1|char [1 5] 5 [1 2 3 4 5]|exact
+CHK|shape_[3x3]_0|double [3 2] 5 [1 4;2 5;3 0]|exact
+CHK|shape_[3x3]_1|char [3 2] 5 [1 4;2 5;3 0]|exact
+CHK|shape_[5x2]_0|double [5 1] 5 [1;2;3;4;5]|exact
+CHK|shape_[5x2]_1|char [5 1] 5 [1;2;3;4;5]|exact
+CHK|shape_[2x5]_0|double [2 3] 5 [1 3 5;2 4 0]|exact
+CHK|shape_[2x5]_1|char [2 3] 5 [1 3 5;2 4 0]|exact
+CHK|shape_[10x1]_0|double [5 1] 5 [1;2;3;4;5]|exact
+CHK|shape_[10x1]_1|char [5 1] 5 [1;2;3;4;5]|exact
+CHK|shape_7_0|double [5 1] 5 [1;2;3;4;5]|exact
+CHK|shape_7_1|char [5 1] 5 [1;2;3;4;5]|exact
+CHK|shape_[7x1]_0|double [5 1] 5 [1;2;3;4;5]|exact
+CHK|shape_[7x1]_1|char [5 1] 5 [1;2;3;4;5]|exact
+CHK|shape_[1x7]_0|double [1 5] 5 [1 2 3 4 5]|exact
+CHK|shape_[1x7]_1|char [1 5] 5 [1 2 3 4 5]|exact
+CHK|shape_[2x0]_0|double [0 0] 0 []|exact
+CHK|shape_[2x0]_1|char [0 0] 0 []|exact
+CHK|shape_[Ix1]_0|ERR MATLAB:badsize_mx Invalid size.|exact
+CHK|shape_[Ix1]_1|ERR MATLAB:badsize_mx Invalid size.|exact
+CHK|shape_[IxI]_0|ERR MATLAB:badsize_mx Invalid size.|exact
+CHK|shape_[IxI]_1|ERR MATLAB:badsize_mx Invalid size.|exact
+CHK|shape_after_one|[2 1] [66;67]|exact
+CHK|shape_partial_unit|double [0 0] 0|exact
+CHK|shape_partial_int16|double [1 1] 1 16961|exact
+CHK|cws_get0|double [1 2] [180 45]|exact
+CHK|cws_get0_lower|[180 45]|exact
+CHK|cws_get0_string|[180 45]|exact
+CHK|cws_groot|ERR MATLAB:hg:InvalidProperty Unrecognized property CommandWindowSize for class matlab.ui.Root.|exact
+CHK|cws_partial|ERR MATLAB:hg:InvalidProperty Unrecognized property CommandWindowSi for class matlab.ui.Root.|exact
+CHK|cws_set|ERR MATLAB:root:SetZeroNotAllowed Calling set(0,'CommandWindowSize', ...) is not allowed|exact
+CHK|cws_props|0 0|exact
+CHK|cws_pkg|double [1 2] [180 45]|exact
+CHK|cws_pkg_paren|[180 45]|exact
+CHK|cws_pkg_arg|ERR MATLAB:TooManyInputs Too many input arguments.|exact
+CHK|cws_pkg_two|ERR MATLAB:TooManyOutputs Too many output arguments.|exact
+CHK|rw_ap_r1|0 1 abc/def|div=ADR0391|diverges|3 10 abc/defXYZ
+CHK|rw_ap_r3|0 3 abc/def|div=ADR0391|diverges|3 10 abc/defXYZ
+CHK|rw_ap_rInf|3 10 abc/defXYZ|exact
+CHK|rw_rp_r1|0 1 abc/def|div=ADR0391|diverges|3 4 aXYZdef
+CHK|rw_rp_rInf|3 10 abc/defXYZ|exact
+CHK|rw_rp_fgetl|3 7 abc/XYZ|exact
+CHK|rw_rp_r1seek|3 4 aXYZdef|exact
+CHK|rw_rp_r1frewind|3 3 XYZ/def|exact
+CHK|rw_wp_r1|0 1 abc/def|div=ADR0391|diverges|3 4 aXYZdef

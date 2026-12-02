@@ -224,13 +224,15 @@ internal static partial class JgsBuiltins
         if (className == ExceptionClass)
         {
             model.Properties.AddRange(ExceptionMetaProperties()); // R2025b's ten (open item 350)
+            model.Methods.AddRange(ExceptionMetaMethods()); // and its 24 methods (open item 357)
+            model.Description = "Basic MATLAB Exception";
         }
         else
         {
             model.Properties.AddRange(properties.Select(p => new MetaPropertyModel(p, className)));
+            model.Methods.AddRange(methods.Select(m => new MetaMethodModel(m, className, MemberAccess.Public, [], [])));
         }
 
-        model.Methods.AddRange(methods.Select(m => new MetaMethodModel(m, className, MemberAccess.Public, [], [])));
         var context = new MetaContext(interpreter);
         context.Seed(model);
         return context.Render(model, MetaDepth);
@@ -273,6 +275,47 @@ internal static partial class JgsBuiltins
             DependentFlag = r.Dependent,
             HasDefaultFlag = r.HasDefault,
         });
+    }
+
+    /// <summary>
+    /// R2025b's <c>?MException</c> method list (open item 357, ADR 0391, measured): 24 in this order, the constructor
+    /// three times, <c>eq</c>, <c>ne</c> and <c>isequal</c> three times each, two protected and four hidden; the throws,
+    /// <c>addCause</c>, <c>addCorrection</c> and <c>last</c> sealed, <c>last</c> and <c>empty</c> static.
+    /// </summary>
+    private static IEnumerable<MetaMethodModel> ExceptionMetaMethods()
+    {
+        string[] one = ["rhs1"], two = ["rhs1", "rhs2"], lhs = ["lhs1"];
+        MemberAccess protectedAccess = new(MemberAccessKind.Protected);
+        MetaMethodModel Row(string name, string[] inputs, string[] outputs, bool isSealed = false, bool hidden = false, bool isStatic = false, bool isProtected = false) =>
+            new(name, ExceptionClass, isProtected ? protectedAccess : MemberAccess.Public, inputs, outputs) { Sealed = isSealed, Hidden = hidden, Static = isStatic };
+
+        yield return Row(ExceptionClass, one, lhs, hidden: true);
+        yield return Row(ExceptionClass, two, lhs, hidden: true);
+        yield return Row(ExceptionClass, two, lhs);
+        yield return Row("throw", one, [], isSealed: true);
+        yield return Row("throwAsCaller", one, [], isSealed: true);
+        yield return Row("rethrow", one, [], isSealed: true);
+        yield return Row("getReport", ["rhs1", "rhs2", "rhs3"], lhs);
+        yield return Row("getUsing", one, lhs, isProtected: true);
+        yield return Row("getStack", one, lhs, isProtected: true);
+        yield return Row("showReport", one, [], hidden: true);
+        yield return Row("addCause", two, lhs, isSealed: true);
+        yield return Row("addCorrection", ["rhs1", "Correction"], lhs, isSealed: true);
+        for (int i = 0; i < 3; i++)
+        {
+            yield return Row("eq", two, lhs);
+            yield return Row("ne", two, lhs);
+            yield return Row("isequal", two, lhs);
+        }
+
+        yield return Row("last", one, lhs, isSealed: true, isStatic: true);
+        yield return Row("BuiltinThrow", one, [], hidden: true, isProtected: true);
+        yield return new MetaMethodModel("empty", ExceptionClass, MemberAccess.Public, ["varargin"], ["E"])
+        {
+            Static = true,
+            Hidden = true,
+            Description = EmptyMethodDescription,
+        };
     }
 
     /// <summary>A device class's metaclass (stage K20): its properties with their access, its superclasses, its methods.</summary>

@@ -662,6 +662,18 @@ internal static partial class JgsBuiltins
     /// </summary>
     internal static bool TryGetBuiltinStatic(string owner, string member, out JgsValue value)
     {
+        // MException.last answers only at the command prompt, which a script never is (open item 357, ADR 0391, measured).
+        if (owner == ExceptionClass && member == "last" && JgsRunningDialect.ThreadIsMatlab)
+        {
+            value = JgsValue.Function(new BuiltinFunction("MException.last", (_, line, col) =>
+                throw new JgsRuntimeException(line, col, "MATLAB:MException:MustCallLastFromCommandLine",
+                    "last() method can only be called from command prompt."))
+            {
+                AutoCallsBare = true,
+            });
+            return true;
+        }
+
         if (member == "empty" && (owner is "double" or "single" or "logical" or "char" or "datetime" or "duration" or "string" or "cell" ||
             Array.IndexOf(IntegerClassNames, owner) >= 0))
         {

@@ -1695,7 +1695,7 @@ internal static partial class JgsBuiltins
         state.Record(under, message);
         if (state.IsOn(under))
         {
-            host.WriteWarning("Warning: " + message);
+            host.WriteWarning("Warning: " + message, line); // its backtrace under -batch (open item 357, ADR 0391)
         }
 
         return [];

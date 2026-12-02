@@ -1,0 +1,100 @@
+CHK|dot_addcause|1 oi357:one Top 5|exact
+CHK|dot_addcause_self|1 cause two|exact
+CHK|dot_addcause_chain|2 oi357:one oi357:two|exact
+CHK|dot_addcause_message|Top 5|exact
+CHK|fn_addcause|1|exact
+CHK|dot_addcause_bad|ERR MATLAB:class:RequireClass Invalid input for argument 2 (rhs2): / Value must be 'MException scalar'.|exact
+CHK|dot_addcause_none|ERR MATLAB:class:UndefinedMethod No method 'addCause' with matching signature found for class 'MException'.|exact
+CHK|dot_getreport|Top 5|exact
+CHK|dot_getreport_bare|Top 5|exact
+CHK|dot_getreport_basic|Top 5|exact
+CHK|dot_getreport_options|Top 5|exact
+CHK|dot_getreport_cause|Top 5 /  / Caused by: /     cause one|exact
+CHK|dot_throw|ERR oi357:top Top 5|exact
+CHK|dot_throwascaller|ERR oi357:top Top 5|exact
+CHK|dot_identifier|oi357:top|exact
+CHK|dot_isequal|1 0|exact
+CHK|dot_eq_ne|1 0|exact
+CHK|dot_nosuch|ERR MATLAB:noSuchMethodOrField Unrecognized method, property, or field 'nosuch' for class 'MException'.|exact
+CHK|dot_nosuch_bare|ERR MATLAB:noSuchMethodOrField Unrecognized method, property, or field 'nosuch' for class 'MException'.|exact
+CHK|dot_rethrow_caught|ERR oi357:top Top 5|exact
+CHK|caught_addcause|1 oi357:top|exact
+CHK|caught_addcause_report|Error using oi357_mexception_carets (line 34) / Top 5|exact
+CHK|rethrow_uncaught|ERR MATLAB:MException:rethrow:uncaughtException RETHROW can only throw a previously caught exception.|exact
+CHK|rethrow_uncaught_dot|ERR MATLAB:MException:rethrow:uncaughtException RETHROW can only throw a previously caught exception.|exact
+CHK|rethrow_uncaught_cause|ERR MATLAB:MException:rethrow:uncaughtException RETHROW can only throw a previously caught exception.|exact
+CHK|rethrow_copy|ERR oi357:raised raised|exact
+CHK|rethrow_addcause|ERR oi357:raised raised|exact
+CHK|rethrow_cell|ERR oi357:raised raised|exact
+CHK|rethrow_field|ERR oi357:raised raised|exact
+CHK|rethrow_struct|ERR oi357:s m|exact
+CHK|throw_extra|ERR MATLAB:maxrhs Too many input arguments.|exact
+CHK|last_in_code|ERR MATLAB:MException:MustCallLastFromCommandLine last() method can only be called from command prompt.|exact
+CHK|last_reset|ERR MATLAB:MException:MustCallLastFromCommandLine last() method can only be called from command prompt.|exact
+CHK|ismethod|1 1 1 0 0|exact
+CHK|methods_value|MException,addCause,addCorrection,eq,getReport,isequal,last,ne,rethrow,throw,throwAsCaller|exact
+CHK|methods_name|MException,addCause,addCorrection,eq,getReport,isequal,last,ne,rethrow,throw,throwAsCaller|exact
+CHK|methods_full_count|17|exact
+CHK|methods_full1|MException lhs1 MException(asciiString rhs1, rhs2)|exact
+CHK|methods_full2|MException scalar lhs1 addCause(MException scalar rhs1, MException scalar rhs2)|exact
+CHK|methods_full3|varargout addCorrection(MException rhs1, Correction)|exact
+CHK|methods_full4|logical scalar lhs1 eq(MException scalar rhs1, MException scalar rhs2)|exact
+CHK|methods_full5|logical lhs1 eq(MException rhs1, MException rhs2)|exact
+CHK|methods_full6|logical lhs1 eq(rhs1, rhs2)|exact
+CHK|methods_full7|unicodeString lhs1 getReport(MException scalar rhs1, asciiString rhs2, rhs3)|exact
+CHK|methods_full8|logical scalar lhs1 isequal(MException scalar rhs1, MException scalar rhs2)|exact
+CHK|methods_full9|logical scalar lhs1 isequal(MException rhs1, MException rhs2)|exact
+CHK|methods_full10|logical scalar lhs1 isequal(rhs1, rhs2)|exact
+CHK|methods_full11|Static MException scalar lhs1 last(ustringToString scalar rhs1)|exact
+CHK|methods_full12|logical scalar lhs1 ne(MException scalar rhs1, MException scalar rhs2)|exact
+CHK|methods_full13|logical lhs1 ne(MException rhs1, MException rhs2)|exact
+CHK|methods_full14|logical lhs1 ne(rhs1, rhs2)|exact
+CHK|methods_full15|rethrow(MException scalar rhs1)|exact
+CHK|methods_full16|throw(MException scalar rhs1)|exact
+CHK|methods_full17|throwAsCaller(MException scalar rhs1)|exact
+CHK|methods_printed|/Methods for class MException://MException     addCause       addCorrection  eq             getReport      isequal        ne             rethrow        throw          throwAsCaller  //Static methods://last           //|exact
+CHK|methods_full_printed|/Methods for class MException://MException lhs1 MException(asciiString rhs1, rhs2)/MException scalar lhs1 addCause(MException scalar rhs1, MException scalar rhs2)/varargout addCorrection(MException rhs1, Correction)/logical scalar lhs1 eq(MException scalar rhs1, MException scalar rhs2)/logical lhs1 eq(MException rhs1, MException rhs2)/logical lhs1 eq(rhs1, rhs2)/unicodeString lhs1 getReport(MException scalar rhs1, asciiString rhs2, rhs3)/logical scalar lhs1 isequal(MException scalar rhs1, MException scalar rhs2)/logical scalar lhs1 isequal(MException rhs1, MException rhs2)/logical scalar lhs1 isequal(rhs1, rhs2)/Static MException scalar lhs1 last(ustringToString scalar rhs1)/logical scalar lhs1 ne(MException scalar rhs1, MException scalar rhs2)/logical lhs1 ne(MException rhs1, MException rhs2)/logical lhs1 ne(rhs1, rhs2)/rethrow(MException scalar rhs1)/throw(MException scalar rhs1)/throwAsCaller(MException scalar rhs1)//|exact
+CHK|mc_class|MException # Basic MATLAB Exception # sealed=0 # abstract=0 # handle=0|exact
+CHK|mc_nmethods|24 [24 1]|exact
+CHK|mc_method1|MException # public # static=0 # abstract=0 # sealed=0 # hidden=1 # in=rhs1 [1 1] # out=lhs1 [1 1] #  # MException|exact
+CHK|mc_method2|MException # public # static=0 # abstract=0 # sealed=0 # hidden=1 # in=rhs1,rhs2 [2 1] # out=lhs1 [1 1] #  # MException|exact
+CHK|mc_method3|MException # public # static=0 # abstract=0 # sealed=0 # hidden=0 # in=rhs1,rhs2 [2 1] # out=lhs1 [1 1] #  # MException|exact
+CHK|mc_method4|throw # public # static=0 # abstract=0 # sealed=1 # hidden=0 # in=rhs1 [1 1] # out= [0 1] #  # MException|exact
+CHK|mc_method5|throwAsCaller # public # static=0 # abstract=0 # sealed=1 # hidden=0 # in=rhs1 [1 1] # out= [0 1] #  # MException|exact
+CHK|mc_method6|rethrow # public # static=0 # abstract=0 # sealed=1 # hidden=0 # in=rhs1 [1 1] # out= [0 1] #  # MException|exact
+CHK|mc_method7|getReport # public # static=0 # abstract=0 # sealed=0 # hidden=0 # in=rhs1,rhs2,rhs3 [3 1] # out=lhs1 [1 1] #  # MException|exact
+CHK|mc_method8|getUsing # protected # static=0 # abstract=0 # sealed=0 # hidden=0 # in=rhs1 [1 1] # out=lhs1 [1 1] #  # MException|exact
+CHK|mc_method9|getStack # protected # static=0 # abstract=0 # sealed=0 # hidden=0 # in=rhs1 [1 1] # out=lhs1 [1 1] #  # MException|exact
+CHK|mc_method10|showReport # public # static=0 # abstract=0 # sealed=0 # hidden=1 # in=rhs1 [1 1] # out= [0 1] #  # MException|exact
+CHK|mc_method11|addCause # public # static=0 # abstract=0 # sealed=1 # hidden=0 # in=rhs1,rhs2 [2 1] # out=lhs1 [1 1] #  # MException|exact
+CHK|mc_method12|addCorrection # public # static=0 # abstract=0 # sealed=1 # hidden=0 # in=rhs1,Correction [2 1] # out=lhs1 [1 1] #  # MException|exact
+CHK|mc_method13|eq # public # static=0 # abstract=0 # sealed=0 # hidden=0 # in=rhs1,rhs2 [2 1] # out=lhs1 [1 1] #  # MException|exact
+CHK|mc_method14|ne # public # static=0 # abstract=0 # sealed=0 # hidden=0 # in=rhs1,rhs2 [2 1] # out=lhs1 [1 1] #  # MException|exact
+CHK|mc_method15|isequal # public # static=0 # abstract=0 # sealed=0 # hidden=0 # in=rhs1,rhs2 [2 1] # out=lhs1 [1 1] #  # MException|exact
+CHK|mc_method16|eq # public # static=0 # abstract=0 # sealed=0 # hidden=0 # in=rhs1,rhs2 [2 1] # out=lhs1 [1 1] #  # MException|exact
+CHK|mc_method17|ne # public # static=0 # abstract=0 # sealed=0 # hidden=0 # in=rhs1,rhs2 [2 1] # out=lhs1 [1 1] #  # MException|exact
+CHK|mc_method18|isequal # public # static=0 # abstract=0 # sealed=0 # hidden=0 # in=rhs1,rhs2 [2 1] # out=lhs1 [1 1] #  # MException|exact
+CHK|mc_method19|eq # public # static=0 # abstract=0 # sealed=0 # hidden=0 # in=rhs1,rhs2 [2 1] # out=lhs1 [1 1] #  # MException|exact
+CHK|mc_method20|ne # public # static=0 # abstract=0 # sealed=0 # hidden=0 # in=rhs1,rhs2 [2 1] # out=lhs1 [1 1] #  # MException|exact
+CHK|mc_method21|isequal # public # static=0 # abstract=0 # sealed=0 # hidden=0 # in=rhs1,rhs2 [2 1] # out=lhs1 [1 1] #  # MException|exact
+CHK|mc_method22|last # public # static=1 # abstract=0 # sealed=1 # hidden=0 # in=rhs1 [1 1] # out=lhs1 [1 1] #  # MException|exact
+CHK|mc_method23|BuiltinThrow # protected # static=0 # abstract=0 # sealed=0 # hidden=1 # in=rhs1 [1 1] # out= [0 1] #  # MException|exact
+CHK|mc_method24|empty # public # static=1 # abstract=0 # sealed=0 # hidden=1 # in=varargin [1 1] # out=E [1 1] # Returns an empty object array of the given size # MException|exact
+CHK|mc_names|MException,MException,MException,throw,throwAsCaller,rethrow,getReport,getUsing,getStack,showReport,addCause,addCorrection,eq,ne,isequal,eq,ne,isequal,eq,ne,isequal,last,BuiltinThrow,empty|exact
+CHK|caret01|MATLAB:nonExistentField # Error in oi357_mexception_carets>c01 (line 123) / v = s.(f); %#ok<NASGU> /     ^^^^^|exact
+CHK|caret02|MATLAB:nonExistentField # Error in oi357_mexception_carets>c02 (line 127) / v = s.(['z' 'q']); %#ok<NASGU> /     ^^^^^^^^^^^^^|exact
+CHK|caret03|MATLAB:nonExistentField # Error in oi357_mexception_carets>c03 (line 131) / v = s.c.(f); %#ok<NASGU> /     ^^^^^^^|exact
+CHK|caret04|MATLAB:structRefFromNonStruct # Error in oi357_mexception_carets>c04 (line 135) / v = s.(g).b; %#ok<NASGU> /     ^^^^^^^|exact
+CHK|caret05|MATLAB:badsubscript # Error in oi357_mexception_carets>c05 (line 139) / v = s.(g)(3); %#ok<NASGU> /     ^^^^^^^^|exact
+CHK|caret06|MATLAB:badsubscript # Error in oi357_mexception_carets>c06 (line 143) / v = s.('d'){2}; %#ok<NASGU> /     ^^^^^^^^^^|exact
+CHK|caret07|MATLAB:nonExistentField # Error in oi357_mexception_carets>c07 (line 147) / v = 1 + s.(f); %#ok<NASGU> /         ^^^^^|exact
+CHK|caret08|MATLAB:nonExistentField # Error in oi357_mexception_carets>c08 (line 151) / v = s.(f) + 1; %#ok<NASGU> /     ^^^^^|exact
+CHK|caret09|MATLAB:structAssToNonStruct # Error in oi357_mexception_carets>c09 (line 155) / s = 5; s.(f) = 3; %#ok<NASGU> /        ^^^^^|exact
+CHK|caret10|MATLAB:nonExistentField # Error in oi357_mexception_carets>c10 (line 159) / s2 = [s s]; v = s2(2).(f); %#ok<NASGU> /                 ^^^^^^^^^|exact
+CHK|caret11|MATLAB:nonExistentField # Error in oi357_mexception_carets>c11 (line 163) / v = s.(upper(f)); %#ok<NASGU> /     ^^^^^^^^^^^^|exact
+CHK|caret12|MATLAB:nonExistentField # Error in oi357_mexception_carets>c12 (line 167) / v = s.c.(f).(f); %#ok<NASGU> /     ^^^^^^^^^^^|exact
+CHK|caret13|MATLAB:nonExistentField # Error in oi357_mexception_carets>c13 (line 171) / x = numel(s.(f)); %#ok<NASGU> /           ^^^^^|exact
+CHK|caret14|MATLAB:nonExistentField # Error in oi357_mexception_carets>c14 (line 175) /    v   =   s . (f) ; %#ok<NASGU> /            ^^^^^^^|exact
+CHK|caret15|MATLAB:structRefFromNonStruct # Error in oi357_mexception_carets>c15 (line 179) / v = s.(g)(1).x; %#ok<NASGU> /     ^^^^^^^^^^|exact
+CHK|caret16|MATLAB:nonExistentField # Error in oi357_mexception_carets>c16 (line 183) / x = s.(f), y = 2; %#ok<NASGU,NOPRT> /     ^^^^^|exact
+CHK|caret17|MATLAB:nonExistentField # Error in oi357_mexception_carets>c17 (line 187) / v = s.zz; %#ok<NASGU> /     ^^^^|exact

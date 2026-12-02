@@ -100,6 +100,8 @@ internal static partial class JgsBuiltins
             {
                 case { Class: { } cls } when full:
                     return CellColumn(ClassMethodsListing.FullLines(cls, notes: false));
+                case { BuiltinName: { } measured } when full && ClassMethodsListing.BuiltinFullLines.TryGetValue(measured, out string[]? lines):
+                    return CellColumn(lines); // MException's signatures (open item 357, ADR 0391)
                 case { Builtin: { } names }:
                     return CellColumn(names);
                 case { Unknown: not null }:
@@ -131,7 +133,8 @@ internal static partial class JgsBuiltins
             string? builtinName = IsTextScalar(value) ? TextOf(value)
                 : value.Type is JgsType.Struct or JgsType.Function ? ClassOf(value, JgsDialect.Matlab)
                 : null;
-            if (builtinName is not null && ClassMethodsListing.BuiltinClassMethods.TryGetValue(builtinName, out string[]? names))
+            if (builtinName is not null && ClassMethodsListing.BuiltinClassMethods.TryGetValue(builtinName, out string[]? names)
+                && (builtinName != ExceptionClass || JgsRunningDialect.ThreadIsMatlab)) // MException's in MATLAB code (open item 357)
             {
                 return (null, names, builtinName, null);
             }
@@ -182,6 +185,8 @@ internal static partial class JgsBuiltins
                     string? listing = MethodsSubject(args[0]) switch
                     {
                         { Class: { } cls } => MethodsFull(args, line, col) ? ClassMethodsListing.Full(cls) : ClassMethodsListing.Names(cls),
+                        { BuiltinName: { } measured } when MethodsFull(args, line, col)
+                            && ClassMethodsListing.BuiltinFullLines.TryGetValue(measured, out string[]? fullLines) => ClassMethodsListing.BuiltinFull(measured, fullLines),
                         { Builtin: { } names, BuiltinName: { } className } => ClassMethodsListing.BuiltinNames(className, names),
                         { Unknown: { } name } => ClassMethodsListing.NoClass(name),
                         _ => null,
@@ -273,6 +278,8 @@ internal static partial class JgsBuiltins
                     Net.NetInvoke.HasMethod(net.Type, name, instance: true),
                 JgsType.External when args[0].AsExternal is Devices.DeviceObject device =>
                     device.Class.MethodListing.Contains(name, StringComparer.Ordinal),
+                JgsType.Struct when args[0].ClassName == ExceptionClass && JgsRunningDialect.ThreadIsMatlab =>
+                    ClassMethodsListing.BuiltinClassMethods[ExceptionClass].Contains(name, StringComparer.Ordinal), // open item 357
                 _ => HandleMembers(args[0]) is { } members && members.Methods.Contains(name, StringComparer.Ordinal),
             });
         });
@@ -343,6 +350,23 @@ internal static partial class JgsBuiltins
 
         Define("addCause", (args, line, col) =>
         {
+            // R2025b's refusals of an MException's addCause (open item 357, ADR 0391, measured).
+            if (JgsRunningDialect.ThreadIsMatlab && args.Count > 0 && args[0].ClassName == ExceptionClass)
+            {
+                if (args.Count != 2)
+                {
+                    throw new JgsRuntimeException(line, col, "MATLAB:class:UndefinedMethod",
+                        "No method 'addCause' with matching signature found for class 'MException'.");
+                }
+
+                RefuseExceptionArray(args[0], line, col);
+                if (args[1].ClassName != ExceptionClass || args[1].IsStructArray)
+                {
+                    throw new JgsRuntimeException(line, col, "MATLAB:class:RequireClass",
+                        "Invalid input for argument 2 (rhs2):\nValue must be 'MException scalar'.");
+                }
+            }
+
             Arity("addCause", args, 2, line, col);
             (string identifier, string message) = ReadErrorValue("addCause", args[0], line, col);
             if (args[1].ClassName != ExceptionClass)
@@ -361,6 +385,7 @@ internal static partial class JgsBuiltins
             JgsValue column = JgsValue.Cell(causes);
             column.Reshape(causes.Length, 1);
             built.AsStruct["cause"] = column;
+            CopyExceptionMarks(args[0], built); // a caught one's copy is caught, a raised one's raised (open item 357)
             return built;
         });
     }

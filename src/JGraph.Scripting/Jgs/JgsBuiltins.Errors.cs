@@ -39,6 +39,103 @@ internal static partial class JgsBuiltins
     /// </summary>
     internal static JgsValue NoCorrection() => JgsEmpty.Zero();
 
+    /// <summary>
+    /// The methods an MException answers with a dot that are built-ins here (open item 357, ADR 0391, measured):
+    /// <c>me.addCause(c)</c>, <c>me.getReport</c>, <c>me.throw()</c> and the rest of <c>methods(me)</c> but
+    /// <c>addCorrection</c> (no corrections here) and the static <c>last</c>.
+    /// </summary>
+    private static readonly HashSet<string> ExceptionDotMethods = new(StringComparer.Ordinal)
+    {
+        "addCause", "eq", "getReport", "isequal", "ne", "rethrow", "throw", "throwAsCaller",
+    };
+
+    /// <summary>
+    /// The built-in a dot names on an MException when the name is one of its methods and no field of the value,
+    /// or null; the caller binds it to the value as its first argument (open item 357, ADR 0391).
+    /// </summary>
+    internal static IJgsCallable? ExceptionDotMethod(JgsValue target, string field, JgsBuiltinLayer builtins, int line, int col)
+    {
+        if (target.Type != JgsType.Struct || target.ClassName != ExceptionClass || !ExceptionDotMethods.Contains(field)
+            || (!target.IsStructArray && target.AsStruct.ContainsKey(field)))
+        {
+            return null;
+        }
+
+        return builtins.TryGet(field, out JgsValue method) && method.Type == JgsType.Function ? method.AsCallable : null;
+    }
+
+    /// <summary>The MExceptions a catch has bound, by their payload: what R2025b's hidden hasBeenCaught says (open item 357).</summary>
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<object, object> CaughtExceptions = new();
+
+    /// <summary>
+    /// Marks an exception as caught, which <c>rethrow</c> asks (open item 357, ADR 0391, measured): a catch's, and a copy of
+    /// one that carries the mark with it - a variable, a cell, a field, <c>addCause</c>'s answer from a caught one.
+    /// </summary>
+    internal static void MarkCaught(JgsValue exception)
+    {
+        if (exception.Type == JgsType.Struct)
+        {
+            CaughtExceptions.AddOrUpdate(exception.AsStructArray, CaughtExceptions);
+        }
+    }
+
+    /// <summary>
+    /// Carries what a catch noted about <paramref name="from"/> to <paramref name="to"/>, a new exception made from it
+    /// (<c>addCause</c>): caught, raised, the built-in that refused, and the report's frames (open item 357, ADR 0391).
+    /// </summary>
+    internal static void CopyExceptionMarks(JgsValue from, JgsValue to)
+    {
+        if (from.Type != JgsType.Struct || to.Type != JgsType.Struct)
+        {
+            return;
+        }
+
+        object source = from.AsStructArray;
+        if (CaughtExceptions.TryGetValue(source, out _))
+        {
+            MarkCaught(to);
+        }
+
+        if (RaisedExceptions.TryGetValue(source, out _))
+        {
+            MarkRaised(to);
+        }
+
+        if (UsingNames.TryGetValue(source, out string? usingName))
+        {
+            MarkUsing(to, usingName);
+        }
+
+        if (Reports.TryGetValue(source, out ReportInfo? report))
+        {
+            NoteReport(to, report);
+        }
+    }
+
+    private static bool IsCaught(JgsValue exception) =>
+        exception.Type == JgsType.Struct && CaughtExceptions.TryGetValue(exception.AsStructArray, out _);
+
+    /// <summary>
+    /// R2025b's refusal of an MException array where a method takes one (open item 357, ADR 0391, measured:
+    /// <c>ms.getReport()</c>, <c>ms.addCause(me)</c> on a 2-by-1).
+    /// </summary>
+    private static void RefuseExceptionArray(JgsValue exception, int line, int col)
+    {
+        if (exception.ClassName == ExceptionClass && exception.IsStructArray && exception.AsStructArray.Length != 1)
+        {
+            throw new JgsRuntimeException(line, col, "MATLAB:class:RequireScalar", "Invalid input for argument 1 (rhs1):\nValue must be a scalar.");
+        }
+    }
+
+    /// <summary>
+    /// R2025b's refusals of a dot on an MException that names neither a property nor a method, and of a throwing method
+    /// asked for an output (open item 357, ADR 0391, measured: <c>me.nosuch</c>, <c>x = me.throw()</c>).
+    /// </summary>
+    internal static JgsRuntimeException? ExceptionDotRefusal(JgsValue target, string field, int line, int col) =>
+        target.Type == JgsType.Struct && target.ClassName == ExceptionClass && !target.AsStructArray.FieldNames.Contains(field, StringComparer.Ordinal)
+            ? new JgsRuntimeException(line, col, "MATLAB:noSuchMethodOrField", $"Unrecognized method, property, or field '{field}' for class 'MException'.")
+            : null;
+
     /// <summary>An MException with no stack — what a script builds when it calls <c>MException</c> itself.</summary>
     internal static JgsValue MakeException(string identifier, string message) =>
         MakeException(identifier, message, StackValue([]));
@@ -249,12 +346,21 @@ internal static partial class JgsBuiltins
     /// unless the form asked for is 'basic' the "Error in" blocks and the causes, in the MATLAB dialect. The
     /// JGS dialect keeps its own report: the header over the message in every form but 'basic'.
     /// </summary>
-    private static string Report(JgsValue exception, IReadOnlyList<JgsValue> args, JgsRunningDialect dialect, int line, int col, int? width = null)
+    private static string Report(JgsValue exception, IReadOnlyList<JgsValue> args, JgsRunningDialect dialect, int line, int col, int? width = null) =>
+        Report(exception, args, dialect.IsMatlab, line, col, width);
+
+    /// <summary>
+    /// <c>getReport(ME)</c> in the MATLAB dialect's default form, wrapped at <paramref name="width"/>: what R2025b's
+    /// <c>-batch</c> prints for an error no catch took (open item 357, ADR 0391).
+    /// </summary>
+    internal static string MatlabReport(JgsValue exception, int? width) => Report(exception, [exception], matlab: true, 0, 0, width);
+
+    private static string Report(JgsValue exception, IReadOnlyList<JgsValue> args, bool matlab, int line, int col, int? width)
     {
         (_, string message) = ReadErrorValue("getReport", exception, line, col);
 
         // A long message wraps at the console's width, as R2025b's report does; a host with none wraps nothing (open item 350).
-        if (width is { } columns && dialect.IsMatlab)
+        if (width is { } columns && matlab)
         {
             message = JgsErrorReport.WrapToConsole(message, columns);
         }
@@ -282,7 +388,7 @@ internal static partial class JgsBuiltins
         {
             header = $"Error using {usingName}"; // a warning raised as an error (open item 306)
         }
-        else if ((IsRaised(exception) || net || (!basic && !dialect.IsMatlab)) && frames.Length > 0)
+        else if ((IsRaised(exception) || net || (!basic && !matlab)) && frames.Length > 0)
         {
             // A handle made from text is at line 0, and its header names no line (open item 334, measured).
             Dictionary<string, JgsValue> top = frames[0];
@@ -294,7 +400,7 @@ internal static partial class JgsBuiltins
         }
 
         string text = header is null ? message : $"{header}\n{message}";
-        if (basic || !dialect.IsMatlab)
+        if (basic || !matlab)
         {
             return text;
         }
@@ -324,7 +430,7 @@ internal static partial class JgsBuiltins
             foreach (JgsValue cause in causes)
             {
                 string causeText = cause.Type == JgsType.Struct
-                    ? Report(cause, [cause, JgsValue.Str("basic")], dialect, line, col)
+                    ? Report(cause, [cause, JgsValue.Str("basic")], matlab, line, col, null)
                     : cause.Display();
                 string indented = "    " + causeText.Replace("\n", "\n    ", StringComparison.Ordinal);
                 caused.Append('\n').Append(width is { } wide ? JgsErrorReport.WrapToConsole(indented, wide) : indented); // the indent counts (open item 350)
@@ -413,6 +519,16 @@ internal static partial class JgsBuiltins
         void DefineThrow(string name) =>
             Define(name, (args, line, col) =>
             {
+                // rethrow takes only an MException a catch bound (open item 357, ADR 0391, measured).
+                if (dialect.IsMatlab && args.Count == 1 && args[0].ClassName == ExceptionClass)
+                {
+                    if (name == "rethrow" && !args[0].IsStructArray && !IsCaught(args[0]))
+                    {
+                        throw new JgsRuntimeException(line, col, "MATLAB:MException:rethrow:uncaughtException",
+                            "RETHROW can only throw a previously caught exception.");
+                    }
+                }
+
                 Arity(name, args, 1, line, col);
                 (string identifier, string message) = ReadErrorValue(name, args[0], line, col);
                 bool whole = args[0].ClassName is ExceptionClass or Net.NetInvoke.NetExceptionClass;
@@ -437,13 +553,20 @@ internal static partial class JgsBuiltins
         Define("getReport", (args, line, col) =>
         {
             ArityRange("getReport", args, 1, 8, line, col);
+            if (dialect.IsMatlab)
+            {
+                RefuseExceptionArray(args[0], line, col); // open item 357, ADR 0391
+            }
+
             return JgsValue.Str(Report(args[0], args, dialect, line, col, host.ConsoleWidth));
         });
 
         Define("lasterror", (args, line, col) =>
         {
             ArityRange("lasterror", args, 0, 1, line, col);
-            return MakeException(interpreter.LastErrorIdentifier, interpreter.LastError);
+            JgsValue last = MakeException(interpreter.LastErrorIdentifier, interpreter.LastError);
+            MarkCaught(last); // rethrow(lasterror) re-raises it, as R2025b's struct does (open item 357)
+            return last;
         });
     }
 }

@@ -98,17 +98,67 @@ internal static class ClassMethodsListing
             "struct2cell", "transpose",
         ],
         ["function_handle"] = ["display", "edit", "func2str", "functions", "nargin", "nargout", "open"],
+
+        // open item 357, ADR 0391, measured: the cell holds the static last among the rest
+        ["MException"] = ["MException", "addCause", "addCorrection", "eq", "getReport", "isequal", "last", "ne", "rethrow", "throw", "throwAsCaller"],
     };
 
-    /// <summary>The listing <c>methods</c> prints for a built-in class from its names.</summary>
+    /// <summary>The static methods among a built-in class's names, which the printed listing sets apart (measured: MException's last).</summary>
+    private static readonly IReadOnlyDictionary<string, string[]> BuiltinStaticMethods = new Dictionary<string, string[]>(StringComparer.Ordinal)
+    {
+        ["MException"] = ["last"],
+    };
+
+    /// <summary>
+    /// What <c>methods(x, '-full')</c> answers for a built-in class whose lines were measured (open item 357, ADR 0391:
+    /// MException's seventeen), or null.
+    /// </summary>
+    public static readonly IReadOnlyDictionary<string, string[]> BuiltinFullLines = new Dictionary<string, string[]>(StringComparer.Ordinal)
+    {
+        ["MException"] =
+        [
+            "MException lhs1 MException(asciiString rhs1, rhs2)",
+            "MException scalar lhs1 addCause(MException scalar rhs1, MException scalar rhs2)",
+            "varargout addCorrection(MException rhs1, Correction)",
+            "logical scalar lhs1 eq(MException scalar rhs1, MException scalar rhs2)",
+            "logical lhs1 eq(MException rhs1, MException rhs2)",
+            "logical lhs1 eq(rhs1, rhs2)",
+            "unicodeString lhs1 getReport(MException scalar rhs1, asciiString rhs2, rhs3)",
+            "logical scalar lhs1 isequal(MException scalar rhs1, MException scalar rhs2)",
+            "logical scalar lhs1 isequal(MException rhs1, MException rhs2)",
+            "logical scalar lhs1 isequal(rhs1, rhs2)",
+            "Static MException scalar lhs1 last(ustringToString scalar rhs1)",
+            "logical scalar lhs1 ne(MException scalar rhs1, MException scalar rhs2)",
+            "logical lhs1 ne(MException rhs1, MException rhs2)",
+            "logical lhs1 ne(rhs1, rhs2)",
+            "rethrow(MException scalar rhs1)",
+            "throw(MException scalar rhs1)",
+            "throwAsCaller(MException scalar rhs1)",
+        ],
+    };
+
+    /// <summary>The listing <c>methods</c> prints for a built-in class from its names, its static ones under their own heading.</summary>
     public static string BuiltinNames(string className, string[] names)
     {
+        string[] statics = BuiltinStaticMethods.TryGetValue(className, out string[]? held) ? held : [];
+        string[] instance = [.. names.Where(n => !statics.Contains(n, StringComparer.Ordinal))];
+        int width = names.Max(static n => n.Length) + 2;
         var lines = new List<string> { "", $"Methods for class {className}:", "" };
-        lines.AddRange(Net.NetMethodsListing.Columns(names, names.Max(static n => n.Length) + 2));
+        lines.AddRange(Net.NetMethodsListing.Columns(instance, width));
+        if (statics.Length > 0)
+        {
+            lines.AddRange(["", "Static methods:", ""]);
+            lines.AddRange(Net.NetMethodsListing.Columns(statics, width));
+        }
+
         lines.Add("");
         lines.Add("");
         return string.Join("\n", lines);
     }
+
+    /// <summary>The listing <c>methods(x, '-full')</c> prints for a built-in class from its measured lines.</summary>
+    public static string BuiltinFull(string className, string[] lines) =>
+        string.Join("\n", new[] { "", $"Methods for class {className}:", "" }.Concat(lines).Append("").Append(""));
 
     /// <summary>What <c>methods</c> prints for a name that is no class (measured).</summary>
     public static string NoClass(string name) => $"\nNo class '{name}'.\n\n";

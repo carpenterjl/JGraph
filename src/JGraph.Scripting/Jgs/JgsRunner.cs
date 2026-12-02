@@ -90,6 +90,7 @@ internal static class JgsRunner
             StatementThreadId = Environment.CurrentManagedThreadId,
         };
         JgsCallbackDispatcher.Install(dispatcher);
+        Interpreter? ran = null; // the uncaught error's -batch report reads its stack (open item 357, ADR 0391)
 
         try
         {
@@ -104,6 +105,7 @@ internal static class JgsRunner
             // as MATLAB's do (ADR 0174).
             var interpreter = new Interpreter(environment, cancellationToken, hook,
                 echo: line => globals.print(line), dialect);
+            ran = interpreter;
 
             // ME.stack names the file a frame ran in (V6). A -batch run hands its code over with no
             // source id so its diagnostics stay bare; the stack still has the run's file to name.
@@ -190,7 +192,7 @@ internal static class JgsRunner
             // ordinary run and nothing at all under the debugger, which is the second way a
             // breakpoint used to change what a script did.
             ScriptDiagnostic diagnostic = ScriptDiagnostic.For(ex, sourceId);
-            context.Output.WriteError(diagnostic.ToString());
+            context.Output.WriteError(BatchReport(ex, context, ran) ?? diagnostic.ToString());
             globals.ShowTouchedFigures();
             return ScriptRunResult.Failed(ex.Message, new[] { diagnostic });
         }
@@ -222,6 +224,28 @@ internal static class JgsRunner
             globals.CloseAllFiles(); // whatever fopen left open dies with the run
             globals.StopEchoServers(); // and echotcpip's and echoudp's servers
             globals.StopNativeHost(); // and the native host with every library it loaded (ADR 0180)
+        }
+    }
+
+    /// <summary>
+    /// What a <c>-batch</c> run prints for an error no catch took, when it left a file frame: R2025b's report,
+    /// the message wrapped at the console's width over its "Error in" blocks and carets (open item 357, ADR
+    /// 0391, measured); null to print the diagnostic, for an error in the JGS command itself or another host.
+    /// </summary>
+    private static string? BatchReport(JgsException error, ScriptContext context, Interpreter? ran)
+    {
+        if (!context.BatchConsole || error is not JgsRuntimeException runtime || ran is null)
+        {
+            return null;
+        }
+
+        try
+        {
+            return ran.UncaughtReport(runtime, context.ConsoleWidth);
+        }
+        catch (JgsException)
+        {
+            return null; // a report that cannot be made leaves the diagnostic
         }
     }
 

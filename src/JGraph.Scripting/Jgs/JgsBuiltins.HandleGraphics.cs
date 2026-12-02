@@ -150,12 +150,19 @@ internal static partial class JgsBuiltins
                 new BuiltinFunction(name, body) { BindsAnsAsStatement = false }));
 
         Define("get", (args, line, col) => TryDeviceBuiltin("get", args, 1, line, col, out JgsValue device) ? device
-            : TryLibBuiltin("get", host, args, line, col, out JgsValue got) ? got : Get(args, line, col));
+            : TryLibBuiltin("get", host, args, line, col, out JgsValue got) ? got
+            : CommandWindowSizeGet(host, args) is { } size ? size // get(0, 'CommandWindowSize') (open item 357, ADR 0391)
+            : Get(args, line, col));
         // set sees a string scalar as the string it is only where a component's property tells the
         // two apart (U5): everywhere else it is handed the char row, as every builtin is.
         env.Builtins.Register("set", JgsValue.Function(new BuiltinFunction("set", (given, line, col) =>
         {
             IReadOnlyList<JgsValue> args = StringsOnlyWhereTold(given);
+            if (CommandWindowSizeSet(args, line, col) is { } refused)
+            {
+                throw refused; // set(0, 'CommandWindowSize', v) (open item 357, ADR 0391)
+            }
+
             return TryDeviceBuiltin("set", args, 0, line, col, out JgsValue device) ? device
                 : TryLibBuiltin("set", host, args, line, col, out JgsValue none) ? none : Set(args, line, col);
         })

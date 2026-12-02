@@ -12,6 +12,9 @@ public static class BatchRunner
     /// <summary>The command window width R2025b reports under <c>-batch</c> (<c>get(0, 'CommandWindowSize')</c> is [180 45]; open item 350).</summary>
     public const int BatchConsoleWidth = 180;
 
+    /// <summary>The command window height R2025b reports under <c>-batch</c> (open item 357, ADR 0391).</summary>
+    public const int BatchConsoleHeight = 45;
+
     /// <summary>
     /// Resolves the statement, picks the engine, runs it, and maps the outcome to an exit code.
     /// </summary>
@@ -227,6 +230,11 @@ public static class BatchRunner
             // R2025b's -batch reports a 180-by-45 command window, redirected or not, and wraps a report's
             // long message to it (open item 350, ADR 0385). A deployed program's console was not measured.
             ConsoleWidth = deployment is null ? BatchConsoleWidth : null,
+            ConsoleHeight = deployment is null ? BatchConsoleHeight : null,
+
+            // An uncaught error as its report and a warning on standard output, as R2025b's -batch prints
+            // them (open item 357, ADR 0391); a deployed program writes its own (stage K0).
+            BatchConsole = deployment is null,
         };
 
         IScriptSession? session = inSession && engine is IScriptRepl repl ? repl.CreateSession(context) : null;

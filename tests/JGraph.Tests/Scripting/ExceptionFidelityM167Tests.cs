@@ -86,7 +86,8 @@ public class ExceptionFidelityM167Tests : IDisposable
                 disp(err.message);
             end
             """);
-        Assert.Equal("Invalid input for argument 2 (rhs2): Value must be 'MException scalar'.", text);
+        // R2025b breaks the line after the colon (open item 357, ADR 0391, measured in oi357_mexception_carets).
+        Assert.Equal("Invalid input for argument 2 (rhs2):\nValue must be 'MException scalar'.", text.ReplaceLineEndings("\n"));
     }
 
     [Theory]

@@ -79,6 +79,19 @@ public sealed class JGraphScriptGlobals
     /// <summary>The console's width in characters, or null when the host reports none (open item 350, ADR 0385).</summary>
     internal int? ConsoleWidth => _context.ConsoleWidth;
 
+    /// <summary>The console's height in lines, or null when the host reports none (open item 357, ADR 0391).</summary>
+    internal int? ConsoleHeight => _context.ConsoleHeight;
+
+    /// <summary>Whether the run prints its warnings and its uncaught error as R2025b's <c>-batch</c> does (open item 357, ADR 0391).</summary>
+    internal bool BatchConsole => _context.BatchConsole;
+
+    /// <summary>
+    /// The backtrace a warning raised at a line prints under it in <see cref="BatchConsole"/> form (open item 357,
+    /// ADR 0391): <c>&gt; In f (line 3)</c> then <c>In g (line 9)</c> for each frame, or null when no file frame is
+    /// running. The interpreter's registrar installs it.
+    /// </summary>
+    internal Func<int, string?>? WarningBacktrace { get; set; }
+
     /// <summary>The host's table window (<c>methodsview</c>), or null when the host prints the table (ADR 0183).</summary>
     internal IScriptTableViewer? TableViewer => _context.TableViewer;
 
@@ -372,7 +385,13 @@ public sealed class JGraphScriptGlobals
     /// Writes a warning line: to the error console, or into <c>evalc</c>'s capture while one runs —
     /// R2025b's <c>evalc</c> answers the warnings its code raised (probe5w, ADR 0178).
     /// </summary>
-    internal void WriteWarning(string text)
+    internal void WriteWarning(string text) => WriteWarning(text, line: null);
+
+    /// <summary>
+    /// <see cref="WriteWarning(string)"/> for a warning raised at <paramref name="line"/> of the code running
+    /// now, whose backtrace a <c>-batch</c> run prints under it (open item 357, ADR 0391).
+    /// </summary>
+    internal void WriteWarning(string text, int? line)
     {
         text = Blanked(text);
         if (_capture is { } buffer)
@@ -386,6 +405,21 @@ public sealed class JGraphScriptGlobals
         if (Deployment is not null)
         {
             print(text);
+            return;
+        }
+
+        // R2025b's -batch prints a warning on standard output, wrapped at the console's width with its
+        // "Warning: " counted, and its backtrace (when on) as lines of its own under it (measured, open item 357).
+        // A warning JGS code raises keeps JGraph's own form (ADR 0172: -batch runs a JGS session).
+        if (BatchConsole && Jgs.JgsRunningDialect.ThreadIsMatlab)
+        {
+            string shown = ConsoleWidth is { } width ? Jgs.JgsErrorReport.WrapToConsole(text, width) : text;
+            if (line is { } at && Warnings.IsOn("backtrace") && WarningBacktrace?.Invoke(at) is { Length: > 0 } trace)
+            {
+                shown += "\n" + trace;
+            }
+
+            print(shown);
             return;
         }
 

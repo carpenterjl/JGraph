@@ -219,12 +219,16 @@ internal static class JgsErrorReport
     {
         if (anchor is { } at && at.Line == line && at.Column >= 1 && at.Column <= code.Length)
         {
-            return at.Chain ? ChainAt(code, at.Column - 1) : TokenAt(code, at.Column - 1);
+            return at.Chain ? ChainAt(code, at.Column - 1)
+                : ReferenceStartBefore(code, at.Column - 1) is int reference ? ChainAt(code, reference) // numel(s.(f)) (open item 357)
+                : TokenAt(code, at.Column - 1);
         }
 
         if (raised is { } place && place.Line == line && place.Column >= 1 && place.Column <= code.Length)
         {
-            return TokenAt(code, place.Column - 1);
+            // A dot, or a subscript after one, raised inside a reference underlines the whole reference from its
+            // name, s.(f), s.c.(f).(f), s2(2).(f) and s . (f) alike (open item 357, ADR 0391, measured).
+            return ReferenceStartBefore(code, place.Column - 1) is int start ? ChainAt(code, start) : TokenAt(code, place.Column - 1);
         }
 
         bool[] mask = CodeMask(code);
@@ -359,6 +363,33 @@ internal static class JgsErrorReport
         return null;
     }
 
+    /// <summary>Whether a dynamic field, <c>.(</c> with blanks allowed around the dot, starts at <paramref name="from"/>.</summary>
+    private static bool DynamicFieldAfter(string code, int from) =>
+        NextSignificant(code, from) == '.' && SpacedOrPlainFieldAt(code, from) is int after && code[after] == '(';
+
+    /// <summary>Where the field after a dot from <paramref name="from"/> begins, blanks or none around the dot, or null.</summary>
+    private static int? SpacedOrPlainFieldAt(string code, int from)
+    {
+        int dot = from;
+        while (dot < code.Length && code[dot] is ' ' or '\t')
+        {
+            dot++;
+        }
+
+        if (dot >= code.Length || code[dot] != '.')
+        {
+            return null;
+        }
+
+        int after = dot + 1;
+        while (after < code.Length && code[after] is ' ' or '\t')
+        {
+            after++;
+        }
+
+        return after < code.Length ? after : null;
+    }
+
     /// <summary>The first character after <paramref name="from"/> that is not a blank, or '\0'.</summary>
     private static char NextSignificant(string code, int from)
     {
@@ -434,6 +465,117 @@ internal static class JgsErrorReport
     }
 
     /// <summary>
+    /// Where the reference that <paramref name="at"/> stands inside begins, when <paramref name="at"/> is a field
+    /// dot (not an operator's) or a subscript's opening bracket right after a name, a dot or a closing bracket:
+    /// the leftmost name of the chain, walking left over names, dots (blanks around them allowed) and whole
+    /// bracketed subscripts. Null for any other place, which keeps its own token (open item 357, ADR 0391).
+    /// </summary>
+    private static int? ReferenceStartBefore(string code, int at)
+    {
+        static bool NameChar(char c) => char.IsLetterOrDigit(c) || c == '_';
+        char c = code[at];
+        bool fieldDot = c == '.' && !(at + 1 < code.Length && code[at + 1] is '*' or '/' or '\\' or '^' or '\'')
+            && !(at + 1 < code.Length && char.IsDigit(code[at + 1]));
+        bool subscript = c is '(' or '{' && at > 0 && (NameChar(code[at - 1]) || code[at - 1] is '.' or ')' or '}');
+        if (!fieldDot && !subscript)
+        {
+            return null;
+        }
+
+        // Walk left from the element at i (a dot or an opening bracket) over what it continues: blanks only
+        // before a dot, a whole bracketed subscript, a name, and the dot before a bracket or a name.
+        int i = at;
+        int? start = null;
+        int p = at - 1;
+        while (true)
+        {
+            if (code[i] == '.')
+            {
+                while (p >= 0 && code[p] is ' ' or '\t')
+                {
+                    p--;
+                }
+            }
+
+            if (p < 0)
+            {
+                break;
+            }
+
+            if (code[p] is ')' or '}')
+            {
+                int open = Opening(code, p);
+                if (open < 0)
+                {
+                    return null;
+                }
+
+                i = open;
+                p = open - 1;
+                continue;
+            }
+
+            if (code[p] == '.')
+            {
+                i = p;
+                p--;
+                continue;
+            }
+
+            if (!NameChar(code[p]))
+            {
+                break;
+            }
+
+            int name = p;
+            while (name > 0 && NameChar(code[name - 1]))
+            {
+                name--;
+            }
+
+            if (!(char.IsLetter(code[name]) || code[name] == '_'))
+            {
+                return null; // a number, not a name
+            }
+
+            start = name;
+            int k = name - 1;
+            while (k >= 0 && code[k] is ' ' or '\t')
+            {
+                k--;
+            }
+
+            if (k < 0 || code[k] != '.' || (k > 0 && code[k - 1] == '.'))
+            {
+                break;
+            }
+
+            i = k;
+            p = k - 1;
+        }
+
+        return start;
+    }
+    /// <summary>The bracket opening the one closing at <paramref name="close"/>, quoted text not considered, or -1.</summary>
+    private static int Opening(string code, int close)
+    {
+        int depth = 0;
+        for (int i = close; i >= 0; i--)
+        {
+            if (code[i] is ')' or ']' or '}')
+            {
+                depth++;
+            }
+            else if (code[i] is '(' or '[' or '{' && --depth == 0)
+            {
+                return i;
+            }
+        }
+
+        return -1;
+    }
+
+    /// <summary>
     /// The chain that starts at <paramref name="start"/>: a name, then any run of <c>.name</c>, <c>.(expr)</c>,
     /// <c>(...)</c> and <c>{...}</c>; a token alone when no name starts there.
     /// </summary>
@@ -452,6 +594,21 @@ internal static class JgsErrorReport
 
         while (i < code.Length)
         {
+            // Blanks around a field's dot are part of the reference: s . (f) (open item 357, ADR 0391, measured).
+            if (SpacedFieldAt(code, i) is int after)
+            {
+                i = after;
+                if (code[i] != '(')
+                {
+                    while (i < code.Length && (char.IsLetterOrDigit(code[i]) || code[i] == '_'))
+                    {
+                        i++;
+                    }
+
+                    continue;
+                }
+            }
+
             if (code[i] == '.' && i + 1 < code.Length && (char.IsLetter(code[i + 1]) || code[i + 1] == '_'))
             {
                 i += 2;
@@ -485,6 +642,34 @@ internal static class JgsErrorReport
         }
 
         return (start, i - start);
+    }
+
+    /// <summary>
+    /// Where a field's name or <c>(</c> begins when blanks stand on either side of its dot from <paramref name="at"/>
+    /// (<c>s . (f)</c>, <c>s .b</c>), or null when there are none or no field follows: the dot of an operator, a
+    /// number and the end of the line are no field.
+    /// </summary>
+    private static int? SpacedFieldAt(string code, int at)
+    {
+        int dot = at;
+        while (dot < code.Length && code[dot] is ' ' or '\t')
+        {
+            dot++;
+        }
+
+        if (dot >= code.Length || code[dot] != '.')
+        {
+            return null;
+        }
+
+        int after = dot + 1;
+        while (after < code.Length && code[after] is ' ' or '\t')
+        {
+            after++;
+        }
+
+        bool spaced = dot > at || after > dot + 1;
+        return spaced && after < code.Length && (char.IsLetter(code[after]) || code[after] is '_' or '(') ? after : null;
     }
 
     /// <summary>The bracket closing the one at <paramref name="open"/>, quoted text skipped, or -1 when the line ends first.</summary>
@@ -538,8 +723,9 @@ internal static class JgsErrorReport
                 end++;
             }
 
-            // A name with a list after it is the call or index it starts (zeros('a'), x(5)).
-            return NextSignificant(code, end) is '(' or '{' ? ChainAt(code, start) : (start, end - start);
+            // A name with a list after it is the call or index it starts (zeros('a'), x(5)); one with a dynamic
+            // field after it the reference it starts (s.(f) = 3, open item 357, ADR 0391, measured).
+            return NextSignificant(code, end) is '(' or '{' || DynamicFieldAfter(code, end) ? ChainAt(code, start) : (start, end - start);
         }
 
         if (char.IsDigit(c))

@@ -248,6 +248,7 @@ public static class JgsBuiltinCatalog
         Add("memory", "A struct of available and used memory, in bytes.");
         Add("maxNumCompThreads", "The computation thread count; an argument sets it and returns the old one.", Opt("count"));
         Add("fftw", "Reports or sets the FFT planner mode; JGraph's transform has no plan to tune.", P("what"), Opt("mode"));
+        Add("matlab.desktop.commandwindow.size", "The console's size as [columns rows]: [180 45] under -batch, as R2025b reports it; [80 25] for a host with no console.");
 
         // --- The session questions (open items 169 and 245) ---------------------------------------------
         Add("ver", "The products and their versions: ver prints the header and a row per product, v = ver answers a struct array with Name, Version, Release and Date; ver(product) asks for one by its folder's name (matlab, compiler, a toolbox on the path with a Contents.m).", Opt("product"));

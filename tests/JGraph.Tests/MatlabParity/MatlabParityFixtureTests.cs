@@ -266,6 +266,7 @@ public class MatlabParityFixtureTests : IDisposable
         {
             ScriptPath = script,
             ConsoleWidth = JGraph.Scripting.Startup.BatchRunner.BatchConsoleWidth,
+            ConsoleHeight = JGraph.Scripting.Startup.BatchRunner.BatchConsoleHeight, // [180 45] (open item 357)
         };
         JgsDialect dialect = Path.GetExtension(script) == ".jgs" ? JgsDialect.Jgs : JgsDialect.Matlab;
         ScriptRunResult result = JgsRunner.Run(

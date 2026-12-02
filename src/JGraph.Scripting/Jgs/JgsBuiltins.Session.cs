@@ -46,6 +46,7 @@ internal static partial class JgsBuiltins
         "beep", "pack", "recycle", "rehash", "display",
         "version", "computer", "matlabroot", "matlabdrive", "license", "isstudent",
         "memory", "maxNumCompThreads", "fftw",
+        CommandWindowSizeName, // open item 357
     ];
 
     /// <summary>Declares the session and installation builtins into <paramref name="env"/> (M39).</summary>
@@ -105,7 +106,60 @@ internal static partial class JgsBuiltins
             KnowsWhenDiscarded = true,
             MultiOutput = Beep,
         }));
+
+        // matlab.desktop.commandwindow.size: [columns rows] of the console, no input and one output, as R2025b's
+        // size.m answers (open item 357, ADR 0391, measured: [180 45] under -batch).
+        JgsValue[] SizeOfWindow(IReadOnlyList<JgsValue> args, int wanted, int line, int col)
+        {
+            if (args.Count > 0)
+            {
+                throw new JgsRuntimeException(line, col, "MATLAB:TooManyInputs", "Too many input arguments.");
+            }
+
+            return wanted > 1
+                ? throw new JgsRuntimeException(line, col, "MATLAB:TooManyOutputs", "Too many output arguments.")
+                : [CommandWindowSize(host)];
+        }
+
+        env.Builtins.Register(CommandWindowSizeName, JgsValue.Function(new BuiltinFunction(CommandWindowSizeName,
+            (args, line, col) => SizeOfWindow(args, 1, line, col)[0])
+        {
+            AutoCallsBare = true,
+            MultiOutput = SizeOfWindow,
+        }));
     }
+
+    /// <summary>The package function R2025b answers the command window's size with.</summary>
+    private const string CommandWindowSizeName = "matlab.desktop.commandwindow.size";
+
+    /// <summary>
+    /// The console's size as <c>[columns rows]</c> (open item 357, ADR 0391): the host's, 180 by 45 under <c>-batch</c>
+    /// as R2025b reports it, or 80 by 25 for a host that reports none, the size R2025b's size.m answers when deployed.
+    /// </summary>
+    internal static JgsValue CommandWindowSize(JGraphScriptGlobals host) =>
+        JgsMatrix.FromColumnMajorDims([host.ConsoleWidth ?? 80, host.ConsoleHeight ?? 25], [1, 2]);
+
+    /// <summary>
+    /// <c>get(0, 'CommandWindowSize')</c>, which R2025b answers for the number 0 and the whole name in any case, and
+    /// for nothing else (measured: <c>get(groot, ...)</c>, a partial name, a cell of names and <c>[0 0]</c> are refused
+    /// as any unknown property is); null to leave the call to <c>get</c> (open item 357, ADR 0391).
+    /// </summary>
+    internal static JgsValue? CommandWindowSizeGet(JGraphScriptGlobals host, IReadOnlyList<JgsValue> args) =>
+        JgsRunningDialect.ThreadIsMatlab && args.Count == 2 && IsRootZero(args[0]) && IsTextScalar(args[1])
+            && string.Equals(TextOf(args[1]), "CommandWindowSize", StringComparison.OrdinalIgnoreCase)
+            ? CommandWindowSize(host)
+            : null;
+
+    /// <summary>R2025b's refusal of <c>set(0, 'CommandWindowSize', value)</c> (open item 357, ADR 0391, measured), or null.</summary>
+    internal static JgsRuntimeException? CommandWindowSizeSet(IReadOnlyList<JgsValue> args, int line, int col) =>
+        JgsRunningDialect.ThreadIsMatlab && args.Count >= 3 && IsRootZero(args[0]) && IsTextScalar(args[1])
+            && string.Equals(TextOf(args[1]), "CommandWindowSize", StringComparison.OrdinalIgnoreCase)
+            ? new JgsRuntimeException(line, col, "MATLAB:root:SetZeroNotAllowed", "Calling set(0,'CommandWindowSize', ...) is not allowed")
+            : null;
+
+    /// <summary>The double 0 that names the root to <c>get</c> and <c>set</c>.</summary>
+    private static bool IsRootZero(JgsValue value) =>
+        value.Type == JgsType.Number && value.NumericClass == JgsNumericClass.Double && value.AsNumber == 0;
 
     // --- The console session ----------------------------------------------------------------------
 
