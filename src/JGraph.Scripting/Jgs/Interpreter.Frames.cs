@@ -24,6 +24,16 @@ internal sealed partial class Interpreter
     internal void EnterScriptFrame(string path, int callLine) =>
         _otherFrames.Add((null, path, _activeFunctions.Count, callLine, -1));
 
+    /// <summary>
+    /// The line a built-in's warning stands at in the innermost frame (open item 365, ADR 0399, measured): the running
+    /// statement's, or an anonymous function's own line when its body is the innermost frame
+    /// (<c>&gt; In a2builtin&gt;@(M)M\b (line 7)</c> for a handle made at line 7 and called at line 8).
+    /// </summary>
+    internal int WarningLine() =>
+        _otherFrames.Count > 0 && _otherFrames[^1].Depth == _activeFunctions.Count && _otherFrames[^1].Anonymous is { } anonymous
+            ? anonymous.Declaration.Line
+            : StatementLine;
+
     /// <summary>The innermost frame <see cref="EnterAnonymousFrame"/> or <see cref="EnterScriptFrame"/> entered has ended.</summary>
     internal void LeaveOtherFrame() => _otherFrames.RemoveAt(_otherFrames.Count - 1);
 

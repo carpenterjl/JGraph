@@ -107,6 +107,84 @@ public class BatchConsoleFormTests : IDisposable
     }
 
     [Fact]
+    public async Task BuiltinsWarning_HasItsBacktraceThenABlankLine()
+    {
+        // R2025b writes a built-in's backtrace with a line end before its closing mark (open item 365, measured).
+        File.WriteAllText(Path.Combine(_directory, "b365bi.m"), "A = [1 1; 1 1];\nb = [1; 2];\nx = A \\ b;\nb365sub(A, b);\n");
+        File.WriteAllText(Path.Combine(_directory, "b365sub.m"), "function b365sub(A, b)\ny = A \\ b;\nend\n");
+
+        int code = await RunAsync("b365bi");
+
+        Assert.Equal(StartupExitCodes.Success, code);
+        Assert.Equal(
+            "Warning: Matrix is singular to working precision.\n> In b365bi (line 3)\n\n"
+            + "Warning: Matrix is singular to working precision.\n> In b365sub (line 2)\nIn b365bi (line 4)\n\n",
+            _output.NormalText.ReplaceLineEndings("\n"));
+    }
+
+    [Fact]
+    public async Task VerboseWarning_PrintsTheLineThatSaysHowToSuppressIt()
+    {
+        File.WriteAllText(Path.Combine(_directory, "b365v.m"),
+            "warning('verbose', 'on');\nwarning('my:id', 'with id');\nwarning('off', 'backtrace');\nwarning('no id');\n");
+
+        int code = await RunAsync("b365v");
+
+        Assert.Equal(StartupExitCodes.Success, code);
+        Assert.Equal(
+            "Warning: with id\n(Type \"warning off my:id\" to suppress this warning.)\n\n> In b365v (line 2)\n"
+            + "Warning: no id\n(Type \"warning off \" to suppress this warning.)\n\n",
+            _output.NormalText.ReplaceLineEndings("\n"));
+    }
+
+    [Fact]
+    public async Task SyntaxErrorInTheScript_IsItsReportWithoutAPathPrefix()
+    {
+        File.WriteAllText(Path.Combine(_directory, "b365syn.m"), "disp('a')\nx = (1;2);\n");
+
+        int code = await RunAsync("b365syn");
+
+        Assert.Equal(StartupExitCodes.ScriptError, code);
+        Assert.StartsWith("Error: File: b365syn.m Line: 2 Column: ", _output.Errors[0], StringComparison.Ordinal);
+        Assert.DoesNotContain("b365syn.m(", _output.Errors[0], StringComparison.Ordinal);
+        Assert.Empty(_output.NormalText);
+    }
+
+    [Fact]
+    public async Task SyntaxErrorInACalledFile_IsReportedAtTheCall()
+    {
+        File.WriteAllText(Path.Combine(_directory, "b365call.m"), "disp('a')\nb365bad();\ndisp('b')\n");
+        File.WriteAllText(Path.Combine(_directory, "b365bad.m"), "function b365bad()\na = 1;\nb = (a + 2;\nend\n");
+
+        int code = await RunAsync("b365call");
+
+        Assert.Equal(StartupExitCodes.ScriptError, code);
+        string report = _output.Errors[0].ReplaceLineEndings("\n");
+        Assert.StartsWith("Error: File: b365bad.m Line: 3 Column: 11\n", report, StringComparison.Ordinal);
+        Assert.EndsWith("\n\nError in b365call (line 2)\nb365bad();\n^^^^^^^^^", report, StringComparison.Ordinal);
+        Assert.Equal("a\n", _output.NormalText.ReplaceLineEndings("\n"));
+    }
+
+    [Fact]
+    public async Task ShowFiguresSession_PrintsAnUncaughtErrorAsPlainBatchDoes()
+    {
+        File.WriteAllText(Path.Combine(_directory, "b365sess.m"), "disp('before')\nx = [1 2 3];\ny = x(5);\n");
+
+        (int code, IScriptSession? session) = await BatchRunner.RunInSessionAsync(
+            new StartupOptions(StartupMode.Batch, "b365sess", StartDirectory: _directory, ShowFigures: true),
+            Engines, _output, static (_, _) => { });
+        if (session is not null)
+        {
+            await session.DisposeAsync();
+        }
+
+        Assert.Equal(StartupExitCodes.ScriptError, code);
+        Assert.Equal(
+            "Index exceeds the number of array elements. Index must not exceed 3.\n\nError in b365sess (line 3)\ny = x(5);\n    ^^^^",
+            _output.Errors[0].ReplaceLineEndings("\n"));
+    }
+
+    [Fact]
     public async Task WarningFromJgsCode_KeepsItsOwnForm()
     {
         int code = await RunAsync("warning('from jgs')");

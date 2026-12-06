@@ -232,21 +232,54 @@ internal static class JgsRunner
     /// the message wrapped at the console's width over its "Error in" blocks and carets (open item 357, ADR
     /// 0391, measured); null to print the diagnostic, for an error in the JGS command itself or another host.
     /// </summary>
-    private static string? BatchReport(JgsException error, ScriptContext context, Interpreter? ran)
+    internal static string? BatchReport(JgsException error, ScriptContext context, Interpreter? ran)
     {
-        if (!context.BatchConsole || error is not JgsRuntimeException runtime || ran is null)
+        if (!context.BatchConsole)
         {
             return null;
         }
 
+        // A MATLAB file the command named that does not load, or the -batch file itself: R2025b prints the load error's
+        // message alone, "Error: File: ... Line: 3 Column: 3" over its words, with no frame to report (open item 365,
+        // ADR 0399, measured), where the diagnostic put JGraph's path(line,col) in front of it.
+        string? alone = LoadErrorAlone(error, context);
+        if (error is not JgsRuntimeException runtime || ran is null)
+        {
+            return alone;
+        }
+
         try
         {
-            return ran.UncaughtReport(runtime, context.ConsoleWidth);
+            return ran.UncaughtReport(runtime, context.ConsoleWidth) ?? alone;
         }
         catch (JgsException)
         {
-            return null; // a report that cannot be made leaves the diagnostic
+            return alone; // a report that cannot be made leaves the diagnostic
         }
+    }
+
+    /// <summary>
+    /// The message a <c>-batch</c> run prints alone for a MATLAB file that does not load (open item 365, ADR 0399): a
+    /// load error raised where the command named the file, or the -batch file's own syntax error in R2025b's
+    /// "Error: File:" form; null for anything else.
+    /// </summary>
+    private static string? LoadErrorAlone(JgsException error, ScriptContext context)
+    {
+        if (error is JgsRuntimeException { Frames.Count: 0 } load && load.SourceId.Length > 0
+            && load.Message.StartsWith("Error: File: ", StringComparison.Ordinal))
+        {
+            return Wrapped(load.Message);
+        }
+
+        if (error is JgsSyntaxException syntax && context.ScriptPath is { Length: > 0 } file
+            && Path.GetExtension(file).Equals(".m", StringComparison.OrdinalIgnoreCase))
+        {
+            return Wrapped($"Error: File: {Path.GetFileName(file)} Line: {syntax.Line} Column: {syntax.Column}\n{syntax.Message}");
+        }
+
+        return null;
+
+        string Wrapped(string text) => context.ConsoleWidth is { } width ? JgsErrorReport.WrapToConsole(text, width) : text;
     }
 
     /// <summary>

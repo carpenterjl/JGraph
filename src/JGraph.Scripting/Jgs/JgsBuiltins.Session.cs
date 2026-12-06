@@ -133,6 +133,17 @@ internal static partial class JgsBuiltins
     private const string CommandWindowSizeName = "matlab.desktop.commandwindow.size";
 
     /// <summary>
+    /// Where <c>which</c> finds <c>matlab.desktop.commandwindow.size</c> in MATLAB code: its file under the installation's
+    /// root, as R2025b names <c>toolbox\matlab\codetools\+matlab\+desktop\+commandwindow\size.m</c> (open item 365, ADR
+    /// 0399, measured); <c>exist</c> answers 0 for it, as R2025b's does. Null for any other name or the JGS dialect.
+    /// </summary>
+    internal static string? CommandWindowSizeFile(string name, JgsDialect dialect) =>
+        dialect.IsMatlab && name == CommandWindowSizeName
+            ? Path.Combine(AppContext.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar),
+                "toolbox", "matlab", "codetools", "+matlab", "+desktop", "+commandwindow", "size.m")
+            : null;
+
+    /// <summary>
     /// The console's size as <c>[columns rows]</c> (open item 357, ADR 0391): the host's, 180 by 45 under <c>-batch</c>
     /// as R2025b reports it, or 80 by 25 for a host that reports none, the size R2025b's size.m answers when deployed.
     /// </summary>

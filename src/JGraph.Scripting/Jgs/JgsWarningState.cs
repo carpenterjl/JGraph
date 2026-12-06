@@ -62,7 +62,17 @@ internal sealed class JgsWarningState
     /// <see cref="ReportUnraisable"/>, which shows nothing in that state, as R2025b (open item 306).
     /// </summary>
     public bool IsOn(string identifier) =>
-        _states.TryGetValue(identifier, out string? state) ? state != "off" : DefaultOn;
+        identifier switch
+        {
+            "verbose" => _verbose,
+            "backtrace" => _backtrace,
+            _ => _states.TryGetValue(identifier, out string? state) ? state != "off" : DefaultOn,
+        };
+
+    // The two settings, which 'all' leaves alone (R2025b, measured: warning off all keeps backtrace on, warning on
+    // all keeps verbose off; open item 365).
+    private bool _verbose;
+    private bool _backtrace = true;
 
     /// <summary>
     /// Whether <c>warning('error', id)</c> has turned warnings under <paramref name="identifier"/>
@@ -74,7 +84,8 @@ internal sealed class JgsWarningState
 
     /// <summary>The state an identifier is in, as a query answers it: "on", "off" or "error".</summary>
     public string StateOf(string identifier) =>
-        _states.TryGetValue(identifier, out string? state) ? state : DefaultOn ? "on" : "off";
+        identifier is "verbose" or "backtrace" ? (IsOn(identifier) ? "on" : "off")
+        : _states.TryGetValue(identifier, out string? state) ? state : DefaultOn ? "on" : "off";
 
     /// <summary>
     /// Turns one identifier on or off; <c>'all'</c> resets the default and forgets every explicit
@@ -88,6 +99,20 @@ internal sealed class JgsWarningState
     /// </summary>
     public void SetState(string identifier, string state)
     {
+        if (identifier is "verbose" or "backtrace")
+        {
+            if (identifier == "verbose")
+            {
+                _verbose = state != "off";
+            }
+            else
+            {
+                _backtrace = state != "off";
+            }
+
+            return;
+        }
+
         if (identifier == "all")
         {
             DefaultOn = state != "off";

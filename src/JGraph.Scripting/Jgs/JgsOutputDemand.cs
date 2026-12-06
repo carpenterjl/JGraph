@@ -31,6 +31,12 @@ internal static class JgsOutputDemand
     /// <summary>Refuses a call of <paramref name="callee"/> asked for <paramref name="wanted"/> outputs when that is more than it has.</summary>
     public static void Refuse(IJgsCallable callee, int wanted, int line, int column)
     {
+        if (wanted > 0 && Underlying(callee) is IJgsOutputRefusing refusing)
+        {
+            refusing.RefuseOutputs(wanted, line, column); // x = me.throw() (open item 365, ADR 0399)
+            return;
+        }
+
         if (wanted <= 0 || MaxOutputs(callee) is not int max || wanted <= max)
         {
             return;
@@ -48,4 +54,14 @@ internal static class JgsOutputDemand
 
     private static IJgsCallable Underlying(IJgsCallable callee) =>
         callee is BoundMethod bound ? bound.Method : callee;
+}
+
+/// <summary>
+/// A callable that refuses an output count in its own words (open item 365, ADR 0399): an MException's method
+/// called through a dot, which R2025b refuses as no method with a matching signature.
+/// </summary>
+internal interface IJgsOutputRefusing
+{
+    /// <summary>Refuses a call asked for <paramref name="wanted"/> outputs when that is more than the callee has.</summary>
+    void RefuseOutputs(int wanted, int line, int column);
 }

@@ -210,7 +210,8 @@ public class NetInteropM178Tests : IDisposable
     [Fact]
     public void EvalcCapturesAWarning()
     {
-        Assert.Equal("[Warning: hi]", Run(
+        // R2025b's capture keeps its colour marks around the message (open item 365, ADR 0399, measured).
+        Assert.Equal("[[\bWarning: hi]\b]", Run(
             "w = evalc('warning(''a:b'', ''hi'')'); fprintf('[%s]', strtrim(w));"));
     }
 

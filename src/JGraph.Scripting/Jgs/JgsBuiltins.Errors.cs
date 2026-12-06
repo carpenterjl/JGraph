@@ -46,12 +46,14 @@ internal static partial class JgsBuiltins
     /// </summary>
     private static readonly HashSet<string> ExceptionDotMethods = new(StringComparer.Ordinal)
     {
-        "addCause", "eq", "getReport", "isequal", "ne", "rethrow", "throw", "throwAsCaller",
+        "addCause", "addCorrection", "eq", "getReport", "isequal", "ne", "rethrow", "throw", "throwAsCaller",
     };
 
     /// <summary>
     /// The built-in a dot names on an MException when the name is one of its methods and no field of the value,
-    /// or null; the caller binds it to the value as its first argument (open item 357, ADR 0391).
+    /// or null; the caller binds it to the value as its first argument (open item 357, ADR 0391). A call through the
+    /// dot that asks more of the method than its signature has is refused as R2025b's dispatch refuses it (open item
+    /// 365, ADR 0399).
     /// </summary>
     internal static IJgsCallable? ExceptionDotMethod(JgsValue target, string field, JgsBuiltinLayer builtins, int line, int col)
     {
@@ -61,7 +63,66 @@ internal static partial class JgsBuiltins
             return null;
         }
 
-        return builtins.TryGet(field, out JgsValue method) && method.Type == JgsType.Function ? method.AsCallable : null;
+        return builtins.TryGet(field, out JgsValue method) && method.Type == JgsType.Function
+            ? new ExceptionDotCall(field, method.AsCallable)
+            : null;
+    }
+
+    /// <summary>
+    /// An MException's method called through a dot (open item 365, ADR 0399, measured): <c>me.throw(1)</c>,
+    /// <c>x = me.throw()</c>, <c>x = me.rethrow()</c>, <c>me.throwAsCaller(1)</c>, <c>[x, y] = me.getReport()</c> and
+    /// <c>[x, y] = me.addCause(c)</c> are <c>MATLAB:class:UndefinedMethod</c>, no method with a matching signature,
+    /// where the function forms answer maxrhs or maxlhs. The arguments arrive with the receiver first.
+    /// </summary>
+    private sealed class ExceptionDotCall(string name, IJgsCallable method) : IJgsCallable, IJgsMultiCallable, IJgsOutputRefusing
+    {
+        public string Name => method.Name;
+
+        public void RefuseOutputs(int wanted, int line, int column) => Refuse(0, wanted, line, column);
+
+        public JgsValue Call(IReadOnlyList<JgsValue> arguments, int line, int column)
+        {
+            Refuse(arguments.Count, wanted: 0, line, column); // the output count is not known here
+            RefuseArray(arguments, line, column);
+            return method.Call(arguments, line, column);
+        }
+
+        public JgsValue[] CallMultiple(IReadOnlyList<JgsValue> arguments, int wanted, int line, int column)
+        {
+            Refuse(arguments.Count, wanted, line, column);
+            RefuseArray(arguments, line, column);
+            return method is IJgsMultiCallable multi
+                ? multi.CallMultiple(arguments, wanted, line, column)
+                : [method.Call(arguments, line, column)];
+        }
+
+        private void Refuse(int count, int wanted, int line, int column)
+        {
+            (int inputs, int outputs) = name switch
+            {
+                "throw" or "rethrow" or "throwAsCaller" => (1, 0),
+                "getReport" => (int.MaxValue, 1),
+                "addCause" or "addCorrection" => (int.MaxValue, 1),
+                _ => (int.MaxValue, int.MaxValue),
+            };
+
+            if (count > inputs || wanted > outputs)
+            {
+                throw new JgsRuntimeException(line, column, "MATLAB:class:UndefinedMethod",
+                    $"No method '{name}' with matching signature found for class 'MException'.");
+            }
+        }
+
+        // arr.throw(), arr.rethrow(), arr.throwAsCaller(): R2025b's argument validation wants a scalar receiver.
+        private void RefuseArray(IReadOnlyList<JgsValue> arguments, int line, int column)
+        {
+            if (name is "throw" or "rethrow" or "throwAsCaller" && arguments.Count > 0
+                && arguments[0].IsStructArray && arguments[0].AsStructArray.Length != 1)
+            {
+                throw new JgsRuntimeException(line, column, "MATLAB:class:RequireScalar",
+                    "Invalid input for argument 1 (rhs1):\nValue must be a scalar.");
+            }
+        }
     }
 
     /// <summary>The MExceptions a catch has bound, by their payload: what R2025b's hidden hasBeenCaught says (open item 357).</summary>
@@ -135,6 +196,37 @@ internal static partial class JgsBuiltins
         target.Type == JgsType.Struct && target.ClassName == ExceptionClass && !target.AsStructArray.FieldNames.Contains(field, StringComparer.Ordinal)
             ? new JgsRuntimeException(line, col, "MATLAB:noSuchMethodOrField", $"Unrecognized method, property, or field '{field}' for class 'MException'.")
             : null;
+
+    /// <summary>The class name an MException value carries, for the interpreter's brackets (open item 365, ADR 0399).</summary>
+    internal const string ExceptionClassName = ExceptionClass;
+
+    /// <summary>Whether <paramref name="value"/> is an MException or an MException array.</summary>
+    internal static bool IsExceptionValue(JgsValue value) => value.Type == JgsType.Struct && value.ClassName == ExceptionClass;
+
+    /// <summary>
+    /// An <paramref name="rows"/>-by-<paramref name="cols"/> MException array with no elements: <c>MException.empty</c>
+    /// and a bracket of nothing but empty ones (open item 365, ADR 0399, measured).
+    /// </summary>
+    internal static JgsValue EmptyExceptionArray(int rows, int cols)
+    {
+        JgsValue empty = JgsValue.StructArray(
+            new JgsStructArray([], ["identifier", "message", "cause", "stack", "Correction"]), rows, cols);
+        empty.SetClassName(ExceptionClass);
+        return empty;
+    }
+
+    /// <summary>
+    /// R2025b's refusal of a value joined with an MException, which it converts by calling MException's constructor
+    /// (open item 365, ADR 0399, measured): text has too few arguments for it, anything else no constructor matching.
+    /// </summary>
+    internal static JgsRuntimeException ExceptionConversionRefusal(JgsValue piece, JgsDialect dialect, int line, int col)
+    {
+        string reason = IsTextScalar(piece) || piece.Type == JgsType.String || piece.IsStringArray
+            ? "Not enough input arguments."
+            : "No constructor 'MException' with matching signature found.";
+        return new JgsRuntimeException(line, col, "MATLAB:UnableToConvert",
+            $"The following error occurred converting from {ClassOf(piece, dialect)} to MException:\n{reason}");
+    }
 
     /// <summary>An MException with no stack — what a script builds when it calls <c>MException</c> itself.</summary>
     internal static JgsValue MakeException(string identifier, string message) =>
@@ -516,8 +608,19 @@ internal static partial class JgsBuiltins
         // V6 (ADR 0167): they carry the whole exception - its causes with it - and differ in the
         // stack the catch reports: throw's is where it threw from, rethrow keeps the one the
         // exception has, throwAsCaller leaves out the frame that called it.
+        // x = throw(me) is R2025b's maxlhs, asked before the throw (open item 365, ADR 0399, measured).
         void DefineThrow(string name) =>
-            Define(name, (args, line, col) =>
+            env.Builtins.Register(name, JgsValue.Function(new BuiltinFunction(name, ThrowBody(name))
+            {
+                // x = throw(me) is refused before the body runs (R2025b, measured: maxlhs), as rethrow's recorded count is.
+                MatlabOutputCount = 0,
+                MultiOutput = (args, wanted, line, col) => dialect.IsMatlab && wanted > 0
+                    ? throw new JgsRuntimeException(line, col, "MATLAB:maxlhs", "Too many output arguments.")
+                    : [ThrowBody(name)(args, line, col)],
+            }));
+
+        Func<IReadOnlyList<JgsValue>, int, int, JgsValue> ThrowBody(string name) =>
+            (args, line, col) =>
             {
                 // rethrow takes only an MException a catch bound (open item 357, ADR 0391, measured).
                 if (dialect.IsMatlab && args.Count == 1 && args[0].ClassName == ExceptionClass)
@@ -539,11 +642,41 @@ internal static partial class JgsBuiltins
                     DropsThrowingFrame = name == "throwAsCaller",
                     Raised = true,
                 };
-            });
+            };
 
         DefineThrow("throw");
         DefineThrow("rethrow");
         DefineThrow("throwAsCaller");
+
+        // addCorrection(me, c): R2025b's refusals (open item 365, ADR 0399, measured). This build has no
+        // matlab.lang.correction classes, so every correction given is refused as no scalar Correction.
+        Define("addCorrection", (args, line, col) =>
+        {
+            if (args.Count == 0 || !IsExceptionValue(args[0]))
+            {
+                throw new JgsRuntimeException(line, col, "MATLAB:UndefinedFunction", args.Count == 0
+                    ? "Unrecognized function or variable 'addCorrection'."
+                    : $"Undefined function 'addCorrection' for input arguments of type '{ClassOf(args[0], dialect)}'.");
+            }
+
+            if (args[0].IsStructArray && args[0].AsStructArray.Length != 1)
+            {
+                throw new JgsRuntimeException(line, col, "MATLAB:MException:NonScalarMException", "MException must be scalar.");
+            }
+
+            if (args.Count < 2)
+            {
+                throw new JgsRuntimeException(line, col, "MATLAB:minrhs", "Not enough input arguments.");
+            }
+
+            if (args.Count > 2)
+            {
+                throw new JgsRuntimeException(line, col, "MATLAB:maxrhs", "Too many input arguments.");
+            }
+
+            throw new JgsRuntimeException(line, col, "MATLAB:MException:NonScalarCorrection",
+                "Correction must be a scalar matlab.lang.correction.Correction object.");
+        });
 
         // getReport(ME): R2025b's report (open items 13, 306 and 336, measured). 'basic' is the header and
         // the message; the default, 'extended', adds an "Error in" block for each frame the error unwound

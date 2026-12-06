@@ -206,6 +206,16 @@ public sealed class JgsRuntimeException : JgsException
             return false;
         }
 
+        // An error placed in another file before any frame unwound - a file that does not load, named by the call
+        // (R2025b, measured: "Error in g2call (line 2)" over the call, the place in g2bad.m only in the message) - is
+        // not at its own line and column here: the frame stands at the call's line and anchors the call (open item
+        // 365, ADR 0399).
+        if (index == 0 && SourceId.Length > 0 && _lineForNextFrame < 0)
+        {
+            PlacedOutsideFrame = true;
+            _lineForNextFrame = expression.Line;
+        }
+
         (int line, int column) = ReportAnchor.StartOf(expression);
         bool raisedHere = index == 0 && Line > 0 && Column > 0 && !PlacedOutsideFrame
             && (Line != expression.Line || Column > expression.Column);

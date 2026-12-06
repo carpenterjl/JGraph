@@ -510,7 +510,15 @@ internal static partial class JgsBuiltins
     /// 357, ADR 0391, measured): the running frames as <c>dbstack</c> prints them, <c>&gt; In b3helper&gt;b3sub (line 7)</c>
     /// then <c>In b3helper (line 3)</c>; null at the base, where no file is running.
     /// </summary>
-    internal static string? WarningBacktraceText(Interpreter interpreter, int line)
+    internal static string? WarningBacktraceText(Interpreter interpreter, int line) => WarningBacktraceText(interpreter, line, linked: false);
+
+    /// <summary>
+    /// <see cref="WarningBacktraceText(Interpreter, int)"/>, or with <paramref name="linked"/> the frames as R2025b's
+    /// <c>evalc</c> captures them (open item 365, ADR 0399, measured): each name a link to errorDocCallback and its line
+    /// a link to opentoline, an anonymous function's name alone, with no line. Printed plainly, an anonymous
+    /// function's frame has its line too (<c>&gt; In a2builtin&gt;@()warning('in anon') (line 5)</c>, measured).
+    /// </summary>
+    internal static string? WarningBacktraceText(Interpreter interpreter, int line, bool linked)
     {
         List<(string Name, string File, int Line)> frames = interpreter.CurrentStack(line);
         if (frames.Count == 0)
@@ -518,15 +526,26 @@ internal static partial class JgsBuiltins
             return null;
         }
 
+        static string Quoted(string text) => text.Replace("'", "''", StringComparison.Ordinal);
         var text = new StringBuilder();
         foreach ((string name, string file, int at) in frames)
         {
             bool anonymous = name.StartsWith('@');
-            text.Append(text.Length == 0 ? "> In " : "\nIn ")
-                .Append(anonymous ? AnonymousFrameName(name, file) : interpreter.PrintedFrameName(name, file));
-            if (!anonymous)
+            string shown = anonymous ? AnonymousFrameName(name, file) : interpreter.PrintedFrameName(name, file);
+            text.Append(text.Length == 0 ? "> In " : "\nIn ");
+            if (!linked)
             {
-                text.Append($" (line {at})");
+                text.Append(shown).Append($" (line {at})");
+            }
+            else if (anonymous && at == 0)
+            {
+                // A handle made from text (in evalc's, eval's or str2func's) has no line to link to (measured).
+                text.Append($"<a href=\"matlab:matlab.lang.internal.introspective.errorDocCallback('{Quoted(shown)}')\" style=\"font-weight:bold\">{shown}</a>");
+            }
+            else
+            {
+                text.Append($"<a href=\"matlab:matlab.lang.internal.introspective.errorDocCallback('{Quoted(shown)}', '{Quoted(file)}', {at})\" style=\"font-weight:bold\">{shown}</a>")
+                    .Append($" (<a href=\"matlab: opentoline('{Quoted(file)}',{at},0)\">line {at}</a>)");
             }
         }
 

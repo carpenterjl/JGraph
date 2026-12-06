@@ -133,6 +133,13 @@ internal sealed partial class Interpreter
     /// </summary>
     internal int StatementEpoch { get; private set; }
 
+    /// <summary>
+    /// The line of the statement running in the innermost frame: set by each block as a statement starts and put
+    /// back to the call's line when a function returns. A built-in's warning reads it for its backtrace, which
+    /// R2025b's <c>-batch</c> prints under the warning as it does under <c>warning(...)</c>'s (open item 365, ADR 0399).
+    /// </summary>
+    internal int StatementLine { get; private set; }
+
     /// <summary>Creates an interpreter over a prepared <paramref name="globals"/> environment.</summary>
     /// <param name="globals">The global environment, seeded with the built-ins.</param>
     /// <param name="cancellationToken">Checked cooperatively before every statement.</param>
@@ -1338,6 +1345,7 @@ internal sealed partial class Interpreter
         {
             _activeFunctions.RemoveAt(_activeFunctions.Count - 1);
             _activeCallLines.RemoveAt(_activeCallLines.Count - 1);
+            StatementLine = callLine; // the caller's statement runs on (open item 365)
             CurrentFrame = callerFrame;
             CallerFrame = callersCaller;
             CurrentCall = callerCall;
@@ -1669,6 +1677,7 @@ internal sealed partial class Interpreter
                 }
 
                 running = statement;
+                StatementLine = statement.Line; // a built-in warning's backtrace (open item 365)
                 Completion completion = Execute(statement, env);
                 if (completion.Kind != CompletionKind.Normal)
                 {
@@ -1716,6 +1725,7 @@ internal sealed partial class Interpreter
                 }
 
                 Completion completion;
+                StatementLine = block.Statements[i].Line; // a built-in warning's backtrace (open item 365)
                 try
                 {
                     completion = Execute(block.Statements[i], env);
@@ -3357,6 +3367,18 @@ internal sealed partial class Interpreter
             return packaged.CallMultiple(System.Array.Empty<JgsValue>(), wanted, dotted.Line, dotted.Column);
         }
 
+        // [a, b] = matlab.desktop.commandwindow.size: a dotted built-in held under its whole name, named bare, is the
+        // call asked for every output, as EvaluateMember reads it for one (open item 365, ADR 0399: R2025b's TooManyOutputs).
+        if (call is MemberExpr wholeDotted && DottedName(wholeDotted) is { } wholeName && RootName(wholeDotted) is { } headName
+            && (!LookUp(headName, env, out JgsValue headValue) || headValue is { Type: JgsType.Function, AsCallable: BuiltinFunction })
+            && LookUp(wholeName, env, out JgsValue wholeValue)
+            && wholeValue is { Type: JgsType.Function } && wholeValue.AsCallable is BuiltinFunction { AutoCallsBare: true, MultiOutput: not null } whole)
+        {
+            callee = whole;
+            JgsOutputDemand.Refuse(callee, wanted, wholeDotted.Line, wholeDotted.Column);
+            return whole.CallMultiple(System.Array.Empty<JgsValue>(), wanted, wholeDotted.Line, wholeDotted.Column);
+        }
+
         // [a, b] = c{1:2} distributes a comma-separated list across the targets. It is not a call at
         // all, which is why it reaches this far: the list is the several values, already in order.
         if (call is BraceIndexExpr or MemberExpr)
@@ -4255,6 +4277,12 @@ internal sealed partial class Interpreter
             return JgsBuiltins.JoinMaps(rows, matrix.Line, matrix.Column);
         }
 
+        // An MException beside MExceptions is an MException array (open item 365, ADR 0399).
+        if (Dialect.IsMatlab && AnyException(rows))
+        {
+            return ConcatenateExceptions(rows, matrix);
+        }
+
         // Structs concatenate into a struct array (M65) rather than through the numeric block
         // machinery, which read them as one element apiece and answered with a double.
         if (AnyStruct(rows))
@@ -4590,6 +4618,12 @@ internal sealed partial class Interpreter
         if (Dialect.IsMatlab && JgsBuiltins.AnyMatlabMap([elements]))
         {
             return JgsBuiltins.JoinMaps([elements], array.Line, array.Column);
+        }
+
+        // An MException beside MExceptions is an MException array (open item 365, ADR 0399).
+        if (Dialect.IsMatlab && AnyException([elements]))
+        {
+            return ConcatenateExceptions([elements], array);
         }
 
         // A bracket holding any struct concatenates into a struct array (M65). Asked before the
@@ -11410,14 +11444,19 @@ internal sealed partial class Interpreter
         // does not have is no property of it.
         // So are a metaclass's and its members' (open item 196, ADR 0353: m.Name = 'x' on a matlab.metadata.Method).
         // So are an MException's (R2025b: ME.Correction = x, ME.message = x are SetProhibited; open item 318).
-        if (Dialect.IsMatlab && member.Target is VariableExpr eventTarget
+        // An MException array's elements are read-only too: arr(1).message = x (open item 365, ADR 0399, measured).
+        Expr eventHolder = member.Target is CallExpr { Callee: VariableExpr called } ? called
+            : member.Target is IndexExpr { Target: VariableExpr indexed } ? indexed : member.Target;
+        if (Dialect.IsMatlab && eventHolder is VariableExpr eventTarget
             && LookUp(eventTarget.Name, env, out JgsValue heldEvent)
-            && (JgsUiEventData.IsBuiltinEventData(heldEvent) || JgsBuiltins.IsMetadataValue(heldEvent)
-                || (heldEvent.Type == JgsType.Struct && heldEvent.ClassName == "MException" && !heldEvent.IsStructArray)))
+            && ((member.Target is VariableExpr && (JgsUiEventData.IsBuiltinEventData(heldEvent) || JgsBuiltins.IsMetadataValue(heldEvent)))
+                || JgsBuiltins.IsExceptionValue(heldEvent)))
         {
             string eventField = FieldName(member, env);
             string className = heldEvent.ClassName!;
-            throw heldEvent.AsStruct.ContainsKey(eventField)
+            throw (heldEvent.IsStructArray
+                    ? heldEvent.AsStructArray.FieldNames.Contains(eventField, StringComparer.Ordinal)
+                    : heldEvent.AsStruct.ContainsKey(eventField))
                 ? new JgsRuntimeException(member.Line, member.Column, "MATLAB:class:SetProhibited",
                     $"Unable to set the '{eventField}' property of class ''{className[(className.LastIndexOf('.') + 1)..]}'' because it is read-only.")
                 : new JgsRuntimeException(member.Line, member.Column, "MATLAB:noPublicFieldForClass",
@@ -12290,7 +12329,7 @@ internal sealed partial class Interpreter
         }
 
         // A struct array stands on its side too (ADR 0354): s' came back unturned.
-        if (value.Type == JgsType.Struct && value.ClassName is null && value.IsStructArray && !value.IsNd)
+        if (value.Type == JgsType.Struct && (value.ClassName is null || JgsBuiltins.IsExceptionValue(value)) && value.IsStructArray && !value.IsNd)
         {
             return TransposedStructs(value);
         }

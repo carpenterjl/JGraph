@@ -88,9 +88,16 @@ public sealed class JGraphScriptGlobals
     /// <summary>
     /// The backtrace a warning raised at a line prints under it in <see cref="BatchConsole"/> form (open item 357,
     /// ADR 0391): <c>&gt; In f (line 3)</c> then <c>In g (line 9)</c> for each frame, or null when no file frame is
-    /// running. The interpreter's registrar installs it.
+    /// running; with the second argument true, each frame as the hyperlinks R2025b's <c>evalc</c> captures (open item
+    /// 365, ADR 0399). The interpreter's registrar installs it.
     /// </summary>
-    internal Func<int, string?>? WarningBacktrace { get; set; }
+    internal Func<int, bool, string?>? WarningBacktrace { get; set; }
+
+    /// <summary>
+    /// The line of the statement running in the innermost frame, which a built-in's warning takes for its backtrace
+    /// (open item 365, ADR 0399). The interpreter's registrar installs it.
+    /// </summary>
+    internal Func<int>? RunningLine { get; set; }
 
     /// <summary>The host's table window (<c>methodsview</c>), or null when the host prints the table (ADR 0183).</summary>
     internal IScriptTableViewer? TableViewer => _context.TableViewer;
@@ -391,11 +398,35 @@ public sealed class JGraphScriptGlobals
     /// <see cref="WriteWarning(string)"/> for a warning raised at <paramref name="line"/> of the code running
     /// now, whose backtrace a <c>-batch</c> run prints under it (open item 357, ADR 0391).
     /// </summary>
-    internal void WriteWarning(string text, int? line)
+    internal void WriteWarning(string text, int? line) => WriteWarning(text, line, identifier: null, fromBuiltin: false);
+
+    /// <summary>
+    /// A built-in's warning (open item 365, ADR 0399): under its <paramref name="identifier"/>, which the verbose
+    /// setting's line names, and with the backtrace of the statement running now, as R2025b prints one under the
+    /// warnings its built-ins raise.
+    /// </summary>
+    internal void WriteBuiltinWarning(string text, string identifier) =>
+        WriteWarning(text, RunningLine?.Invoke() is int at and > 0 ? at : null, identifier, fromBuiltin: true);
+
+    /// <summary>
+    /// <see cref="WriteWarning(string, int?)"/> with the warning's <paramref name="identifier"/> (null when the caller
+    /// knows none), whose "(Type "warning off ..." ...)" line follows the message when the verbose setting is on, and
+    /// whether a built-in raised it: R2025b's <c>evalc</c> captures a built-in's backtrace with a newline before its
+    /// closing mark (open item 365, ADR 0399, measured).
+    /// </summary>
+    internal void WriteWarning(string text, int? line, string? identifier, bool fromBuiltin)
     {
         text = Blanked(text);
+        bool matlab = Jgs.JgsRunningDialect.ThreadIsMatlab;
+        bool verbose = matlab && identifier is not null && Warnings.IsOn("verbose");
         if (_capture is { } buffer)
         {
+            if (matlab)
+            {
+                CaptureWarning(buffer, text, line, identifier, verbose, fromBuiltin);
+                return;
+            }
+
             buffer.Append(text).Append('\n');
             return;
         }
@@ -408,22 +439,50 @@ public sealed class JGraphScriptGlobals
             return;
         }
 
+        // The verbose setting's line, under the message (R2025b, measured: for a warning with no identifier too).
+        string suppress = verbose ? $"\n(Type \"warning off {identifier}\" to suppress this warning.)" : string.Empty;
+
         // R2025b's -batch prints a warning on standard output, wrapped at the console's width with its
         // "Warning: " counted, and its backtrace (when on) as lines of its own under it (measured, open item 357).
         // A warning JGS code raises keeps JGraph's own form (ADR 0172: -batch runs a JGS session).
-        if (BatchConsole && Jgs.JgsRunningDialect.ThreadIsMatlab)
+        // The marks around each part are left out (ADR 0391), but not the line end R2025b writes before the closing
+        // one after a verbose line and after a built-in's backtrace: a blank line follows them (open item 365).
+        if (BatchConsole && matlab)
         {
-            string shown = ConsoleWidth is { } width ? Jgs.JgsErrorReport.WrapToConsole(text, width) : text;
-            if (line is { } at && Warnings.IsOn("backtrace") && WarningBacktrace?.Invoke(at) is { Length: > 0 } trace)
+            string shown = (ConsoleWidth is { } width ? Jgs.JgsErrorReport.WrapToConsole(text, width) : text)
+                + (verbose ? suppress + "\n" : string.Empty);
+            if (line is { } at && Warnings.IsOn("backtrace") && WarningBacktrace?.Invoke(at, false) is { Length: > 0 } trace)
             {
-                shown += "\n" + trace;
+                shown += "\n" + trace + (fromBuiltin ? "\n" : string.Empty);
             }
 
             print(shown);
             return;
         }
 
-        WriteErr(text);
+        WriteErr(text + suppress);
+    }
+
+    /// <summary>
+    /// What R2025b's <c>evalc</c> captures for a warning MATLAB code raised (open item 365, ADR 0399, measured): the
+    /// message between <c>[</c> + backspace and <c>]</c> + backspace + blank, its verbose line inside them with a
+    /// newline after it, then, when backtrace is on and a file is running, the backtrace's frames as hyperlinks
+    /// between the same marks, a built-in's with a newline before its closing mark. The marks are R2025b's colour
+    /// codes, part of the text <c>evalc</c> answers.
+    /// </summary>
+    private void CaptureWarning(StringBuilder buffer, string text, int? line, string? identifier, bool verbose, bool fromBuiltin)
+    {
+        buffer.Append("[\b").Append(ConsoleWidth is { } width ? Jgs.JgsErrorReport.WrapToConsole(text, width) : text);
+        if (verbose)
+        {
+            buffer.Append($"\n(Type \"<a href=\"matlab:warning off {identifier}\">warning off {identifier}</a>\" to suppress this warning.)\n");
+        }
+
+        buffer.Append("]\b \n");
+        if (line is { } at && Warnings.IsOn("backtrace") && WarningBacktrace?.Invoke(at, true) is { Length: > 0 } linked)
+        {
+            buffer.Append("[\b").Append(linked).Append(fromBuiltin ? "\n" : string.Empty).Append("]\b \n");
+        }
     }
 
     /// <summary>The compiled component this session runs, or null for an ordinary session (stage K1).</summary>

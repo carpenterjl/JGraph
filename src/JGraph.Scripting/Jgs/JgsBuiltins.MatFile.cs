@@ -75,7 +75,7 @@ internal static partial class JgsBuiltins
         host.Warnings.Record(identifier, text);
         if (host.Warnings.IsOn(identifier))
         {
-            host.WriteWarning("Warning: " + text);
+            host.WriteBuiltinWarning("Warning: " + text, identifier); // its backtrace and verbose line (open item 365, ADR 0399)
         }
     }
 

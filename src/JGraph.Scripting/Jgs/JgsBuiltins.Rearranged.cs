@@ -276,7 +276,8 @@ internal static partial class JgsBuiltins
     /// and flips one as it does any array, and its elements ride the positions as a cell's do.
     /// </summary>
     private static bool IsPlainStructArray(JgsValue value) =>
-        value.Type == JgsType.Struct && value.ClassName is null && !IsKeyedCollection(value) && !IsInterpolant(value);
+        value.Type == JgsType.Struct && (value.ClassName is null || IsExceptionValue(value))
+        && !IsKeyedCollection(value) && !IsInterpolant(value);
 
     /// <summary>1 to N laid out in a struct array's shape.</summary>
     private static JgsValue StructPositionsLike(JgsValue structs)
@@ -311,6 +312,11 @@ internal static partial class JgsBuiltins
         if (many && positions.IsNd)
         {
             gathered.ReshapeDims(positions.Dims);
+        }
+
+        if (IsExceptionValue(source))
+        {
+            gathered.SetClassName(ExceptionClass); // reshape and fliplr keep an MException array one (open item 365, ADR 0399)
         }
 
         // A calendarDuration rearranged is one still (open item 347, ADR 0384: reshape dropped the type).

@@ -34,10 +34,18 @@ internal sealed partial class Interpreter
     /// an element write or deletion, a transpose (open item 342, ADR 0375, probe p7e3 cv13 to cv21).
     /// Its storage is a struct array, and these roads made a plain one.
     /// </summary>
-    private static JgsValue KeptCalendar(JgsValue made, JgsValue source) =>
-        source.TimeTag is { Kind: JgsTimeKind.CalendarDuration } tag && made.Type == JgsType.Struct && made.TimeTag is null
+    private static JgsValue KeptCalendar(JgsValue made, JgsValue source)
+    {
+        // An MException array's elements, picked, deleted or turned, are MExceptions still (open item 365, ADR 0399).
+        if (JgsBuiltins.IsExceptionValue(source) && made.Type == JgsType.Struct && made.ClassName is null)
+        {
+            made.SetClassName(source.ClassName);
+        }
+
+        return source.TimeTag is { Kind: JgsTimeKind.CalendarDuration } tag && made.Type == JgsType.Struct && made.TimeTag is null
             ? made.MarkTime(tag)
             : made;
+    }
 
     private JgsValue IndexStructElements(JgsValue target, IReadOnlyList<Expr> subscripts, Node at, JgsEnvironment env)
     {
@@ -162,6 +170,12 @@ internal sealed partial class Interpreter
         if (Dialect.IsMatlab && field == "DefaultValue" && JgsBuiltins.IsMetadataValue(array))
         {
             JgsBuiltins.MetadataMember(array, field, this, member.Line, member.Column);
+        }
+
+        // arr.nosuch on an MException array names no method, property or field of the class (open item 365, ADR 0399).
+        if (Dialect.IsMatlab && JgsBuiltins.ExceptionDotRefusal(array, field, member.Line, member.Column) is { } noMember)
+        {
+            throw noMember;
         }
 
         // An empty struct array still knows its fields, and a dot naming another is refused as for
@@ -312,6 +326,12 @@ internal sealed partial class Interpreter
             }
 
             int needed = Math.Max(payload.Length, Highest(picks) + 1);
+            if (Dialect.IsMatlab && JgsBuiltins.IsExceptionValue(existing) && needed - payload.Length > picks.Distinct().Count(p => p >= payload.Length))
+            {
+                // A gap in an MException array is filled by calling MException with no inputs (R2025b, measured).
+                throw new JgsRuntimeException(at.Line, at.Column, "MATLAB:minrhs", "Not enough input arguments.");
+            }
+
             var elements = new Dictionary<string, JgsValue>[needed];
             Array.Copy(payload.Elements, elements, payload.Length);
             for (int i = payload.Length; i < needed; i++)

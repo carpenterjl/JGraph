@@ -46,6 +46,7 @@ internal static partial class JgsBuiltins
 
         // M62: the error objects — error is re-declared over its plain form, the rest are new.
         "error", "MException", "throw", "rethrow", "throwAsCaller",
+        "addCorrection", // open item 365: MException's method, refused here as R2025b refuses a value that is no Correction
         "func2str", "functions", "mfilename", "inputname",
 
         // M62: the search path is interpreter state, so the builtins that manage it are declared here.
@@ -168,7 +169,8 @@ internal static partial class JgsBuiltins
         // output count, the statement form, the call site — is the target's (M145, step 7).
         env.Builtins.Register("builtin", JgsValue.Function(new JgsBuiltinForwarder(interpreter)));
         RegisterErrorObjects(Define, interpreter, env, host, dialect);
-        host.WarningBacktrace = at => WarningBacktraceText(interpreter, at); // a -batch warning's backtrace (open item 357, ADR 0391)
+        host.WarningBacktrace = (at, linked) => WarningBacktraceText(interpreter, at, linked); // a -batch warning's backtrace (open item 357, ADR 0391), evalc's (open item 365)
+        host.RunningLine = interpreter.WarningLine; // a built-in warning's backtrace (open item 365, ADR 0399)
         RegisterIntrospection(Define, DefineBare, interpreter, host);
         RegisterLegacyFunctionPlotBuiltins(env, interpreter);
         RegisterClassBuiltins(env, interpreter);
@@ -807,6 +809,12 @@ internal static partial class JgsBuiltins
                 return JgsValue.Number(1);
             }
 
+            // matlab.desktop.commandwindow.size is nothing to R2025b's exist, in any of its kinds (open item 365, ADR 0399, measured).
+            if (CommandWindowSizeFile(name, interpreter.Dialect) is not null)
+            {
+                return JgsValue.Number(0);
+            }
+
             // A .NET type is a class (8) and a .NET namespace a folder (7), as R2025b answers
             // (ADR 0174); a static member named in full is not a thing exist knows.
             if (name.Contains('.', StringComparison.Ordinal) && kind is null or "class" or "dir")
@@ -990,6 +998,12 @@ internal static partial class JgsBuiltins
                 return JgsValue.Str(WhichVariable);
             }
 
+            // matlab.desktop.commandwindow.size is size.m under the installation's root (open item 365, ADR 0399, measured).
+            if (CommandWindowSizeFile(name, interpreter.Dialect) is { } sizeFile)
+            {
+                return all ? CellColumn([sizeFile]) : JgsValue.Str(sizeFile);
+            }
+
             // which extent(t): the argument form names the method the call would dispatch to,
             // with the class after a comment sign (stage P4, measured: "<file>  % Thing method").
             if (!all && WhichOfCall(interpreter, name, line, col) is { } dispatched)
@@ -1152,6 +1166,11 @@ internal static partial class JgsBuiltins
                 else if (TextOf(found) == WhichVariable && interpreter.Dialect.IsMatlab && args.Count == 1 && IsTextScalar(args[0]))
                 {
                     host.print($"{TextOf(args[0])} is a variable.");
+                }
+                else if (args.Count == 1 && IsTextScalar(args[0]) && CommandWindowSizeFile(TextOf(args[0]), interpreter.Dialect) is { } sizeFile
+                    && TextOf(found) == sizeFile)
+                {
+                    host.print(sizeFile + "  % static method or namespace function"); // R2025b's words (open item 365, ADR 0399)
                 }
                 else if (TextOf(found).Length > 0)
                 {

@@ -1629,6 +1629,12 @@ internal static partial class JgsBuiltins
         string first = Str("warning", args, 0, line, col);
         string verb = first.ToLowerInvariant();
 
+        // A setting or the debug option named first, and the out-of-order warning (open item 365, ADR 0399).
+        if (dialect.IsMatlab && WarningSettingFirst(host, state, args, first, wanted, line, col) is { } setting)
+        {
+            return setting;
+        }
+
         // warning('error', id) is the third state (open item 189, measured R2025b): a warning under
         // id is raised as an error with id and the warning's message. warning('error') alone is
         // still a message whose text is "error", as R2025b's is.
@@ -1647,6 +1653,19 @@ internal static partial class JgsBuiltins
             }
 
             string identifier = args.Count == 2 ? args[1].AsString : "all";
+
+            // The settings' names are read in any case, the error state aside (R2025b, measured: warning('on', 'Verbose')
+            // sets verbose, warning('error', 'Verbose') is refused naming 'Verbose'); the debug option is obsolete
+            // (open item 365, ADR 0399).
+            if (dialect.IsMatlab && !errorVerb && identifier.ToLowerInvariant() is "backtrace" or "verbose")
+            {
+                identifier = identifier.ToLowerInvariant();
+            }
+
+            if (dialect.IsMatlab && verb is "on" or "off" && identifier.Equals("debug", StringComparison.OrdinalIgnoreCase))
+            {
+                throw DebugOptionObsolete(verb == "off", line, col);
+            }
             if (errorVerb && identifier == "all")
             {
                 throw new JgsRuntimeException(line, col, "MATLAB:warning:cannotUseAllWithError",
@@ -1695,7 +1714,7 @@ internal static partial class JgsBuiltins
         state.Record(under, message);
         if (state.IsOn(under))
         {
-            host.WriteWarning("Warning: " + message, line); // its backtrace under -batch (open item 357, ADR 0391)
+            host.WriteWarning("Warning: " + message, line, under, fromBuiltin: false); // its backtrace under -batch (open item 357, ADR 0391), its verbose line (open item 365)
         }
 
         return [];
@@ -1736,6 +1755,68 @@ internal static partial class JgsBuiltins
     /// A name <c>warning</c> can switch: <c>'all'</c>, the two settings, or a message identifier,
     /// which has a colon somewhere inside it and no whitespace.
     /// </summary>
+    /// <summary>
+    /// R2025b's readings of a first argument that names a setting or the debug option rather than a state (open item 365,
+    /// ADR 0399, measured): <c>warning('verbose')</c> and <c>warning('backtrace')</c> turn the setting on,
+    /// <c>warning('verbose', 'on')</c> sets it from its second argument in any case, each answering the setting's
+    /// previous state when asked; another second argument is <c>illegalVerboseSetting</c> or <c>illegalBacktraceSetting</c>,
+    /// one that is no text <c>badopt</c>, a third <c>maxrhs</c>. <c>warning('debug')</c> and <c>warning('debug', 'off')</c>
+    /// are refused as obsolete. An identifier or 'all' followed by 'on', 'off' or 'query' alone is warned about as
+    /// inputs out of order and then shown as the message it is; null to go on with the message.
+    /// </summary>
+    private static JgsValue[]? WarningSettingFirst(
+        JGraphScriptGlobals host, JgsWarningState state, IReadOnlyList<JgsValue> args, string first, int wanted, int line, int col)
+    {
+        string named = first.ToLowerInvariant();
+        string? second = args.Count == 2 && IsTextScalar(args[1]) ? TextOf(args[1]) : null;
+        if (named == "debug" && (args.Count == 1 || second?.ToLowerInvariant() is "on" or "off"))
+        {
+            throw DebugOptionObsolete(second?.ToLowerInvariant() == "off", line, col);
+        }
+
+        if (named is "verbose" or "backtrace")
+        {
+            if (args.Count > 2)
+            {
+                throw new JgsRuntimeException(line, col, "MATLAB:maxrhs", "Too many input arguments.");
+            }
+
+            if (args.Count == 2 && second is null)
+            {
+                throw new JgsRuntimeException(line, col, "MATLAB:badopt", "Unknown command option.");
+            }
+
+            string value = second?.ToLowerInvariant() ?? "on";
+            if (value is not ("on" or "off"))
+            {
+                throw new JgsRuntimeException(line, col, named == "verbose" ? "MATLAB:warning:illegalVerboseSetting" : "MATLAB:warning:illegalBacktraceSetting",
+                    $"Illegal {named} setting '{second}'.");
+            }
+
+            JgsValue previous = WarningEntry(named, state.StateOf(named));
+            state.SetState(named, value);
+            return wanted > 0 ? [previous] : [];
+        }
+
+        if (second?.ToLowerInvariant() is "on" or "off" or "query" && (first == "all" || IsErrorIdentifier(first)))
+        {
+            const string outOfOrder = "Inputs to WARNING might be out of order. The 'on', 'off', or 'query' option should be the first input to WARNING.";
+            state.Record(string.Empty, outOfOrder);
+            if (state.IsOn(string.Empty))
+            {
+                host.WriteWarning("Warning: " + outOfOrder, line, string.Empty, fromBuiltin: false);
+            }
+        }
+
+        return null;
+    }
+
+    /// <summary>R2025b's refusal of the warning function's debug option, in its on or off words (open item 365, ADR 0399, measured).</summary>
+    private static JgsRuntimeException DebugOptionObsolete(bool off, int line, int col) =>
+        new(line, col, "MATLAB:warning:debugOptionIsObsolete", off
+            ? "The warning function's debug option is obsolete. Instead of using 'warning debug off', please use 'dbclear if warning'."
+            : "The warning function's debug option is obsolete. Instead of using 'warning debug on', please use 'dbstop if warning'.");
+
     private static bool IsWarningSetting(string identifier) =>
         identifier is "all" or "backtrace" or "verbose"
         || (identifier.Contains(':', StringComparison.Ordinal)

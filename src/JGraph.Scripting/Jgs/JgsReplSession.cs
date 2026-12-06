@@ -531,8 +531,9 @@ internal sealed class JgsReplSession : IScriptSession, IScriptAppRunner, IScript
         {
             // A failed statement leaves the workspace as it stands — that is the point of a prompt.
             // Whatever ran before the error keeps its effect, exactly as MATLAB does.
+            // A -batch -showfigures run's session prints what plain -batch prints: R2025b's report (open item 365, ADR 0399).
             ScriptDiagnostic diagnostic = ScriptDiagnostic.For(ex, sourceId);
-            _context.Output.WriteError(diagnostic.ToString());
+            _context.Output.WriteError(JgsRunner.BatchReport(ex, _context, _interpreter) ?? diagnostic.ToString());
             _globals.ShowTouchedFigures();
             return ScriptRunResult.Failed(ex.Message, new[] { diagnostic }, (ex as JgsRuntimeException)?.Identifier);
         }

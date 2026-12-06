@@ -676,6 +676,27 @@ internal static partial class JgsBuiltins
             return true;
         }
 
+        // MException.empty(m, n): an MException array with no elements (open item 365, ADR 0399, measured).
+        if (owner == ExceptionClass && member == "empty" && JgsRunningDialect.ThreadIsMatlab)
+        {
+            value = JgsValue.Function(new BuiltinFunction("MException.empty", (args, line, col) =>
+            {
+                int rows = args.Count > 0 ? Count("MException.empty", args, 0, line, col) : 0;
+                int cols = args.Count > 1 ? Count("MException.empty", args, 1, line, col) : args.Count == 1 ? rows : 0;
+                if (args.Count > 2 || rows * cols != 0 || rows < 0 || cols < 0)
+                {
+                    throw new JgsRuntimeException(line, col, "MATLAB:class:emptyMustBeZero",
+                        "At least one dimension must be zero.");
+                }
+
+                return EmptyExceptionArray(rows, cols);
+            })
+            {
+                AutoCallsBare = true,
+            });
+            return true;
+        }
+
         if (member == "empty" && (owner is "double" or "single" or "logical" or "char" or "datetime" or "duration" or "string" or "cell" ||
             Array.IndexOf(IntegerClassNames, owner) >= 0))
         {

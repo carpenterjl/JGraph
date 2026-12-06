@@ -1,0 +1,109 @@
+CHK|cap_id|[\bWarning: hello 3]\b \n[\b> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('oi365_report_leftovers>wid', '<F>', 253)" style="font-weight:bold">oi365_report_leftovers>wid</a> (<a href="matlab: opentoline('<F>',253,0)">line 253</a>)\nIn <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('oi365_report_leftovers', '<F>', 20)" style="font-weight:bold">oi365_report_leftovers</a> (<a href="matlab: opentoline('<F>',20,0)">line 20</a>)]\b \n|exact
+CHK|cap_plain|[\bWarning: plain one]\b \n[\b> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('oi365_report_leftovers>wplain', '<F>', 257)" style="font-weight:bold">oi365_report_leftovers>wplain</a> (<a href="matlab: opentoline('<F>',257,0)">line 257</a>)\nIn <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('oi365_report_leftovers', '<F>', 21)" style="font-weight:bold">oi365_report_leftovers</a> (<a href="matlab: opentoline('<F>',21,0)">line 21</a>)]\b \n|exact
+CHK|cap_deep|[\bWarning: hello 3]\b \n[\b> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('oi365_report_leftovers>wid', '<F>', 253)" style="font-weight:bold">oi365_report_leftovers>wid</a> (<a href="matlab: opentoline('<F>',253,0)">line 253</a>)\nIn <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('oi365_report_leftovers>wdeep', '<F>', 261)" style="font-weight:bold">oi365_report_leftovers>wdeep</a> (<a href="matlab: opentoline('<F>',261,0)">line 261</a>)\nIn <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('oi365_report_leftovers', '<F>', 22)" style="font-weight:bold">oi365_report_leftovers</a> (<a href="matlab: opentoline('<F>',22,0)">line 22</a>)]\b \n|exact
+CHK|cap_builtin|[\bWarning: Matrix is singular to working precision.]\b \n[\b> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('oi365_report_leftovers>wbuiltin', '<F>', 265)" style="font-weight:bold">oi365_report_leftovers>wbuiltin</a> (<a href="matlab: opentoline('<F>',265,0)">line 265</a>)\nIn <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('oi365_report_leftovers', '<F>', 23)" style="font-weight:bold">oi365_report_leftovers</a> (<a href="matlab: opentoline('<F>',23,0)">line 23</a>)\n]\b \n|exact
+CHK|cap_anon|[\bWarning: anon w]\b \n[\b> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('oi365_report_leftovers>@()warning(''anon w'')', '<F>', 269)" style="font-weight:bold">oi365_report_leftovers>@()warning('anon w')</a> (<a href="matlab: opentoline('<F>',269,0)">line 269</a>)\nIn <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('oi365_report_leftovers>wanon', '<F>', 270)" style="font-weight:bold">oi365_report_leftovers>wanon</a> (<a href="matlab: opentoline('<F>',270,0)">line 270</a>)\nIn <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('oi365_report_leftovers', '<F>', 24)" style="font-weight:bold">oi365_report_leftovers</a> (<a href="matlab: opentoline('<F>',24,0)">line 24</a>)]\b \n|exact
+CHK|cap_anon_text|[\bWarning: anon t]\b \n[\b> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('oi365_report_leftovers>@()warning(''anon t'')')" style="font-weight:bold">oi365_report_leftovers>@()warning('anon t')</a>\nIn <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('oi365_report_leftovers', '<F>', 25)" style="font-weight:bold">oi365_report_leftovers</a> (<a href="matlab: opentoline('<F>',25,0)">line 25</a>)]\b \n|exact
+CHK|cap_two|[\bWarning: plain one]\b \n[\b> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('oi365_report_leftovers>wplain', '<F>', 257)" style="font-weight:bold">oi365_report_leftovers>wplain</a> (<a href="matlab: opentoline('<F>',257,0)">line 257</a>)\nIn <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('oi365_report_leftovers', '<F>', 26)" style="font-weight:bold">oi365_report_leftovers</a> (<a href="matlab: opentoline('<F>',26,0)">line 26</a>)]\b \n[\bWarning: plain one]\b \n[\b> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('oi365_report_leftovers>wplain', '<F>', 257)" style="font-weight:bold">oi365_report_leftovers>wplain</a> (<a href="matlab: opentoline('<F>',257,0)">line 257</a>)\nIn <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('oi365_report_leftovers', '<F>', 26)" style="font-weight:bold">oi365_report_leftovers</a> (<a href="matlab: opentoline('<F>',26,0)">line 26</a>)]\b \n|exact
+CHK|cap_mid|a\n[\bWarning: plain one]\b \n[\b> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('oi365_report_leftovers>wplain', '<F>', 257)" style="font-weight:bold">oi365_report_leftovers>wplain</a> (<a href="matlab: opentoline('<F>',257,0)">line 257</a>)\nIn <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('oi365_report_leftovers', '<F>', 27)" style="font-weight:bold">oi365_report_leftovers</a> (<a href="matlab: opentoline('<F>',27,0)">line 27</a>)]\b \nb\n|exact
+CHK|cap_long|[\bWarning:\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nbbb]\b \n[\b> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('oi365_report_leftovers>wlong', '<F>', 274)" style="font-weight:bold">oi365_report_leftovers>wlong</a> (<a href="matlab: opentoline('<F>',274,0)">line 274</a>)\nIn <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('oi365_report_leftovers', '<F>', 28)" style="font-weight:bold">oi365_report_leftovers</a> (<a href="matlab: opentoline('<F>',28,0)">line 28</a>)]\b \n|exact
+CHK|cap_count|480|exact
+CHK|cap_id_off|[\bWarning: hello 3]\b \n|exact
+CHK|cap_deep_off|[\bWarning: hello 3]\b \n|exact
+CHK|cap_builtin_off|[\bWarning: Matrix is singular to working precision.]\b \n|exact
+CHK|cap_count_off|24|exact
+CHK|cap_verbose|[\bWarning: hello 3\n(Type "<a href="matlab:warning off oi365:w">warning off oi365:w</a>" to suppress this warning.)\n]\b \n[\b> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('oi365_report_leftovers>wid', '<F>', 253)" style="font-weight:bold">oi365_report_leftovers>wid</a> (<a href="matlab: opentoline('<F>',253,0)">line 253</a>)\nIn <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('oi365_report_leftovers', '<F>', 37)" style="font-weight:bold">oi365_report_leftovers</a> (<a href="matlab: opentoline('<F>',37,0)">line 37</a>)]\b \n|exact
+CHK|cap_verbose_noid|[\bWarning: plain one\n(Type "<a href="matlab:warning off ">warning off </a>" to suppress this warning.)\n]\b \n[\b> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('oi365_report_leftovers>wplain', '<F>', 257)" style="font-weight:bold">oi365_report_leftovers>wplain</a> (<a href="matlab: opentoline('<F>',257,0)">line 257</a>)\nIn <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('oi365_report_leftovers', '<F>', 38)" style="font-weight:bold">oi365_report_leftovers</a> (<a href="matlab: opentoline('<F>',38,0)">line 38</a>)]\b \n|exact
+CHK|cap_verbose_builtin|[\bWarning: Matrix is singular to working precision.\n(Type "<a href="matlab:warning off MATLAB:singularMatrix">warning off MATLAB:singularMatrix</a>" to suppress this warning.)\n]\b \n[\b> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('oi365_report_leftovers>wbuiltin', '<F>', 265)" style="font-weight:bold">oi365_report_leftovers>wbuiltin</a> (<a href="matlab: opentoline('<F>',265,0)">line 265</a>)\nIn <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('oi365_report_leftovers', '<F>', 39)" style="font-weight:bold">oi365_report_leftovers</a> (<a href="matlab: opentoline('<F>',39,0)">line 39</a>)\n]\b \n|exact
+CHK|cap_verbose_off|[\bWarning: hello 3\n(Type "<a href="matlab:warning off oi365:w">warning off oi365:w</a>" to suppress this warning.)\n]\b \n|exact
+CHK|cap_disabled||exact
+CHK|set_verbose_bare|verbose off on|exact
+CHK|set_verbose_on|verbose off on|exact
+CHK|set_verbose_off|verbose on off|exact
+CHK|set_backtrace_bare|backtrace on on|exact
+CHK|set_backtrace_off|backtrace on off|exact
+CHK|set_verbose_upper|verbose off on|exact
+CHK|set_on_upper|on|exact
+CHK|set_silent||exact
+CHK|set_query|ERR MATLAB:warning:illegalVerboseSetting Illegal verbose setting 'query'.|exact
+CHK|set_bogus|ERR MATLAB:warning:illegalBacktraceSetting Illegal backtrace setting 'error'.|exact
+CHK|set_badopt|ERR MATLAB:badopt Unknown command option.|exact
+CHK|set_maxrhs|ERR MATLAB:maxrhs Too many input arguments.|exact
+CHK|set_error_verbose|ERR MATLAB:warning:unknownSettingOrId Unknown setting or incorrect message identifier 'Verbose'.|exact
+CHK|set_debug_on|ERR MATLAB:warning:debugOptionIsObsolete The warning function's debug option is obsolete. Instead of using 'warning debug on', please use 'dbstop if warning'.|exact
+CHK|set_debug_off|ERR MATLAB:warning:debugOptionIsObsolete The warning function's debug option is obsolete. Instead of using 'warning debug off', please use 'dbclear if warning'.|exact
+CHK|set_debug_bare|ERR MATLAB:warning:debugOptionIsObsolete The warning function's debug option is obsolete. Instead of using 'warning debug on', please use 'dbstop if warning'.|exact
+CHK|set_all_leaves|on off|exact
+CHK|order_id_on|[\bWarning: Inputs to WARNING might be out of order. The 'on', 'off', or 'query' option should be the first input to WARNING.]\b \n[\b> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('oi365_report_leftovers>ordered', '<F>', 284)" style="font-weight:bold">oi365_report_leftovers>ordered</a> (<a href="matlab: opentoline('<F>',284,0)">line 284</a>)\nIn <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('oi365_report_leftovers', '<F>', 78)" style="font-weight:bold">oi365_report_leftovers</a> (<a href="matlab: opentoline('<F>',78,0)">line 78</a>)]\b \n[\bWarning: on]\b \n[\b> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('oi365_report_leftovers>ordered', '<F>', 284)" style="font-weight:bold">oi365_report_leftovers>ordered</a> (<a href="matlab: opentoline('<F>',284,0)">line 284</a>)\nIn <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('oi365_report_leftovers', '<F>', 78)" style="font-weight:bold">oi365_report_leftovers</a> (<a href="matlab: opentoline('<F>',78,0)">line 78</a>)]\b \n # oi365:x # on|exact
+CHK|order_id_query|[\bWarning: Inputs to WARNING might be out of order. The 'on', 'off', or 'query' option should be the first input to WARNING.]\b \n[\b> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('oi365_report_leftovers>ordered', '<F>', 284)" style="font-weight:bold">oi365_report_leftovers>ordered</a> (<a href="matlab: opentoline('<F>',284,0)">line 284</a>)\nIn <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('oi365_report_leftovers', '<F>', 79)" style="font-weight:bold">oi365_report_leftovers</a> (<a href="matlab: opentoline('<F>',79,0)">line 79</a>)]\b \n[\bWarning: query]\b \n[\b> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('oi365_report_leftovers>ordered', '<F>', 284)" style="font-weight:bold">oi365_report_leftovers>ordered</a> (<a href="matlab: opentoline('<F>',284,0)">line 284</a>)\nIn <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('oi365_report_leftovers', '<F>', 79)" style="font-weight:bold">oi365_report_leftovers</a> (<a href="matlab: opentoline('<F>',79,0)">line 79</a>)]\b \n # oi365:x # query|exact
+CHK|order_all_off|[\bWarning: Inputs to WARNING might be out of order. The 'on', 'off', or 'query' option should be the first input to WARNING.]\b \n[\b> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('oi365_report_leftovers>ordered', '<F>', 284)" style="font-weight:bold">oi365_report_leftovers>ordered</a> (<a href="matlab: opentoline('<F>',284,0)">line 284</a>)\nIn <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('oi365_report_leftovers', '<F>', 80)" style="font-weight:bold">oi365_report_leftovers</a> (<a href="matlab: opentoline('<F>',80,0)">line 80</a>)]\b \n[\bWarning: all]\b \n[\b> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('oi365_report_leftovers>ordered', '<F>', 284)" style="font-weight:bold">oi365_report_leftovers>ordered</a> (<a href="matlab: opentoline('<F>',284,0)">line 284</a>)\nIn <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('oi365_report_leftovers', '<F>', 80)" style="font-weight:bold">oi365_report_leftovers</a> (<a href="matlab: opentoline('<F>',80,0)">line 80</a>)]\b \n #  # all|exact
+CHK|order_text_on|[\bWarning: x on]\b \n[\b> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('oi365_report_leftovers>ordered', '<F>', 284)" style="font-weight:bold">oi365_report_leftovers>ordered</a> (<a href="matlab: opentoline('<F>',284,0)">line 284</a>)\nIn <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('oi365_report_leftovers', '<F>', 81)" style="font-weight:bold">oi365_report_leftovers</a> (<a href="matlab: opentoline('<F>',81,0)">line 81</a>)]\b \n #  # x on|exact
+CHK|order_id_on_off|[\bWarning: Inputs to WARNING might be out of order. The 'on', 'off', or 'query' option should be the first input to WARNING.]\b \n[\bWarning: ON]\b \n # oi365:x # ON|exact
+CHK|dot_throw_arg|ERR MATLAB:class:UndefinedMethod No method 'throw' with matching signature found for class 'MException'.|exact
+CHK|dot_throwascaller_arg|ERR MATLAB:class:UndefinedMethod No method 'throwAsCaller' with matching signature found for class 'MException'.|exact
+CHK|dot_rethrow_arg|ERR MATLAB:class:UndefinedMethod No method 'rethrow' with matching signature found for class 'MException'.|exact
+CHK|fn_throw_arg|ERR MATLAB:maxrhs Too many input arguments.|exact
+CHK|dot_throw_out|ERR MATLAB:class:UndefinedMethod No method 'throw' with matching signature found for class 'MException'.|exact
+CHK|dot_rethrow_out|ERR MATLAB:class:UndefinedMethod No method 'rethrow' with matching signature found for class 'MException'.|exact
+CHK|dot_throwascaller_out|ERR MATLAB:class:UndefinedMethod No method 'throwAsCaller' with matching signature found for class 'MException'.|exact
+CHK|fn_throw_out|ERR MATLAB:maxlhs Too many output arguments.|exact
+CHK|dot_getreport_two|ERR MATLAB:class:UndefinedMethod No method 'getReport' with matching signature found for class 'MException'.|exact
+CHK|dot_addcause_two|ERR MATLAB:class:UndefinedMethod No method 'addCause' with matching signature found for class 'MException'.|exact
+CHK|dot_addcorrection|ERR MATLAB:MException:NonScalarCorrection Correction must be a scalar matlab.lang.correction.Correction object.|exact
+CHK|fn_addcorrection|ERR MATLAB:MException:NonScalarCorrection Correction must be a scalar matlab.lang.correction.Correction object.|exact
+CHK|dot_addcorrection_none|ERR MATLAB:minrhs Not enough input arguments.|exact
+CHK|fn_addcorrection_none|ERR MATLAB:UndefinedFunction Unrecognized function or variable 'addCorrection'.|exact
+CHK|fn_addcorrection_type|ERR MATLAB:UndefinedFunction Undefined function 'addCorrection' for input arguments of type 'char'.|exact
+CHK|fn_addcorrection_three|ERR MATLAB:maxrhs Too many input arguments.|exact
+CHK|dot_addcorrection_three|ERR MATLAB:maxrhs Too many input arguments.|exact
+CHK|arr_row|MException[1 2]|exact
+CHK|arr_col|MException[2 1]|exact
+CHK|arr_empty_piece|MException[1 1]|exact
+CHK|arr_empty_first|MException[1 1]|exact
+CHK|arr_struct|ERR MATLAB:UnableToConvert The following error occurred converting from struct to MException: / No constructor 'MException' with matching signature found.|exact
+CHK|arr_number|ERR MATLAB:UnableToConvert The following error occurred converting from double to MException: / No constructor 'MException' with matching signature found.|exact
+CHK|arr_char|ERR MATLAB:UnableToConvert The following error occurred converting from char to MException: / Not enough input arguments.|exact
+CHK|arr_cell|ERR MATLAB:UnableToConvert The following error occurred converting from cell to MException: / No constructor 'MException' with matching signature found.|exact
+CHK|arr_ids|oi365:top,oi365:two|exact
+CHK|arr_messages|Top 5,second|exact
+CHK|arr_pick|MException[1 1] oi365:two second|exact
+CHK|arr_pick_many|MException[1 2] MException[1 1]|exact
+CHK|arr_pick_none|MException|exact
+CHK|arr_cat|MException[2 1] MException[1 2] MException[2 1]|exact
+CHK|arr_repmat|MException[2 2]|exact
+CHK|arr_turn|MException[2 1] MException[2 1]|exact
+CHK|arr_reshape|MException[2 2]|exact
+CHK|arr_fliplr|MException[1 2] oi365:two|exact
+CHK|arr_grow|MException[1 2] second|exact
+CHK|arr_gap|ERR MATLAB:minrhs Not enough input arguments.|exact
+CHK|arr_delete|MException[1 1] oi365:two|exact
+CHK|arr_is|1 0 1 1 0 0|exact
+CHK|arr_isequal|1 1|exact
+CHK|empty_bare|MException[0 0]|exact
+CHK|empty_sized|MException[0 3]|exact
+CHK|empty_nonzero|ERR MATLAB:class:emptyMustBeZero At least one dimension must be zero.|exact
+CHK|empty_joined|MException[1 1]|exact
+CHK|arr_getreport|ERR MATLAB:class:RequireScalar Invalid input for argument 1 (rhs1): / Value must be a scalar.|exact
+CHK|arr_addcause|ERR MATLAB:class:RequireScalar Invalid input for argument 1 (rhs1): / Value must be a scalar.|exact
+CHK|arr_throw|ERR MATLAB:class:RequireScalar Invalid input for argument 1 (rhs1): / Value must be a scalar.|exact
+CHK|arr_rethrow|ERR MATLAB:class:RequireScalar Invalid input for argument 1 (rhs1): / Value must be a scalar.|exact
+CHK|arr_throwascaller|ERR MATLAB:class:RequireScalar Invalid input for argument 1 (rhs1): / Value must be a scalar.|exact
+CHK|arr_addcorrection|ERR MATLAB:MException:NonScalarMException MException must be scalar.|exact
+CHK|arr_nosuch|ERR MATLAB:noSuchMethodOrField Unrecognized method, property, or field 'nosuch' for class 'MException'.|exact
+CHK|arr_length|ERR MATLAB:noSuchMethodOrField Unrecognized method, property, or field 'length' for class 'MException'.|exact
+CHK|arr_write_element|ERR MATLAB:class:SetProhibited Unable to set the 'message' property of class ''MException'' because it is read-only.|exact
+CHK|arr_write_list|ERR MATLAB:class:SetProhibited Unable to set the 'message' property of class ''MException'' because it is read-only.|exact
+CHK|me_write|ERR MATLAB:class:SetProhibited Unable to set the 'message' property of class ''MException'' because it is read-only.|exact
+CHK|me_write_new|ERR MATLAB:noPublicFieldForClass Unrecognized property 'newfield' for class 'MException'.|exact
+CHK|cw_two_bare|ERR MATLAB:TooManyOutputs Too many output arguments.|exact
+CHK|cw_two_paren|ERR MATLAB:TooManyOutputs Too many output arguments.|exact
+CHK|cw_three_bare|ERR MATLAB:TooManyOutputs Too many output arguments.|exact
+CHK|cw_input|ERR MATLAB:TooManyInputs Too many input arguments.|exact
+CHK|cw_which|<ML>\toolbox\matlab\codetools\+matlab\+desktop\+commandwindow\size.m|exact
+CHK|cw_which_all|cell [1 1] <ML>\toolbox\matlab\codetools\+matlab\+desktop\+commandwindow\size.m|exact
+CHK|cw_which_said|<ML>\toolbox\matlab\codetools\+matlab\+desktop\+commandwindow\size.m  % static method or namespace function|exact
+CHK|cw_exist|0 0 0|exact
+CHK|syn_header|Error: File: oi365bad.m Line: 3 Column: 11|exact
+CHK|syn_error_in|Error in oi365_report_leftovers (line 240) / oi365bad(); / ^^^^^^^^^^|exact
+CHK|syn_stack|1|exact
+CHK|syn_basic|2|exact

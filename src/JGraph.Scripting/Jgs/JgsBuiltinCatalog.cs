@@ -2313,6 +2313,7 @@ public static class JgsBuiltinCatalog
         Add("MException", "Builds an error object: an identifier, a message, and the stack it carries.", P("identifier"), P("message"), Opt("args..."));
         Add("throw", "Raises an MException.", P("exception"));
         Add("addCause", "A copy of an MException carrying one more underlying cause.", P("exception"), P("cause"));
+        Add("addCorrection", "An MException's suggested fix; this build has no matlab.lang.correction classes, so every correction is refused as R2025b refuses a value that is none.", P("exception"), P("correction"));
 
         // --- User classes (M68) --------------------------------------------------------------------
         Add("isobject", "True for an instance of a class, including the built-in ones a value stands in for.", P("x"));

@@ -263,6 +263,11 @@ internal static partial class JgsBuiltins
 
                 JgsValue tiled = JgsValue.StructArray(new JgsStructArray(picked, structs.FieldNames), 1, picked.Length);
                 tiled.ReshapeDims(dims);
+                if (IsExceptionValue(source))
+                {
+                    tiled.SetClassName(ExceptionClass); // repmat(me, 2, 2) is an MException array (open item 365, ADR 0399)
+                }
+
                 return tiled;
             }
 
