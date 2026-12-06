@@ -272,6 +272,7 @@ internal sealed partial class Interpreter
             JgsType.Cell => "cell",
             JgsType.Struct => "struct",
             JgsType.Function => "function_handle",
+            JgsType.Table => value.AsTable.RowTimes is null ? "table" : "timetable", // open item 364 (ADR 0401), measured
             _ when value.IsStringArray => "string",
             _ when value.IsDatetime => "datetime",
             _ when value.IsDuration => "duration",

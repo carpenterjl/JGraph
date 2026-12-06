@@ -33,13 +33,14 @@ internal sealed class JgsValueColumn : TableColumn
         JgsType.Table => true, // a table inside a table (open item 128)
         JgsType.Object => true, // an object, or an array of them (open item 65)
         JgsType.Bool => true,
+        JgsType.Complex => JgsRunningDialect.ThreadIsMatlab, // a complex variable keeps its imaginary part in MATLAB code (open item 364, ADR 0401)
         JgsType.Number => value.NumericClass != JgsNumericClass.Double,
         JgsType.Cell => value.AsCell.Any(element => element.Type != JgsType.String),
 
         // A string array stays a string array (V6, table forms): it read back as a cell of char.
         // A char matrix stays one rather than becoming its codes (open item 128: summary's 'char').
         JgsType.Array => value.IsStringArray || value.IsCategorical || value.IsCharMatrix
-            || (!value.IsTime && (value.NumericClass != JgsNumericClass.Double || IsLogical(value))),
+            || (!value.IsTime && (value.NumericClass != JgsNumericClass.Double || IsLogical(value) || (JgsRunningDialect.ThreadIsMatlab && JgsBuiltins.McAnyComplex(value)))),
         _ => false,
     };
 
@@ -52,6 +53,7 @@ internal sealed class JgsValueColumn : TableColumn
         JgsType.Struct => value.AsStructArray.Length == 1 ? 1 : value.Rows,
         JgsType.Table => value.AsTable.RowCount,
         JgsType.Object => value.IsObjectArray ? value.Rows : 1,
+        JgsType.Sparse => value.SparseExtent.Rows, // a table math answer held sparse (open item 364, ADR 0401)
         _ => 1,
     };
 

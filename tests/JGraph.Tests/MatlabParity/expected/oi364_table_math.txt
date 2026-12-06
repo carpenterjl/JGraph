@@ -1,0 +1,635 @@
+CHK|op_plus_s|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [2;3;4]; y=double[3 1] real [5;6;7]}|exact
+CHK|op_s_plus|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [2;3;4]; y=double[3 1] real [5;6;7]}|exact
+CHK|op_minus_s|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [0;1;2]; y=double[3 1] real [3;4;5]}|exact
+CHK|op_s_minus|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [0;-1;-2]; y=double[3 1] real [-3;-4;-5]}|exact
+CHK|op_times_s|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [1;2;3]; y=double[3 1] real [4;5;6]}|exact
+CHK|op_rdiv_s|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [0.5;1;1.5]; y=double[3 1] real [2;2.5;3]}|exact
+CHK|op_s_rdiv|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [1;0.5;0.33333333333333331]; y=double[3 1] real [0.25;0.20000000000000001;0.16666666666666666]}|exact
+CHK|op_ldiv_s|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [1;0.5;0.33333333333333331]; y=double[3 1] real [0.25;0.20000000000000001;0.16666666666666666]}|exact
+CHK|op_pow_s|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [1;4;9]; y=double[3 1] real [16;25;36]}|exact
+CHK|op_s_pow|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [2;4;8]; y=double[3 1] real [16;32;64]}|exact
+CHK|op_eq_s|table[3 2] rows=- dims=Row,Variables units=- {x=logical[3 1] real [false;true;false]; y=logical[3 1] real [false;false;false]}|exact
+CHK|op_ne_s|table[3 2] rows=- dims=Row,Variables units=- {x=logical[3 1] real [true;false;true]; y=logical[3 1] real [true;true;true]}|exact
+CHK|op_lt_s|table[3 2] rows=- dims=Row,Variables units=- {x=logical[3 1] real [true;false;false]; y=logical[3 1] real [false;false;false]}|exact
+CHK|op_le_s|table[3 2] rows=- dims=Row,Variables units=- {x=logical[3 1] real [true;true;false]; y=logical[3 1] real [false;false;false]}|exact
+CHK|op_gt_s|table[3 2] rows=- dims=Row,Variables units=- {x=logical[3 1] real [false;false;true]; y=logical[3 1] real [true;true;true]}|exact
+CHK|op_ge_s|table[3 2] rows=- dims=Row,Variables units=- {x=logical[3 1] real [true;true;false]; y=logical[3 1] real [false;false;false]}|exact
+CHK|op_and_s|table[3 2] rows=- dims=Row,Variables units=- {x=logical[3 1] real [true;true;true]; y=logical[3 1] real [true;true;true]}|exact
+CHK|op_or_s|table[3 2] rows=- dims=Row,Variables units=- {x=logical[3 1] real [true;true;true]; y=logical[3 1] real [true;true;true]}|exact
+CHK|op_not|table[3 2] rows=- dims=Row,Variables units=- {x=logical[3 1] real [false;false;false]; y=logical[3 1] real [false;false;false]}|exact
+CHK|op_uminus|MATLAB:math:mustBeNumericCharOrLogical|exact
+CHK|op_uminus_msg|Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|op_uplus|MATLAB:math:mustBeNumericCharOrLogical|exact
+CHK|op_uplus_msg|Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|op_mtimes|MATLAB:math:mustBeNumericCharOrLogical|exact
+CHK|op_mtimes_msg|Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|op_s_mtimes|MATLAB:math:mustBeNumericCharOrLogical|exact
+CHK|op_s_mtimes_msg|Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|op_mrdivide|MATLAB:math:mustBeNumericCharOrLogical|exact
+CHK|op_mrdivide_msg|Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|op_mldivide|MATLAB:math:mustBeNumericCharOrLogical|exact
+CHK|op_mldivide_msg|Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|op_mpower|MATLAB:table:InvalidNumericConversion|exact
+CHK|op_mpower_msg|Undefined function 'double' for input arguments of type 'table'. To convert to numeric, use the TABLE2ARRAY function, or extract data using dot or brace subscripting.|exact
+CHK|op_s_mpower|MATLAB:table:InvalidNumericConversion|exact
+CHK|op_s_mpower_msg|Undefined function 'double' for input arguments of type 'table'. To convert to numeric, use the TABLE2ARRAY function, or extract data using dot or brace subscripting.|exact
+CHK|op_tt_mpower|MATLAB:table:InvalidNumericConversion|exact
+CHK|op_tt_mpower_msg|Undefined function 'double' for input arguments of type 'timetable'. To convert to numeric, use the TABLE2ARRAY function, or extract data using dot or brace subscripting.|exact
+CHK|op_ctranspose|MATLAB:table:UndefinedTransposeFunction|exact
+CHK|op_ctranspose_msg|Undefined function 'ctranspose' for input arguments of type 'table'. Use the ROWS2VARS function instead.|exact
+CHK|op_transpose|MATLAB:table:UndefinedTransposeFunction|exact
+CHK|op_transpose_msg|Undefined function 'transpose' for input arguments of type 'table'. Use the ROWS2VARS function instead.|exact
+CHK|op_tt_ctranspose|MATLAB:table:UndefinedTransposeFunction|exact
+CHK|op_tt_ctranspose_msg|Undefined function 'ctranspose' for input arguments of type 'timetable'. Use the ROWS2VARS function instead.|exact
+CHK|op_tt_uminus|MATLAB:math:mustBeNumericCharOrLogical|exact
+CHK|op_tt_uminus_msg|Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|op_andand|MATLAB:invalidConversion|exact
+CHK|op_andand_msg|Conversion to logical from table is not possible.|exact
+CHK|op_oror|MATLAB:invalidConversion|exact
+CHK|op_oror_msg|Conversion to logical from table is not possible.|exact
+CHK|op_tt_andand|MATLAB:invalidConversion|exact
+CHK|op_tt_andand_msg|Conversion to logical from timetable is not possible.|exact
+CHK|op_if|MATLAB:invalidConversion|exact
+CHK|op_if_msg|Conversion to logical from table is not possible.|exact
+CHK|op_if_tt|MATLAB:invalidConversion|exact
+CHK|op_if_tt_msg|Conversion to logical from timetable is not possible.|exact
+CHK|op_while|MATLAB:invalidConversion|exact
+CHK|op_while_msg|Conversion to logical from table is not possible.|exact
+CHK|op_row2|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [11;12;13]; y=double[3 1] real [24;25;26]}|exact
+CHK|op_row2r|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [9;8;7]; y=double[3 1] real [16;15;14]}|exact
+CHK|op_col3|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [11;22;33]; y=double[3 1] real [14;25;36]}|exact
+CHK|op_col3r|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [10;10;10]; y=double[3 1] real [2.5;4;5]}|exact
+CHK|op_mat|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [1;6;15]; y=double[3 1] real [8;20;36]}|exact
+CHK|op_matr|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [0;1;2]; y=double[3 1] real [-2;-1;0]}|exact
+CHK|op_col2|MATLAB:table:math:ArrayWrongHeight|exact
+CHK|op_col2_msg|The height of the array input must be the same as the height of the table or it must be 1.|exact
+CHK|op_row3|MATLAB:table:math:ArrayWrongWidth|exact
+CHK|op_row3_msg|The width of the array input must be the same as the width of the table or it must be 1.|exact
+CHK|op_nd|MATLAB:table:math:NDArray|exact
+CHK|op_nd_msg|N-dimensional arrays are not supported for this operation when one of the inputs is a table.|exact
+CHK|op_e00|MATLAB:table:math:ArrayWrongHeight|exact
+CHK|op_e00_msg|The height of the array input must be the same as the height of the table or it must be 1.|exact
+CHK|op_e01|MATLAB:table:math:ArrayWrongHeight|exact
+CHK|op_e01_msg|The height of the array input must be the same as the height of the table or it must be 1.|exact
+CHK|op_char|MATLAB:table:math:InvalidObjectArray|exact
+CHK|op_char_msg|This operation is not defined between 'table' and 'char'. The input that is not a table or timetable must be a numeric or logical array.|exact
+CHK|op_charr|MATLAB:table:math:InvalidObjectArray|exact
+CHK|op_charr_msg|This operation is not defined between 'table' and 'char'. The input that is not a table or timetable must be a numeric or logical array.|exact
+CHK|op_string|MATLAB:table:math:InvalidObjectArray|exact
+CHK|op_string_msg|This operation is not defined between 'table' and 'string'. The input that is not a table or timetable must be a numeric or logical array.|exact
+CHK|op_cell|MATLAB:table:math:InvalidObjectArray|exact
+CHK|op_cell_msg|This operation is not defined between 'table' and 'cell'. The input that is not a table or timetable must be a numeric or logical array.|exact
+CHK|op_logical|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [2;3;4]; y=double[3 1] real [5;6;7]}|exact
+CHK|op_int8|MATLAB:table:math:VarFunFailed|exact
+CHK|op_int8_msg|Applying the function 'plus' to the variable 'x' generated an error.|exact
+CHK|op_int8_cause|MATLAB:mixedClasses Integers can only be combined with integers of the same class, or scalar doubles.|exact
+CHK|op_single|table[3 2] rows=- dims=Row,Variables units=- {x=single[3 1] real [2;4;6]; y=single[3 1] real [8;10;12]}|exact
+CHK|op_complex|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] complex re [1;2;3] im [1;1;1]; y=double[3 1] complex re [4;5;6] im [1;1;1]}|exact
+CHK|op_sparse|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [3;4;5]; y=double[3 1] real [6;7;8]}|exact
+CHK|op_sparser|table[3 2] rows=- dims=Row,Variables units=- {x=sparse double[3 1] real [2;4;6]; y=sparse double[3 1] real [8;10;12]}|exact
+CHK|op_categ|MATLAB:table:math:InvalidObjectArray|exact
+CHK|op_categ_msg|This operation is not defined between 'table' and 'categorical'. The input that is not a table or timetable must be a numeric or logical array.|exact
+CHK|op_dur|MATLAB:table:math:InvalidObjectArray|exact
+CHK|op_dur_msg|This operation is not defined between 'table' and 'duration'. The input that is not a table or timetable must be a numeric or logical array.|exact
+CHK|op_struct|MATLAB:table:math:InvalidObjectArray|exact
+CHK|op_struct_msg|This operation is not defined between 'table' and 'struct'. The input that is not a table or timetable must be a numeric or logical array.|exact
+CHK|op_fh|MATLAB:table:math:InvalidObjectArray|exact
+CHK|op_fh_msg|This operation is not defined between 'table' and 'function_handle'. The input that is not a table or timetable must be a numeric or logical array.|exact
+CHK|op_eq_char|MATLAB:table:math:InvalidObjectArray|exact
+CHK|op_eq_char_msg|This operation is not defined between 'table' and 'char'. The input that is not a table or timetable must be a numeric or logical array.|exact
+CHK|tt_plus|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [11;22;33]; y=double[3 1] real [44;55;66]}|exact
+CHK|tt_minus|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [9;18;27]; y=double[3 1] real [36;45;54]}|exact
+CHK|tt_times|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [10;40;90]; y=double[3 1] real [160;250;360]}|exact
+CHK|tt_rdiv|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [10;10;10]; y=double[3 1] real [10;10;10]}|exact
+CHK|tt_pow|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [1;4;27]; y=double[3 1] real [256;3125;46656]}|exact
+CHK|tt_eq|table[3 2] rows=- dims=Row,Variables units=- {x=logical[3 1] real [true;true;true]; y=logical[3 1] real [true;true;true]}|exact
+CHK|tt_lt|table[3 2] rows=- dims=Row,Variables units=- {x=logical[3 1] real [true;true;true]; y=logical[3 1] real [true;true;true]}|exact
+CHK|tt_and|table[3 2] rows=- dims=Row,Variables units=- {x=logical[3 1] real [true;true;true]; y=logical[3 1] real [true;true;true]}|exact
+CHK|tt_reorder|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [11;22;33]; y=double[3 1] real [44;55;66]}|exact
+CHK|tt_reorder2|table[3 2] rows=- dims=Row,Variables units=- {y=double[3 1] real [44;55;66]; x=double[3 1] real [11;22;33]}|exact
+CHK|tt_diffvars|MATLAB:table:math:DifferentVars|exact
+CHK|tt_diffvars_msg|Both tables must have the same variables.|exact
+CHK|tt_diffwidth|MATLAB:table:math:DifferentVars|exact
+CHK|tt_diffwidth_msg|Both tables must have the same variables.|exact
+CHK|tt_rowexp|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [3;4;5]; y=double[3 1] real [9;10;11]}|exact
+CHK|tt_rowexp2|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [1;0;-1]; y=double[3 1] real [1;0;-1]}|exact
+CHK|tt_height|MATLAB:table:math:WrongHeight|exact
+CHK|tt_height_msg|Both tables must have the same height for this operation.|exact
+CHK|tt_names|table[3 2] rows=a,b,c dims=Row,Variables units=- {x=double[3 1] real [2;4;6]; y=double[3 1] real [8;10;12]}|exact
+CHK|tt_names2|table[3 2] rows=a,b,c dims=Row,Variables units=- {x=double[3 1] real [2;4;6]; y=double[3 1] real [8;10;12]}|exact
+CHK|tt_names_reorder|table[3 2] rows=a,b,c dims=Row,Variables units=- {x=double[3 1] real [11;22;33]; y=double[3 1] real [44;55;66]}|exact
+CHK|tt_names_reorder2|table[3 2] rows=c,a,b dims=Row,Variables units=- {x=double[3 1] real [27;9;18]; y=double[3 1] real [54;36;45]}|exact
+CHK|tt_names_diff|MATLAB:table:math:DifferentRowLabels|exact
+CHK|tt_names_diff_msg|Both inputs must have the same row labels.|exact
+CHK|tt_names_row|MATLAB:table:math:ImplicitExpansionRowLabels|exact
+CHK|tt_names_row_msg|Both inputs must have the same height. Implicit expansion is not supported when the 1 row input has row labels.|exact
+CHK|tt_names_short|MATLAB:table:math:WrongHeight|exact
+CHK|tt_names_short_msg|Both tables must have the same height for this operation.|exact
+CHK|tt_names_t1row|table[3 2] rows=a,b,c dims=Row,Variables units=- {x=double[3 1] real [3;4;5]; y=double[3 1] real [9;10;11]}|exact
+CHK|tt_tt|timetable[3 2] times=[1;2;3] dims=Time,Variables units=- {x=double[3 1] real [2;4;6]; y=double[3 1] real [8;10;12]}|exact
+CHK|tt_tt_reorder|timetable[3 2] times=[1;2;3] dims=Time,Variables units=- {x=double[3 1] real [11;22;33]; y=double[3 1] real [44;55;66]}|exact
+CHK|tt_tt_t1|timetable[3 2] times=[1;2;3] dims=Time,Variables units=- {x=double[3 1] real [2;4;6]; y=double[3 1] real [8;10;12]}|exact
+CHK|tt_t1_tt|timetable[3 2] times=[1;2;3] dims=Time,Variables units=- {x=double[3 1] real [1;4;9]; y=double[3 1] real [16;25;36]}|exact
+CHK|tt_tt_tn|MATLAB:table:math:MixedRowLabels|exact
+CHK|tt_tt_tn_msg|Both inputs must have the same type of row labels.|exact
+CHK|tt_tt_s|MATLAB:math:mustBeNumericCharOrLogical|exact
+CHK|tt_tt_s_msg|Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|tt_tt_s2|timetable[3 2] times=[1;2;3] dims=Time,Variables units=- {x=double[3 1] real [2;3;4]; y=double[3 1] real [5;6;7]}|exact
+CHK|tt_tt_col|timetable[3 2] times=[1;2;3] dims=Time,Variables units=- {x=double[3 1] real [-9;-18;-27]; y=double[3 1] real [-6;-15;-24]}|exact
+CHK|tt_te|MATLAB:table:math:DifferentVars|exact
+CHK|tt_te_msg|Both tables must have the same variables.|exact
+CHK|tt_te_te|table[0 0] rows=- dims=Row,Variables units=- {}|exact
+CHK|tt_te_s|table[0 0] rows=- dims=Row,Variables units=- {}|exact
+CHK|tt_te0_s|table[0 2] rows=- dims=Row,Variables units=- {x=double[0 1] real zeros(0,1); y=double[0 1] real zeros(0,1)}|exact
+CHK|tt_te0_te0|table[0 2] rows=- dims=Row,Variables units=- {x=double[0 1] real zeros(0,1); y=double[0 1] real zeros(0,1)}|exact
+CHK|tt_te30_s|table[3 0] rows=- dims=Row,Variables units=- {}|exact
+CHK|tt_te30_col|table[3 0] rows=- dims=Row,Variables units=- {}|exact
+CHK|tt_dimnames|table[3 2] rows=- dims=R,V units=- {x=double[3 1] real [2;4;6]; y=double[3 1] real [8;10;12]}|exact
+CHK|tt_dimnames2|table[3 2] rows=- dims=R,V units=- {x=double[3 1] real [2;4;6]; y=double[3 1] real [8;10;12]}|exact
+CHK|var_categ|MATLAB:table:math:VarFunFailed|exact
+CHK|var_categ_msg|Applying the function 'plus' to the variable 'c' generated an error.|exact
+CHK|var_categ_cause|MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|var_categ_eq|MATLAB:table:math:InvalidObjectArray|exact
+CHK|var_categ_eq_msg|This operation is not defined between 'table' and 'char'. The input that is not a table or timetable must be a numeric or logical array.|exact
+CHK|var_cellstr|MATLAB:table:math:VarFunFailed|exact
+CHK|var_cellstr_msg|Applying the function 'plus' to the variable 's' generated an error.|exact
+CHK|var_string|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [2;3;4]; s=string[3 1] a1,b1,c1}|exact
+CHK|var_string_eq|MATLAB:table:math:InvalidObjectArray|exact
+CHK|var_string_eq_msg|This operation is not defined between 'table' and 'string'. The input that is not a table or timetable must be a numeric or logical array.|exact
+CHK|var_int|table[3 3] rows=- dims=Row,Variables units=- {i=int8[3 1] real [2;3;4]; f=single[3 1] real [5;6;7]; b=double[3 1] real [2;1;2]}|exact
+CHK|var_int_tt|table[3 3] rows=- dims=Row,Variables units=- {i=int8[3 1] real [2;4;6]; f=single[3 1] real [8;10;12]; b=double[3 1] real [2;0;2]}|exact
+CHK|var_int_mul|table[3 3] rows=- dims=Row,Variables units=- {i=int8[3 1] real [3;5;8]; f=single[3 1] real [10;12.5;15]; b=double[3 1] real [2.5;0;2.5]}|exact
+CHK|var_matrix|table[3 2] rows=- dims=Row,Variables units=- {m=double[3 2] real [2 3;4 5;6 7]; v=double[3 1] real [8;9;10]}|exact
+CHK|var_matrix_row|table[3 2] rows=- dims=Row,Variables units=- {m=double[3 2] real [2 3;4 5;6 7]; v=double[3 1] real [9;10;11]}|exact
+CHK|var_matrix_tt|table[3 2] rows=- dims=Row,Variables units=- {m=double[3 2] real [1 4;9 16;25 36]; v=double[3 1] real [49;64;81]}|exact
+CHK|var_dur_dur|MATLAB:table:math:InvalidObjectArray|exact
+CHK|var_dur_dur_msg|This operation is not defined between 'table' and 'duration'. The input that is not a table or timetable must be a numeric or logical array.|exact
+CHK|var_complex|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] complex re [2;6;8] im [4;0;0]; y=double[3 1] real [8;10;12]}|exact
+CHK|var_complex_abs|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [2.23606797749979;3;4]; y=double[3 1] real [4;5;6]}|exact
+CHK|u_plus_s|table[3 2] rows=- dims=Row,Variables units=m,s {x=double[3 1] real [2;3;4]; y=double[3 1] real [5;6;7]} WARN MATLAB:table:math:AssumeSameUnits|exact
+CHK|u_times_s|table[3 2] rows=- dims=Row,Variables units=m,s {x=double[3 1] real [2;4;6]; y=double[3 1] real [8;10;12]} WARN MATLAB:table:math:AssumeUnitless|exact
+CHK|u_rdiv_s|table[3 2] rows=- dims=Row,Variables units=m,s {x=double[3 1] real [0.5;1;1.5]; y=double[3 1] real [2;2.5;3]} WARN MATLAB:table:math:AssumeUnitless|exact
+CHK|u_s_rdiv|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [2;1;0.66666666666666663]; y=double[3 1] real [0.5;0.40000000000000002;0.33333333333333331]}|exact
+CHK|u_pow_s|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [1;4;9]; y=double[3 1] real [16;25;36]}|exact
+CHK|u_s_pow|MATLAB:table:math:IncompatibleUnits|exact
+CHK|u_s_pow_msg|The input tables have incompatible VariableUnits for this operation.|exact
+CHK|u_eq_s|table[3 2] rows=- dims=Row,Variables units=- {x=logical[3 1] real [false;true;false]; y=logical[3 1] real [false;false;false]}|exact
+CHK|u_and_s|table[3 2] rows=- dims=Row,Variables units=- {x=logical[3 1] real [true;true;true]; y=logical[3 1] real [true;true;true]}|exact
+CHK|u_plus_tu|table[3 2] rows=- dims=Row,Variables units=m,s {x=double[3 1] real [2;4;6]; y=double[3 1] real [8;10;12]}|exact
+CHK|u_plus_tu2|MATLAB:table:math:IncompatibleUnits|exact
+CHK|u_plus_tu2_msg|The input tables have incompatible VariableUnits for this operation.|exact
+CHK|u_plus_t1|table[3 2] rows=- dims=Row,Variables units=m,s {x=double[3 1] real [2;4;6]; y=double[3 1] real [8;10;12]} WARN MATLAB:table:math:AssumeSameUnits|exact
+CHK|u_plus_tu3|table[3 2] rows=- dims=Row,Variables units=m,s {x=double[3 1] real [2;4;6]; y=double[3 1] real [8;10;12]} WARN MATLAB:table:math:AssumeSameUnits|exact
+CHK|u_times_tu3|table[3 2] rows=- dims=Row,Variables units=,s {x=double[3 1] real [1;4;9]; y=double[3 1] real [16;25;36]} WARN MATLAB:table:math:AssumeUnitless|exact
+CHK|u_times_t1|table[3 2] rows=- dims=Row,Variables units=m,s {x=double[3 1] real [1;4;9]; y=double[3 1] real [16;25;36]} WARN MATLAB:table:math:AssumeUnitless|exact
+CHK|u_rdiv_tu3|table[3 2] rows=- dims=Row,Variables units=,s {x=double[3 1] real [1;1;1]; y=double[3 1] real [1;1;1]} WARN MATLAB:table:math:AssumeUnitless|exact
+CHK|u_rdiv_t1|table[3 2] rows=- dims=Row,Variables units=m,s {x=double[3 1] real [1;1;1]; y=double[3 1] real [1;1;1]} WARN MATLAB:table:math:AssumeUnitless|exact
+CHK|u_t1_rdiv|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [1;1;1]; y=double[3 1] real [1;1;1]}|exact
+CHK|u_pow_tu|MATLAB:table:math:IncompatibleUnits|exact
+CHK|u_pow_tu_msg|The input tables have incompatible VariableUnits for this operation.|exact
+CHK|u_t1_pow_tu|MATLAB:table:math:IncompatibleUnits|exact
+CHK|u_t1_pow_tu_msg|The input tables have incompatible VariableUnits for this operation.|exact
+CHK|u_eq_tu2|MATLAB:table:math:IncompatibleUnits|exact
+CHK|u_eq_tu2_msg|The input tables have incompatible VariableUnits for this operation.|exact
+CHK|u_eq_tu|table[3 2] rows=- dims=Row,Variables units=- {x=logical[3 1] real [true;true;true]; y=logical[3 1] real [true;true;true]}|exact
+CHK|u_neg|MATLAB:math:mustBeNumericCharOrLogical|exact
+CHK|u_neg_msg|Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|u_not|table[3 2] rows=- dims=Row,Variables units=- {x=logical[3 1] real [false;false;false]; y=logical[3 1] real [false;false;false]}|exact
+CHK|f_plus|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [2;3;4]; y=double[3 1] real [5;6;7]}|exact
+CHK|f_minus|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [0;-1;-2]; y=double[3 1] real [-3;-4;-5]}|exact
+CHK|f_times|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [10;40;90]; y=double[3 1] real [160;250;360]}|exact
+CHK|f_rdivide|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [0.5;1;1.5]; y=double[3 1] real [2;2.5;3]}|exact
+CHK|f_ldivide|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [0.5;1;1.5]; y=double[3 1] real [2;2.5;3]}|exact
+CHK|f_power|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [1;4;9]; y=double[3 1] real [16;25;36]}|exact
+CHK|f_eq|table[3 2] rows=- dims=Row,Variables units=- {x=logical[3 1] real [false;true;false]; y=logical[3 1] real [false;false;false]}|exact
+CHK|f_and|table[3 2] rows=- dims=Row,Variables units=- {x=logical[3 1] real [true;true;true]; y=logical[3 1] real [true;true;true]}|exact
+CHK|f_xor|table[3 2] rows=- dims=Row,Variables units=- {x=logical[3 1] real [false;false;false]; y=logical[3 1] real [false;false;false]}|exact
+CHK|f_not|table[3 2] rows=- dims=Row,Variables units=- {x=logical[3 1] real [false;false;false]; y=logical[3 1] real [false;false;false]}|exact
+CHK|f_uminus|MATLAB:math:mustBeNumericCharOrLogical|exact
+CHK|f_uminus_msg|Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|f_mtimes|MATLAB:math:mustBeNumericCharOrLogical|exact
+CHK|f_mtimes_msg|Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|f_atan2|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [0.785398163397448;1.10714871779409;1.24904577239825]; y=double[3 1] real [1.32581766366803;1.37340076694502;1.40564764938027]}|exact
+CHK|f_atan2r|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [0.785398163397448;0.463647609000806;0.321750554396642]; y=double[3 1] real [0.244978663126864;0.197395559849881;0.165148677414627]}|exact
+CHK|f_atan2tt|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [0.099668652491162;0.099668652491162;0.099668652491162]; y=double[3 1] real [0.099668652491162;0.099668652491162;0.099668652491162]}|exact
+CHK|f_atan2d|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [26.565051177078;45;56.3099324740202]; y=double[3 1] real [63.434948822922;68.1985905136482;71.565051177078]}|exact
+CHK|f_atan2_cx|MATLAB:table:math:VarFunFailed|exact
+CHK|f_atan2_cx_msg|Applying the function 'atan2' to the variable 'x' generated an error.|exact
+CHK|f_atan2_cx_cause|MATLAB:math:mustBeReal Argument must be real.|exact
+CHK|f_hypot|MATLAB:math:mustBeFloat|exact
+CHK|f_hypot_msg|Invalid data type. Argument must be double or single.|exact
+CHK|f_rem|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [1;0;1]; y=double[3 1] real [0;1;0]}|exact
+CHK|f_remr|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [0;1;1]; y=double[3 1] real [3;2;1]}|exact
+CHK|f_mod|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [0;0;0]; y=double[3 1] real [0;0;0]}|exact
+CHK|f_mod_neg|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [1;0;1]; y=double[3 1] real [0.25;1.5;1.5]}|exact
+CHK|f_nthroot|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [1;1.25992104989487;1.44224957030741]; y=double[3 1] real [1.5874010519682;1.7099759466767;1.81712059283214]}|exact
+CHK|f_nthroot_u|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [1;1.25992104989487;1.44224957030741]; y=double[3 1] real [1.5874010519682;1.7099759466767;1.81712059283214]}|exact
+CHK|f_realpow|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [1;4;9]; y=double[3 1] real [16;25;36]}|exact
+CHK|f_realpow_neg|MATLAB:table:math:VarFunFailed|exact
+CHK|f_realpow_neg_msg|Applying the function 'realpow' to the variable 'x' generated an error.|exact
+CHK|f_realpow_neg_cause|MATLAB:realpow:complexResult Realpow produced complex result.|exact
+CHK|f_pow2_1|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [2;4;8]; y=double[3 1] real [16;32;64]}|exact
+CHK|f_pow2_2|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [4;8;12]; y=double[3 1] real [16;20;24]}|exact
+CHK|f_max2|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [2;2;3]; y=double[3 1] real [4;5;6]}|exact
+CHK|f_max2r|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [2;2;3]; y=double[3 1] real [4;5;6]}|exact
+CHK|f_min2|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [1;2;3]; y=double[3 1] real [4;5;6]}|exact
+CHK|f_max2_u|table[3 2] rows=- dims=Row,Variables units=m,s {x=double[3 1] real [2;2;3]; y=double[3 1] real [4;5;6]} WARN MATLAB:table:math:AssumeSameUnits|exact
+CHK|f_max2_nan|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [NaN;NaN;NaN]; y=double[3 1] real [NaN;NaN;NaN]}|exact
+CHK|f_max2_2out|MATLAB:maxlhs|exact
+CHK|f_max2_2out_msg|Too many output arguments.|exact
+CHK|f_max2_te|table[0 0] rows=- dims=Row,Variables units=- {}|exact
+CHK|f_rem_te|table[0 0] rows=- dims=Row,Variables units=- {}|exact
+CHK|f_rem_categ|MATLAB:table:math:VarFunFailed|exact
+CHK|f_rem_categ_msg|Applying the function 'rem' to the variable 'c' generated an error.|exact
+CHK|f_rem_categ_cause|MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|f_rem3|MATLAB:TooManyInputs|exact
+CHK|f_rem3_msg|Too many input arguments.|exact
+CHK|f_atan2_str|MATLAB:table:math:InvalidObjectArray|exact
+CHK|f_atan2_str_msg|This operation is not defined between 'table' and 'string'. The input that is not a table or timetable must be a numeric or logical array.|exact
+CHK|u_sin|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [0.841470984807897;0.909297426825682;0.141120008059867]; y=double[3 1] real [-0.756802495307928;-0.958924274663138;-0.279415498198926]}|exact
+CHK|u_cos_tn|table[3 2] rows=a,b,c dims=Row,Variables units=- {x=double[3 1] real [0.54030230586814;-0.416146836547142;-0.989992496600445]; y=double[3 1] real [-0.653643620863612;0.283662185463226;0.960170286650366]}|exact
+CHK|u_exp_tt|timetable[3 2] times=[1;2;3] dims=Time,Variables units=- {x=double[3 1] real [2.71828182845905;7.38905609893065;20.0855369231877]; y=double[3 1] real [54.5981500331442;148.413159102577;403.428793492735]}|exact
+CHK|u_abs|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [1;4;9]; y=double[3 1] real [0.25;2.5;3.5]}|exact
+CHK|u_sqrt_neg|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] complex re [0;2;0] im [1;0;3]; y=double[3 1] complex re [0.5;0;1.87082869338697] im [0;1.58113883008419;0]}|exact
+CHK|u_log|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [0;0.693147180559945;1.09861228866811]; y=double[3 1] real [1.38629436111989;1.6094379124341;1.79175946922805]}|exact
+CHK|u_log_neg|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] complex re [0;1.38629436111989;2.19722457733622] im [3.14159265358979;0;3.14159265358979]; y=double[3 1] complex re [-1.38629436111989;0.916290731874155;1.25276296849537] im [0;3.14159265358979;0]}|exact
+CHK|u_floor|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [-1;4;-9]; y=double[3 1] real [0;-3;3]}|exact
+CHK|u_ceil|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [-1;4;-9]; y=double[3 1] real [1;-2;4]}|exact
+CHK|u_round|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [-1;4;-9]; y=double[3 1] real [0;-3;4]}|exact
+CHK|u_round_1|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [-1;4;-9]; y=double[3 1] real [0.29999999999999999;-2.5;3.5]}|exact
+CHK|u_round_tab|MATLAB:table:math:TabularOption|exact
+CHK|u_round_tab_msg|Argument at position 2 cannot be of type 'table'.|exact
+CHK|u_fix|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [-1;4;-9]; y=double[3 1] real [0;-2;3]}|exact
+CHK|u_sind|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [0.0174524064372835;0.034899496702501;0.0523359562429438]; y=double[3 1] real [0.0697564737441253;0.0871557427476582;0.104528463267653]}|exact
+CHK|u_acos|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] complex re [3.1415926535898;0;3.1415926535898] im [0;2.0634370688956;-2.8872709503576]; y=double[3 1] complex re [1.3181160716528;3.1415926535898;0] im [0;-1.5667992369724;1.9248473002384]}|exact
+CHK|u_realsqrt|MATLAB:table:math:VarFunFailed|exact
+CHK|u_realsqrt_msg|Applying the function 'realsqrt' to the variable 'x' generated an error.|exact
+CHK|u_realsqrt_cause|MATLAB:realsqrt:complexResult Realsqrt produced complex result.|exact
+CHK|u_reallog|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [0;0.693147180559945;1.09861228866811]; y=double[3 1] real [1.38629436111989;1.6094379124341;1.79175946922805]}|exact
+CHK|u_nextpow2|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [0;1;2]; y=double[3 1] real [2;3;3]}|exact
+CHK|u_log2|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [0;1;1.58496250072116]; y=double[3 1] real [2;2.32192809488736;2.58496250072116]}|exact
+CHK|u_expm1|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [1.71828182845905;6.38905609893065;19.0855369231877]; y=double[3 1] real [53.5981500331442;147.413159102577;402.428793492735]}|exact
+CHK|u_log1p|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [0.693147180559945;1.09861228866811;1.38629436111989]; y=double[3 1] real [1.6094379124341;1.79175946922805;1.94591014905531]}|exact
+CHK|u_tanh|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [0.761594155955765;0.964027580075817;0.99505475368673]; y=double[3 1] real [0.999329299739067;0.999909204262595;0.999987711650796]}|exact
+CHK|u_atan|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [0.785398163397448;1.10714871779409;1.24904577239825]; y=double[3 1] real [1.32581766366803;1.37340076694502;1.40564764938027]}|exact
+CHK|u_sec|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [1.85081571768093;-2.40299796172238;-1.01010866590799]; y=double[3 1] real [-1.5298856564664;3.52532008581609;1.04148192659511]}|exact
+CHK|u_sin_u|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [0.841470984807897;0.909297426825682;0.141120008059867]; y=double[3 1] real [-0.756802495307928;-0.958924274663138;-0.279415498198926]}|exact
+CHK|u_abs_u|table[3 2] rows=- dims=Row,Variables units=m,s {x=double[3 1] real [1;2;3]; y=double[3 1] real [4;5;6]}|exact
+CHK|u_floor_u|table[3 2] rows=- dims=Row,Variables units=m,s {x=double[3 1] real [1;2;3]; y=double[3 1] real [4;5;6]}|exact
+CHK|u_abs_cellstr|MATLAB:table:math:VarFunFailed|exact
+CHK|u_abs_cellstr_msg|Applying the function 'abs' to the variable 's' generated an error.|exact
+CHK|u_abs_int|table[3 3] rows=- dims=Row,Variables units=- {i=int8[3 1] real [1;2;3]; f=single[3 1] real [4;5;6]; b=double[3 1] real [1;0;1]}|exact
+CHK|u_sin_int|MATLAB:table:math:VarFunFailed|exact
+CHK|u_sin_int_msg|Applying the function 'sin' to the variable 'i' generated an error.|exact
+CHK|u_sin_int_cause|MATLAB:math:mustBeFloat Invalid data type. Argument must be double or single.|exact
+CHK|u_sqrt_matrix|table[3 2] rows=- dims=Row,Variables units=- {m=double[3 2] real [1 1.4142135623731;1.73205080756888 2;2.23606797749979 2.44948974278318]; v=double[3 1] real [2.64575131106459;2.82842712474619;3]}|exact
+CHK|u_abs_dur|table[3 2] rows=- dims=Row,Variables units=- {d=duration[3 1] [1000;2000;3000]; y=double[3 1] real [4;5;6]}|exact
+CHK|u_sin_te|table[0 0] rows=- dims=Row,Variables units=- {}|exact
+CHK|u_sin_te0|table[0 2] rows=- dims=Row,Variables units=- {x=double[0 1] real zeros(0,1); y=double[0 1] real zeros(0,1)}|exact
+CHK|u_sin_te30|table[3 0] rows=- dims=Row,Variables units=- {}|exact
+CHK|u_abs_nested|table[3 2] rows=- dims=Row,Variables units=- {in=table[3 2]; v=double[3 1] real [1;2;3]}|exact
+CHK|u_sin_extra|MATLAB:table:math:VarFunFailed|exact
+CHK|u_sin_extra_msg|Applying the function 'sin' to the variable 'x' generated an error.|exact
+CHK|u_sin_extra_cause|MATLAB:maxrhs Too many input arguments.|exact
+CHK|u_sign|MATLAB:math:mustBeNumericCharOrLogical|exact
+CHK|u_sign_msg|Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|u_isnan|MATLAB:math:mustBeNumericCharOrLogical|exact
+CHK|u_isnan_msg|Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|u_real|MATLAB:math:mustBeNumericCharOrLogical|exact
+CHK|u_real_msg|Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|u_sin_dimnames|table[3 2] rows=- dims=R,V units=- {x=double[3 1] real [0.841470984807897;0.909297426825682;0.141120008059867]; y=double[3 1] real [-0.756802495307928;-0.958924274663138;-0.279415498198926]}|exact
+CHK|c_cumsum|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [1;3;6]; y=double[3 1] real [4;9;15]}|exact
+CHK|c_cumsum_2|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [1;2;3]; y=double[3 1] real [5;7;9]}|exact
+CHK|c_cumsum_rev|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [6;5;3]; y=double[3 1] real [15;11;6]}|exact
+CHK|c_cumsum_u|table[3 2] rows=- dims=Row,Variables units=m,s {x=double[3 1] real [1;3;6]; y=double[3 1] real [4;9;15]}|exact
+CHK|c_cumsum_u2|MATLAB:table:math:RowOperationUnitsMismatch|exact
+CHK|c_cumsum_u2_msg|Row operation requires all variables to have the same unit.|exact
+CHK|c_cumsum_uu2|table[3 2] rows=- dims=Row,Variables units=m,m {x=double[3 1] real [1;2;3]; y=double[3 1] real [5;7;9]}|exact
+CHK|c_cumprod|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [1;2;6]; y=double[3 1] real [4;20;120]}|exact
+CHK|c_cumprod_u|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [1;2;6]; y=double[3 1] real [4;20;120]}|exact
+CHK|c_cummax|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [-1;4;4]; y=double[3 1] real [0.25;0.25;3.5]}|exact
+CHK|c_cummin|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [-1;-1;-9]; y=double[3 1] real [0.25;-2.5;-2.5]}|exact
+CHK|c_cumsum_tt|timetable[3 2] times=[1;2;3] dims=Time,Variables units=- {x=double[3 1] real [1;3;6]; y=double[3 1] real [4;9;15]}|exact
+CHK|c_cumsum_ttu|MATLAB:table:math:UnsortedRowtimes|exact
+CHK|c_cumsum_ttu_msg|Row times must be sorted (ascending) to use 'cumsum' on a timetable input.|exact
+CHK|c_cumsum_matrix2|MATLAB:table:math:MultiColumnVarAmbiguous|exact
+CHK|c_cumsum_matrix2_msg|All variables must be column vectors when the dimension input is greater than 1.|exact
+CHK|c_cumsum_matrix|table[3 2] rows=- dims=Row,Variables units=- {m=double[3 2] real [1 2;4 6;9 12]; v=double[3 1] real [7;15;24]}|exact
+CHK|c_cumsum_categ|MATLAB:table:math:VarFunFailed|exact
+CHK|c_cumsum_categ_msg|Applying the function 'cumsum' to the variable 'c' generated an error.|exact
+CHK|c_cumsum_categ_cause|MATLAB:cumsum:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|c_cumsum_nan|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [1;1;4]; y=double[3 1] real [4;9;9]}|exact
+CHK|c_cumsum_te|table[0 0] rows=- dims=Row,Variables units=- {}|exact
+CHK|c_cumsum_3|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [1;2;3]; y=double[3 1] real [4;5;6]}|exact
+CHK|c_cumsum_int2|table[3 3] rows=- dims=Row,Variables units=- {i=int8[3 1] real [1;2;3]; f=int8[3 1] real [5;7;9]; b=int8[3 1] real [6;7;10]}|exact
+CHK|r_sum|table[1 2] rows=- dims=Row,Variables units=- {x=double[1 1] real 6; y=double[1 1] real 15}|exact
+CHK|r_sum_tn|table[1 2] rows=- dims=Row,Variables units=- {x=double[1 1] real 6; y=double[1 1] real 15}|exact
+CHK|r_sum_tt|table[1 2] rows=- dims=Row,Variables units=- {x=double[1 1] real 6; y=double[1 1] real 15}|exact
+CHK|r_sum_2|table[3 1] rows=- dims=Row,Variables units=- {sum=double[3 1] real [5;7;9]}|exact
+CHK|r_sum_2_tn|table[3 1] rows=a,b,c dims=Row,Variables units=- {sum=double[3 1] real [5;7;9]}|exact
+CHK|r_sum_2_tt|timetable[3 1] times=[1;2;3] dims=Time,Variables units=- {sum=double[3 1] real [5;7;9]}|exact
+CHK|r_sum_all|table[1 1] rows=- dims=Row,Variables units=- {sum=double[1 1] real 21}|exact
+CHK|r_sum_all_tt|table[1 1] rows=- dims=Row,Variables units=- {sum=double[1 1] real 21}|exact
+CHK|r_sum_12|table[1 1] rows=- dims=Row,Variables units=- {sum=double[1 1] real 21}|exact
+CHK|r_sum_3|table[3 2] rows=- dims=Row,Variables units=- {x=double[3 1] real [1;2;3]; y=double[3 1] real [4;5;6]}|exact
+CHK|r_sum_u|table[1 2] rows=- dims=Row,Variables units=m,s {x=double[1 1] real 6; y=double[1 1] real 15}|exact
+CHK|r_sum_u2|MATLAB:table:math:RowOperationUnitsMismatch|exact
+CHK|r_sum_u2_msg|Row operation requires all variables to have the same unit.|exact
+CHK|r_sum_uu2|table[3 1] rows=- dims=Row,Variables units=m {sum=double[3 1] real [5;7;9]}|exact
+CHK|r_sum_nan|table[1 2] rows=- dims=Row,Variables units=- {x=double[1 1] real NaN; y=double[1 1] real NaN}|exact
+CHK|r_sum_omitnan|table[1 2] rows=- dims=Row,Variables units=- {x=double[1 1] real 4; y=double[1 1] real 9}|exact
+CHK|r_sum_int|table[1 3] rows=- dims=Row,Variables units=- {i=double[1 1] real 6; f=single[1 1] real 15; b=double[1 1] real 2}|exact
+CHK|r_sum_native|table[1 3] rows=- dims=Row,Variables units=- {i=int8[1 1] real 6; f=single[1 1] real 15; b=logical[1 1] real true}|exact
+CHK|r_sum_matrix|table[1 2] rows=- dims=Row,Variables units=- {m=double[1 2] real [9 12]; v=double[1 1] real 24}|exact
+CHK|r_sum_matrix2|MATLAB:table:math:MultiColumnVarAmbiguous|exact
+CHK|r_sum_matrix2_msg|All variables must be column vectors when the dimension input is greater than 1.|exact
+CHK|r_sum_categ|MATLAB:table:math:VarFunFailed|exact
+CHK|r_sum_categ_msg|Applying the function 'sum' to the variable 'c' generated an error.|exact
+CHK|r_sum_categ_cause|MATLAB:sum:wrongInput Invalid data type. First argument must be numeric or logical.|exact
+CHK|r_sum_te|table[0 0] rows=- dims=Row,Variables units=- {}|exact
+CHK|r_sum_te0|table[1 2] rows=- dims=Row,Variables units=- {x=double[1 1] real 0; y=double[1 1] real 0}|exact
+CHK|r_sum_te30|table[0 0] rows=- dims=Row,Variables units=- {}|exact
+CHK|r_sum_te30_2|table[3 1] rows=- dims=Row,Variables units=- {sum=double[3 1] real [0;0;0]}|exact
+CHK|r_sum_dimnames|table[1 2] rows=- dims=R,V units=- {x=double[1 1] real 6; y=double[1 1] real 15}|exact
+CHK|r_sum_dimnames2|table[3 1] rows=- dims=R,V units=- {sum=double[3 1] real [5;7;9]}|exact
+CHK|r_sum_tab|MATLAB:table:math:TabularOption|exact
+CHK|r_sum_tab_msg|Argument at position 2 cannot be of type 'table'.|exact
+CHK|r_mean|table[1 2] rows=- dims=Row,Variables units=- {x=double[1 1] real 2; y=double[1 1] real 5}|exact
+CHK|r_mean_2|table[3 1] rows=- dims=Row,Variables units=- {mean=double[3 1] real [2.5;3.5;4.5]}|exact
+CHK|r_mean_tt|table[1 2] rows=- dims=Row,Variables units=- {x=double[1 1] real 2; y=double[1 1] real 5}|exact
+CHK|r_mean_all|table[1 1] rows=- dims=Row,Variables units=- {mean=double[1 1] real 3.5}|exact
+CHK|r_mean_int|table[1 3] rows=- dims=Row,Variables units=- {i=double[1 1] real 2; f=single[1 1] real 5; b=double[1 1] real 0.66666666666666663}|exact
+CHK|r_mean_u|table[1 2] rows=- dims=Row,Variables units=m,s {x=double[1 1] real 2; y=double[1 1] real 5}|exact
+CHK|r_median|table[1 2] rows=- dims=Row,Variables units=- {x=double[1 1] real -1; y=double[1 1] real 0.25}|exact
+CHK|r_median_2|table[3 1] rows=- dims=Row,Variables units=- {median=double[3 1] real [-0.375;0.75;-2.75]}|exact
+CHK|r_mode|table[1 2] rows=- dims=Row,Variables units=- {x=double[1 1] real 1; y=double[1 1] real 4}|exact
+CHK|r_mode_2out|table[1 2] rows=- dims=Row,Variables units=- {x=double[1 1] real 1; y=double[1 1] real 4} && table[1 2] rows=- dims=Row,Variables units=- {x=double[1 1] real 1; y=double[1 1] real 1}|exact
+CHK|r_prod|table[1 2] rows=- dims=Row,Variables units=- {x=double[1 1] real 6; y=double[1 1] real 120}|exact
+CHK|r_prod_u|table[1 2] rows=- dims=Row,Variables units=- {x=double[1 1] real 6; y=double[1 1] real 120}|exact
+CHK|r_prod_2|table[3 1] rows=- dims=Row,Variables units=- {prod=double[3 1] real [4;10;18]}|exact
+CHK|r_max|table[1 2] rows=- dims=Row,Variables units=- {x=double[1 1] real 4; y=double[1 1] real 3.5}|exact
+CHK|r_max_2out|table[1 2] rows=- dims=Row,Variables units=- {x=double[1 1] real 4; y=double[1 1] real 3.5} && table[1 2] rows=- dims=Row,Variables units=- {x=double[1 1] real 2; y=double[1 1] real 3}|exact
+CHK|r_max_dim2|table[3 1] rows=- dims=Row,Variables units=- {max=double[3 1] real [0.25;4;3.5]}|exact
+CHK|r_max_dim2_2out|table[3 1] rows=- dims=Row,Variables units=- {max=double[3 1] real [0.25;4;3.5]} && table[3 1] rows=- dims=Row,Variables units=- {max=double[3 1] real [2;1;2]}|exact
+CHK|r_max_all|table[1 1] rows=- dims=Row,Variables units=- {max=double[1 1] real 4}|exact
+CHK|r_max_all_2out|MATLAB:table:math:MinMaxAllLinearIndices|exact
+CHK|r_max_all_2out_msg|Indices output I is not supported for tabular inputs when applying 'max' over all elements.|exact
+CHK|r_max_linear|MATLAB:table:math:MinMaxLinearIndices|exact
+CHK|r_max_linear_msg|Linear indices output I is not supported for tabular inputs.|exact
+CHK|r_min|table[1 2] rows=- dims=Row,Variables units=- {x=double[1 1] real -9; y=double[1 1] real -2.5}|exact
+CHK|r_min_tt|table[1 2] rows=- dims=Row,Variables units=- {x=double[1 1] real 1; y=double[1 1] real 4}|exact
+CHK|r_max_u|table[1 2] rows=- dims=Row,Variables units=m,s {x=double[1 1] real 3; y=double[1 1] real 6}|exact
+CHK|r_max_categ|MATLAB:table:math:VarFunFailed|exact
+CHK|r_max_categ_msg|Applying the function 'max' to the variable 'c' generated an error.|exact
+CHK|r_max_categ_cause|MATLAB:categorical:NotOrdinal Relational comparisons are not allowed for categorical arrays that are not ordinal.|exact
+CHK|r_std|table[1 2] rows=- dims=Row,Variables units=- {x=double[1 1] real 1; y=double[1 1] real 1}|exact
+CHK|r_std_2|table[3 1] rows=- dims=Row,Variables units=- {std=double[3 1] real [2.12132034355964;2.12132034355964;2.12132034355964]}|exact
+CHK|r_var|table[1 2] rows=- dims=Row,Variables units=- {x=double[1 1] real 1; y=double[1 1] real 1}|exact
+CHK|r_diff|table[2 2] rows=- dims=Row,Variables units=- {x=double[2 1] real [1;1]; y=double[2 1] real [1;1]}|exact
+CHK|r_diff_2|table[3 1] rows=- dims=Row,Variables units=- {x=double[3 1] real [3;3;3]}|exact
+CHK|r_diff_tn|table[2 2] rows=a,b dims=Row,Variables units=- {x=double[2 1] real [1;1]; y=double[2 1] real [1;1]}|exact
+CHK|r_diff_tt|timetable[2 2] times=[1;2] dims=Time,Variables units=- {x=double[2 1] real [1;1]; y=double[2 1] real [1;1]}|exact
+CHK|r_diff_ttu|MATLAB:table:math:UnsortedRowtimes|exact
+CHK|r_diff_ttu_msg|Invalid argument at position 1. Row times must be sorted (ascending) to use 'diff' on a timetable input.|exact
+CHK|r_diff_3|MATLAB:table:math:DiffND|exact
+CHK|r_diff_3_msg|Invalid argument at position 3. Dimension input cannot be greater than 2 to use 'diff' on a tabular input.|exact
+CHK|r_diff_n2|table[1 2] rows=- dims=Row,Variables units=- {x=double[1 1] real 0; y=double[1 1] real 0}|exact
+CHK|r_diff_u|table[2 2] rows=- dims=Row,Variables units=m,s {x=double[2 1] real [1;1]; y=double[2 1] real [1;1]}|exact
+CHK|r_sum_nested2|MATLAB:table:math:TabularVarAmbiguous|exact
+CHK|r_sum_nested2_msg|Variables cannot be tabular when the dimension input is greater than 1.|exact
+CHK|r_sum_nested|table[1 2] rows=- dims=Row,Variables units=- {in=table[1 2]; v=double[1 1] real 6}|exact
+CHK|rem_dur_sp|duration[1 1] 18000000|exact
+CHK|rem_sp_dur|duration[1 1] 10800000|exact
+CHK|rem_dur_spv|duration[1 2] [18000000 18000000]|exact
+CHK|rem_durm_sp|duration[2 2] [18000000 25200000;32400000 39600000]|exact
+CHK|rem_dur_spz|duration[1 1] NaN|exact
+CHK|rem_dur_spl|duration[1 1] 18000000|exact
+CHK|rem_dur_spm|duration[2 2] [18000000 NaN;NaN 39600000]|exact
+CHK|rem_dur_spc|MATLAB:datetime:ComplexNumeric|exact
+CHK|rem_dur_spc_msg|Numeric inputs to date and time arithmetic must be real.|exact
+CHK|rem_dur_spe|duration[0 0] []|exact
+CHK|rem_spm_dur|duration[2 2] [0 0;0 0]|exact
+CHK|mod_dur_sp|duration[1 1] 18000000|exact
+CHK|mod_sp_dur|duration[1 1] 10800000|exact
+CHK|mod_dur_spv|duration[1 2] [18000000 18000000]|exact
+CHK|mod_durm_sp|duration[2 2] [18000000 25200000;32400000 39600000]|exact
+CHK|mod_dur_spz|duration[1 1] 18000000|exact
+CHK|mod_dur_spl|duration[1 1] 18000000|exact
+CHK|mod_dur_spm|duration[2 2] [18000000 25200000;32400000 39600000]|exact
+CHK|mod_dur_spc|MATLAB:datetime:ComplexNumeric|exact
+CHK|mod_dur_spc_msg|Numeric inputs to date and time arithmetic must be real.|exact
+CHK|mod_dur_spe|duration[0 0] []|exact
+CHK|mod_spm_dur|duration[2 2] [0 0;0 0]|exact
+CHK|rem_txt_chm|MATLAB:duration:InvalidComparison|exact
+CHK|rem_txt_chm_msg|Comparison is not defined between duration and char arrays.|exact
+CHK|mod_txt_chm|MATLAB:duration:InvalidComparison|exact
+CHK|mod_txt_chm_msg|Comparison is not defined between char and duration arrays.|exact
+CHK|rem_txt_chm3|MATLAB:duration:InvalidComparison|exact
+CHK|rem_txt_chm3_msg|Comparison is not defined between duration and char arrays.|exact
+CHK|mod_txt_chm3|MATLAB:duration:InvalidComparison|exact
+CHK|mod_txt_chm3_msg|Comparison is not defined between char and duration arrays.|exact
+CHK|rem_txt_stra|duration[1 2] [0 3600000]|exact
+CHK|mod_txt_stra|duration[1 2] [3600000 0]|exact
+CHK|rem_txt_str1|duration[1 1] 1800000|exact
+CHK|mod_txt_str1|duration[1 1] 5400000|exact
+CHK|rem_txt_ch1|duration[1 1] 1800000|exact
+CHK|mod_txt_ch1|duration[1 1] 5400000|exact
+CHK|rem_txt_stra_inf|duration[1 2] [18000000 0]|exact
+CHK|mod_txt_stra_inf|duration[1 2] [NaN 3600000]|exact
+CHK|rem_txt_stra_empty|duration[1 2] [NaN 0]|exact
+CHK|mod_txt_stra_empty|duration[1 2] [NaN 3600000]|exact
+CHK|rem_txt_stra_nan1|duration[1 1] NaN|exact
+CHK|mod_txt_stra_nan1|duration[1 1] NaN|exact
+CHK|rem_txt_stra_e1|duration[1 1] NaN|exact
+CHK|mod_txt_stra_e1|duration[1 1] NaN|exact
+CHK|rem_txt_stra_e00|duration[0 0] []|exact
+CHK|mod_txt_stra_e00|duration[0 0] []|exact
+CHK|rem_txt_stra_allbad|MATLAB:duration:AutoConvertString|exact
+CHK|rem_txt_stra_allbad_msg|Unable to convert the text 'x' to a duration value because its format was not recognized.|exact
+CHK|mod_txt_stra_allbad|MATLAB:duration:AutoConvertString|exact
+CHK|mod_txt_stra_allbad_msg|Unable to convert the text 'x' to a duration value because its format was not recognized.|exact
+CHK|rem_txt_stra_badfirst|duration[1 2] [NaN 0]|exact
+CHK|mod_txt_stra_badfirst|duration[1 2] [NaN 3600000]|exact
+CHK|rem_txt_stra_badlast|duration[1 2] [0 NaN]|exact
+CHK|mod_txt_stra_badlast|duration[1 2] [3600000 NaN]|exact
+CHK|rem_txt_stra_4col|duration[1 2] [18000000 NaN]|exact
+CHK|mod_txt_stra_4col|duration[1 2] [184000 NaN]|exact
+CHK|rem_txt_stra_4colfirst|duration[1 2] [18000000 18000000]|exact
+CHK|mod_txt_stra_4colfirst|duration[1 2] [184000 0]|exact
+CHK|rem_txt_stra_mixed|duration[1 2] [0 NaN]|exact
+CHK|mod_txt_stra_mixed|duration[1 2] [3600000 NaN]|exact
+CHK|rem_txt_stra_missing|duration[1 2] [NaN 0]|exact
+CHK|mod_txt_stra_missing|duration[1 2] [NaN 3600000]|exact
+CHK|rem_txt_stra_col|duration[2 1] [0;3600000]|exact
+CHK|mod_txt_stra_col|duration[2 1] [3600000;0]|exact
+CHK|rem_txt_stra_frac|duration[1 2] [3598000 3600000]|exact
+CHK|mod_txt_stra_frac|duration[1 2] [3600500 0]|exact
+CHK|rem_txt_stra_neg|duration[1 2] [0 3600000]|exact
+CHK|mod_txt_stra_neg|duration[1 2] [3600000 0]|exact
+CHK|rem_txt_stra_short|duration[1 2] [NaN 0]|exact
+CHK|mod_txt_stra_short|duration[1 2] [NaN 3600000]|exact
+CHK|rem_txt_cs1|duration[1 1] 0|exact
+CHK|mod_txt_cs1|duration[1 1] 3600000|exact
+CHK|rem_txt_cs2|duration[1 2] [0 3600000]|exact
+CHK|mod_txt_cs2|duration[1 2] [3600000 0]|exact
+CHK|rem_txt_cs_bad|duration[1 2] [0 NaN]|exact
+CHK|mod_txt_cs_bad|duration[1 2] [3600000 NaN]|exact
+CHK|rem_txt_cs_str|MATLAB:duration:InvalidComparison|exact
+CHK|rem_txt_cs_str_msg|Comparison is not defined between duration and cell arrays.|exact
+CHK|mod_txt_cs_str|MATLAB:duration:InvalidComparison|exact
+CHK|mod_txt_cs_str_msg|Comparison is not defined between cell and duration arrays.|exact
+CHK|rem_txt_cs_num|MATLAB:duration:InvalidComparison|exact
+CHK|rem_txt_cs_num_msg|Comparison is not defined between duration and cell arrays.|exact
+CHK|mod_txt_cs_num|MATLAB:duration:InvalidComparison|exact
+CHK|mod_txt_cs_num_msg|Comparison is not defined between cell and duration arrays.|exact
+CHK|rem_txt_cs_empty|duration[0 0] []|exact
+CHK|mod_txt_cs_empty|duration[0 0] []|exact
+CHK|rem_txt_cs_col|duration[2 1] [0;3600000]|exact
+CHK|mod_txt_cs_col|duration[2 1] [3600000;0]|exact
+CHK|rem_txt_ch_empty|duration[1 1] NaN|exact
+CHK|mod_txt_ch_empty|duration[1 1] NaN|exact
+CHK|rem_txt_ch_bad|MATLAB:duration:AutoConvertString|exact
+CHK|rem_txt_ch_bad_msg|Unable to convert the text 'x' to a duration value because its format was not recognized.|exact
+CHK|mod_txt_ch_bad|MATLAB:duration:AutoConvertString|exact
+CHK|mod_txt_ch_bad_msg|Unable to convert the text 'x' to a duration value because its format was not recognized.|exact
+CHK|rem_txt_ch_e03|MATLAB:duration:InvalidComparison|exact
+CHK|rem_txt_ch_e03_msg|Comparison is not defined between duration and char arrays.|exact
+CHK|mod_txt_ch_e03|MATLAB:duration:InvalidComparison|exact
+CHK|mod_txt_ch_e03_msg|Comparison is not defined between char and duration arrays.|exact
+CHK|rem_txt_str_bad|MATLAB:duration:AutoConvertString|exact
+CHK|rem_txt_str_bad_msg|Unable to convert the text 'x' to a duration value because its format was not recognized.|exact
+CHK|mod_txt_str_bad|MATLAB:duration:AutoConvertString|exact
+CHK|mod_txt_str_bad_msg|Unable to convert the text 'x' to a duration value because its format was not recognized.|exact
+CHK|rem_txt_m90|duration[1 2] [600000 600000]|exact
+CHK|rem_txt_h52_cs|duration[2 2] [0 3600000;0 10800000]|exact
+CHK|rem_txt_h52_str|duration[2 2] [0 3600000;0 10800000]|exact
+CHK|rem_txt_h52_size|MATLAB:sizeDimensionsMustMatch|exact
+CHK|rem_txt_h52_size_msg|Arrays have incompatible sizes for this operation.|exact
+CHK|max_sp_scx|sparse single[1 2] complex re [0 2] im [1 0]|exact
+CHK|max_scx_sp|sparse single[1 2] complex re [0 2] im [1 0]|exact
+CHK|max_sp_s|sparse single[1 2] real [3 3]|exact
+CHK|max_s_sp|sparse single[1 2] real [3 3]|exact
+CHK|max_sp_sv|sparse single[1 2] real [1 5]|exact
+CHK|max_spm_s|sparse single[2 2] real [3 3;3 4]|exact
+CHK|max_spm_sm|sparse single[2 2] real [1 2;3 4]|exact
+CHK|max_sps_sv|sparse single[1 2] real [0 5]|exact
+CHK|max_sp_negz|sparse single[1 1] real 0|exact
+CHK|max_spl_s|sparse single[1 2] real [3 3]|exact
+CHK|max_sp_nan|sparse single[1 2] real [1 2]|exact
+CHK|max_sp_nan_inc|sparse single[1 2] real [NaN NaN]|exact
+CHK|max_spe_se|sparse single[1 0] real zeros(1,0)|exact
+CHK|max_spe_s|sparse single[1 0] real zeros(1,0)|exact
+CHK|max_spcx_s|sparse single[1 2] real [3 3]|exact
+CHK|max_spcx_scx|sparse single[1 2] complex re [0 2] im [1 0]|exact
+CHK|max_spm_scx|sparse single[2 2] complex re [0 0;0 4] im [1 1;1 0]|exact
+CHK|max_sp_s_2out|MATLAB:max:TwoInTwoOutCaseNotSupported|exact
+CHK|max_sp_s_2out_msg|Two output arguments are not supported for two input arrays.|exact
+CHK|min_sp_scx|sparse single[1 2] complex re [1 0] im [0 1]|exact
+CHK|min_scx_sp|sparse single[1 2] complex re [1 0] im [0 1]|exact
+CHK|min_sp_s|sparse single[1 2] real [1 2]|exact
+CHK|min_s_sp|sparse single[1 2] real [1 2]|exact
+CHK|min_sp_sv|sparse single[1 2] real [0 2]|exact
+CHK|min_spm_s|sparse single[2 2] real [1 0;0 3]|exact
+CHK|min_spm_sm|sparse single[2 2] real [1 0;0 4]|exact
+CHK|min_sps_sv|sparse single[1 2] real [-1 -1]|exact
+CHK|min_sp_negz|sparse single[1 1] real -1|exact
+CHK|min_spl_s|sparse single[1 2] real [1 1]|exact
+CHK|min_sp_nan|sparse single[1 2] real [1 2]|exact
+CHK|min_sp_nan_inc|sparse single[1 2] real [NaN NaN]|exact
+CHK|min_spe_se|sparse single[1 0] real zeros(1,0)|exact
+CHK|min_spe_s|sparse single[1 0] real zeros(1,0)|exact
+CHK|min_spcx_s|sparse single[1 2] complex re [0 2] im [1 0]|exact
+CHK|min_spcx_scx|sparse single[1 2] complex re [0 0] im [1 1]|exact
+CHK|min_spm_scx|sparse single[2 2] complex re [1 0;0 0] im [0 0;0 1]|exact
+CHK|min_sp_s_2out|MATLAB:min:TwoInTwoOutCaseNotSupported|exact
+CHK|min_sp_s_2out_msg|Two output arguments are not supported for two input arrays.|exact
+CHK|spi_max_si|MATLAB:sparseInteger|exact
+CHK|spi_max_si_msg|Sparse integer array arithmetic operations are not supported.|exact
+CHK|spi_max_is|MATLAB:sparseInteger|exact
+CHK|spi_max_is_msg|Sparse integer array arithmetic operations are not supported.|exact
+CHK|spi_max_siv|MATLAB:sparseInteger|exact
+CHK|spi_max_siv_msg|Sparse integer array arithmetic operations are not supported.|exact
+CHK|spi_max_s1u|MATLAB:sparseInteger|exact
+CHK|spi_max_s1u_msg|Sparse integer array arithmetic operations are not supported.|exact
+CHK|spi_min_si|MATLAB:sparseInteger|exact
+CHK|spi_min_si_msg|Sparse integer array arithmetic operations are not supported.|exact
+CHK|spi_min_is|MATLAB:sparseInteger|exact
+CHK|spi_min_is_msg|Sparse integer array arithmetic operations are not supported.|exact
+CHK|spi_min_siv|MATLAB:sparseInteger|exact
+CHK|spi_min_siv_msg|Sparse integer array arithmetic operations are not supported.|exact
+CHK|spi_min_s1u|MATLAB:sparseInteger|exact
+CHK|spi_min_s1u_msg|Sparse integer array arithmetic operations are not supported.|exact
+CHK|spi_rem_si|MATLAB:sparseInteger|exact
+CHK|spi_rem_si_msg|Sparse integer array arithmetic operations are not supported.|exact
+CHK|spi_rem_is|MATLAB:sparseInteger|exact
+CHK|spi_rem_is_msg|Sparse integer array arithmetic operations are not supported.|exact
+CHK|spi_rem_siv|MATLAB:sparseInteger|exact
+CHK|spi_rem_siv_msg|Sparse integer array arithmetic operations are not supported.|exact
+CHK|spi_rem_s1u|MATLAB:sparseInteger|exact
+CHK|spi_rem_s1u_msg|Sparse integer array arithmetic operations are not supported.|exact
+CHK|spi_mod_si|MATLAB:sparseInteger|exact
+CHK|spi_mod_si_msg|Sparse integer array arithmetic operations are not supported.|exact
+CHK|spi_mod_is|MATLAB:sparseInteger|exact
+CHK|spi_mod_is_msg|Sparse integer array arithmetic operations are not supported.|exact
+CHK|spi_mod_siv|MATLAB:sparseInteger|exact
+CHK|spi_mod_siv_msg|Sparse integer array arithmetic operations are not supported.|exact
+CHK|spi_mod_s1u|MATLAB:sparseInteger|exact
+CHK|spi_mod_s1u_msg|Sparse integer array arithmetic operations are not supported.|exact
+CHK|spi_max_nan|MATLAB:sparseInteger|exact
+CHK|spi_max_nan_msg|Sparse integer array arithmetic operations are not supported.|exact
+CHK|spi_max_logical|MATLAB:sparseInteger|exact
+CHK|spi_max_logical_msg|Sparse integer array arithmetic operations are not supported.|exact
+CHK|spi_max_empty|MATLAB:sparseInteger|exact
+CHK|spi_max_empty_msg|Sparse integer array arithmetic operations are not supported.|exact
+CHK|spi_max_cx|MATLAB:sparseInteger|exact
+CHK|spi_max_cx_msg|Sparse integer array arithmetic operations are not supported.|exact
+CHK|left_ca_eq|MATLAB:categorical:InvalidComparisonTypes|exact
+CHK|left_ca_eq_msg|Comparison is not defined between categorical and table arrays.|exact
+CHK|left_ca_plus|MATLAB:math:mustBeNumericCharOrLogical|exact
+CHK|left_ca_plus_msg|Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|left_st_plus|MATLAB:table:math:InvalidObjectArray|exact
+CHK|left_st_plus_msg|This operation is not defined between 'table' and 'string'. The input that is not a table or timetable must be a numeric or logical array.|exact
+CHK|left_st_eq|MATLAB:table:math:InvalidObjectArray|exact
+CHK|left_st_eq_msg|This operation is not defined between 'table' and 'string'. The input that is not a table or timetable must be a numeric or logical array.|exact
+CHK|left_ce_plus|MATLAB:table:math:InvalidObjectArray|exact
+CHK|left_ce_plus_msg|This operation is not defined between 'table' and 'cell'. The input that is not a table or timetable must be a numeric or logical array.|exact
+CHK|left_sc_plus|MATLAB:table:math:InvalidObjectArray|exact
+CHK|left_sc_plus_msg|This operation is not defined between 'table' and 'struct'. The input that is not a table or timetable must be a numeric or logical array.|exact
+CHK|left_fh_plus|MATLAB:table:math:InvalidObjectArray|exact
+CHK|left_fh_plus_msg|This operation is not defined between 'table' and 'function_handle'. The input that is not a table or timetable must be a numeric or logical array.|exact
+CHK|left_ch_eq|MATLAB:table:math:InvalidObjectArray|exact
+CHK|left_ch_eq_msg|This operation is not defined between 'table' and 'char'. The input that is not a table or timetable must be a numeric or logical array.|exact
+CHK|left_rem_du|MATLAB:duration:InvalidComparison|exact
+CHK|left_rem_du_msg|Comparison is not defined between duration and table arrays.|exact
+CHK|left_mod_du|MATLAB:duration:InvalidComparison|exact
+CHK|left_mod_du_msg|Comparison is not defined between duration and table arrays.|exact
+CHK|left_rem_ca|MATLAB:math:mustBeNumericCharOrLogical|exact
+CHK|left_rem_ca_msg|Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|left_rem_st|MATLAB:table:math:InvalidObjectArray|exact
+CHK|left_rem_st_msg|This operation is not defined between 'table' and 'string'. The input that is not a table or timetable must be a numeric or logical array.|exact
+CHK|left_rem_dt|MATLAB:math:mustBeNumericCharOrLogical|exact
+CHK|left_rem_dt_msg|Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|left_rem_cd|MATLAB:calendarDuration:UnsupportedMethod2Inputs|exact
+CHK|left_rem_cd_msg|"rem" is not supported between inputs of type "calendarDuration" and "table".|exact
+CHK|left_rem_t_du|MATLAB:table:math:InvalidObjectArray|exact
+CHK|left_rem_t_du_msg|This operation is not defined between 'table' and 'duration'. The input that is not a table or timetable must be a numeric or logical array.|exact
+CHK|left_max_t_du|MATLAB:table:math:InvalidObjectArray|exact
+CHK|left_max_t_du_msg|This operation is not defined between 'table' and 'duration'. The input that is not a table or timetable must be a numeric or logical array.|exact
+CHK|left_atan2_st|MATLAB:table:math:InvalidObjectArray|exact
+CHK|left_atan2_st_msg|This operation is not defined between 'table' and 'string'. The input that is not a table or timetable must be a numeric or logical array.|exact
+CHK|left_plus_ca|MATLAB:math:mustBeNumericCharOrLogical|exact
+CHK|left_plus_ca_msg|Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|left_and_st|MATLAB:table:math:InvalidObjectArray|exact
+CHK|left_and_st_msg|This operation is not defined between 'table' and 'string'. The input that is not a table or timetable must be a numeric or logical array.|exact
+CHK|left_sum_du|MATLAB:table:math:TabularOption|exact
+CHK|left_sum_du_msg|Argument at position 2 cannot be of type 'table'.|exact
+CHK|left_cumsum_du|MATLAB:table:math:TabularOption|exact
+CHK|left_cumsum_du_msg|Argument at position 2 cannot be of type 'table'.|exact
+CHK|left_mean_du|MATLAB:table:math:TabularOption|exact
+CHK|left_mean_du_msg|Argument at position 2 cannot be of type 'table'.|exact
+CHK|left_ge_ca|MATLAB:categorical:InvalidComparisonTypes|exact
+CHK|left_ge_ca_msg|Comparison is not defined between categorical and table arrays.|exact
+CHK|left_ne_st|MATLAB:table:math:InvalidObjectArray|exact
+CHK|left_ne_st_msg|This operation is not defined between 'table' and 'string'. The input that is not a table or timetable must be a numeric or logical array.|exact
+CHK|left_or_ca|MATLAB:math:mustBeNumericCharOrLogical|exact
+CHK|left_or_ca_msg|Invalid data type. Argument must be numeric, char, or logical.|exact

@@ -79,17 +79,15 @@ internal static partial class JgsBuiltins
             return new McOperand(TimeMs(value), SizeDims(value), JgsNumericClass.Double, false, false);
         }
 
-        // A char row or a string scalar is read as hh:mm:ss or dd:hh:mm:ss ('1:30' is refused).
-        if ((value.Type == JgsType.String && !value.IsStringArray) || (value.IsStringArray && value.ArrayLength == 1))
+        // Text is read as hh:mm:ss or dd:hh:mm:ss, element by element (open item 364, ADR 0401).
+        if (McDurationText(value, left, right, line, col) is { } text)
         {
-            string text = value.IsStringArray ? value.ElementAt(0).AsString : value.AsString;
-            if (text.Split(':').Length is not (3 or 4) || !JgsTime.TryParseDuration(text, out double ms))
-            {
-                throw new JgsRuntimeException(line, col, "MATLAB:duration:AutoConvertString",
-                    $"Unable to convert the text '{text}' to a duration value because its format was not recognized.");
-            }
+            return text;
+        }
 
-            return new McOperand([ms], [1, 1], JgsNumericClass.Double, false, false);
+        if (value.Type == JgsType.Sparse && value.IsComplexSparse)
+        {
+            throw new JgsRuntimeException(line, col, "MATLAB:datetime:ComplexNumeric", "Numeric inputs to date and time arithmetic must be real.");
         }
 
         JgsValue plain = value.Type == JgsType.Sparse ? DenseValue(value) : value;
@@ -109,6 +107,118 @@ internal static partial class JgsBuiltins
         throw new JgsRuntimeException(line, col, "MATLAB:duration:InvalidComparison",
             $"Comparison is not defined between {ClassOf(left, JgsDialect.Matlab)} and {ClassOf(right, JgsDialect.Matlab)} arrays.");
     }
+
+    /// <summary>
+    /// Text beside a duration under rem or mod as R2025b's duration reads it (<c>compareUtil</c>,
+    /// <c>detectFormatFromData</c>, <c>tryTextFormats</c>; open item 364, ADR 0401), or null for a
+    /// value that is not text. A char row (the 0-by-0 char too), a string array of any size or a cell
+    /// of char rows is a cellstr; a char matrix, any other char empty, or a cell holding anything else
+    /// is <c>MATLAB:duration:InvalidComparison</c>. The formats are tried in turn, hh:mm:ss first unless
+    /// the first element with a colon has three (dd:hh:mm:ss first then), and the first under which
+    /// any element is finite answers, an element it does not read being NaN; elements that are all
+    /// NaN, Inf or empty text answer as such; otherwise the first other element is
+    /// <c>MATLAB:duration:AutoConvertString</c>.
+    /// </summary>
+    private static McOperand? McDurationText(JgsValue value, JgsValue left, JgsValue right, int line, int col)
+    {
+        string[] texts;
+        int[] dims;
+        if (value.IsStringArray)
+        {
+            dims = SizeDims(value);
+            texts = new string[value.ArrayLength];
+            for (int i = 0; i < texts.Length; i++)
+            {
+                string element = value.ElementAt(i).AsString;
+                texts[i] = element == MissingSentinel ? "NaN" : element; // a missing string reads as NaN
+            }
+        }
+        else if (value.Type == JgsType.String || value.IsCharMatrix)
+        {
+            int[] size = SizeDims(value);
+            bool row = !value.IsCharMatrix && size.Length == 2 && (size[0] == 1 || (size[0] == 0 && size[1] == 0));
+            if (!row)
+            {
+                throw McDurationNotComparable(left, right, line, col);
+            }
+
+            texts = [value.AsString];
+            dims = [1, 1];
+        }
+        else if (value.Type == JgsType.Cell)
+        {
+            JgsValue[] cells = value.AsCell;
+            if (Array.Exists(cells, static c => c.Type != JgsType.String || c.IsStringArray))
+            {
+                throw McDurationNotComparable(left, right, line, col);
+            }
+
+            texts = Array.ConvertAll(cells, static c => c.AsString);
+            dims = SizeDims(value);
+        }
+        else
+        {
+            return null;
+        }
+
+        int firstColons = 0;
+        foreach (string t in texts)
+        {
+            if (t.Contains(':'))
+            {
+                firstColons = t.Count(static ch => ch == ':');
+                break;
+            }
+        }
+
+        int[] parts = firstColons == 3 ? [4, 3] : [3, 4];
+        bool[] literal = Array.ConvertAll(texts, static t => McLiteralNonFinite(t, out _));
+        foreach (int count in parts)
+        {
+            var ms = new double[texts.Length];
+            bool anyFinite = false;
+            for (int i = 0; i < texts.Length; i++)
+            {
+                ms[i] = McLiteralNonFinite(texts[i], out double special) ? special
+                    : texts[i].Trim().TrimStart('-').Split(':').Length == count && JgsTime.TryParseDuration(texts[i], out double read) ? read
+                    : double.NaN;
+                anyFinite |= double.IsFinite(ms[i]);
+            }
+
+            if (anyFinite || Array.TrueForAll(literal, static l => l))
+            {
+                return new McOperand(ms, dims, JgsNumericClass.Double, false, false);
+            }
+        }
+
+        string bad = texts[Array.FindIndex(literal, static l => !l)];
+        throw new JgsRuntimeException(line, col, "MATLAB:duration:AutoConvertString",
+            $"Unable to convert the text '{bad}' to a duration value because its format was not recognized.");
+    }
+
+    /// <summary>Whether text is a literal NaN, Inf (signed) or empty, and the value it reads as.</summary>
+    private static bool McLiteralNonFinite(string text, out double value)
+    {
+        string t = text.Trim();
+        value = double.NaN;
+        if (t.Length == 0 || t.Equals("NaN", StringComparison.OrdinalIgnoreCase))
+        {
+            return true;
+        }
+
+        string unsigned = t.TrimStart('+', '-');
+        if (unsigned.Equals("Inf", StringComparison.OrdinalIgnoreCase) && t.Length - unsigned.Length <= 1)
+        {
+            value = t.StartsWith('-') ? double.NegativeInfinity : double.PositiveInfinity;
+            return true;
+        }
+
+        return false;
+    }
+
+    private static JgsRuntimeException McDurationNotComparable(JgsValue left, JgsValue right, int line, int col) =>
+        new(line, col, "MATLAB:duration:InvalidComparison",
+            $"Comparison is not defined between {ClassOf(left, JgsDialect.Matlab)} and {ClassOf(right, JgsDialect.Matlab)} arrays.");
 
     /// <summary>
     /// <c>kron(A, B)</c> with a categorical, as R2025b's kron.m forms it: the operands reshaped to

@@ -5176,6 +5176,18 @@ internal sealed partial class Interpreter
     /// <summary>The unary operator itself, on an already-evaluated operand.</summary>
     private JgsValue ApplyUnary(UnaryExpr unary, JgsValue operand)
     {
+        // ~T is the table's not, variable by variable; -T and +T are refused (open item 364, ADR 0401).
+        if (Dialect.IsMatlab && operand.Type == JgsType.Table)
+        {
+            if (unary.Op != TokenType.Bang)
+            {
+                throw JgsBuiltins.TableNotNumeric(unary.Line, unary.Column);
+            }
+
+            return JgsBuiltins.TableUnary("not", operand.AsTable, [], 1, (a, _) => [ApplyUnary(unary, a[0])],
+                requiresSort: false, supportsDim: false, dropUnits: true, this, unary.Line, unary.Column)[0];
+        }
+
         // -x and +x of a calendarDuration (open item 347, ADR 0384).
         if (Dialect.IsMatlab && unary.Op is TokenType.Minus or TokenType.Plus && JgsBuiltins.IsCalendarDuration(operand))
         {
@@ -5658,6 +5670,14 @@ internal sealed partial class Interpreter
     private JgsValue ApplyBinary(TokenType op, JgsValue left, JgsValue right, Node at,
                                  JgsReuse.Operands reuse = JgsReuse.Operands.None)
     {
+        // A table or timetable operand is R2025b's table math, variable by variable (open item 364,
+        // ADR 0401); asked first, so a char beside the table is the table's refusal, but a duration,
+        // datetime, categorical or object on the left keeps its own road.
+        if (Dialect.IsMatlab && (left.Type == JgsType.Table || right.Type == JgsType.Table) && !JgsBuiltins.TableMathYields(left, right))
+        {
+            return JgsBuiltins.TableOperator(op, left, right, (o, l, r) => ApplyBinary(o, l, r, at), Host, at.Line, at.Column);
+        }
+
         // A categorical compares by name and refuses arithmetic (open item 115); asked before a char
         // operand is read as its codes.
         if (left.IsCategorical || right.IsCategorical)
@@ -12257,6 +12277,15 @@ internal sealed partial class Interpreter
     /// <summary>The transpose itself, on an already-evaluated operand.</summary>
     private JgsValue ApplyTranspose(TransposeExpr transpose, JgsValue value)
     {
+        // R2025b's table has no transpose (open item 364, ADR 0401).
+        if (Dialect.IsMatlab && value.Type == JgsType.Table)
+        {
+            string verb = transpose.Conjugate ? "ctranspose" : "transpose";
+            string cls = value.AsTable.RowTimes is null ? "table" : "timetable";
+            throw new JgsRuntimeException(transpose.Line, transpose.Column, "MATLAB:table:UndefinedTransposeFunction",
+                $"Undefined function '{verb}' for input arguments of type '{cls}'. Use the ROWS2VARS function instead.");
+        }
+
         if (value.Type == JgsType.Object)
         {
             return JgsBuiltins.TransposeObjects(value); // a' over an array of objects (open item 116)

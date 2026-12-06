@@ -618,6 +618,24 @@ internal static partial class JgsBuiltins
             string fn = name;
             Wrap(fn, (inner, args, wanted, line, col) =>
             {
+                // MATLAB code (open item 364, ADR 0401, measured): rem and mod of a duration are the
+                // duration's, a sparse number read full; a sparse matrix beside an integer under max,
+                // min, rem and mod is R2025b's sparseInteger refusal.
+                if (JgsRunningDialect.ThreadIsMatlab && fn is "rem" or "mod" or "max" or "min" && args.Count >= 2)
+                {
+                    if (fn is "rem" or "mod" && (args[0].IsDuration || args[1].IsDuration))
+                    {
+                        return null;
+                    }
+
+                    if ((args[0].Type == JgsType.Sparse || args[1].Type == JgsType.Sparse)
+                        && (args[0].NumericClass.IsInteger() || args[1].NumericClass.IsInteger()))
+                    {
+                        throw new JgsRuntimeException(line, col, "MATLAB:sparseInteger",
+                            "Sparse integer array arithmetic operations are not supported.");
+                    }
+                }
+
                 // spfun's function and spones' argument are the matrix's stored entries alone.
                 if (fn == "spfun" && args.Count == 2 && args[1].Type == JgsType.Sparse && args[1].IsComplexSparse)
                 {
