@@ -27,7 +27,7 @@ internal static partial class JgsGraphicsProperties
     private static readonly DefaultClass[] DefaultClasses =
     [
         new("Figure", static () => new FigureModel()),
-        new("Axes", static () => new AxesModel()),
+        new("Axes", static () => FreshLookedAxes369()),
         new("Line", static () => new LinePlot([], [])),
         new("Text", static () => new TextAnnotation()),
         new("Patch", static () => new PatchPlot([], [], [])),
@@ -68,6 +68,8 @@ internal static partial class JgsGraphicsProperties
         GraphObjectLifecycle.Adopted += GiveMatlabPlotBox;
         GraphObjectLifecycle.Adopted += ApplyDefaults;
         JG.FigureMade = ApplyDefaults; // a figure made by plot, axes, gcf or gca takes the root's too (open item 93)
+        FigureModel.FreshAxes = GiveMatlabFreshLook369; // R2025b's box and grids off (open item 369, ADR 0403)
+        TiledLayoutModel.ArrangeOverride = ArrangeR2025b369; // R2025b's tile geometry (open item 369, ADR 0403)
     }
 
     /// <summary>

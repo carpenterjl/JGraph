@@ -43,6 +43,7 @@ internal static partial class JgsBuiltins
         else
         {
             cursor.Value = (cursor.Value % layout.TileCount) + 1;
+            cursor.Value = PastSpans369(layout, cursor.Value);
         }
 
         AxesModel placed = TileInContainer348(layout) // a panel's layout (open item 348, ADR 0382)

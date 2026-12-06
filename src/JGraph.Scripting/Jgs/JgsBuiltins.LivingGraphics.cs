@@ -55,6 +55,15 @@ internal static partial class JgsBuiltins
             ReplacingResets348(axes);
         };
 
+        // And puts the grids back at the defaults held above the axes (open item 369, ADR 0403).
+        JG.AxesReplaced = axes =>
+        {
+            if (JgsRunningDialect.ThreadIsMatlab && BuildingFigureFile348 == 0)
+            {
+                JgsGraphicsProperties.ReapplyGridDefaults369(axes);
+            }
+        };
+
         Define("frame2im", Frame2Im);
         Define("im2frame", Im2Frame);
     }
@@ -494,6 +503,7 @@ internal static partial class JgsBuiltins
             && existing.Target is AxesModel chosen)
         {
             JG.MakeCurrent(chosen);
+            ShowSelectedFigure369(chosen.Parent as FigureModel); // R2025b's axes(ax) shows its figure (open item 369, ADR 0403)
             return JgsHandleRegistry.For(chosen);
         }
 

@@ -1736,6 +1736,7 @@ internal static partial class JgsBuiltins
                     JG.TouchFigure(unnumbered);
                 }
 
+                ShowSelectedFigure369(unnumbered);
                 for (int i = 1; i < args.Count; i += 2)
                 {
                     JgsGraphicsProperties.Set(named, Str("figure", args, i, line, col), args[i + 1], line, col);
@@ -1762,8 +1763,10 @@ internal static partial class JgsBuiltins
             }
 
             // A new figure takes the root's DefaultFigure* as it is made (JG.FigureMade, open items 44 and 93).
+            bool selectsExisting = false;
             if (requested is { } number)
             {
+                selectsExisting = JG.FigureNumbers.Contains(number);
                 JG.Figure(number);
             }
             else
@@ -1773,6 +1776,10 @@ internal static partial class JgsBuiltins
 
             FigureModel made = JG.CurrentFigure;
             JgsHandleEntry entry = JgsHandleRegistry.EntryFor(made);
+            if (selectsExisting)
+            {
+                ShowSelectedFigure369(made);
+            }
 
             for (int i = first; i < args.Count; i += 2)
             {
@@ -1853,6 +1860,7 @@ internal static partial class JgsBuiltins
         {
             (TiledLayoutModel? named, IReadOnlyList<JgsValue> rest) = PeelLayout(args);
             TiledLayoutModel layout = named ?? CurrentLayout();
+            SelectLayoutFigure369(named);
             if (named is not null && !ReferenceEquals(named, JG.CurrentFigure.TiledLayout)
                 && JgsGraphicsProperties.ContainerOfLayout348(named) is null) // a panel's layout (open item 348, ADR 0382)
             {
@@ -2962,6 +2970,7 @@ internal static partial class JgsBuiltins
         WrapMembershipFlags(env, dialect); // ismember's 'legacy' and 'R2012a' flags and 'rows' of a scalar (open item 353, ADR 0394)
         WrapSparseStringSizes(env, dialect); // sparse refuses a string as a size (open item 353, ADR 0394)
         WrapCalendarVerbs(env, dialect); // repmat, isnan, isinf, isfinite and ismissing of a calendarDuration (open item 347, ADR 0384)
+        SettleMakersAxes369(env, dialect); // the box, grids and view a maker leaves on its axes (open item 369, ADR 0403)
         RefuseGroupsAtAxesVerbs(env); // last, round whatever each axes verb ended up as (open item 168)
         RefuseDeadTargetsAtAxesVerbs(env); // and a deleted object first (open item 313)
 

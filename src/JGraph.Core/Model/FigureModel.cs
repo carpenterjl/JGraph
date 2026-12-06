@@ -618,10 +618,19 @@ public sealed class FigureModel : GraphObject, IUiContainer
         }
     }
 
+    /// <summary>
+    /// Called with each axes <see cref="AddAxes"/> and <see cref="AddSubplot(int, int, int, int)"/> make,
+    /// before the figure takes it in: where the script layer gives a MATLAB-dialect axes R2025b's fresh
+    /// look (open item 369), before any default held above it is applied. An axes read from a document
+    /// does not come through here, so it keeps what the document says.
+    /// </summary>
+    public static Action<AxesModel>? FreshAxes { get; set; }
+
     /// <summary>Creates a new axes, adds it to the figure, and returns it.</summary>
     public AxesModel AddAxes()
     {
         var axes = new AxesModel();
+        FreshAxes?.Invoke(axes);
         Axes.Add(axes);
         return axes;
     }
@@ -641,6 +650,7 @@ public sealed class FigureModel : GraphObject, IUiContainer
     public AxesModel AddSubplot(int rows, int cols, int firstIndex, int lastIndex)
     {
         var axes = new AxesModel { NormalizedBounds = SubplotBounds(rows, cols, firstIndex, lastIndex) };
+        FreshAxes?.Invoke(axes);
         Axes.Add(axes);
         return axes;
     }

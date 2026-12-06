@@ -6,8 +6,18 @@ internal static partial class JgsBuiltins
 {
     private static JgsValue MatlabSubplot(IReadOnlyList<JgsValue> args, int line, int col)
     {
+        // R2025b's subplot(ax) for an axes in a figure that is not current leaves the current figure
+        // alone (open item 369, ADR 0403; probe p10a_cur2).
         if (args.Count == 1 && JgsHandleRegistry.TryGet(args[0],out var selected) && selected.Target is AxesModel selectedAxes)
-        { JG.MakeCurrent(selectedAxes); return args[0]; }
+        {
+            if (!(JgsRunningDialect.ThreadIsMatlab && selectedAxes.Parent is FigureModel home && JG.CurrentFigureNumberOrZero > 0
+                && !ReferenceEquals(home, JG.CurrentFigure)))
+            {
+                JG.MakeCurrent(selectedAxes);
+            }
+
+            return args[0];
+        }
         if (args.Count == 1 && args[0].Type == JgsType.Number)
         {
             int digits = Count("subplot",args,0,line,col);
@@ -41,12 +51,13 @@ internal static partial class JgsBuiltins
         AxesModel? previousAxes = JG.CurrentAxesOrNull;
         FigureModel figure=supplied?.Parent as FigureModel ?? JG.CurrentFigure;
         var options=args.Skip(start).ToList();
+        bool parentNamed=false;
         for (int i=0;i+1<options.Count;i+=2)
             if (options[i].Type==JgsType.String && options[i].AsString.Equals("Parent",StringComparison.OrdinalIgnoreCase))
             {
                 figure=JgsHandleRegistry.Require(options[i+1],line,col).Target as FigureModel
                     ?? throw new JgsRuntimeException(line,col,"subplot Parent must be a figure.");
-                options.RemoveRange(i,2); break;
+                options.RemoveRange(i,2); parentNamed=true; break;
             }
         // A fourth word is peeled above when it is 'replace' or 'align'. One that is neither is left
         // behind as half of a name/value pair, and the script was told its options came out odd —
@@ -73,7 +84,9 @@ internal static partial class JgsBuiltins
         axes.InnerTarget=bounds; axes.PositionConstraint=PositionConstraintType.InnerPosition;
         JG.MakeCurrent(axes);
         ApplyMenuOptions("subplot",axes,options,0,line,col);
-        if (supplied is not null && JG.GetFigureNumber(figure) != previousFigure)
+        // So does subplot(m, n, p, 'Parent', f) in the MATLAB dialect (open item 369, ADR 0403).
+        if ((supplied is not null || (parentNamed && JgsRunningDialect.ThreadIsMatlab && previousFigure > 0))
+            && JG.GetFigureNumber(figure) != previousFigure)
         {
             JG.Figure(previousFigure);
             if (previousAxes is not null && previousAxes.Parent is FigureModel) JG.MakeCurrent(previousAxes);

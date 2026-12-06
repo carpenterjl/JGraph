@@ -2097,7 +2097,15 @@ public static class JG
         // choices, and RAxisLocationMode is what says so.
         axes.RAxisLocation = 80;
         axes.RAxisLocationManual = false;
+        AxesReplaced?.Invoke(axes);
     }
+
+    /// <summary>
+    /// Called once a replacing plot has reset an axes, before the new plot is drawn into it: where the
+    /// script layer puts back what R2025b's reset reads from the defaults held above the axes (open
+    /// item 369).
+    /// </summary>
+    public static Action<AxesModel>? AxesReplaced { get; set; }
 
     private static void ResetAxis(AxisModel axis)
     {

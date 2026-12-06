@@ -31,6 +31,12 @@ public enum TilePaddingMode
 
     /// <summary>None: the grid reaches the figure's edge, which is where a subplot grid starts.</summary>
     Tight,
+
+    /// <summary>
+    /// R2025b's fourth word, which it lays out as <see cref="Tight"/> (open item 369); only the MATLAB
+    /// dialect writes it.
+    /// </summary>
+    None,
 }
 
 /// <summary>Which way the tiles are counted (MATLAB <c>TileIndexing</c>).</summary>
@@ -288,6 +294,11 @@ public sealed class TiledLayoutModel : GraphObject
     /// </summary>
     public void Arrange()
     {
+        if (ArrangeOverride?.Invoke(this) == true)
+        {
+            return;
+        }
+
         foreach (AxesModel tile in _tiles)
         {
             if (tile.LayoutTile is { } cell)
@@ -296,6 +307,13 @@ public sealed class TiledLayoutModel : GraphObject
             }
         }
     }
+
+    /// <summary>
+    /// A layout of its own for the tiles, which answers true when it placed them: the scripting layer's
+    /// R2025b arrangement for a MATLAB-dialect layout (open item 369). Null, or false, keeps this
+    /// model's own arithmetic.
+    /// </summary>
+    public static Func<TiledLayoutModel, bool>? ArrangeOverride { get; set; }
 
     /// <summary>
     /// Where one tile sits: its cell in the grid, less the spacing between cells, inside the padding

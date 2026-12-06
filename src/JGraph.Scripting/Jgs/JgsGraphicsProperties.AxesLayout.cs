@@ -140,6 +140,11 @@ internal static partial class JgsGraphicsProperties
         // While the cell is what was asked for, it is what was asked for exactly — no measurement
         // needed, and none of the estimate's error. It is only a pinned plot box that makes the cell
         // something the renderer worked out.
+        if (TileLayout369(axes) is { } tile)
+        {
+            return tile.Normalize(tile.OuterPx);
+        }
+
         if (axes.InnerTarget is null)
         {
             return axes.NormalizedBounds;
@@ -155,6 +160,11 @@ internal static partial class JgsGraphicsProperties
     /// </summary>
     private static AxesLayoutSnapshot LayoutOf(AxesModel axes)
     {
+        if (TileLayout369(axes) is { } tile)
+        {
+            return tile;
+        }
+
         if (axes.LastLayout is { } measured)
         {
             return measured;
@@ -179,6 +189,32 @@ internal static partial class JgsGraphicsProperties
     /// </summary>
     private static AxesLayoutSnapshot R2025bEstimate(AxesModel axes, AxesLayoutSnapshot estimate)
     {
+        Thickness inset = R2025bInset(axes, estimate.PlotAreaPx.Width);
+        Rect2D outer = estimate.OuterPx;
+        Rect2D plot = estimate.PlotAreaPx;
+        static double Edge(double margin, double needed) => needed > margin ? needed + (margin - Math.Floor(margin)) : margin;
+        double marginLeft = Edge(plot.X - outer.X, inset.Left);
+        double marginTop = Edge(plot.Y - outer.Y, inset.Top);
+        double marginRight = Edge(outer.Right - plot.Right, inset.Right);
+        double marginBottom = Edge(outer.Bottom - plot.Bottom, inset.Bottom);
+        var box = new Rect2D(
+            outer.X + marginLeft,
+            outer.Y + marginTop,
+            Math.Max(1, outer.Width - marginLeft - marginRight),
+            Math.Max(1, outer.Height - marginTop - marginBottom));
+        return new AxesLayoutSnapshot(outer, box, inset, estimate.CanvasPx);
+    }
+
+    /// <summary>
+    /// R2025b's tight inset for a 2-D axes whose plot box is <paramref name="plotWidth"/> pixels across
+    /// (see <see cref="R2025bEstimate"/>). A level label's overhang past either end of the box is half
+    /// the first or the last label's own width, rounded up to a pixel (open item 369: <c>'1'</c> over
+    /// the right end of a 0 to 1 ruler stands 4 pixels out at 10 points, where the widest label,
+    /// <c>'0.1'</c>, would say 9.5), and the room between the tick labels and the box follows the
+    /// font (<see cref="R2025bLabelGap"/>).
+    /// </summary>
+    private static Thickness R2025bInset(AxesModel axes, double plotWidth)
+    {
         AxisModel x = axes.PrimaryXAxis;
         AxisModel y = axes.PrimaryYAxis;
         bool automatic = !axes.FontSizeManual;
@@ -198,23 +234,36 @@ internal static partial class JgsGraphicsProperties
             double radians = JgsRulerTicks.ReadAngle(x).AsNumber * Math.PI / 180;
             double sin = Math.Abs(Math.Sin(radians));
             double cos = Math.Abs(Math.Cos(radians));
-            bottom = (Math.Ceiling(widest) * sin) + (height * cos) + (16.0 / 3);
+            bottom = (Math.Ceiling(widest) * sin) + (height * cos) + R2025bLabelGap(x.TickLabelStyle.FontSize * (automatic ? 10.0 / 11 : 1));
 
             // How far the first and last labels stand past the box: a level label is centred on its
             // tick, a turned one hangs down-left from it, its width (rounded) times |cos| to the left
             // and its height times |sin| to the right (probe_box: 0, 15, 30 and 45 degrees).
-            double[] shown = [.. (x.TickPositions ?? JgsRulerTicks.Current(x).Select(static t => t.Value))
-                .Where(t => t >= Math.Min(x.Range.Min, x.Range.Max) - 1e-9 && t <= Math.Max(x.Range.Min, x.Range.Max) + 1e-9)];
+            double[] positions = [.. x.TickPositions ?? JgsRulerTicks.Current(x).Select(static t => t.Value)];
+            bool InRange(double t) => t >= Math.Min(x.Range.Min, x.Range.Max) - 1e-9 && t <= Math.Max(x.Range.Min, x.Range.Max) + 1e-9;
+            double[] shown = [.. positions.Where(InRange)];
             if (shown.Length > 0 && x.Range.Max != x.Range.Min && x.Scale != AxisScaleType.Logarithmic)
             {
-                double width = estimate.PlotAreaPx.Width;
+                double width = plotWidth;
                 double firstIn = Math.Abs(shown.Min() - x.Range.Min) / Math.Abs(x.Range.Max - x.Range.Min) * width;
                 double lastIn = Math.Abs(x.Range.Max - shown.Max()) / Math.Abs(x.Range.Max - x.Range.Min) * width;
                 double rounded = Math.Round(widest, MidpointRounding.AwayFromZero);
                 bool level = sin < 1e-9;
-                turnedLeft = (level ? rounded / 2 : rounded * cos) - firstIn;
+
+                // A level label at an end is measured on its own, when the labels pair with the ticks.
+                double EndLabel(double tick)
+                {
+                    int at = Array.IndexOf(positions, tick);
+                    return level && positions.Length == xLabels.Count && at >= 0
+                        ? Math.Ceiling(TickLabelTurn.Measure([xLabels[at]], x.TickLabelStyle, automatic).Widest - 1e-9)
+                        : rounded;
+                }
+
+                double firstTick = x.Range.Min <= x.Range.Max ? shown.Min() : shown.Max();
+                double lastTick = x.Range.Min <= x.Range.Max ? shown.Max() : shown.Min();
+                turnedLeft = (level ? EndLabel(firstTick) / 2 : rounded * cos) - firstIn;
                 // Upright (90 degrees), a label is centred across its tick, half its height either side.
-                right = Math.Max(0, (level ? rounded / 2 : sin > 1 - 1e-9 ? height / 2 : height * sin) - lastIn);
+                right = Math.Max(0, (level ? EndLabel(lastTick) / 2 : sin > 1 - 1e-9 ? height / 2 : height * sin) - lastIn);
             }
         }
 
@@ -228,7 +277,7 @@ internal static partial class JgsGraphicsProperties
         if (y.ShowTickLabels && Labels(y) is { Count: > 0 } yLabels)
         {
             (double widest, double height, _) = TickLabelTurn.Measure(yLabels, y.TickLabelStyle, automatic);
-            left = Math.Ceiling(widest) + (16.0 / 3);
+            left = Math.Ceiling(widest) + R2025bLabelGap(y.TickLabelStyle.FontSize * (automatic ? 10.0 / 11 : 1));
             top = height / 2;
         }
 
@@ -242,21 +291,17 @@ internal static partial class JgsGraphicsProperties
             top = Math.Max(top, Height(axes.Title, axes.TitleStyle, axes.TitleFontSizeMultiplier, bold: true) + (11.0 / 3));
         }
 
-        var inset = new Thickness(Math.Max(left, turnedLeft), top, right, bottom);
-        Rect2D outer = estimate.OuterPx;
-        Rect2D plot = estimate.PlotAreaPx;
-        static double Edge(double margin, double needed) => needed > margin ? needed + (margin - Math.Floor(margin)) : margin;
-        double marginLeft = Edge(plot.X - outer.X, inset.Left);
-        double marginTop = Edge(plot.Y - outer.Y, inset.Top);
-        double marginRight = Edge(outer.Right - plot.Right, inset.Right);
-        double marginBottom = Edge(outer.Bottom - plot.Bottom, inset.Bottom);
-        var box = new Rect2D(
-            outer.X + marginLeft,
-            outer.Y + marginTop,
-            Math.Max(1, outer.Width - marginLeft - marginRight),
-            Math.Max(1, outer.Height - marginTop - marginBottom));
-        return new AxesLayoutSnapshot(outer, box, inset, estimate.CanvasPx);
+        return new Thickness(Math.Max(left, turnedLeft), top, right, bottom);
     }
+
+    /// <summary>
+    /// The pixels R2025b's tight inset keeps between the tick labels and the plot box, for an axes
+    /// font of <paramref name="points"/> (open item 369, probe p10a_ti, manual and automatic fonts
+    /// alike): 16/3 at 10 points, 1.6 fewer per point below (2.13 at 8) and 4/15 more per point above
+    /// (5.87 at 12); none below 20/3 points, where that line would go below nothing (not measured).
+    /// </summary>
+    private static double R2025bLabelGap(double points) =>
+        points <= 10 ? Math.Max(0, (16.0 / 3) - (1.6 * (10 - points))) : (16.0 / 3) + ((points - 10) * 4.0 / 15);
 
     /// <summary>Reads a four-element rectangle, refusing a width or height that is not positive.</summary>
     private static Rect2D Box(string what, JgsValue value, int line, int col)

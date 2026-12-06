@@ -535,6 +535,11 @@ public sealed class AxesModel : GraphObject
     /// </summary>
     public bool ApplyAutoFont(double plotWidthPx, double plotHeightPx)
     {
+        if (AutoFontBox is { } box)
+        {
+            (plotWidthPx, plotHeightPx) = (box.Width, box.Height);
+        }
+
         bool fixedSize = _fontSizeManual || IsUiAxes || (Parent as FigureModel)?.IsUiFigure == true
             || !(plotWidthPx > 0) || !(plotHeightPx > 0);
         double target = fixedSize ? 1 : AxesFontRule.AutoScale(plotWidthPx, plotHeightPx);
@@ -562,6 +567,14 @@ public sealed class AxesModel : GraphObject
         SyncFurnitureFonts();
         return true;
     }
+
+    /// <summary>
+    /// The box, in pixels, the automatic font is read at in place of the plot box, or null for the plot
+    /// box. A MATLAB-dialect tile of a tiled layout reads its font at the box R2025b reads it at, which
+    /// is not its own plot box (open item 369).
+    /// </summary>
+    [Browsable(false)]
+    public Size2D? AutoFontBox { get; set; }
 
     /// <summary>
     /// Forgets the automatic scaling: for sizes that have just been set afresh by a theme, so the next
