@@ -51,8 +51,12 @@ ix_chk('byte_chunk_calls', numel(DVLOG));
 ix_chk('byte_chunk_log', ix_show(DVLOG));
 flush(s);
 DVLOG = {};
-dp(s, sprintf('chunks 40 1 %s', dp_hex(1:10)));
-t0 = tic; while numel(DVLOG) < 3 && toc(t0) < 10, pause(0.05); end
+% one byte every 250 ms, five drains apart, so each call runs before the next byte lands and logs
+% 3, 6, 9 however late a loaded machine wakes the drain (open item 370; at 40 ms it logged 4/7/10)
+% and the row waits for all ten bytes, so the last (10, a line feed) cannot outlive the flush and
+% end a line in the terminator rows below
+dp(s, sprintf('chunks 250 1 %s', dp_hex(1:10)));
+t0 = tic; while (numel(DVLOG) < 3 || s.NumBytesAvailable < 10) && toc(t0) < 10, pause(0.05); end
 pause(0.2);
 ix_chk('byte_trickle_calls', numel(DVLOG));
 ix_chk('byte_trickle_log', ix_show(DVLOG));
