@@ -6,7 +6,7 @@ namespace JGraph.Core.Model;
 /// The size a thing asks for in a <c>'fit'</c> track of a grid (app-building plan, U5). R2025b
 /// measures these in its browser view; the rules here were worked out from its settled answers
 /// (probe <c>u5_grid</c>) and reproduce them to the 64th of a pixel it reports in, given the same
-/// font: a line of text is 1.23 times its font size high, whatever the font; text is as wide as its
+/// font: a line of text is 1.231 times its font size high, whatever the font; text is as wide as its
 /// glyphs, rounded up to a 64th; and each class adds its own margins.
 /// </summary>
 public static class UiFit
@@ -19,7 +19,6 @@ public static class UiFit
 
     /// <summary>A length rounded up to the 64th of a pixel a browser lays text out in.</summary>
     public static double Ceil64(double length) => System.Math.Ceiling((length * 64) - 1e-9) / 64;
-    /// <summary>The height of one line of text at a font size.</summary>
     /// <summary>
     /// The rectangle a component that keeps its proportions takes of a grid's cell (U9): the
     /// largest of its shape — <paramref name="ratio"/> is width over height — whose outer box, as
@@ -41,7 +40,17 @@ public static class UiFit
         return new Rect2D(cell.X + low + ((room - width) / 2), cell.Y + under + ((rise - height) / 2), width, height);
     }
 
-    public static double LineHeight(double fontSize) => Ceil64(1.23 * fontSize);
+    /// <summary>
+    /// The height of one line of text at a font size: 1.231 times the size, cut down to the 64th of a
+    /// pixel a browser lays a line box out in, whatever the font (open item 367: R2025b headless,
+    /// 26 sizes from 6 to 48 pixels in six fonts all give it, and so do the 3-line labels; the bounds
+    /// on the factor the sweep leaves are 1.230903 to 1.231027). It was 1.23 rounded up, which is a
+    /// 64th too high at 6, 10 and 14 pixels and a 64th too low at 18.
+    /// </summary>
+    public static double LineHeight(double fontSize) => System.Math.Floor((LineFactor * fontSize * 64) + 1e-9) / 64;
+
+    /// <summary>A line's height over its font size (<see cref="LineHeight"/>).</summary>
+    private const double LineFactor = 1.231;
 
     /// <summary>The width of the widest of some lines, rounded up to a 64th; an empty line is a space wide.</summary>
     public static double TextWidth(IReadOnlyList<string> lines, string fontName, double fontSize, bool bold, bool italic)
@@ -150,19 +159,20 @@ public static class UiFit
 
     /// <summary>
     /// What a child of a grid asks for once its cell has a size, for the children whose answer
-    /// depends on it (open item 312): a <c>WordWrap</c> component's height at its cell's width, a
-    /// scrollable grid's size with the bars its cell gives it, a panel holding such a grid. Null for
-    /// every other child. Script thread: a grid's answer reads its model when it is asked.
+    /// depends on it (open items 312 and 367): a <c>WordWrap</c> component's height at its cell's
+    /// width, a grid's size from what its own children ask for in the cells that cell gives them (and
+    /// a scrollable grid's bars), a panel holding a grid. Null for every other child, and for a grid
+    /// at design time. Script thread: a grid's answer reads its model when it is asked.
     /// </summary>
     public static Func<Size2D, Size2D>? FitIn(GraphObject child) => child switch
     {
         UiComponentModel component => WrapFitIn(component),
-        UiGridLayoutModel { Scrollable: true } grid when grid.Figure?.IsDesignTime != true => grid.FitIn,
+        UiGridLayoutModel grid when grid.Figure?.IsDesignTime != true => grid.FitIn,
         UiPanelModel panel => PanelFitIn(panel),
         _ => null,
     };
 
-    /// <summary>A panel whose grid scrolls asks for that grid's size in what the panel's border and title leave of its cell, and them.</summary>
+    /// <summary>A panel holding a grid asks for that grid's size in what the panel's border and title leave of its cell, and them.</summary>
     private static Func<Size2D, Size2D>? PanelFitIn(UiPanelModel panel)
     {
         foreach (UiObject inside in panel.Components)
@@ -230,22 +240,26 @@ public static class UiFit
 
             default: // a push button and a state button
             {
-                bool icon = caption.Icon is not null || caption.IconSource.Length > 0;
+                bool icon = HasIcon(caption);
                 string place = caption.IconAlignment;
                 bool beside = icon && place is "left" or "right" or "leftmargin" or "rightmargin";
                 bool stacked = icon && place is "top" or "bottom";
-                double margins = beside ? 10 + 4 + ButtonIcon : 10;
+
+                // _getFitHeight: the icon's width is a stock icon's 16, or else the whole pixels of
+                // a line of "M"; its height a stock icon's 16, or else that width.
+                double iconSide = IsStockIcon(caption) ? StockIconSize : System.Math.Ceiling(line - 1e-9);
+                double margins = beside ? 10 + 4 + iconSide : 10;
                 return cell =>
                 {
                     int count = Wrapped(System.Math.Floor(cell.Width - margins));
-                    double height = System.Math.Ceiling((count * 1.23 * size) - 1e-9) + 8;
+                    double height = System.Math.Ceiling((count * line) - 1e-9) + 8;
                     if (beside)
                     {
-                        height = System.Math.Max(height, ButtonIcon);
+                        height = System.Math.Max(height, iconSide);
                     }
                     else if (stacked)
                     {
-                        height += ButtonIcon;
+                        height += iconSide;
                     }
 
                     return new Size2D(width, height);
@@ -257,8 +271,19 @@ public static class UiFit
     /// <summary>A check box's box, which its wrapped text stands beside (R2025b's <c>CHECK_BOX.ICON_NODE_WIDTH</c>).</summary>
     private const double CheckBoxIcon = 14;
 
-    /// <summary>The icon a button's wrapped text makes room for: R2025b's stock icon size (<c>BUTTON.ENUM_ICON_SIZE</c>), as the button's fit width counts it.</summary>
-    private const double ButtonIcon = 16;
+    /// <summary>A stock icon's size, both ways (R2025b's <c>BUTTON.ENUM_ICON_SIZE</c>).</summary>
+    private const double StockIconSize = 16;
+
+    /// <summary>Whether a button shows an icon: a picture, or one of the stock words.</summary>
+    private static bool HasIcon(UiCaptionModel button) => button.Icon is not null || button.IconSource.Length > 0;
+
+    /// <summary>
+    /// Whether a button's icon is one of the stock words (<c>'success'</c>, <c>'warning'</c>, ...),
+    /// which R2025b sizes 16 by 16. A picture's own size is not read: R2025b's fit code reads it from
+    /// the icon's <c>IconID</c>, which headless carries none, so a picture of any size stands in as
+    /// the text's height (open item 367, probes of 8 to 40-pixel pictures).
+    /// </summary>
+    private static bool IsStockIcon(UiCaptionModel button) => button.Icon is null && button.IconSource.Length > 0;
 
     /// <summary>What anything a grid can hold asks for.</summary>
     public static Size2D Of(GraphObject child) => child switch
@@ -309,12 +334,7 @@ public static class UiFit
                 return new Size2D(Text() + 19, (count * line) + 2);
 
             case UiCaptionModel button: // the three buttons: whole pixels, and room for an icon
-            {
-                double icon = button.Icon is null && button.IconSource.Length == 0 ? 0 : 20;
-                return new Size2D(
-                    System.Math.Ceiling(Text() - 1e-9) + 10 + icon,
-                    System.Math.Ceiling((count * 1.23 * size) - 1e-9) + 8);
-            }
+                return OfButton(button, lines, line, count, Text);
 
             case UiEditFieldModel:
                 return new Size2D(Ceil64(EditWidthPerPixel * size) + 10, line + 8);
@@ -371,6 +391,45 @@ public static class UiFit
                 Rect2D box = component.Position;
                 return new Size2D(box.Width, box.Height);
             }
+        }
+    }
+
+    /// <summary>
+    /// A push or state button's fit size (<c>AbstractButton._computeFitSize</c>): its text in whole
+    /// pixels and its margins, 10 across and 8 down; then an icon, 16 by 16 for a stock one and for a
+    /// picture as wide and as high as the whole pixels of the text's height (open item 367): beside the
+    /// text it adds itself and 4 across and makes the button at least it and 6 high; above or below,
+    /// at least it and 6 wide and it and 2 higher; in the centre, at least it and 6 both ways. With no
+    /// text an icon is the button, and 6 more each way: a stock one 16, a picture a line of "M".
+    /// </summary>
+    private static Size2D OfButton(UiCaptionModel button, IReadOnlyList<string> lines, double line, int count, Func<double> text)
+    {
+        double textHeight = count * line;
+        double width = System.Math.Ceiling(text() - 1e-9) + 10;
+        double height = System.Math.Ceiling(textHeight - 1e-9) + 8;
+        if (!HasIcon(button))
+        {
+            return new Size2D(width, height);
+        }
+
+        bool stock = IsStockIcon(button);
+        if (lines.Count == 0 || (lines.Count == 1 && lines[0].Length == 0))
+        {
+            double alone = stock ? StockIconSize : System.Math.Ceiling(line - 1e-9);
+            return new Size2D(alone + 6, alone + 6);
+        }
+
+        double icon = stock ? StockIconSize : System.Math.Ceiling(textHeight - 1e-9);
+        switch (button.IconAlignment)
+        {
+            case "left" or "right" or "leftmargin" or "rightmargin":
+                return new Size2D(width + icon + 4, System.Math.Max(height, icon + 6));
+            case "top" or "bottom":
+                return new Size2D(System.Math.Max(width, icon + 6), height + icon + 2);
+            case "center":
+                return new Size2D(System.Math.Max(width, icon + 6), System.Math.Max(height, icon + 6));
+            default:
+                return new Size2D(width, height);
         }
     }
 

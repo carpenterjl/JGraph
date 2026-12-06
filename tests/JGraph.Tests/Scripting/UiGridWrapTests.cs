@@ -85,7 +85,7 @@ public class UiGridWrapTests(ITestOutputHelper output)
         UiGridArrangement outer = UiGridMath.Arrange(
             [UiGridTrack.Fit, UiGridTrack.One], [UiGridTrack.One], [10, 10, 10, 10], 10, 10, new Size2D(600, 400),
             [
-                new UiGridItem(new UiGridCell(1, 1), own, UiGridMath.ScrollingFitIn(innerRows, innerColumns, [10, 10, 10, 10], 10, 10, inner, own)),
+                new UiGridItem(new UiGridCell(1, 1), own, UiGridMath.GridFitIn(innerRows, innerColumns, [10, 10, 10, 10], 10, 10, inner, scrollable: true)),
                 new UiGridItem(new UiGridCell(2, 1), new Size2D(45, 23)),
             ]);
         Assert.Equal(new Rect2D(11, 314, 580, 77), outer.Cells[0]);
@@ -98,7 +98,7 @@ public class UiGridWrapTests(ITestOutputHelper output)
         UiGridArrangement beside = UiGridMath.Arrange(
             [UiGridTrack.One], [UiGridTrack.Fit, UiGridTrack.One], [10, 10, 10, 10], 10, 10, new Size2D(600, 400),
             [
-                new UiGridItem(new UiGridCell(1, 1), thin, UiGridMath.ScrollingFitIn(tallRows, thinColumns, [10, 10, 10, 10], 10, 10, inner, thin)),
+                new UiGridItem(new UiGridCell(1, 1), thin, UiGridMath.GridFitIn(tallRows, thinColumns, [10, 10, 10, 10], 10, 10, inner, scrollable: true)),
                 new UiGridItem(new UiGridCell(1, 2), new Size2D(45, 23)),
             ]);
         Assert.Equal(new Rect2D(11, 11, 77, 380), beside.Cells[0]);

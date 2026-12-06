@@ -5,9 +5,10 @@ namespace JGraph.Core.Model;
 /// <summary>
 /// What a scrollable container has to show and what it can show at once (open item 47): the
 /// content, the viewport the bars leave, and how far either can scroll. Measured in R2025b
-/// (probe <c>probe_47</c>): a panel's and a figure's content reaches from their bottom-left corner
-/// up and right as far as the farthest child, never below or left of it; the inner area itself
-/// is always content; a bar is 16 pixels; a grid's content is its tracks (<see cref="UiGridMath"/>).
+/// (probe <c>probe_47</c>; open item 367's probes <c>pb</c>, <c>pf</c>, <c>pg</c>): a panel's and a
+/// figure's content reaches from their bottom-left corner up and right as far as the farthest
+/// child's far edge, never below or left of it; the inner area itself is content; a bar is 17
+/// pixels; a grid's content is its tracks (<see cref="UiGridMath"/>).
 /// </summary>
 /// <param name="Content">The size of everything there is to show.</param>
 /// <param name="Viewport">The size of the part shown at once: the inner area less the bars.</param>
@@ -31,35 +32,68 @@ public readonly record struct UiScrollMeasure(Size2D Content, Size2D Viewport, b
 /// <summary>The arithmetic of scrolling a panel, a tab, a button group or a <c>uifigure</c> (open item 47).</summary>
 public static class UiScrolling
 {
-    /// <summary>The thickness of a panel's or a figure's scroll bar, as R2025b draws it (probe_47: 16 pixels).</summary>
-    public const double BarSize = 16;
+    /// <summary>
+    /// The thickness of a panel's, a tab's or a figure's scroll bar, 17 pixels as a grid's (open item
+    /// 367: a 500-pixel child scrolls 202 pixels across a 298-pixel tab and 219 once a bar runs down
+    /// its right, and probe_47's figure scrolls 216 and 136 with bars both ways).
+    /// </summary>
+    public const double BarSize = 17;
 
     /// <summary>
     /// Measures a container whose content reaches <paramref name="right"/> pixels across and
-    /// <paramref name="top"/> pixels up from its inner area's bottom-left corner. A bar takes room
-    /// from the viewport, which can make the other direction overflow in its turn: two passes settle it.
+    /// <paramref name="top"/> pixels up from its inner area's bottom-left corner (<see cref="Extent"/>),
+    /// as R2025b's <c>calculateScrollableState</c> does (open item 367): a direction whose content
+    /// reaches past the inner area takes a bar; when only one does, the other takes one too unless its
+    /// far edge and the bar, cut down to whole pixels, fit the inner area, and when they fit the content
+    /// box gives the bar its room, so the content does not scroll that way. A tab
+    /// (<paramref name="tabBorder"/>, its group's 1-pixel border) takes its group's border off the top
+    /// and the bottom in the vertical test (<c>_contentBoxHackFcn</c>): 2 pixels of grace, as a grid
+    /// in a tab has (open item 312). A 500-pixel-wide child in a 298-by-175 tab takes no vertical bar
+    /// up to 160 pixels high and takes one from 161; in a borderless panel of that size from 159.
     /// </summary>
-    public static UiScrollMeasure Measure(Size2D inner, double right, double top)
+    public static UiScrollMeasure Measure(Size2D inner, double right, double top, double tabBorder = 0)
     {
-        var content = new Size2D(System.Math.Max(inner.Width, right), System.Math.Max(inner.Height, top));
-        bool vertical = false;
-        bool horizontal = false;
-        for (int pass = 0; ; pass++)
+        double width = System.Math.Max(inner.Width, right);
+        double height = System.Math.Max(inner.Height, top);
+        bool horizontal = width > inner.Width;
+        bool vertical = height > inner.Height;
+        if (horizontal && !vertical)
         {
-            var view = new Size2D(
-                System.Math.Max(0, inner.Width - (vertical ? BarSize : 0)),
-                System.Math.Max(0, inner.Height - (horizontal ? BarSize : 0)));
-            bool down = vertical || content.Height > view.Height + 0.5;
-            bool across = horizontal || content.Width > view.Width + 0.5;
-            if ((down == vertical && across == horizontal) || pass == 2)
+            if (System.Math.Floor(top + BarSize - (2 * tabBorder)) <= inner.Height)
             {
-                return new UiScrollMeasure(content, view, vertical, horizontal);
+                height -= BarSize;
             }
-
-            vertical = down;
-            horizontal = across;
+            else
+            {
+                vertical = true;
+            }
         }
+
+        if (vertical && !horizontal)
+        {
+            if (System.Math.Floor(right + BarSize) <= inner.Width)
+            {
+                width -= BarSize;
+            }
+            else
+            {
+                horizontal = true;
+            }
+        }
+
+        var view = new Size2D(
+            System.Math.Max(0, inner.Width - (vertical ? BarSize : 0)),
+            System.Math.Max(0, inner.Height - (horizontal ? BarSize : 0)));
+        return new UiScrollMeasure(new Size2D(System.Math.Max(0, width), System.Math.Max(0, height)), view, vertical, horizontal);
     }
+
+    /// <summary>
+    /// Where a child's far edge lies, from the content's edge, given MATLAB's 1-based start and its
+    /// length: R2025b's bounding box, in the whole pixels the browser snaps it to, a half up (open
+    /// item 367, probe <c>pg</c>: a child at y = 1 and 300 high scrolls 125 pixels in a 175-pixel
+    /// panel, 300.5 high 126; one 175.4 high fits, 175.6 scrolls a pixel).
+    /// </summary>
+    public static double FarEdge(double start, double length) => System.Math.Floor(start - 1 + length + 0.5);
 
     /// <summary>How far right and how far up the children of a container reach, from its inner area's bottom-left corner.</summary>
     public static (double Right, double Top) Extent(IEnumerable<UiObject> children)
@@ -74,11 +108,9 @@ public static class UiScrolling
                 continue; // a grid fills its parent and has no place of its own
             }
 
-            // R2025b counts a child's far edge as its position plus its size (probe_47: a label at
-            // y = 300, 20 high, in a 200-pixel figure scrolls to y = 137, which is 320 less 184).
             Rect2D box = child.PixelPosition();
-            right = System.Math.Max(right, box.X + box.Width);
-            top = System.Math.Max(top, box.Y + box.Height);
+            right = System.Math.Max(right, FarEdge(box.X, box.Width));
+            top = System.Math.Max(top, FarEdge(box.Y, box.Height));
         }
 
         return (right, top);
@@ -89,7 +121,7 @@ public static class UiScrolling
     {
         ArgumentNullException.ThrowIfNull(container);
         (double right, double top) = Extent(container.Components);
-        return Measure(container.InnerPixelSize, right, top);
+        return Measure(container.InnerPixelSize, right, top, container is UiTabModel ? UiGridMath.TabGroupBorder : 0);
     }
 
     /// <summary>A <c>uifigure</c>'s measure, from its model.</summary>

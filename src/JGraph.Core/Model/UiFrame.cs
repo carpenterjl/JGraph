@@ -191,14 +191,15 @@ public sealed record UiGridFrame(
     }
 
     /// <summary>
-    /// What a node asks for once its cell has a size, from the frame alone (open item 312, as
-    /// <see cref="UiFit.FitIn"/> answers from the model): a wrapping component's own answer, a
-    /// scrollable grid's fit size with the bars its cell gives it, a panel holding such a grid.
+    /// What a node asks for once its cell has a size, from the frame alone (open items 312 and 367,
+    /// as <see cref="UiFit.FitIn"/> answers from the model): a wrapping component's own answer, a
+    /// grid's fit size from what its children ask for in the cells that cell gives them (with a
+    /// scrollable grid's bars), a panel holding a grid.
     /// </summary>
     public static Func<Size2D, Size2D>? FitInOf(IUiNodeFrame node) => node switch
     {
-        UiGridFrame { Scrollable: true, DesignTime: false } grid => UiGridMath.ScrollingFitIn(
-            grid.Rows, grid.Columns, grid.Padding, grid.RowSpacing, grid.ColumnSpacing, grid.Items(), grid.Fit, grid.TabBorder),
+        UiGridFrame { DesignTime: false } grid => UiGridMath.GridFitIn(
+            grid.Rows, grid.Columns, grid.Padding, grid.RowSpacing, grid.ColumnSpacing, grid.Items(), grid.Scrollable, grid.TabBorder),
         UiPanelFrame panel => PanelFitIn(panel),
         _ => node.FitIn,
     };
@@ -207,7 +208,7 @@ public sealed record UiGridFrame(
     {
         foreach (IUiNodeFrame inside in panel.Children)
         {
-            if (inside is not UiGridFrame { Scrollable: true, DesignTime: false } grid)
+            if (inside is not UiGridFrame { DesignTime: false } grid)
             {
                 continue;
             }
@@ -215,9 +216,8 @@ public sealed record UiGridFrame(
             Thickness inset = panel.GridInsets ?? panel.Insets;
             double across = inset.Left + inset.Right;
             double down = inset.Top + inset.Bottom;
-            Func<Size2D, Size2D> inner = UiGridMath.ScrollingFitIn(
-                grid.Rows, grid.Columns, grid.Padding, grid.RowSpacing, grid.ColumnSpacing, grid.Items(),
-                new Size2D(panel.Fit.Width - across, panel.Fit.Height - down), grid.TabBorder);
+            Func<Size2D, Size2D> inner = UiGridMath.GridFitIn(
+                grid.Rows, grid.Columns, grid.Padding, grid.RowSpacing, grid.ColumnSpacing, grid.Items(), grid.Scrollable, grid.TabBorder);
             return cell =>
             {
                 Size2D asked = inner(new Size2D(System.Math.Max(0, cell.Width - across), System.Math.Max(0, cell.Height - down)));

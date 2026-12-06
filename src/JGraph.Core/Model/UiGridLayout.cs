@@ -76,7 +76,11 @@ public sealed record UiGridArrangement(
 /// viewport, the viewport's size, and which scroll bars show. The arrangement's <c>Content</c> is
 /// what there is to scroll: the grid's tracks as far as its last occupied row and column.
 /// </summary>
-public sealed record UiGridScrolled(UiGridArrangement Arrangement, Size2D Viewport, bool Vertical, bool Horizontal);
+public sealed record UiGridScrolled(UiGridArrangement Arrangement, Size2D Viewport, bool Vertical, bool Horizontal)
+{
+    /// <summary>The children with what they ask for in the cells this layout gave them (open item 367: their current fits).</summary>
+    public IReadOnlyList<UiGridItem> Asked { get; init; } = [];
+}
 
 /// <summary>
 /// The arithmetic of <c>uigridlayout</c> (app-building plan U5, ADR 0202), transcribed from R2025b's own
@@ -139,20 +143,47 @@ public static class UiGridMath
     }
 
     /// <summary>
-    /// What a scrollable grid asks for in a cell of another (open item 312): <paramref name="own"/>,
-    /// its fit size, with the bars it shows when it is laid out at the cell's size. The arguments are
-    /// the grid's, as <see cref="ArrangeScrolling"/> takes them.
+    /// What a grid asks for in a cell of another (open items 312 and 367). R2025b's nested grid
+    /// computes its fit size (<c>_computeFitSize</c>) from its children's current fit sizes, and a
+    /// wrapped child's current fit height is the one it computed in the cell the nested grid really
+    /// gave it (<c>recomputeFitHeight</c>): so the grid is laid out at the size of the cell it is asked in, its
+    /// children ask in the cells it gives them, and its fit size is made from those answers as they stand.
+    /// A scrollable grid adds the bars it shows at that size (<c>_computeLength</c>'s insets). The
+    /// arguments are the grid's, as <see cref="ArrangeScrolling"/> takes them.
     /// </summary>
-    public static Func<Size2D, Size2D> ScrollingFitIn(
+    public static Func<Size2D, Size2D> GridFitIn(
         IReadOnlyList<UiGridTrack> rows,
         IReadOnlyList<UiGridTrack> columns,
         IReadOnlyList<double> padding,
         double rowSpacing,
         double columnSpacing,
         IReadOnlyList<UiGridItem> items,
-        Size2D own,
+        bool scrollable,
         double tabBorder = 0) =>
-        cell => WithBars(own, ArrangeScrolling(rows, columns, padding, rowSpacing, columnSpacing, cell, items, tabBorder));
+        cell =>
+        {
+            UiGridScrolled? scrolled = null;
+            IReadOnlyList<UiGridItem> current;
+            if (scrollable)
+            {
+                scrolled = ArrangeScrolling(rows, columns, padding, rowSpacing, columnSpacing, cell, items, tabBorder);
+                current = scrolled.Asked;
+            }
+            else
+            {
+                current = ArrangeAsked(rows, columns, padding, rowSpacing, columnSpacing, cell, items, designTime: false).Asked;
+            }
+
+            // The fit layout reads the answers as they stand: nobody asks again in it.
+            var held = new UiGridItem[current.Count];
+            for (int i = 0; i < held.Length; i++)
+            {
+                held[i] = current[i] with { FitIn = null };
+            }
+
+            Size2D own = Arrange(rows, columns, padding, rowSpacing, columnSpacing, null, held).Content;
+            return scrolled is null ? own : WithBars(own, scrolled);
+        };
 
     /// <summary>
     /// Lays out a grid that scrolls: at its size when everything fits, and otherwise in what a
@@ -267,7 +298,7 @@ public static class UiGridMath
                 {
                     Content = new Size2D(boxWidth, boxTop - boxBottom),
                 };
-                return new UiGridScrolled(arrangement, view, vertical, horizontal);
+                return new UiGridScrolled(arrangement, view, vertical, horizontal) { Asked = asked };
             }
 
             vertical = tall;
@@ -290,7 +321,19 @@ public static class UiGridMath
         double columnSpacing,
         Size2D? size,
         IReadOnlyList<UiGridItem> items,
-        bool designTime = false)
+        bool designTime = false) =>
+        ArrangeAsked(rows, columns, padding, rowSpacing, columnSpacing, size, items, designTime).Arrangement;
+
+    /// <summary><see cref="Arrange(IReadOnlyList{UiGridTrack}, IReadOnlyList{UiGridTrack}, IReadOnlyList{double}, double, double, Size2D?, IReadOnlyList{UiGridItem}, bool)"/>, and the children with what they asked for in their cells.</summary>
+    private static (UiGridArrangement Arrangement, IReadOnlyList<UiGridItem> Asked) ArrangeAsked(
+        IReadOnlyList<UiGridTrack> rows,
+        IReadOnlyList<UiGridTrack> columns,
+        IReadOnlyList<double> padding,
+        double rowSpacing,
+        double columnSpacing,
+        Size2D? size,
+        IReadOnlyList<UiGridItem> items,
+        bool designTime)
     {
         ArgumentNullException.ThrowIfNull(rows);
         ArgumentNullException.ThrowIfNull(columns);
@@ -303,9 +346,10 @@ public static class UiGridMath
             Laid across = LayDirection(columns, asked, ColumnSpan, Width, columnSpacing, size?.Width, left + right, designTime);
             Laid down = LayDirection(rows, asked, RowSpan, Height, rowSpacing, size?.Height, top + bottom, designTime);
             UiGridArrangement arrangement = Assemble(across, down, padding, size, asked);
+            IReadOnlyList<UiGridItem> before = asked;
             if (refit == RefitPasses || !Refit(asked, arrangement.Cells, out asked))
             {
-                return arrangement;
+                return (arrangement, before);
             }
         }
     }
@@ -876,19 +920,19 @@ public sealed class UiGridLayoutModel : UiContainerModel
 
     /// <summary>
     /// What this grid asks for in a <c>'fit'</c> track of another when it has a cell of
-    /// <paramref name="cell"/>: its own fit size, and when it scrolls, the bars it shows at that size
-    /// (<c>_computeLength</c> adds the view's insets, which are its bars; open item 312).
+    /// <paramref name="cell"/>: its own fit size from what its children ask for in the cells it gives
+    /// them there, and when it scrolls, the bars it shows at that size (<c>_computeLength</c> adds the
+    /// view's insets, which are its bars; open items 312 and 367, <see cref="UiGridMath.GridFitIn"/>).
+    /// At design time, its fit size as it is.
     /// </summary>
     public Size2D FitIn(Size2D cell)
     {
-        Size2D own = Arrange(null).Content;
-        if (!Scrollable || Figure?.IsDesignTime == true)
+        if (Figure?.IsDesignTime == true)
         {
-            return own;
+            return Arrange(null).Content;
         }
 
-        UiGridScrolled scrolled = UiGridMath.ArrangeScrolling(Rows, Columns, _padding, _rowSpacing, _columnSpacing, cell, Items(), TabBorder());
-        return UiGridMath.WithBars(own, scrolled);
+        return UiGridMath.GridFitIn(Rows, Columns, _padding, _rowSpacing, _columnSpacing, Items(), Scrollable, TabBorder())(cell);
     }
 
     /// <summary>Everything placed in the grid as the arithmetic needs it: each one's cell, and what it asks for.</summary>

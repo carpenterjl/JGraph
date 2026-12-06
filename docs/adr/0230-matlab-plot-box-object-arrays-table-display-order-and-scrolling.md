@@ -57,7 +57,7 @@ every batch since 12, each item was wider than filed.
   (`MATLAB:uicontainer:ScrollableOff`); a panel's and a figure's content reaches from the bottom-left
   corner up and right as far as the farthest child's position plus its size, never below or left of
   it (a label at `y = -50` is unreachable); a bar is 16 pixels on a panel or a figure and 17 on a
-  grid; the property is hidden (`isprop` true, not in `get` or `set`).
+  grid (17 on every container since ADR 0398, which also counts the far edge as the last pixel); the property is hidden (`isprop` true, not in `get` or `set`).
 - **Item 105.** R2025b's default `ColorOrder` is a new seven-colour palette and its axes ink
   `[0.1294 0.1294 0.1294]`; this build keeps the classic seven and `[0.251 0.251 0.251]`.
 - **Item 99.** Measured but not changed (see Still open): R2025b's ticks over 77 ranges at six figure
@@ -198,9 +198,10 @@ half is decided with it, its font size is not.
   `UIClientComponentKeyEvent` as every component's is, where R2025b's class was not measured.
 - **A titled panel's scroll location counts from this build's inner area**: `[1 100]` at the top of
   probe_47's panel where R2025b answers `108.77` (its title band is 8.77 pixels shorter and its
-  positions carry DPI fractions, `0.765625` at the bottom); a tab's is one pixel off (`17` for `18`).
-- **A panel whose children overflow only to the right scrolls 16 pixels vertically**, the room its
-  horizontal bar takes; R2025b's does not.
+  positions carry DPI fractions, `0.765625` at the bottom); ~~a tab's is one pixel off (`17` for
+  `18`)~~ **closed by ADR 0398**.
+- ~~**A panel whose children overflow only to the right scrolls 16 pixels vertically**, the room its
+  horizontal bar takes; R2025b's does not.~~ **Closed by ADR 0398**.
 - **A scrollable `uifigure` starts at its top**; headless R2025b answered its start as `[1 1]` once
   and `[1 137]` twice, and `scroll(uf, 'top')` as `[1 1]`, so the figure's locations are not in the
   fixture; the probe's `fig_top` `[1 137]` and `fig_right` `[217 137]` are what this build answers.
@@ -208,6 +209,13 @@ half is decided with it, its font size is not.
   axes in a scrollable container.
 - **The MATLAB dialect's `s(2)` on one object** says "Index exceeds the number of array elements.
   Index must not exceed 1." as R2025b does; `Children` is a row (ADR 0202).
+
+Closed since: **a container whose children overflow one way only took a bar both ways**, and a
+tab's scroll location read one pixel off (`tab_right_y`, `17` for `18`). ADR 0398 measures a
+panel's, a tab's and a figure's bars as R2025b's `calculateScrollableState` does: a child's far
+edge is its last whole pixel, a bar is 17 pixels, and the other direction takes a bar only when the
+minimum-size test fails (a tab's group border of grace in it), so `tab_right_y` reads `18` and is
+exact.
 
 ## Consequences
 

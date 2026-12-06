@@ -252,10 +252,10 @@ public static class UiLayout
                 continue;
             }
 
-            // The far edge is the position plus the size, as R2025b counts it (UiScrolling.Extent).
+            // The far edge in R2025b's whole pixels (UiScrolling.Extent, open item 367).
             Rect2D box = UiUnitConverter.ToPixels(node.Position, node.Units, inner);
-            right = System.Math.Max(right, box.X + box.Width);
-            top = System.Math.Max(top, box.Y + box.Height);
+            right = System.Math.Max(right, UiScrolling.FarEdge(box.X, box.Width));
+            top = System.Math.Max(top, UiScrolling.FarEdge(box.Y, box.Height));
         }
 
         return (right, top);
@@ -457,7 +457,7 @@ public static class UiLayout
                         {
                             var innerSize = new Size2D(inner.Width, inner.Height);
                             (double right, double top) = ChildrenExtent(panel.Children, innerSize);
-                            UiScrollMeasure measure = UiScrolling.Measure(innerSize, right, top);
+                            UiScrollMeasure measure = UiScrolling.Measure(innerSize, right, top, panel.FillsParent ? UiGridMath.TabGroupBorder : 0);
                             scrollX = measure.ClampX(panel.ScrollX);
                             scrollY = measure.ClampY(panel.ScrollY);
                             viewport = new Rect2D(inner.X, inner.Y, measure.Viewport.Width, measure.Viewport.Height);

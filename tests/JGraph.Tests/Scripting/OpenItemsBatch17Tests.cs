@@ -230,11 +230,12 @@ public class OpenItemsBatch17Tests : IAsyncLifetime
     [Fact]
     public void AContainersMeasureIsR2025bs()
     {
-        // probe_47's figure: 300 by 200 with a label reaching 500 across and 320 up.
-        UiScrollMeasure figure = UiScrolling.Measure(new Size2D(300, 200), 500, 320);
+        // probe_47's figure: 300 by 200 with a label at [400 300 100 20], whose far edges are 499
+        // across and 319 up (open item 367: R2025b's bars are 17 pixels).
+        UiScrollMeasure figure = UiScrolling.Measure(new Size2D(300, 200), 499, 319);
         Assert.True(figure.Vertical);
         Assert.True(figure.Horizontal);
-        Assert.Equal(new Size2D(284, 184), figure.Viewport);
+        Assert.Equal(new Size2D(283, 183), figure.Viewport);
         Assert.Equal(216, figure.MaxX);
         Assert.Equal(136, figure.MaxY);
 
@@ -245,11 +246,16 @@ public class OpenItemsBatch17Tests : IAsyncLifetime
         Assert.Equal(0, fits.MaxX);
         Assert.Equal(0, fits.MaxY);
 
-        // A bar along the bottom takes room the height then overflows.
-        UiScrollMeasure across = UiScrolling.Measure(new Size2D(198, 87), 400, 30);
+        // A bar along the bottom takes room only when the children's top and it do not fit (open
+        // item 367: R2025b's calculateScrollableState); when they fit, the content gives it the room.
+        UiScrollMeasure across = UiScrolling.Measure(new Size2D(198, 87), 399, 29);
         Assert.True(across.Horizontal);
-        Assert.True(across.Vertical);
-        Assert.Equal(new Size2D(182, 71), across.Viewport);
+        Assert.False(across.Vertical);
+        Assert.Equal(new Size2D(198, 70), across.Viewport);
+        Assert.Equal(0, across.MaxY);
+        UiScrollMeasure both = UiScrolling.Measure(new Size2D(198, 87), 399, 71);
+        Assert.True(both.Vertical);
+        Assert.Equal(new Size2D(181, 70), both.Viewport);
     }
 
     [Fact]
@@ -276,7 +282,7 @@ public class OpenItemsBatch17Tests : IAsyncLifetime
         Assert.NotNull(panel.Viewport);
         Assert.Equal(0, panel.ScrollY, 6);
         UiComponentPlacement aboveLabel = atBottom.Components.Single(c => c.Component.Source.Tag == "above");
-        Assert.Equal(panel.Viewport!.Value.Y + 1, aboveLabel.Box.Y, 6); // the extent counts y + h, the placement y - 1 + h: R2025b's own pixel
+        Assert.Equal(panel.Viewport!.Value.Y, aboveLabel.Box.Y, 6); // the extent and the placement both count y - 1 + h (open item 367)
 
         await Exec("scroll(uf, 'bottom'); scroll(uf, 'right'); scroll(p, 'bottom'); fprintf('loc %s %s\\n', mat2str(uf.ScrollableViewportLocation), mat2str(p.ScrollableViewportLocation));");
         Assert.True(Printed("loc [217 1] [1 1]"), _output.NormalText);

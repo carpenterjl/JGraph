@@ -142,7 +142,7 @@ CHK|p_pair_y|double[1 1] 50.765625|div=ADR0230|diverges|double[1 1] 50
 CHK|p_fits|double[1 2] [1 1]|exact
 CHK|p_off|double[1 2] [1 1]|exact
 CHK|tab_right_x|double[1 1] 149|exact
-CHK|tab_right_y|double[1 1] 18|div=ADR0230|diverges|double[1 1] 17
+CHK|tab_right_y|double[1 1] 18|exact
 CHK|g2_right|double[1 2] [273 1]|exact
 CHK|g2_bottom|double[1 2] [273 1]|exact
 CHK|g4_bottom|double[1 2] [1 -158]|exact

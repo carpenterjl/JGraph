@@ -205,7 +205,7 @@ p.Scrollable = 'off'; drawnow; pause(0.5);
 u9b_chk('p_off', @() oi_loc(p));
 tg = uitabgroup(uf2, 'Position', [120 120 150 60]); tb = uitab(tg, 'Scrollable', 'on'); uilabel(tb, 'Position', [200 10 80 20]); drawnow; pause(0.5);
 u9b_chk('tab_right_x', @() oi_scrolledx(tb, 'right'));
-u9b_chkdiv('tab_right_y', @() oi_locy(tb), 'ADR0230');
+u9b_chk('tab_right_y', @() oi_locy(tb));
 g2 = uigridlayout(uipanel(uf2, 'Position', [220 10 100 100]), [1 6], 'Scrollable', 'on'); g2.ColumnWidth = repmat({50}, 1, 6); g2.RowHeight = {30};
 for k = 1:6, uilabel(g2); end
 drawnow; pause(0.5);
