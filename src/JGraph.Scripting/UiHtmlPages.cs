@@ -51,6 +51,13 @@ public static class UiHtmlPages
     /// <summary>Whether figure windows open their own pages (the application's window layer does).</summary>
     public static bool WindowsHostPages { get; set; }
 
+    /// <summary>
+    /// Whether a page opens with WebView2's DevTools and default context menu (open item 70, ADR
+    /// 0396): off unless the user turns them on in Options, which the hosts copy here at start and
+    /// on every save of the settings. A page reads it as it opens; one already open keeps its own.
+    /// </summary>
+    public static bool DevTools { get; set; }
+
     /// <summary>Why there is no host, when the loader knows: shown once in the warning.</summary>
     public static string? Unavailable { get; set; }
 }

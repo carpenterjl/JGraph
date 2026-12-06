@@ -769,8 +769,9 @@ public partial class ScriptWorkspaceWindow
             entry.Document.Title = entry.Model.FileName;
             if (!plainApp)
             {
+                // A plain-text app written as it stands gets the designer's grammar-line note (item 304).
                 SetStatus(created is not null ? $"Saved {path}.{AppDesignerDocument.NewFileNote(created)}"
-                    : saved is null ? $"Saved {path}" : $"Saved {path}.{AppDesignerDocument.StatusNote(saved)}");
+                    : saved is null ? AppDesignerDocument.PlainSaveStatus(path, text) : $"Saved {path}.{AppDesignerDocument.StatusNote(saved)}");
             }
             if (saved is { HasDesignCopy: true, DesignCopyInStep: true, GeneratedCodeChanged: true } && !_generatedCodeNoticeShown)
             {

@@ -102,6 +102,16 @@
                     </StackPanel>
                 </GroupBox>
 
+                <!-- HTML components (uihtml, ADR 0208): DevTools off unless turned on here (open item 70) -->
+                <GroupBox Header="HTML components" Padding="8" Margin="0,0,0,10">
+                    <StackPanel>
+                        <CheckBox x:Name="UiHtmlDevToolsBox" Margin="0,2"
+                                  Content="Enable DevTools and the context menu in uihtml pages" />
+                        <TextBlock Margin="0,4,0,0" TextWrapping="Wrap" Foreground="{DynamicResource JG.Brush.TextSecondary}"
+                                   Text="Off by default. When on, F12 or the page's context menu opens the browser's developer tools for a page in a figure window. Pages opened after OK use the setting; a page already open keeps how it opened." />
+                    </StackPanel>
+                </GroupBox>
+
                 <!-- Plugins -->
                 <GroupBox Header="Plugins" Padding="8">
                     <StackPanel>

@@ -88,6 +88,9 @@ internal static class Program
         // The C compiler chosen in the application's Options, for loadlibrary's header route (ADR 0181).
         LoadLibraryCompilers.Preferred = settings.CCompiler;
 
+        // uihtml's DevTools as the application's Options have them (open item 70, ADR 0396); off for a deployed program.
+        UiHtmlPages.DevTools = settings.UiHtmlDevTools;
+
         // The theme and colormap plugins the application loads (minus any the user disabled), so a
         // batch-rendered figure matches what the same script draws interactively.
         if (!deployed)

@@ -59,6 +59,34 @@ public class UserSettingsFormatTests
     }
 
     [Fact]
+    public void UiHtmlDevToolsAreOffUnlessTurnedOnAndRoundTrip()
+    {
+        // Open item 70 (ADR 0396): the Options switch for uihtml's DevTools, added the same additive
+        // way. A file written before it loads with them off, as the plan's section L has it; one that
+        // turned them on keeps them on.
+        UserSettingsDto? old = UserSettingsFormat.Deserialize(
+            "{ \"format\": \"jgraph-settings\", \"formatVersion\": 1, \"cCompiler\": \"gcc:C:\\\\x\\\\gcc.exe\" }");
+        Assert.NotNull(old);
+        Assert.False(old.UiHtmlDevTools);
+        Assert.False(new UserSettingsDto().UiHtmlDevTools);
+
+        string json = UserSettingsFormat.Serialize(new UserSettingsDto { UiHtmlDevTools = true });
+        Assert.Contains("\"uiHtmlDevTools\": true", json, StringComparison.Ordinal);
+        UserSettingsDto? loaded = UserSettingsFormat.Deserialize(json);
+        Assert.NotNull(loaded);
+        Assert.True(loaded.UiHtmlDevTools);
+        Assert.False(UserSettingsFormat.Deserialize(UserSettingsFormat.Serialize(new UserSettingsDto()))!.UiHtmlDevTools);
+    }
+
+    [Fact]
+    public void TheHostsDevToolsSwitchStartsOff()
+    {
+        // The switch a page reads as it opens (HiddenHtmlPageHost.DevTools forwards to it): off until
+        // a host copies the Options setting in.
+        Assert.False(JGraph.Scripting.UiHtmlPages.DevTools);
+    }
+
+    [Fact]
     public void AFileWithoutAReplyToLoadsNull()
     {
         // M114 added the bug-report reply-to the same additive way: a settings file written before

@@ -1116,6 +1116,35 @@ public class AppDesignerPlainTextTests(ITestOutputHelper output)
         }
     }
 
+    /// <summary>
+    /// Open item 304 (ADR 0396): the editor's own save of a plain-text app, outside the designer,
+    /// names the same grammar lines in its status as the designer's save does. A clean app, a class
+    /// that is not an app, and a file that is not a <c>.m</c> keep the plain "Saved path".
+    /// </summary>
+    [Fact]
+    public void TheEditorsSaveOfAPlainTextAppNamesAGrammarLineAsTheDesignersDoes()
+    {
+        string text = WithCallbackLines(
+            "            % see %[app:layout]",
+            "            s = '%[app:runConfiguration]';");
+        string[] lines = Lines(text);
+        int first = Array.IndexOf(lines, "            % see %[app:layout]") + 1;
+        string path = Path.Combine(Path.GetTempPath(), "Plain1.m");
+
+        string status = AppDesignerDocument.PlainSaveStatus(path, text);
+        Assert.Equal($"Saved {path}.{DesignDocument.PlainTextNote(text)}", status);
+        Assert.StartsWith($"Saved {path}.  R2025b will not open or run it: line {first} holds '%[app:layout]', line {first + 1} holds '%[app:runConfiguration]' before the appendix", status);
+
+        // The same text in the CRLF a Windows editor keeps names the same lines.
+        Assert.Equal(status, AppDesignerDocument.PlainSaveStatus(path, text.ReplaceLineEndings("\r\n")));
+
+        Assert.Equal($"Saved {path}", AppDesignerDocument.PlainSaveStatus(path, Plain1Text));
+        string other = Path.ChangeExtension(path, ".txt");
+        Assert.Equal($"Saved {other}", AppDesignerDocument.PlainSaveStatus(other, text));
+        string notAnApp = "classdef A\n    methods\n        function f(~)\n            % %[app:layout]\n        end\n    end\nend\n";
+        Assert.Equal($"Saved {path}", AppDesignerDocument.PlainSaveStatus(path, notAnApp));
+    }
+
     // --- open item 159: the bytes of a plain-text app ------------------------------------------------
 
     /// <summary>
@@ -1357,6 +1386,42 @@ public class AppDesignerPlainTextRunTests : IAsyncLifetime
             """);
         Assert.True(Printed("codename 1 GoButton char UIFigure GridLayout"), _output.NormalText + _output.ErrorText);
         Assert.True(Printed("tagged 4"), _output.NormalText + _output.ErrorText);
+    }
+
+    /// <summary>
+    /// Open item 304 (ADR 0396, probe p304): the properties the run adds carry R2025b's attributes.
+    /// <c>findprop</c> answers a <c>matlab.metadata.DynamicProperty</c>, transient and non-copyable,
+    /// <c>AD_CodeName</c> and <c>RunningAppInstance</c> visible and <c>RunningInstanceFullFileName</c>
+    /// hidden; the visible ones end <c>properties(h)</c> and <c>get(h)</c>, the hidden one is neither
+    /// listed nor found by <c>findall</c>, and a copy has none.
+    /// </summary>
+    [Fact]
+    public async Task TheRunsAddedPropertiesCarryR2025bsAttributes()
+    {
+        await Exec("""
+            app = DsPlain(1);
+            b = app.GoButton; f = app.UIFigure;
+            p = findprop(b, 'AD_CodeName');
+            fprintf('meta %s %s %d %d %d %d %d %s %s\n', class(p), p.Name, p.Transient, p.Hidden, p.NonCopyable, p.HasDefault, p.AbortSet, p.GetAccess, p.SetAccess);
+            fprintf('kinds %d %d %s %s\n', isa(p, 'matlab.metadata.Property'), isa(p, 'meta.property'), class(p.DefiningClass), mat2str(size(p.Validation)));
+            try, p.DefaultValue; catch e, fprintf('default %s|%s\n', e.identifier, e.message); end
+            r = findprop(f, 'RunningInstanceFullFileName'); q = findprop(f, 'RunningAppInstance');
+            fprintf('figure %s %d %d %d %d\n', class(r), r.Transient, r.Hidden, q.Transient, q.Hidden);
+            pl = properties(b); g = fieldnames(get(b)); fl = properties(f);
+            fprintf('listed %s %s %s %s %d\n', pl{end}, g{end}, fl{end-1}, fl{end}, any(strcmp(fl, 'RunningInstanceFullFileName')));
+            fprintf('found %d %d %d\n', numel(findall(f, '-property', 'RunningInstanceFullFileName')), isprop(f, 'RunningInstanceFullFileName'), numel(findall(f, '-property', 'RunningAppInstance')));
+            fprintf('cased %d %d\n', isprop(b, 'ad_codename'), numel(findprop(b, 'ad_codename')));
+            fprintf('meta class %d\n', any(strcmp({metaclass(b).PropertyList.Name}, 'AD_CodeName')));
+            """);
+        string all = _output.NormalText + _output.ErrorText;
+        Assert.True(Printed("meta matlab.metadata.DynamicProperty AD_CodeName 1 0 1 0 0 public public"), all);
+        Assert.True(Printed("kinds 1 1 matlab.metadata.Class [0 0]"), all);
+        Assert.True(Printed("default MATLAB:class:NoDefaultPermitted|Property AD_CodeName is dynamic and therefore cannot have a default value."), all);
+        Assert.True(Printed("figure matlab.metadata.DynamicProperty 1 1 1 0"), all);
+        Assert.True(Printed("listed AD_CodeName AD_CodeName AD_CodeName RunningAppInstance 0"), all);
+        Assert.True(Printed("found 0 1 1"), all);
+        Assert.True(Printed("cased 0 0"), all);
+        Assert.True(Printed("meta class 0"), all);
     }
 
     /// <summary>

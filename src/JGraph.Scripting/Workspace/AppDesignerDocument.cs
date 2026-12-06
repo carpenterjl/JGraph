@@ -188,6 +188,22 @@ public static partial class AppDesignerDocument
     }
 
     /// <summary>
+    /// The status line of the editor's own save of <paramref name="text"/> to <paramref name="path"/>
+    /// as a plain file (open item 304, ADR 0396): "Saved path", and, when the file is a plain-text
+    /// app whose code holds a grammar line R2025b takes a section by, the same note the designer's
+    /// save adds (<see cref="DesignDocument.PlainTextNote"/>, ADR 0338). The save is not refused.
+    /// </summary>
+    public static string PlainSaveStatus(string path, string text)
+    {
+        ArgumentNullException.ThrowIfNull(path);
+        ArgumentNullException.ThrowIfNull(text);
+        string note = Path.GetExtension(path).Equals(".m", StringComparison.OrdinalIgnoreCase) && DesignPlainText.IsPlainTextApp(text)
+            ? DesignDocument.PlainTextNote(text)
+            : string.Empty;
+        return note.Length == 0 ? $"Saved {path}" : $"Saved {path}.{note}";
+    }
+
+    /// <summary>
     /// What to add to "Saved ..." when the save left something for the user to know; empty when it
     /// did not.
     /// </summary>

@@ -470,6 +470,8 @@ internal static partial class JgsBuiltins
                 EventDataClassName => string.Equals(actual, wanted, StringComparison.Ordinal)
                     || JgsUiEventData.IsBuiltinEventData(args[0])
                     || (args[0].Type == JgsType.Object && args[0].ObjectClass.IsEventData),
+                // A dynamic metaproperty is a metaproperty (open item 304, ADR 0396, probe p304).
+                MetaPropertyClassName or "meta.property" when actual == DynamicMetaPropertyClassName => true,
                 // An instance is one of each of its superclasses too (U6).
                 // isa(o, 'C') under import pkg.C or pkg.*: the short name an import gives the class (P3, measured).
                 _ => string.Equals(actual, wanted, StringComparison.Ordinal)

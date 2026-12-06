@@ -339,6 +339,12 @@ internal static partial class JgsBuiltins
             fields[name] = JgsGraphicsProperties.Get(entry, name, 0, 0);
         }
 
+        // Then the visible properties App Designer's run added, in the order added (open item 304, ADR 0396).
+        foreach (string name in JgsGraphicsProperties.ListedAddedProperties(entry))
+        {
+            fields.TryAdd(name, entry.AddedProperties![name]);
+        }
+
         return JgsValue.Struct(fields);
     }
 
@@ -591,7 +597,7 @@ internal static partial class JgsBuiltins
 
                 if ((hidden || at == 0 || entry.HandleVisible)
                     && properties.All(name => JgsGraphicsProperties.TryFind(target, name, out _)
-                        || entry.AddedProperties?.ContainsKey(name) == true) // an app's figure has RunningAppInstance (U7)
+                        || JgsGraphicsProperties.HasVisibleAddedProperty(entry, name)) // an app's figure has RunningAppInstance (U7); a hidden one is not found (open item 304)
                     && wanted.All(pair => Matches(entry, pair.Name, pair.Value)))
                 {
                     found.Add(target);

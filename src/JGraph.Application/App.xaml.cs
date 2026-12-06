@@ -75,6 +75,10 @@ public partial class App : System.Windows.Application
         LoadLibraryCompilers.Preferred = settingsService.Current.CCompiler;
         settingsService.Changed += (_, _) => LoadLibraryCompilers.Preferred = settingsService.Current.CCompiler;
 
+        // uihtml's DevTools (open item 70, ADR 0396): off unless Options turns them on; read by each page as it opens.
+        UiHtmlPages.DevTools = settingsService.Current.UiHtmlDevTools;
+        settingsService.Changed += (_, _) => UiHtmlPages.DevTools = settingsService.Current.UiHtmlDevTools;
+
         if (options.Mode == StartupMode.Batch)
         {
             RunBatch(options);

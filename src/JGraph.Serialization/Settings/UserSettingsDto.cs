@@ -62,4 +62,11 @@ public sealed class UserSettingsDto
 
     /// <summary>The App Designer window's last place, "left,top,width,height[,max]" in device-independent pixels, or null.</summary>
     public string? AppDesignerPlacement { get; set; }
+
+    /// <summary>
+    /// Whether a <c>uihtml</c> page opens with WebView2's DevTools and default context menu (open
+    /// item 70, ADR 0396). Default false, as the app-building plan's section L has it: a page is
+    /// the app's, and the browser's tools are the user's to ask for in Options.
+    /// </summary>
+    public bool UiHtmlDevTools { get; set; }
 }

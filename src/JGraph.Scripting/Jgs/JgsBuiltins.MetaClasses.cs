@@ -126,13 +126,20 @@ internal static partial class JgsBuiltins
     /// </summary>
     internal static JgsValue? MetadataMember(JgsValue target, string field, Interpreter? interpreter, int line, int col)
     {
-        if (field == "DefaultValue" && target.ClassName == MetaPropertyClassName)
+        if (field == "DefaultValue" && target.ClassName is MetaPropertyClassName or DynamicMetaPropertyClassName)
         {
             foreach (Dictionary<string, JgsValue> element in target.AsStructArray.Elements)
             {
                 if (element.TryGetValue("HasDefault", out JgsValue? has) && has.Type == JgsType.Bool && has.AsNumber == 0
                     && element.TryGetValue("Name", out JgsValue? name))
                 {
+                    // A dynamic property can have none (open item 304, ADR 0396, probe p304).
+                    if (target.ClassName == DynamicMetaPropertyClassName)
+                    {
+                        throw new JgsRuntimeException(line, col, "MATLAB:class:NoDefaultPermitted",
+                            $"Property {name.AsString} is dynamic and therefore cannot have a default value.");
+                    }
+
                     bool isAbstract = element.TryGetValue("Abstract", out JgsValue? flag) && flag.Type == JgsType.Bool && flag.AsNumber != 0;
                     throw isAbstract
                         ? new JgsRuntimeException(line, col, "MATLAB:class:NoDefaultPermitted",
@@ -440,6 +447,48 @@ internal static partial class JgsBuiltins
         }
 
         return result ?? true;
+    }
+
+    /// <summary>The class <c>findprop</c> answers for a property added to one object (open item 304, ADR 0396).</summary>
+    internal const string DynamicMetaPropertyClassName = "matlab.metadata.DynamicProperty";
+
+    /// <summary>
+    /// The <c>matlab.metadata.DynamicProperty</c> R2025b's <c>findprop</c> answers for a property
+    /// <c>addprop</c> gave one object, as App Designer's run adds them (open item 304, ADR 0396,
+    /// probe p304): public both ways, <c>Transient</c> and <c>Hidden</c> as the adder set them,
+    /// <c>NonCopyable</c>, no default (a read of <c>DefaultValue</c> raises, <see cref="MetadataMember"/>),
+    /// and an empty <c>Validation</c> and <c>DefiningClass</c>.
+    /// </summary>
+    internal static JgsValue DynamicMetaProperty(string name, bool transient, bool hidden)
+    {
+        var fields = new Dictionary<string, JgsValue>(StringComparer.Ordinal)
+        {
+            ["Name"] = JgsValue.Str(name),
+            ["Description"] = JgsValue.Str(""),
+            ["DetailedDescription"] = JgsValue.Str(""),
+            ["GetAccess"] = JgsValue.Str("public"),
+            ["SetAccess"] = JgsValue.Str("public"),
+            ["Dependent"] = JgsValue.Bool(false),
+            ["Constant"] = JgsValue.Bool(false),
+            ["Abstract"] = JgsValue.Bool(false),
+            ["Transient"] = JgsValue.Bool(transient),
+            ["Hidden"] = JgsValue.Bool(hidden),
+            ["GetObservable"] = JgsValue.Bool(false),
+            ["SetObservable"] = JgsValue.Bool(false),
+            ["AbortSet"] = JgsValue.Bool(false),
+            ["NonCopyable"] = JgsValue.Bool(true),
+            ["WeakHandle"] = JgsValue.Bool(false),
+            ["PartialMatchPriority"] = JgsValue.Number(1),
+            ["HasDefault"] = JgsValue.Bool(false),
+            ["DefaultValue"] = JgsEmpty.Zero(),
+            ["GetMethod"] = JgsEmpty.Zero(),
+            ["SetMethod"] = JgsEmpty.Zero(),
+            ["Validation"] = EmptyMetaArray(MetaValidationClassName, MetaValidationFieldNames, 0, 0),
+            ["DefiningClass"] = EmptyMetaArray(JgsRunningDialect.ThreadIsMatlab ? "matlab.metadata.Class" : MetaClassName, [], 0, 0),
+        };
+        JgsValue meta = JgsValue.Struct(fields);
+        meta.SetClassName(DynamicMetaPropertyClassName);
+        return meta;
     }
 
     /// <summary>A 0-by-0 of a metadata class with no fields: an empty <c>Namespace</c>, an empty <c>Validation.Class</c>.</summary>

@@ -27,8 +27,15 @@ public sealed class HiddenHtmlPageHost : IUiHtmlPageHost, IDisposable
         _sweep = new Timer(_ => Sweep(), null, TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(1));
     }
 
-    /// <summary>Whether DevTools open on a hidden page (they never show; kept for the window's view).</summary>
-    public static bool DevTools { get; set; }
+    /// <summary>
+    /// Whether DevTools open on a page (they never show on a hidden one; the window's view reads it
+    /// too): the Options setting, held in <see cref="UiHtmlPages.DevTools"/> (open item 70, ADR 0396).
+    /// </summary>
+    public static bool DevTools
+    {
+        get => UiHtmlPages.DevTools;
+        set => UiHtmlPages.DevTools = value;
+    }
 
     /// <inheritdoc />
     public IUiHtmlPage? Open(UiHtmlModel html)

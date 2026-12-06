@@ -54,6 +54,7 @@ public partial class OptionsWindow : Window
         DesignRecentCombo.ItemsSource = Enumerable.Range(0, 13).ToList();
         DesignRecentCombo.SelectedItem = Math.Clamp(design.GetInt(DesignSettings.MaxFileListSize, 8), 0, 12);
         DesignAutoSaveBox.IsChecked = design.GetBool(DesignSettings.AutoSaveOnClickAway);
+        UiHtmlDevToolsBox.IsChecked = model.UiHtmlDevTools;
     }
 
     private void OnBrowse(object sender, RoutedEventArgs e)
@@ -96,6 +97,7 @@ public partial class OptionsWindow : Window
         }
 
         design.Set(DesignSettings.AutoSaveOnClickAway, DesignAutoSaveBox.IsChecked == true);
+        _model.UiHtmlDevTools = UiHtmlDevToolsBox.IsChecked == true;
         _model.Apply();
 
         if (_model.PluginsChanged)

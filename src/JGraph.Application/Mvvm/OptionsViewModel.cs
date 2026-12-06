@@ -95,7 +95,14 @@ public sealed class OptionsViewModel
         SelectedCompiler = Compilers.FirstOrDefault(c => c.Id.Length > 0 && string.Equals(c.Id, current.CCompiler, StringComparison.OrdinalIgnoreCase))
             ?? Compilers[0];
         AppDesigner = new JGraph.Scripting.Designer.DesignSettings(current.AppDesigner);
+        UiHtmlDevTools = current.UiHtmlDevTools;
     }
+
+    /// <summary>
+    /// Whether a <c>uihtml</c> page opens with WebView2's DevTools and default context menu (open
+    /// item 70, ADR 0396). Off unless the user turns it on; a page already open keeps how it opened.
+    /// </summary>
+    public bool UiHtmlDevTools { get; set; }
 
     /// <summary>App Designer's settings, a draft the App Designer page edits by R2025b's names (WO7).</summary>
     public JGraph.Scripting.Designer.DesignSettings AppDesigner { get; }
@@ -172,6 +179,7 @@ public sealed class OptionsViewModel
                 .Where(v => JGraph.Scripting.Designer.DesignSettings.Definitions.FirstOrDefault(d => d.Name == v.Key) is not { } definition || definition.Default != v.Value)
                 .ToDictionary(static v => v.Key, static v => v.Value, StringComparer.Ordinal),
             AppDesignerPlacement = before.AppDesignerPlacement,
+            UiHtmlDevTools = UiHtmlDevTools,
         };
 
         PluginsChanged = !updated.DisabledPlugins.ToHashSet(StringComparer.Ordinal)

@@ -46,7 +46,7 @@ internal static partial class JgsBuiltins
         JgsValue Properties(IReadOnlyList<JgsValue> args, int line, int col)
         {
             Arity("properties", args, 1, line, col);
-            JgsValue names = CellColumn(PropertyNames("properties", args[0], interpreter, line, col));
+            JgsValue names = CellColumn(PropertyNames("properties", args[0], interpreter, line, col).Concat(AddedPropertyNames(args[0])));
             if (names.AsCell.Length == 0 && (IsDeviceValue(args[0].AsExternalOrNull()) || IsEnumerationValue(args[0])
                 || MatlabValueClassProperties(args[0]) is not null))
             {
@@ -66,7 +66,8 @@ internal static partial class JgsBuiltins
             {
                 if (wanted == 0 && args.Count == 1 && HandleMembers(args[0]) is { } members && interpreter.Host is { } host)
                 {
-                    host.WriteOut(JgsGraphicsProperties.PropertiesListing(members));
+                    string[] added = [.. AddedPropertyNames(args[0])];
+                    host.WriteOut(JgsGraphicsProperties.PropertiesListing(added.Length == 0 ? members : members with { Properties = [.. members.Properties, .. added] }));
                     return [];
                 }
 
@@ -418,7 +419,9 @@ internal static partial class JgsBuiltins
 
         if (obj.Type is JgsType.Number or JgsType.Array && JgsHandleRegistry.TryGetOrRoot(obj.Type == JgsType.Array ? obj.ElementAt(0) : obj, out JgsHandleEntry? entry))
         {
-            return JgsGraphicsProperties.MetaPropertyOf(entry, name) ?? EmptyMetaProperty();
+            return JgsGraphicsProperties.MetaPropertyOf(entry, name)
+                ?? JgsGraphicsProperties.AddedMetaPropertyOf(entry, name) // App Designer's AD_CodeName (open item 304, ADR 0396)
+                ?? EmptyMetaProperty();
         }
 
         if (JgsHandleRegistry.RetiredClassOf(obj) is not null)
@@ -634,6 +637,16 @@ internal static partial class JgsBuiltins
     /// R2025b's recorded members of the graphics object a handle names, a deleted one's class
     /// included (open item 91), or null.
     /// </summary>
+    /// <summary>
+    /// The visible properties App Designer's run added to one live graphics object, which
+    /// <c>properties(h)</c> lists after the class's own (open item 304, ADR 0396, probe p304); none for
+    /// anything else. Its metaclass does not list them.
+    /// </summary>
+    private static IEnumerable<string> AddedPropertyNames(JgsValue value) =>
+        value.Type is JgsType.Number && JgsHandleRegistry.TryGet(value, out JgsHandleEntry? handle)
+            ? JgsGraphicsProperties.ListedAddedProperties(handle)
+            : [];
+
     private static JgsGraphicsProperties.MatlabMembers? HandleMembers(JgsValue value) =>
         value.Type is not JgsType.Number ? null
         : JgsHandleRegistry.TryGet(value, out JgsHandleEntry? handle) ? JgsGraphicsProperties.MembersOf(handle.Target)

@@ -47,6 +47,9 @@ public sealed class UserSettings
     /// <summary>The App Designer window's last place, "left,top,width,height[,max]", or null.</summary>
     public string? AppDesignerPlacement { get; set; }
 
+    /// <summary>Whether a <c>uihtml</c> page opens with WebView2's DevTools and context menu (open item 70, ADR 0396); off by default.</summary>
+    public bool UiHtmlDevTools { get; set; }
+
     /// <summary>The JGS language options these settings imply (sanitized against a hand-edited index base).</summary>
     public JgsLanguageOptions ToJgsOptions() =>
         new JgsLanguageOptions(RequireLet: !JgsOptionalLet, IndexBase: JgsIndexBase).Sanitized();
@@ -77,6 +80,7 @@ public sealed class UserSettings
             CCompiler = dto.CCompiler,
             AppDesigner = dto.AppDesigner is { } designer ? new(designer, StringComparer.Ordinal) : new(StringComparer.Ordinal),
             AppDesignerPlacement = dto.AppDesignerPlacement,
+            UiHtmlDevTools = dto.UiHtmlDevTools,
         };
     }
 
@@ -95,6 +99,7 @@ public sealed class UserSettings
         CCompiler = CCompiler,
         AppDesigner = AppDesigner.Count > 0 ? new(AppDesigner, StringComparer.Ordinal) : null,
         AppDesignerPlacement = AppDesignerPlacement,
+        UiHtmlDevTools = UiHtmlDevTools,
     };
 
     /// <summary>A copy, so the Options dialog can edit a draft and discard it on Cancel.</summary>
