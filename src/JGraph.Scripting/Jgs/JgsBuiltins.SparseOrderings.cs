@@ -137,6 +137,13 @@ internal static partial class JgsBuiltins
 
         JgsValue[] EliminationTree(IReadOnlyList<JgsValue> args, int wanted, int line, int col)
         {
+            // MATLAB code, and a mode in either dialect, take R2025b's etree: its four modes, checks
+            // and words (open item 368, ADR 0397). JGS code's one-argument form keeps its own words.
+            if (dialect.IsMatlab || args.Count == 2)
+            {
+                return EtreeWithMode(args, wanted, dialect.IndexBase, line, col);
+            }
+
             CscMatrix matrix = Sparse("etree", args, line, col);
             RequireSquare("etree", matrix, line, col);
             int[] parent = EtreeOf(matrix);

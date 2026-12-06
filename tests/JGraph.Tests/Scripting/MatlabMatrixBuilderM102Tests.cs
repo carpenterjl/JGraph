@@ -446,7 +446,7 @@ public class MatlabMatrixBuilderM102Tests : IDisposable
     public Task GalleryRefusesTheFamiliesItCannotReproduce() => Asserts("""
         % A family drawn from a random stream would be a different matrix under the same name, so
         % it is refused rather than substituted; the message says which reason applies (ADR 0103).
-        for name = {'rando', 'randsvd', 'qmult', 'cycol', 'wathen', 'poisson', 'tridiag'}
+        for name = {'rando', 'randsvd', 'qmult', 'cycol', 'wathen'}
             failed = false;
             try
                 gallery(name{1}, 4);

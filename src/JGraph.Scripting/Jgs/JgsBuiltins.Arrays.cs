@@ -1194,7 +1194,14 @@ internal static partial class JgsBuiltins
         }
 
         int count = dimsCount == 0 ? 0 : flat.Length / dimsCount;
-        double[] values = args[1].Type is JgsType.Number or JgsType.Bool
+
+        // Complex values reach a function as complex bins (open item 368, ADR 0397); every other road
+        // still reads them as real numbers and refuses an imaginary part.
+        System.Numerics.Complex[]? complexValues = args.Count >= 4 && args[3].Type == JgsType.Function && IsComplexDense(args[1])
+            ? (args[1].Type == JgsType.Complex ? Enumerable.Repeat(args[1].AsComplex, count).ToArray() : ColumnComplex("accumarray", args[1], line, col))
+            : null;
+        double[] values = complexValues is not null ? Array.ConvertAll(complexValues, static z => z.Real)
+            : args[1].Type is JgsType.Number or JgsType.Bool
             ? Enumerable.Repeat(args[1].AsNumber, count).ToArray()
             : ToDoubles("accumarray", args[1], line, col);
         if (values.Length != count)
@@ -1255,7 +1262,31 @@ internal static partial class JgsBuiltins
         }
 
         IJgsCallable? reducer = args.Count >= 4 && args[3].Type == JgsType.Function ? args[3].AsCallable : null;
-        double fill = args.Count >= 5 ? Num("accumarray", args, 4, line, col) : 0;
+
+        // A cell fill is one element, the fill of a function that answers cells; an empty cell is the
+        // default fill, and a larger one is refused (open item 368, ADR 0397; oi368 ac_cell_fill_*).
+        JgsValue? cellFill = null;
+        if (args.Count >= 5 && args[4].Type == JgsType.Cell)
+        {
+            JgsValue[] parts = args[4].AsCell;
+            if (parts.Length > 1)
+            {
+                throw new JgsRuntimeException(line, col, "MATLAB:accumarray:nonscalarOrSparseFillvalInput", "Fifth input must be a full scalar.");
+            }
+
+            cellFill = parts.Length == 1 ? parts[0] : null;
+        }
+
+        bool emptyFill = args.Count >= 5 && args[4].Type == JgsType.Array && args[4].ArrayLength == 0;
+        if (args.Count >= 5 && args[4].Type == JgsType.Array && args[4].ArrayLength > 1 && !args[4].IsCharMatrix && !args[4].IsStringArray)
+        {
+            throw new JgsRuntimeException(line, col, "MATLAB:accumarray:nonscalarOrSparseFillvalInput", "Fifth input must be a full scalar.");
+        }
+        double fill = args.Count >= 5 && args[4].Type != JgsType.Cell && !emptyFill ? Num("accumarray", args, 4, line, col) : 0;
+        if (cellFill is not null && reducer is null)
+        {
+            throw AccumFillClassMismatch(args, line, col);
+        }
 
         // Single values accumulate in single, in arrival order, and answer single; a function sees
         // each bin as a single column (open item 353, ADR 0394; p9b ac_single*).
@@ -1284,54 +1315,112 @@ internal static partial class JgsBuiltins
                 touched[bin] = true;
             }
         }
-        else if (singleValues)
+        else
         {
-            var buckets = new List<double>?[total];
+            var buckets = new List<int>?[total];
             for (int r = 0; r < count; r++)
             {
-                (buckets[Linear(r)] ??= []).Add(values[r]);
+                (buckets[Linear(r)] ??= []).Add(r);
             }
 
+            // Each bin reaches the function as a column of the values' class, in arrival order. A
+            // function whose first answer is a cell makes the answer a cell array: every answer must
+            // then be one cell, an empty bin holds the cell fill's element or [] (open item 368,
+            // ADR 0397; oi368 ac_cell_*).
+            JgsValue[]? cells = null;
             bool first = true;
             for (int bin = 0; bin < total; bin++)
             {
-                if (buckets[bin] is not { } bucket)
+                if (buckets[bin] is not { } rowsIn)
                 {
                     continue;
                 }
 
-                JgsValue column = JgsNumericClasses.Stamp(JgsMatrix.FromColumnMajor([.. bucket], bucket.Count, 1), JgsNumericClass.Single);
-                JgsValue outcome = reducer.Call([column], line, col);
+                JgsValue outcome = reducer.Call([AccumBinColumn(args[1], values, complexValues, rowsIn)], line, col);
                 if (first)
                 {
-                    singleAnswer = outcome.NumericClass == JgsNumericClass.Single && !IsLogicalValue(outcome);
                     first = false;
+                    if (outcome.Type == JgsType.Cell)
+                    {
+                        cells = new JgsValue[total];
+                    }
+                    else if (singleValues)
+                    {
+                        singleAnswer = outcome.NumericClass == JgsNumericClass.Single && !IsLogicalValue(outcome);
+                    }
                 }
 
-                answer[bin] = outcome.Type is JgsType.Number or JgsType.Bool
-                    ? outcome.AsNumber
-                    : throw new JgsRuntimeException(line, col, "accumarray: the function must return one number per bin.");
-            }
-        }
-        else
-        {
-            var buckets = new List<double>?[total];
-            for (int r = 0; r < count; r++)
-            {
-                (buckets[Linear(r)] ??= []).Add(values[r]);
-            }
-
-            for (int bin = 0; bin < total; bin++)
-            {
-                if (buckets[bin] is not { } bucket)
+                if ((cells is not null) != (outcome.Type == JgsType.Cell))
                 {
+                    throw AccumFillClassMismatch(args, line, col);
+                }
+
+                if (cells is not null)
+                {
+                    JgsValue[] held = outcome.AsCell;
+                    if (held.Length != 1)
+                    {
+                        throw new JgsRuntimeException(line, col, "MATLAB:accumarray:nonscalarFunOutput",
+                            $"The function '{AccumFunctionText(args, line, col)}' returned a non-scalar value.");
+                    }
+
+                    cells[bin] = held[0];
+                    JgsHolders.Share(held[0]); // the answer is a second holder of the element
                     continue;
                 }
 
-                JgsValue outcome = reducer.Call([JgsMatrix.FromColumnMajor([.. bucket], bucket.Count, 1)], line, col);
-                answer[bin] = outcome.Type is JgsType.Number or JgsType.Bool
-                    ? outcome.AsNumber
-                    : throw new JgsRuntimeException(line, col, "accumarray: the function must return one number per bin.");
+                if (outcome.Type == JgsType.Struct || outcome.IsStringArray)
+                {
+                    throw new JgsRuntimeException(line, col, "MATLAB:accumarray:badFunOutputClass",
+                        $"The function '{AccumFunctionText(args, line, col)}' returned a value that was not numeric, logical, char, or a cell.");
+                }
+
+                if (outcome.Type is JgsType.Number or JgsType.Bool)
+                {
+                    answer[bin] = outcome.AsNumber;
+                }
+                else if (outcome.Type == JgsType.Array && outcome.ArrayLength == 1 && !IsComplexDense(outcome))
+                {
+                    // A bin of one element handed straight back (oi368 ac_mixed2).
+                    answer[bin] = ToDoubles("accumarray", outcome, line, col)[0];
+                }
+                else
+                {
+                    throw new JgsRuntimeException(line, col, "accumarray: the function must return one number per bin.");
+                }
+            }
+
+            // No bin called the function: a cell fill decides the class (oi368 ac_cell_empty_subs_fill).
+            if (first && cellFill is not null)
+            {
+                cells = new JgsValue[total];
+            }
+
+            if (cells is not null)
+            {
+                if (args.Count >= 5 && args[4].Type != JgsType.Cell && !emptyFill)
+                {
+                    throw AccumFillClassMismatch(args, line, col);
+                }
+
+                for (int bin = 0; bin < total; bin++)
+                {
+                    if (cells[bin] is null && cellFill is not null)
+                    {
+                        JgsHolders.Share(cellFill); // the fill's cell still holds it
+                    }
+
+                    cells[bin] ??= cellFill ?? JgsEmpty.Shaped(0, 0);
+                }
+
+                JgsValue binned = JgsValue.Cell(cells);
+                binned.ReshapeDims(dims);
+                return binned;
+            }
+
+            if (cellFill is not null)
+            {
+                throw AccumFillClassMismatch(args, line, col);
             }
         }
 
@@ -1342,14 +1431,75 @@ internal static partial class JgsBuiltins
             bool singleFill = args[4].NumericClass == JgsNumericClass.Single && !IsLogicalValue(args[4]);
             if ((singleValues || singleFill) && singleFill != singleAnswer)
             {
-                string function = reducer is null ? "sum" : SourceTextOf("accumarray", args[3], line, col, matlab: true).TrimStart('@');
-                throw new JgsRuntimeException(line, col, "MATLAB:accumarray:inconsistentFillvalAndFunOutput",
-                    $"Fifth input and output from the function '{function}' did not have the same class.");
+                throw AccumFillClassMismatch(args, line, col);
             }
         }
 
         JgsValue accumulated = JgsMatrix.FromColumnMajorDims(answer, dims);
         return singleAnswer ? JgsNumericClasses.Stamp(accumulated, JgsNumericClass.Single) : accumulated;
+    }
+
+    /// <summary>
+    /// The function as R2025b's accumarray names it in a message: an anonymous function as written,
+    /// a named one without its @, <c>sum</c> when none was given.
+    /// </summary>
+    private static string AccumFunctionText(IReadOnlyList<JgsValue> args, int line, int col)
+    {
+        if (args.Count < 4 || args[3].Type != JgsType.Function)
+        {
+            return "sum";
+        }
+
+        string text = SourceTextOf("accumarray", args[3], line, col, matlab: true);
+        return text.StartsWith("@(", StringComparison.Ordinal) ? text : text.TrimStart('@');
+    }
+
+    private static JgsRuntimeException AccumFillClassMismatch(IReadOnlyList<JgsValue> args, int line, int col) =>
+        new(line, col, "MATLAB:accumarray:inconsistentFillvalAndFunOutput",
+            $"Fifth input and output from the function '{AccumFunctionText(args, line, col)}' did not have the same class.");
+
+    /// <summary>
+    /// One bin's values as the column a function sees, in the values' class: double, single, an
+    /// integer class, logical, char, or complex (real where the bin's imaginary parts are all zero).
+    /// </summary>
+    private static JgsValue AccumBinColumn(JgsValue given, double[] values, System.Numerics.Complex[]? complexValues, List<int> rowsIn)
+    {
+        int n = rowsIn.Count;
+        if (complexValues is not null)
+        {
+            var group = new System.Numerics.Complex[n];
+            bool imaginary = false;
+            for (int k = 0; k < n; k++)
+            {
+                group[k] = complexValues[rowsIn[k]];
+                imaginary |= group[k].Imaginary != 0;
+            }
+
+            JgsValue mixed = imaginary
+                ? ComplexStorage(group, [n, 1], preserveComplex: true)
+                : JgsMatrix.FromColumnMajor(Array.ConvertAll(group, static z => z.Real), n, 1);
+            return given.NumericClass == JgsNumericClass.Single ? JgsNumericClasses.Stamp(mixed, JgsNumericClass.Single) : mixed;
+        }
+
+        var picked = new double[n];
+        for (int k = 0; k < n; k++)
+        {
+            picked[k] = values[rowsIn[k]];
+        }
+
+        if (given.IsCharMatrix || given.Type == JgsType.String)
+        {
+            return CharMatrixOf(new string(Array.ConvertAll(picked, static v => (char)v)), n, 1);
+        }
+
+        JgsValue column = JgsMatrix.FromColumnMajor(picked, n, 1);
+        if (IsLogicalValue(given))
+        {
+            return AsMask(column);
+        }
+
+        JgsNumericClass kind = given.NumericClass;
+        return kind == JgsNumericClass.Double ? column : JgsNumericClasses.Stamp(column, kind);
     }
 
     private static void RegisterRearrangements(Action<string, Func<IReadOnlyList<JgsValue>, int, int, JgsValue>> Define, JgsRunningDialect dialect)

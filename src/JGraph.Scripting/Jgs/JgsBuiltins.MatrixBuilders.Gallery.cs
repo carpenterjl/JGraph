@@ -17,10 +17,11 @@ namespace JGraph.Scripting.Jgs;
 /// <para>
 /// Sixteen more are refused by name. Ten of them draw their entries from a random stream —
 /// <c>rando</c>, <c>randsvd</c>, <c>qmult</c> and their kin — and a matrix drawn from a stream
-/// other than MATLAB's is a different matrix, whatever it is called; five answer with a sparse
-/// matrix, which is a shape this dispatcher does not build; and <c>condex</c>'s fourth kind rests
+/// other than MATLAB's is a different matrix, whatever it is called; and <c>condex</c>'s fourth kind rests
 /// on an orthonormal basis of a span this milestone did not settle. Each refusal says which of
-/// those it is, because a wrong matrix under the right name is worse than no matrix at all.
+/// those it is, because a wrong matrix under the right name is worse than no matrix at all. The
+/// five sparse families are built in JgsBuiltins.MatrixBuilders.GallerySparse.cs (open item 368,
+/// ADR 0397).
 /// </para>
 /// </remarks>
 internal static partial class JgsBuiltins
@@ -41,10 +42,6 @@ internal static partial class JgsBuiltins
         ["uniformdata"] = "its entries are drawn from a random stream",
         ["wathen"] = "its element densities are drawn from a random stream",
     };
-
-    /// <summary>Families MATLAB answers with a sparse matrix.</summary>
-    private static readonly string[] SparseFamilies =
-        ["dorr", "neumann", "poisson", "toeppen", "tridiag"];
 
     /// <summary>
     /// <c>gallery(matrixname, …)</c> and the two numbered matrices, <c>gallery(3)</c> and
@@ -84,11 +81,10 @@ internal static partial class JgsBuiltins
                 + " other than MATLAB's is a different matrix under the same name.");
         }
 
-        if (Array.IndexOf(SparseFamilies, family) >= 0)
+        // poisson, tridiag, neumann, toeppen and dorr answer sparse (open item 368, ADR 0397).
+        if (GallerySparseFamily(family, args, wanted, line, col) is { } sparse)
         {
-            throw new JgsRuntimeException(line, col,
-                $"gallery('{family}') is not available here: MATLAB answers it with a sparse matrix,"
-                + " which this family builder does not construct.");
+            return sparse;
         }
 
         // The class name, when one is given, is the last argument and is never a size or an option.

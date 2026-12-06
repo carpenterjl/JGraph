@@ -1651,6 +1651,19 @@ internal static partial class JgsBuiltins
                     return inSingle;
             }
 
+            // A dense real single prod, cumsum or cumprod runs in single in R2025b's order, and var
+            // and std are var.m's arithmetic over those sums (open item 368, ADR 0397).
+            if (!sparse && name is "prod" or "cumsum" or "cumprod" && args.Count > 0 && IsDenseSingle(args[0]))
+            {
+                var reduced = Split(args, line, col);
+                if (SingleDenseProductOrRun(name, args, reduced.Dim, reduced.Vecdim, reduced.Extra, reduced.All, reduced.OmitNan, reduced.Reverse, line, col) is { } inSingle)
+                    return inSingle;
+            }
+
+            if (!sparse && name is "var" or "std" && args.Count > 0 && IsDenseSingle(args[0])
+                && SingleDenseSpread(name, args, line, col) is { } spread)
+                return spread;
+
             if (sparse && name == "sum" && !args[0].IsComplexSparse)
             {
                 var parsed = Split(args, line, col);
