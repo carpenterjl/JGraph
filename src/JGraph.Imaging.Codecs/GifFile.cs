@@ -495,6 +495,68 @@ public static class GifFile
         return indices;
     }
 
+    /// <summary>
+    /// R2025b's <c>dither(RGB, map, 5, 4)</c>, which <c>rgb2ind(RGB, map, 'nodither')</c> calls (ditherc with
+    /// fewer error bits than map bits, so no error is spread; open item 363, ADR 0400, fitted to every
+    /// pixel of single-pixel lookups over eight maps and gray, red and ordering sweeps): each level is
+    /// rounded to five bits, <c>round(31 v / 255)</c>, and so is each map level, <c>round(31 x)</c> (half
+    /// up); a pixel's index is the map entry nearest the centre of its five-bit cell (the cell plus one
+    /// half), the first of equals.
+    /// </summary>
+    /// <param name="rgb">Eight-bit colours, one row a pixel.</param>
+    /// <param name="map">The colour map, n-by-3 in [0, 1].</param>
+    /// <returns>Each pixel's zero-based index, in the order given.</returns>
+    public static int[] DitherUndithered(int[,] rgb, double[,] map)
+    {
+        ArgumentNullException.ThrowIfNull(rgb);
+        ArgumentNullException.ThrowIfNull(map);
+        int entries = map.GetLength(0);
+        var levels = new int[entries, 3];
+        for (int m = 0; m < entries; m++)
+        {
+            for (int c = 0; c < 3; c++)
+            {
+                levels[m, c] = (int)Math.Floor((Math.Clamp(map[m, c], 0, 1) * 31) + 0.5);
+            }
+        }
+
+        var inverse = new int[32 * 32 * 32];
+        Array.Fill(inverse, -1);
+        int pixels = rgb.GetLength(0);
+        var indices = new int[pixels];
+        for (int p = 0; p < pixels; p++)
+        {
+            int qr = Five(rgb[p, 0]), qg = Five(rgb[p, 1]), qb = Five(rgb[p, 2]);
+            int cell = (qr << 10) | (qg << 5) | qb;
+            if (inverse[cell] < 0)
+            {
+                // In half-steps, so the cell's centre is an integer.
+                int best = 0;
+                long bestDistance = long.MaxValue;
+                for (int m = 0; m < entries; m++)
+                {
+                    long dr = (2 * qr) + 1 - (2 * levels[m, 0]);
+                    long dg = (2 * qg) + 1 - (2 * levels[m, 1]);
+                    long db = (2 * qb) + 1 - (2 * levels[m, 2]);
+                    long distance = (dr * dr) + (dg * dg) + (db * db);
+                    if (distance < bestDistance)
+                    {
+                        bestDistance = distance;
+                        best = m;
+                    }
+                }
+
+                inverse[cell] = best;
+            }
+
+            indices[p] = inverse[cell];
+        }
+
+        return indices;
+
+        static int Five(int level) => ((31 * Math.Clamp(level, 0, 255)) + 127) / 255;
+    }
+
     private static double[,] Table(byte[] bytes, ref int at, int bits)
     {
         int entries = 1 << bits;

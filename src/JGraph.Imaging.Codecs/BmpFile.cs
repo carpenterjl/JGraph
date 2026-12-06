@@ -15,9 +15,10 @@ namespace JGraph.Imaging.Codecs;
 /// <param name="DataOffset">Where the pixels start.</param>
 /// <param name="Map">The colour map read between the header and the pixels, or null when there is none.</param>
 /// <param name="Masks">The red, green, blue and (for a 108- or 124-byte header) alpha masks of a bitfields file.</param>
+/// <param name="Os2">An OS/2 2.x (64-byte) header, whose compression 3 is Huffman 1D rather than bitfields.</param>
 public sealed record BmpHeader(
     int HeaderSize, int Width, int Height, int BitDepth, int Compression, long FileSize, long DataOffset,
-    double[,]? Map, uint[] Masks)
+    double[,]? Map, uint[] Masks, bool Os2 = false)
 {
     /// <summary>
     /// imbmpinfo's ColorType: indexed when the file holds a colour map, otherwise grayscale up to eight
@@ -61,7 +62,8 @@ public static class BmpFile
 
     /// <summary>
     /// Reads a BMP file's header, or null when the bytes are not a BMP this reader takes (another
-    /// signature, an OS/2 2.x or unknown header size, a negative width, a header cut short).
+    /// signature, an unknown header size, a negative width, a header cut short). An OS/2 2.x (64-byte)
+    /// header is read as imbmpinfo's readOS2v2Info reads it (open item 363, ADR 0400).
     /// </summary>
     /// <exception cref="ImageFileRefusal">The header is one imbmpinfo refuses.</exception>
     public static BmpHeader? ReadHeader(byte[] file)
@@ -83,6 +85,11 @@ public static class BmpFile
             return new BmpHeader(12, width2, height2, bits2, 0, fileSize, offset, Palette(file, 26, offset, 3), []);
         }
 
+        if (headerSize == 64)
+        {
+            return Os2Header(file, offset);
+        }
+
         if (headerSize is not (40 or 56 or 108 or 124) || file.Length < 14 + 40)
         {
             return null;
@@ -96,6 +103,16 @@ public static class BmpFile
         {
             throw new ImageFileRefusal("MATLAB:imagesci:imbmpinfo:unrecognizedCompression",
                 $"Unrecognized compression value ({compression}).");
+        }
+
+        // readWin5xBitmapHeader's decodeIntent names 0, 1, 2, 4 and 8 and leaves any other value (or a
+        // header cut before it) unassigned, which refuses before postProcess looks at the width (open
+        // item 363, ADR 0400).
+        if (headerSize == 124
+            && (file.Length < 126 || BinaryPrimitives.ReadUInt32LittleEndian(file.AsSpan(122)) is not (0 or 1 or 2 or 4 or 8)))
+        {
+            throw new ImageFileRefusal("MATLAB:unassignedOutputs",
+                "Output argument \"intent_str\" (and possibly others) not assigned a value in the execution with \"imbmpinfo>decodeIntent\" function.");
         }
 
         if (width < 0)
@@ -154,6 +171,8 @@ public static class BmpFile
         bool topDown = header.Height < 0;
         ImageBuffer? image = header.Compression switch
         {
+            3 when header.Os2 => throw new ImageFileRefusal("MATLAB:imagesci:readbmpdata:unsupportedCompressionScheme",
+                "Huffman 1D compression not supported."),
             0 or 3 => header.BitDepth switch
             {
                 1 or 4 or 8 => Indexed(file, header, width, height, topDown, warnings),
@@ -171,6 +190,45 @@ public static class BmpFile
         };
 
         return image is null ? null : (image, header.Map, header);
+    }
+
+    /// <summary>
+    /// imbmpinfo's readOS2v2Info (open item 363, ADR 0400): unsigned 32-bit sizes, compression 3 named
+    /// Huffman 1D, the file's own size (the header's is not read), a palette of four bytes an entry from
+    /// byte 78, and the Units, HalftoningAlgorithm and ColorEncoding fields refused when the file ends
+    /// before them. Null for a file cut before its compression or with a size past a 32-bit signed
+    /// integer, which the general road takes.
+    /// </summary>
+    private static BmpHeader? Os2Header(byte[] file, long offset)
+    {
+        if (file.Length < 34)
+        {
+            return null;
+        }
+
+        uint compression = BinaryPrimitives.ReadUInt32LittleEndian(file.AsSpan(30));
+        if (compression > 4)
+        {
+            throw new ImageFileRefusal("MATLAB:imagesci:imbmpinfo:unrecognizedCompression",
+                $"Unrecognized compression value ({compression}).");
+        }
+
+        string? truncated = file.Length < 56 ? "Units" : file.Length < 62 ? "HalftoningAlgorithm" : file.Length < 74 ? "ColorEncoding" : null;
+        if (truncated is not null)
+        {
+            throw new ImageFileRefusal("MATLAB:imagesci:imbmpinfo:truncatedField", $"Truncated {truncated} field.");
+        }
+
+        uint width = BinaryPrimitives.ReadUInt32LittleEndian(file.AsSpan(18));
+        uint height = BinaryPrimitives.ReadUInt32LittleEndian(file.AsSpan(22));
+        if (width > int.MaxValue || height > int.MaxValue)
+        {
+            return null;
+        }
+
+        int bits = BinaryPrimitives.ReadUInt16LittleEndian(file.AsSpan(28));
+        return new BmpHeader(64, (int)width, (int)height, bits, (int)compression, file.Length, offset,
+            Palette(file, 78, offset, 4), [], Os2: true);
     }
 
     /// <summary>The palette between <paramref name="start"/> and the pixels, or null when there is none.</summary>

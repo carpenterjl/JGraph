@@ -206,7 +206,323 @@ public static class TiffCodec
     /// </summary>
     public static void Write(string path, ImageBuffer image, bool append, double[,]? map, TiffWriteOptions? options)
     {
-        using Tiff tiff = Tiff.Open(path, append && File.Exists(path) ? "a" : "w") ?? throw new IOException("Cannot create TIFF.");
+        bool fresh = !(append && File.Exists(path));
+        WritePage(path, image, fresh, map, options);
+        byte[] written = File.ReadAllBytes(path);
+        byte[] laidOut = ShortByteCounts(fresh ? CloseHeaderGap(written) : written);
+        if (!ReferenceEquals(laidOut, written))
+        {
+            File.WriteAllBytes(path, laidOut);
+        }
+    }
+
+    /// <summary>
+    /// libtiff.net leaves eight unused bytes after a new file's eight-byte header (a BigTIFF header's
+    /// room) and puts the first strip at 16; libtiff, as R2025b's wtifc runs it, puts it at 8. Takes
+    /// the gap out and moves every offset in the file's directories back by eight, so StripOffsets,
+    /// Offset and FileSize read as R2025b's (open item 363, ADR 0400). A file that does not have the
+    /// gap, or whose directories are not the classic little-endian kind libtiff.net writes, is
+    /// answered unchanged.
+    /// </summary>
+    private static byte[] CloseHeaderGap(byte[] file)
+    {
+        const int Gap = 8;
+        if (!IsClassicLittleEndian(file) || file.Length < 16 || file.AsSpan(8, Gap).ContainsAnyExcept((byte)0))
+        {
+            return file;
+        }
+
+        // Walk every directory first: a pointer into the gap, or one past the end, leaves the file alone.
+        var directories = new List<int>();
+        long next = ReadU32(file, 4);
+        while (next != 0)
+        {
+            if (next < 16 || next + 2 > file.Length || directories.Contains((int)next) || directories.Count > 65535)
+            {
+                return file;
+            }
+
+            directories.Add((int)next);
+            int count = ReadU16(file, (int)next);
+            if (next + 2 + (12L * count) + 4 > file.Length)
+            {
+                return file;
+            }
+
+            next = ReadU32(file, (int)next + 2 + (12 * count));
+        }
+
+        foreach (int directory in directories)
+        {
+            int count = ReadU16(file, directory);
+            for (int e = 0; e < count; e++)
+            {
+                int entry = directory + 2 + (12 * e);
+                int tag = ReadU16(file, entry), type = ReadU16(file, entry + 2);
+                long values = ReadU32(file, entry + 4);
+                int width = type switch { 1 or 2 or 6 or 7 => 1, 3 or 8 => 2, 4 or 9 or 11 or 13 => 4, 5 or 10 or 12 => 8, _ => 0 };
+                if (width == 0)
+                {
+                    return file;
+                }
+
+                long bytes = values * width;
+                int at = entry + 8;
+                if (bytes > 4)
+                {
+                    long offset = ReadU32(file, at);
+                    if (offset < 16 || offset + bytes > file.Length)
+                    {
+                        return file;
+                    }
+
+                    WriteU32(file, at, (uint)(offset - Gap));
+                    at = (int)offset;
+                }
+
+                // The tags whose values are themselves places in the file: strips, tiles, free space,
+                // sub-directories, a JPEG stream.
+                if (tag is 273 or 288 or 324 or 330 or 513 && type is 3 or 4 or 13)
+                {
+                    for (int v = 0; v < values; v++)
+                    {
+                        if (type == 3)
+                        {
+                            int place = ReadU16(file, at + (2 * v));
+                            WriteU16(file, at + (2 * v), place >= 16 ? place - Gap : place);
+                        }
+                        else
+                        {
+                            long place = ReadU32(file, at + (4 * v));
+                            WriteU32(file, at + (4 * v), (uint)(place >= 16 ? place - Gap : place));
+                        }
+                    }
+                }
+            }
+
+            int link = directory + 2 + (12 * count);
+            long following = ReadU32(file, link);
+            WriteU32(file, link, (uint)(following == 0 ? 0 : following - Gap));
+        }
+
+        WriteU32(file, 4, (uint)(directories.Count == 0 ? 0 : directories[0] - Gap));
+        byte[] closed = new byte[file.Length - Gap];
+        file.AsSpan(0, 8).CopyTo(closed);
+        file.AsSpan(16).CopyTo(closed.AsSpan(8));
+        return closed;
+    }
+
+    private static bool IsClassicLittleEndian(byte[] file) =>
+        file.Length >= 8 && file[0] == (byte)'I' && file[1] == (byte)'I' && ReadU16(file, 2) == 42;
+
+    /// <summary>
+    /// libtiff writes a page's StripByteCounts as SHORT values when it has more than one strip and every
+    /// count fits in sixteen bits, and libtiff.net as LONG; with three strips or more that is the
+    /// difference of the values' room after the directory (R2025b's file is that much shorter). libtiff
+    /// also writes a resolution in lowest terms. Rewrites the last directory, when it and its values
+    /// close the file, with SHORT counts, fractions in lowest terms and its values after it in libtiff's
+    /// order (open item 363, ADR 0400). Anything else is answered unchanged.
+    /// </summary>
+    private static byte[] ShortByteCounts(byte[] file)
+    {
+        if (!IsClassicLittleEndian(file))
+        {
+            return file;
+        }
+
+        // The last directory of the chain.
+        long at = ReadU32(file, 4), last = 0;
+        int guard = 0;
+        while (at != 0)
+        {
+            if (at < 8 || at + 6 > file.Length || ++guard > 65536)
+            {
+                return file;
+            }
+
+            last = at;
+            int n = ReadU16(file, (int)at);
+            if (at + 2 + (12L * n) + 4 > file.Length)
+            {
+                return file;
+            }
+
+            at = ReadU32(file, (int)at + 2 + (12 * n));
+        }
+
+        if (last == 0)
+        {
+            return file;
+        }
+
+        int start = (int)last, count = ReadU16(file, start), dataStart = start + 2 + (12 * count) + 4;
+        var entries = new List<(int Tag, int Type, long Values, byte[] Payload)>(count);
+        bool rewrite = false;
+        for (int e = 0; e < count; e++)
+        {
+            int entry = start + 2 + (12 * e);
+            int tag = ReadU16(file, entry), type = ReadU16(file, entry + 2);
+            long values = ReadU32(file, entry + 4);
+            int width = type switch { 1 or 2 or 6 or 7 => 1, 3 or 8 => 2, 4 or 9 or 11 or 13 => 4, 5 or 10 or 12 => 8, _ => 0 };
+            long bytes = values * width;
+            if (width == 0 || bytes > int.MaxValue)
+            {
+                return file;
+            }
+
+            int from = entry + 8;
+            if (bytes > 4)
+            {
+                long offset = ReadU32(file, from);
+                if (offset < dataStart || offset + bytes > file.Length)
+                {
+                    return file;
+                }
+
+                from = (int)offset;
+            }
+
+            byte[] payload = file.AsSpan(from, (int)bytes).ToArray();
+            if (type == 5)
+            {
+                rewrite |= LowestTerms(payload);
+            }
+
+            if (tag == 279 && type == 4 && values > 1)
+            {
+                var shorts = new byte[values * 2];
+                bool fits = true;
+                for (int v = 0; v < values && fits; v++)
+                {
+                    long countOf = ReadU32(payload, 4 * v);
+                    fits = countOf <= ushort.MaxValue;
+                    WriteU16(shorts, 2 * v, (int)countOf);
+                }
+
+                if (fits)
+                {
+                    entries.Add((tag, 3, values, shorts));
+                    rewrite = true;
+                    continue;
+                }
+            }
+
+            entries.Add((tag, type, values, payload));
+        }
+
+        if (!rewrite)
+        {
+            return file;
+        }
+
+        // The directory keeps its entries; the values too long for an entry follow it, each at an even
+        // place, in the order of libtiff's field bits (the resolution before the strips' counts, the
+        // counts before their offsets, the tags libtiff keeps as custom fields last).
+        using var tail = new MemoryStream();
+        var directory = new byte[2 + (12 * count) + 4];
+        WriteU16(directory, 0, count);
+        WriteU32(directory, 2 + (12 * count), 0);
+        tail.Write(directory);
+        foreach (int e in Enumerable.Range(0, count).OrderBy(e => LibtiffFieldRank(entries[e].Tag)).ThenBy(e => entries[e].Tag))
+        {
+            (int tag, int type, long values, byte[] payload) = entries[e];
+            int entry = 2 + (12 * e);
+            WriteU16(directory, entry, tag);
+            WriteU16(directory, entry + 2, type);
+            WriteU32(directory, entry + 4, (uint)values);
+            if (payload.Length <= 4)
+            {
+                payload.CopyTo(directory, entry + 8);
+                continue;
+            }
+
+            if (((start + tail.Length) & 1) != 0)
+            {
+                tail.WriteByte(0);
+            }
+
+            WriteU32(directory, entry + 8, (uint)(start + tail.Length));
+            tail.Write(payload);
+        }
+
+        byte[] laidOut = new byte[start + tail.Length];
+        file.AsSpan(0, start).CopyTo(laidOut);
+        tail.ToArray().CopyTo(laidOut, start);
+        directory.CopyTo(laidOut, start);
+        return laidOut;
+    }
+
+    /// <summary>
+    /// Puts each unsigned fraction of a RATIONAL value in lowest terms, as libtiff writes 72 (72/1);
+    /// libtiff.net scales by 2^24 (1207959552/16777216). True when one changed.
+    /// </summary>
+    private static bool LowestTerms(byte[] payload)
+    {
+        bool changed = false;
+        for (int at = 0; at + 8 <= payload.Length; at += 8)
+        {
+            long numerator = ReadU32(payload, at), denominator = ReadU32(payload, at + 4);
+            long common = (long)System.Numerics.BigInteger.GreatestCommonDivisor(numerator, denominator);
+            if (common > 1)
+            {
+                WriteU32(payload, at, (uint)(numerator / common));
+                WriteU32(payload, at + 4, (uint)(denominator / common));
+                changed = true;
+            }
+        }
+
+        return changed;
+    }
+
+    /// <summary>The order libtiff's directory writer visits a tag in: its FIELD_ bit, custom tags last.</summary>
+    private static int LibtiffFieldRank(int tag) => tag switch
+    {
+        256 or 257 => 1,
+        282 or 283 => 3,
+        286 or 287 => 4,
+        254 => 5,
+        258 => 6,
+        259 => 7,
+        262 => 8,
+        263 => 9,
+        266 => 10,
+        274 => 15,
+        277 => 16,
+        278 => 17,
+        280 => 18,
+        281 => 19,
+        284 => 20,
+        296 => 22,
+        297 => 23,
+        279 => 24,
+        273 => 25,
+        320 => 26,
+        338 => 31,
+        339 => 32,
+        _ => 100,
+    };
+
+    private static int ReadU16(byte[] file, int at) => file[at] | (file[at + 1] << 8);
+
+    private static long ReadU32(byte[] file, int at) => (uint)(file[at] | (file[at + 1] << 8) | (file[at + 2] << 16) | (file[at + 3] << 24));
+
+    private static void WriteU16(byte[] file, int at, int value)
+    {
+        file[at] = (byte)value;
+        file[at + 1] = (byte)(value >> 8);
+    }
+
+    private static void WriteU32(byte[] file, int at, uint value)
+    {
+        file[at] = (byte)value;
+        file[at + 1] = (byte)(value >> 8);
+        file[at + 2] = (byte)(value >> 16);
+        file[at + 3] = (byte)(value >> 24);
+    }
+
+    private static void WritePage(string path, ImageBuffer image, bool fresh, double[,]? map, TiffWriteOptions? options)
+    {
+        using Tiff tiff = Tiff.Open(path, fresh ? "w" : "a") ?? throw new IOException("Cannot create TIFF.");
         // A logical picture is a 1-bit file, as R2025b's writetif writes it: CCITT 1D, white is zero, and
         // no palette even when a map is given; it reads back logical (open item 344, ADR 0380).
         if (image.Class == ImageClass.Logical && image.Channels == 1)

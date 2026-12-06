@@ -344,6 +344,32 @@ internal static partial class JgsBuiltins
             double[,] gray = IndexedImages.ColormapToGray(ColormapRows("ind2gray", args, 1, line, col));
             double[,] rgb = IndexedImages.Expand(indices, gray);
 
+            // In MATLAB code a uint8 or uint16 plane gives a grey picture of its own class, as R2025b's
+            // ind2gray answers it (open item 363, ADR 0400).
+            if (dialect == JgsDialect.Matlab && ClassOf(args[0], JgsDialect.Matlab) is "uint8" or "uint16")
+            {
+                bool eight = ClassOf(args[0], JgsDialect.Matlab) == "uint8";
+                double top = eight ? 255 : 65535;
+
+                // rgb2gray.m's colormap road: the first row of inv(YIQ) written out in full (the
+                // rounded constants put a grey of 0.5 at 127.4999), clamped, then im2uint8/im2uint16.
+                double[,] colours = ColormapRows("ind2gray", args, 1, line, col);
+                int entries = colours.GetLength(0);
+                var levels = new double[height * width];
+                for (int r = 0; r < height; r++)
+                {
+                    for (int c = 0; c < width; c++)
+                    {
+                        int entry = (int)Math.Clamp(indices[(r * width) + c], 1, entries) - 1;
+                        double grey = (0.29893602129377539 * colours[entry, 0]) + (0.58704307445112136 * colours[entry, 1])
+                            + (0.11402090425510331 * colours[entry, 2]);
+                        levels[(c * height) + r] = Math.Round(Math.Clamp(grey, 0, 1) * top);
+                    }
+                }
+
+                return ImArrayOut(levels, [height, width], eight ? JgsNumericClass.UInt8 : JgsNumericClass.UInt16, logical: false);
+            }
+
             var image = new ImageBuffer(height, width, 1);
             for (int r = 0; r < height; r++)
             {
@@ -833,6 +859,12 @@ internal static partial class JgsBuiltins
     private static JgsValue[] RgbToIndOutputs(
         IReadOnlyList<JgsValue> args, int wanted, int line, int col, JgsDialect dialect)
     {
+        // In MATLAB code, R2025b's rgb2ind.m with cq's and ditherc's answers (open item 363, ADR 0400).
+        if (dialect.IsMatlab)
+        {
+            return MatlabRgb2indOutputs(args, wanted, line, col);
+        }
+
         ArityRange("rgb2ind", args, 1, 3, line, col);
         ColorArg source = Triples("rgb2ind", args, 0, line, col);
         if (source.Shape == ColorShape.Colormap)
@@ -1202,7 +1234,27 @@ internal static partial class JgsBuiltins
             throw new JgsRuntimeException(line, col, $"{name} expects a plane of indices, not an RGB image.");
         }
 
+        // In MATLAB code an integer or logical index plane counts from zero, as R2025b's ind2rgb,
+        // ind2gray, imapprox, cmpermute and cmunique read it (and rgb2ind and imread write it); only a
+        // floating plane counts from one (open item 363, ADR 0400).
         var indices = new double[buffer.Height * buffer.Width];
+        if (dialect == JgsDialect.Matlab
+            && ClassOf(args[index], JgsDialect.Matlab) is "logical" or "int8" or "uint8" or "int16" or "uint16" or "int32" or "uint32" or "int64" or "uint64"
+            && ReadImArray(args[index]) is { HasData: true } plane && plane.Count == indices.Length)
+        {
+            // The plane's own numbers (an integer image's samples are scaled by the image road).
+            for (int r = 0; r < buffer.Height; r++)
+            {
+                for (int c = 0; c < buffer.Width; c++)
+                {
+                    indices[(r * buffer.Width) + c] = plane.Data[(c * buffer.Height) + r] + 1;
+                }
+            }
+
+            return (indices, buffer.Height, buffer.Width, source.FromMatrix);
+        }
+
+        int shift = 1 - dialect.IndexBase;
         for (int r = 0; r < buffer.Height; r++)
         {
             for (int c = 0; c < buffer.Width; c++)
@@ -1211,7 +1263,7 @@ internal static partial class JgsBuiltins
 
                 // Indices are written in whatever base the dialect counts from, so they can be used
                 // as subscripts into the colormap without arithmetic; the palette code works in one.
-                indices[(r * buffer.Width) + c] = raw + 1 - dialect.IndexBase;
+                indices[(r * buffer.Width) + c] = raw + shift;
             }
         }
 

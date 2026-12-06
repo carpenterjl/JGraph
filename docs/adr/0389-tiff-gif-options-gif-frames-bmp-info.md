@@ -141,13 +141,16 @@ dialect keeps its roads; ADR 0380's `MatlabGifWrite` is gone (`MatlabWritegif` r
 
 ## Still open
 
-- imtifinfo's StripOffsets, StripByteCounts, Offset and FileSize are libtiff.net's layout, not
-  wtifc's (the fixture leaves them out), and a JPEG-compressed page's samples are libtiff.net's
-  JPEG coder's (within 12 levels of R2025b's on the fixture's pictures, not equal).
-- An OS/2 2.x (64-byte header) BMP keeps the general road; imbmpinfo's Intent of an unknown value
-  (R2025b leaves it unassigned) is ''.
-- An absolute or encoded RLE run that straddles the rows' end mid-unit was not measured (the
-  fixture's runs start at a row); a unit counts here when any of its pixels is past the end.
-- `rgb2ind(RGB, map)` itself in MATLAB code answers double one-based indices and its 'nodither'
-  takes the first entry for every pixel (seen in passing, not this item's; `GifFile.Dither` is
-  ditherc as measured and could serve it).
+- ~~imtifinfo's StripOffsets, StripByteCounts, Offset and FileSize are libtiff.net's layout, not
+  wtifc's (the fixture leaves them out)~~ **Closed by ADR 0400** (open item 363): the file is laid
+  out as libtiff lays it. A JPEG-compressed page's samples are still libtiff.net's JPEG coder's
+  (within 12 levels of R2025b's on the fixture's pictures, not equal).
+- ~~An OS/2 2.x (64-byte header) BMP keeps the general road; imbmpinfo's Intent of an unknown value
+  (R2025b leaves it unassigned) is ''.~~ **Closed by ADR 0400**: readOS2v2Info's fields and
+  refusals, and the unassigned output's error.
+- ~~An absolute or encoded RLE run that straddles the rows' end mid-unit was not measured (the
+  fixture's runs start at a row); a unit counts here when any of its pixels is past the end.~~
+  **Closed by ADR 0400**: measured, and the model here is R2025b's.
+- ~~`rgb2ind(RGB, map)` itself in MATLAB code answers double one-based indices and its 'nodither'
+  takes the first entry for every pixel~~ **Closed by ADR 0400**: every form of rgb2ind is
+  R2025b's.

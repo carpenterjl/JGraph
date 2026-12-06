@@ -1129,6 +1129,11 @@ internal static partial class JgsBuiltins
         int U16(int at) => at + 2 <= bytes.Length ? System.Buffers.Binary.BinaryPrimitives.ReadUInt16LittleEndian(bytes.AsSpan(at)) : 0;
 
         int size = header.HeaderSize;
+        if (header.Os2)
+        {
+            return MatlabOs2BmpInfo(path, bytes, header);
+        }
+
         bool bitfields = size >= 40 && header.Compression == 3;
         string version = size switch
         {
