@@ -124,8 +124,26 @@ internal sealed partial class Interpreter
     /// <summary>R2025b's deletion with a subscript past the end (measured: <c>A = zeros(2); A(3, :) = []</c>).</summary>
     private void RefuseDeletionPastEnd(JgsValue index, int extent, Node at)
     {
-        if (!Dialect.IsMatlab || IsLogicalIndex(index))
+        if (!Dialect.IsMatlab)
         {
+            return;
+        }
+
+        // A mask with a true past the end is the same refusal (open item 366, ADR 0402: probe p10b2 vr13).
+        if (IsLogicalIndex(index))
+        {
+            if (index.Type == JgsType.Array && index.ArrayLength > extent)
+            {
+                for (int k = extent; k < index.ArrayLength; k++)
+                {
+                    if (index.ElementAt(k).AsNumber != 0)
+                    {
+                        throw new JgsRuntimeException(at.Line, at.Column, "MATLAB:subsdeldimmismatch",
+                            "Matrix index is out of range for deletion.");
+                    }
+                }
+            }
+
             return;
         }
 
@@ -252,6 +270,24 @@ internal sealed partial class Interpreter
         Expr target, JgsValue existing, IReadOnlyList<Expr> subscripts, JgsValue rhs, Node at, JgsEnvironment env)
     {
         bool deleting = IsDeletion(rhs);
+
+        // An empty that does not delete from a calendarDuration, in R2025b's words (open item 366, ADR 0402;
+        // probe p10b2 vr46, p10b3 q1): a number's count, and '' no calendarDuration.
+        if (Dialect.IsMatlab && !deleting && JgsBuiltins.IsCalendarDuration(existing) && IsEmptyPlain(rhs))
+        {
+            if (rhs.Type == JgsType.String)
+            {
+                throw new JgsRuntimeException(at.Line, at.Column, "MATLAB:calendarDuration:InvalidAssignment",
+                    "Right hand side of an assignment must be a calendarDuration or a duration array.");
+            }
+
+            if (rhs.Type == JgsType.Array && !rhs.IsTime && !rhs.IsCategorical)
+            {
+                throw new JgsRuntimeException(at.Line, at.Column, "MATLAB:matrix:singleSubscriptNumelMismatch",
+                    "Unable to perform assignment because the left and right sides have a different number of elements.");
+            }
+        }
+
         if (!deleting && !(rhs.Type == JgsType.Struct && rhs.ClassName is null))
         {
             throw new JgsRuntimeException(at.Line, at.Column, "MATLAB:heterogeneousAssignment",

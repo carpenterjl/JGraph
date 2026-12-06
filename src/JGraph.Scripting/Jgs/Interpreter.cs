@@ -2973,7 +2973,7 @@ internal sealed partial class Interpreter
                     Line = statement.Line,
                     Column = statement.Column,
                 };
-                EvaluateAssign(assignment, env);
+                AssignOneOfMany(assignment, env); // never a deletion (open item 366, ADR 0402)
             }
 
             // An unsuppressed [a, b] = ... echoes each target it wrote, in order, '~' skipped; a target
@@ -5759,6 +5759,13 @@ internal sealed partial class Interpreter
             }
         }
 
+        // A time against an integer or a single is the time class's own refusal, before the integer
+        // class's and before a char partner is read as codes (open item 366, ADR 0402).
+        if (Dialect.IsMatlab && (left.IsTime || right.IsTime) && JgsBuiltins.TimeOperandRefusal(op, left, right) is { } timeRefusal)
+        {
+            throw new JgsRuntimeException(at.Line, at.Column, timeRefusal.Id, timeRefusal.Message);
+        }
+
         if (Dialect.IsMatlab && _stringComparisonDepth == 0 && (IsCharOperand(left) || IsCharOperand(right))
             && IsCodeOperand(left) && IsCodeOperand(right))
         {
@@ -5915,7 +5922,7 @@ internal sealed partial class Interpreter
     private JgsRuntimeException AssignShapeMismatch(JgsValue rhs, int rows, int cols, Node at) => Dialect.IsMatlab
         ? new JgsRuntimeException(at.Line, at.Column, "MATLAB:subsassigndimmismatch",
             $"Unable to perform assignment because the size of the left side is {rows}-by-{cols} and the size of the right side is "
-            + $"{JgsMatrix.RowCount(rhs)}-by-{JgsMatrix.ColCount(rhs)}.")
+            + (IsEmptyCharRow(rhs) ? "0-by-0." : $"{JgsMatrix.RowCount(rhs)}-by-{JgsMatrix.ColCount(rhs)}.")) // '' is 0-by-0 (ADR 0402)
         : new JgsRuntimeException(at.Line, at.Column, $"Cannot assign {rhs.ArrayLength} values into a {rows}x{cols} selection.");
 
     /// <summary>
@@ -7054,7 +7061,7 @@ internal sealed partial class Interpreter
         }
     }
 
-    private JgsValue EvaluateAssign(AssignExpr assign, JgsEnvironment env)
+    private JgsValue EvaluateAssignCore(AssignExpr assign, JgsEnvironment env) // EvaluateAssign: Interpreter.Deletions.cs (ADR 0402)
     {
         // M16: the target's shape decides the order of the write's parts. A paren index directly on
         // a variable runs its right-hand side first; every other shape runs its subscripts and
@@ -7442,6 +7449,7 @@ internal sealed partial class Interpreter
 
         if (op == TokenType.Assign)
         {
+            rhs = EmptyCharAsEmpty(callee, rhs); // x(2, :) = Q with Q = '' writes the 0-by-0 (open item 366, ADR 0402)
             rhs = ReconcileWrittenValue(callee, rhs, at);
         }
 
@@ -7456,6 +7464,8 @@ internal sealed partial class Interpreter
         {
             return DeleteSlice(target, callee, rowIndex, colIndex, rows, cols, at, env);
         }
+
+        RefuseEmptyIntoShapelessGrid(callee, rhs, op, rowIndex, colIndex, at); // x = []; x(2, :) = zeros(0, 0) (ADR 0402)
 
         // A(:, j) = v on the shapeless 0-by-0 empty (M96b). ':' normally means "every one there is",
         // and there are none — but MATLAB grows here rather than writing nothing, taking the extent
@@ -7647,6 +7657,15 @@ internal sealed partial class Interpreter
         Expr target, JgsValue current, JgsValue? rowIndex, JgsValue? colIndex, int rows, int cols, Node at, JgsEnvironment env)
     {
         bool deletingRows = colIndex is null;
+
+        // x(:, :) = [] takes every row and keeps the columns: 1-by-3 is 0-by-3 (open item 366, ADR 0402: probe p10b1 *_e_cc).
+        if (Dialect.IsMatlab && rowIndex is null && colIndex is null)
+        {
+            JgsValue rowless = CarryValueTags(current, JgsMatrix.BuildValues(0, cols, static (_, _) => JgsValue.Number(0)));
+            StoreBack(target, rowless, at, env);
+            return rowless;
+        }
+
         if (deletingRows == (rowIndex is null))
         {
             throw Dialect.IsMatlab && rowIndex is not null
@@ -7743,7 +7762,7 @@ internal sealed partial class Interpreter
     /// mismatches (measured). JGS keeps reading every empty array as the deletion it always was.
     /// </summary>
     private bool IsDeletion(JgsValue rhs) => rhs.Type == JgsType.Array && rhs.ArrayLength == 0 && !rhs.IsStringArray
-        && (!Dialect.IsMatlab || (rhs.Rows == 0 && rhs.Cols == 0));
+        && (!Dialect.IsMatlab || (rhs.Rows == 0 && rhs.Cols == 0 && DeletionSyntaxAllows));
 
     /// <summary>A grown string array is still a string array; the tag lives on the wrapper a rebuild replaces.</summary>
     private static JgsValue KeepTextKind(JgsValue source, JgsValue rebuilt)
@@ -7784,6 +7803,7 @@ internal sealed partial class Interpreter
     private JgsValue DeleteElements(Expr target, JgsValue current, JgsValue index, Node at, JgsEnvironment env)
     {
         RefuseNonPositive(index, 0, at); // M14: a bad subscript is refused before anything is rebuilt
+        RefuseDeletionPastEnd(index, current.ArrayLength, at); // x(5) = [] on three (open item 366, ADR 0402)
 
         // Nothing to remove from something that is already empty, and rebuilding it would cost it
         // its shape: zeros(0, 3) would come back 1-by-0 and [] would stop being 0-by-0 (M96b).
@@ -8121,7 +8141,7 @@ internal sealed partial class Interpreter
                 needed = Highest(picks) + 1;
                 if (op == TokenType.Assign && rhs.Type == JgsType.Array && rhs.ArrayLength != picks.Length)
                 {
-                    throw AssignCountMismatch(rhs.ArrayLength, picks.Length, at);
+                    throw EmptyIntoShapeless(callee, rhs, at) ?? AssignCountMismatch(rhs.ArrayLength, picks.Length, at);
                 }
             }
             else
@@ -8135,7 +8155,8 @@ internal sealed partial class Interpreter
                 {
                     if (rhs.ArrayLength != 1)
                     {
-                        throw new JgsRuntimeException(at.Line, at.Column, "MATLAB:matrix:singleSubscriptNumelMismatch", CountMismatch);
+                        throw EmptyIntoShapeless(callee, rhs, at)
+                            ?? new JgsRuntimeException(at.Line, at.Column, "MATLAB:matrix:singleSubscriptNumelMismatch", CountMismatch);
                     }
 
                     rhs = rhs.ElementAt(0);

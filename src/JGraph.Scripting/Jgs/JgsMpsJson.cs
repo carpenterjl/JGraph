@@ -591,7 +591,7 @@ internal static class JgsMpsJson
                         continue;
                     }
 
-                    DateTime wall = JgsTime.WallClock(ms[i], tag, out int cycles);
+                    DateTime wall = JgsTime.WallClock(ms[i], tag, out double cycles);
                     parts["Day"][i] = wall.Day;
                     parts["Hour"][i] = wall.Hour;
                     parts["Minute"][i] = wall.Minute;

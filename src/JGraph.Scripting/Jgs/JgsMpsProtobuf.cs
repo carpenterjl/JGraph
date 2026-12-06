@@ -1723,7 +1723,7 @@ internal static class JgsMpsProtobuf
                     continue;
                 }
 
-                DateTime wall = JgsTime.WallClock(ms[i], tag, out int cycles);
+                DateTime wall = JgsTime.WallClock(ms[i], tag, out double cycles);
                 parts["Year"][i] = JgsTime.YearOf(wall, cycles);
                 parts["Month"][i] = wall.Month;
                 parts["Day"][i] = wall.Day;

@@ -634,10 +634,20 @@ internal static partial class JgsBuiltins
                 continue;
             }
 
-            DateTime at = JgsTime.WallClock(ms, tag);
-            at = at.AddMonths((int)(sign * months));
-            at = at.AddDays(sign * days);
-            values[i] = JgsTime.FromWallClock(at, tag) + (sign * millis);
+            // Read where .NET holds the year, the months and days taken in whole four-hundred-year cycles first,
+            // and moved back by those cycles: datetime(1e7, 1, 1) + calyears(5) is the year 10000005 (open item
+            // 366, ADR 0402; probe p10b6), where the wall clock of a year past 9999 was read as no year at all.
+            DateTime at = JgsTime.WallClock(ms, tag, out double cycles);
+            int home = at.Year is < 1200 or > 6000 ? (int)System.Math.Floor((at.Year - 2000) / 400.0) : 0; // a zone's rules are read in the real year where .NET holds it
+            at = at.AddYears(-400 * home);
+            cycles += home;
+            double shiftMonths = sign * System.Math.Truncate(months);
+            double monthCycles = System.Math.Truncate(shiftMonths / 4800);
+            double shiftDays = sign * days;
+            double dayCycles = System.Math.Truncate(shiftDays / 146097);
+            at = at.AddMonths((int)(shiftMonths - (4800 * monthCycles)));
+            at = at.AddDays(shiftDays - (146097 * dayCycles));
+            values[i] = JgsTime.FromWallClock(at, tag, cycles + monthCycles + dayCycles) + (sign * millis);
         }
 
         return TimeLike(source.Length >= parts.Length ? moment : JgsValue.Number(0), values, tag);

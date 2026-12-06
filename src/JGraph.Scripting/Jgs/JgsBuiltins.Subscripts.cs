@@ -112,7 +112,11 @@ internal static partial class JgsBuiltins
             // Bound as an assignment binds them, so the write leaves the caller's own value alone.
             scope.Declare(SubscriptValue, interpreter.CopyForBinding(args[0]));
             scope.Declare(SubscriptRight, interpreter.CopyForBinding(args[2]));
-            interpreter.EvaluateSource(SubscriptValue + chain + " = " + SubscriptRight + ";", scope, line, col, asStatement: true);
+
+            // subsasgn deletes by the value, where a statement deletes by its text: a 0-by-0 double or
+            // char is written back as the literal that deletes (open item 366, ADR 0402; probe p10b3 sa1-sa16).
+            string right = SubsasgnDeletionLiteral(args[2]) ?? SubscriptRight;
+            interpreter.EvaluateSource(SubscriptValue + chain + " = " + right + ";", scope, line, col, asStatement: true);
             return scope.TryGet(SubscriptValue, out JgsValue changed) ? changed : args[0];
         }
 
@@ -222,6 +226,23 @@ internal static partial class JgsBuiltins
                         : inner.MultiOutput(args, wanted, line, col),
             }));
         }
+    }
+
+    /// <summary>
+    /// The literal subsasgn writes for a right-hand side R2025b's subsasgn deletes with: <c>[]</c> for a
+    /// 0-by-0 double (a sparse one too), <c>''</c> for a 0-by-0 char; null for every other value, an
+    /// integer, single or logical empty included (open item 366, ADR 0402; probe p10b3 sa1-sa16).
+    /// </summary>
+    private static string? SubsasgnDeletionLiteral(JgsValue value)
+    {
+        if (value.Type is not (JgsType.Array or JgsType.String or JgsType.Sparse) || value.IsStringArray)
+        {
+            return null;
+        }
+
+        int[] dims = SizeDims(value);
+        return dims is not [0, 0] ? null
+            : ClassOf(value, JgsDialect.Matlab) switch { "double" => "[]", "char" => "''", _ => null };
     }
 
     /// <summary>

@@ -950,7 +950,7 @@ internal static partial class JgsBuiltins
                 continue;
             }
 
-            DateTime wall = JgsTime.WallClock(source[i], tag, out int cycles);
+            DateTime wall = JgsTime.WallClock(source[i], tag, out double cycles);
             double part = given.Length == 1 ? given[0] : given[i];
             double year = JgsTime.YearOf(wall, cycles), month = wall.Month, day = wall.Day, hour = wall.Hour, minute = wall.Minute;
             double second = JgsTime.SecondsOf(wall);

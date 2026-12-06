@@ -256,8 +256,14 @@ internal sealed partial class Interpreter
                 "Deleting from a struct array takes one subscript.");
         }
 
-        int[] doomed = StructPicks(
-            EvaluateIndexArgument(subscripts[0], payload.Length, env), payload.Length, "struct array", at);
+        JgsValue? named = EvaluateIndexArgument(subscripts[0], payload.Length, env);
+        if (named is not null && Dialect.IsMatlab)
+        {
+            RefuseNonPositive(named, 0, at);
+            RefuseDeletionPastEnd(named, payload.Length, at); // s(5) = [] on three (open item 366, ADR 0402)
+        }
+
+        int[] doomed = StructPicks(named, payload.Length, "struct array", at);
         var drop = new HashSet<int>(doomed);
         var kept = new List<Dictionary<string, JgsValue>>(payload.Length - drop.Count);
         for (int i = 0; i < payload.Length; i++)
@@ -290,7 +296,19 @@ internal sealed partial class Interpreter
     private JgsValue AssignIntoStruct(
         Expr target, JgsValue existing, IReadOnlyList<Expr> subscripts, JgsValue rhs, Node at, JgsEnvironment env)
     {
-        bool deleting = rhs.Type == JgsType.Array && rhs.ArrayLength == 0;
+        bool deleting = rhs.Type == JgsType.Array && rhs.ArrayLength == 0 && DeletionSyntaxAllows; // open item 366, ADR 0402
+
+        // An empty that does not delete from a calendarDuration, in R2025b's words (open item 366, ADR 0402;
+        // probe p10b2 vr46, p10b3 q1): a number's count, and '' no calendarDuration.
+        if (Dialect.IsMatlab && !deleting && JgsBuiltins.IsCalendarDuration(existing) && IsEmptyPlain(rhs))
+        {
+            throw rhs.Type == JgsType.String
+                ? new JgsRuntimeException(at.Line, at.Column, "MATLAB:calendarDuration:InvalidAssignment",
+                    "Right hand side of an assignment must be a calendarDuration or a duration array.")
+                : new JgsRuntimeException(at.Line, at.Column, "MATLAB:matrix:singleSubscriptNumelMismatch",
+                    "Unable to perform assignment because the left and right sides have a different number of elements.");
+        }
+
         if (!deleting && rhs.Type != JgsType.Struct)
         {
             throw Dialect.IsMatlab
@@ -308,6 +326,15 @@ internal sealed partial class Interpreter
         else
         {
             JgsStructArray payload = existing.AsStructArray;
+
+            // Unlike fields are refused before the subscript is read: x(0) = struct([]) is the dissimilar
+            // structures (open item 366, ADR 0402: probe p10b1 sct_st0_*).
+            if (Dialect.IsMatlab && !SameFieldSet(payload.FieldNames, rhs.AsStructArray.FieldNames))
+            {
+                throw new JgsRuntimeException(at.Line, at.Column, "MATLAB:heterogeneousStrucAssignment",
+                    "Subscripted assignment between dissimilar structures.");
+            }
+
             int[] picks = WritePicks(
                 EvaluateIndexArgument(
                     Single(subscripts, at, "A struct-array index"), payload.Length, env),

@@ -438,6 +438,7 @@ internal sealed partial class Interpreter
     {
         bool deleting = (rhs.Type == JgsType.Array && rhs.ArrayLength == 0 && !rhs.IsStringArray)
             || (rhs.Type == JgsType.String && rhs.AsString.Length == 0); // a(2) = '' deletes too (R2025b, probe_116)
+        deleting &= DeletionSyntaxAllows; // only a deletion literal deletes (open item 366, ADR 0402)
         JgsClass definition = existing.Type == JgsType.Object ? existing.ObjectClass : rhs.ObjectClass;
         if (!deleting)
         {

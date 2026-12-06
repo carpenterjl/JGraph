@@ -9,6 +9,8 @@ internal static partial class JgsBuiltins
         var result = JgsValue.Cell((names ?? []).Select(JgsValue.Str).ToArray());
         if (names is not null)
             result.Reshape(names.Count, 1);
+        else if (JgsRunningDialect.ThreadIsMatlab)
+            result.Reshape(0, 0); // R2025b's {} for a table without row names (open item 366, ADR 0402; probe p10b7 td13, td14)
         return result;
     }
     private static void RegisterTableCompatibility(JgsEnvironment env, JGraphScriptGlobals host)

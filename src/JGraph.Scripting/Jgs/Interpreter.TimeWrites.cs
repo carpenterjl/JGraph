@@ -84,7 +84,9 @@ internal sealed partial class Interpreter
 
         if (IsPlainNumeric(rhs))
         {
-            throw new JgsRuntimeException(at.Line, at.Column, NumericIntoDatetime);
+            throw JgsRunningDialect.ThreadIsMatlab
+                ? new JgsRuntimeException(at.Line, at.Column, "MATLAB:datetime:InvalidNumericAssignment", NumericIntoDatetime)
+                : new JgsRuntimeException(at.Line, at.Column, NumericIntoDatetime);
         }
 
         throw new JgsRuntimeException(at.Line, at.Column, NotADatetimeRhs);
@@ -97,9 +99,16 @@ internal sealed partial class Interpreter
             var values = new double[texts.Length];
             for (int i = 0; i < values.Length; i++)
             {
+                // The empty text is NaN in R2025b, as it is NaT in a datetime (open item 366, ADR 0402: probe p10b1 dur_q_*).
+                if (JgsRunningDialect.ThreadIsMatlab && texts[i].Trim().Length == 0)
+                {
+                    values[i] = double.NaN;
+                    continue;
+                }
+
                 if (!JgsTime.TryParseDuration(texts[i], out values[i]))
                 {
-                    throw new JgsRuntimeException(at.Line, at.Column, NotADurationRhs);
+                    throw NotADuration(at);
                 }
             }
 
@@ -123,8 +132,13 @@ internal sealed partial class Interpreter
             return Shaped(values, rhs);
         }
 
-        throw new JgsRuntimeException(at.Line, at.Column, NotADurationRhs);
+        throw NotADuration(at);
     }
+
+    /// <summary>A value a duration does not take, with R2025b's identifier in MATLAB code (open item 366, ADR 0402).</summary>
+    private static JgsRuntimeException NotADuration(Node at) => JgsRunningDialect.ThreadIsMatlab
+        ? new JgsRuntimeException(at.Line, at.Column, "MATLAB:duration:InvalidAssignment", NotADurationRhs)
+        : new JgsRuntimeException(at.Line, at.Column, NotADurationRhs);
 
     /// <summary>
     /// The pieces of text a right-hand side is, or null: a char row is one, a string array its

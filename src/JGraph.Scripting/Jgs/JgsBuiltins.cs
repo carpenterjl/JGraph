@@ -528,8 +528,8 @@ internal static partial class JgsBuiltins
                 // January in year 0 (datevec(0) is [0 0 0 0 0 0], datestr(0) 00-Jan-0000).
                 dayZero[i] = System.Math.Floor(serials[i]) == 0;
                 double ms = System.Math.Round(JgsTime.FromDatenum(dayZero[i] ? serials[i] + 1 : serials[i])); // to the millisecond, as FromOADate reads one
-                moments[i] = JgsTime.WallClock(ms, null, out int cycles);
-                years[i] = JgsTime.YearOf(moments[i], cycles);
+                moments[i] = JgsTime.WallClock(ms, null, out double cycles);
+                years[i] = (int)System.Math.Clamp(JgsTime.YearOf(moments[i], cycles), int.MinValue, int.MaxValue);
             }
 
             string shape = DatestrShape("datestr", args, moments, line, col, serials);

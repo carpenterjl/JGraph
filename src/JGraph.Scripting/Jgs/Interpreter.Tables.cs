@@ -450,6 +450,14 @@ internal sealed partial class Interpreter
             return rhs;
         }
 
+        // An empty that does not delete (zeros(0, 0), '', a variable holding []) is R2025b's height refusal
+        // (open item 366, ADR 0402; probe p10b2 vr42, p10b3 q3).
+        if (Dialect.IsMatlab && IsEmptyPlain(rhs))
+        {
+            throw new JgsRuntimeException(paren.Line, paren.Column, "MATLAB:table:RowDimensionMismatch",
+                "To assign to or create a variable in a table, the number of rows must match the height of the table.");
+        }
+
         if (rhs.Type is not (JgsType.Table or JgsType.Cell))
         {
             throw new JgsRuntimeException(paren.Line, paren.Column,
@@ -712,6 +720,15 @@ internal sealed partial class Interpreter
                 && (rowIndex.AsNumber < Dialect.IndexBase || rowIndex.AsNumber != Math.Floor(rowIndex.AsNumber)))
             {
                 throw new JgsRuntimeException(at.Line, at.Column, "Array indices must be positive integers or logical values.");
+            }
+
+            // A row past the height is R2025b's own refusal (open item 366, ADR 0402; probe p10b2 vr41).
+            if (Dialect.IsMatlab && rowIndex.Type is JgsType.Number or JgsType.Array && !rowIndex.IsStringArray
+                && !JgsBuiltins.IsLogicalValue(rowIndex)
+                && (rowIndex.Type == JgsType.Number ? rowIndex.AsNumber > table.RowCount
+                    : System.Array.Exists(rowIndex.BoxedElements(), e => e.AsNumber > table.RowCount)))
+            {
+                throw new JgsRuntimeException(at.Line, at.Column, "MATLAB:table:RowIndexOutOfRange", "Row index exceeds table dimensions.");
             }
 
             foreach (int r in TableRowPositions(table, rowIndex, at))

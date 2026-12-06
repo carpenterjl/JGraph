@@ -761,6 +761,29 @@ internal static partial class JgsBuiltins
     }
 
     /// <summary>
+    /// A dot read of a name the table has no variable for. In the MATLAB dialect R2025b's words, a name of any
+    /// length included: <c>MATLAB:table:UnrecognizedVarName</c>, and for <c>T.Variables</c> on a table whose
+    /// variables dimension has another name, <c>MATLAB:table:VariablesDimNameNondefault</c> pointing at that
+    /// name (open item 366, ADR 0402; probe p10b2 tl1 to tl13). JGS lists the variables.
+    /// </summary>
+    internal static JgsRuntimeException UnknownTableDot(Table table, string name, int line, int col)
+    {
+        if (!JgsRunningDialect.ThreadIsMatlab)
+        {
+            return new JgsRuntimeException(line, col,
+                $"The table has no variable '{name}'. Its variables are: {string.Join(", ", table.ColumnNames)}.");
+        }
+
+        if (name == "Variables" && table.DimensionNames is { Count: 2 } dimensions && dimensions[1] != "Variables")
+        {
+            return new JgsRuntimeException(line, col, "MATLAB:table:VariablesDimNameNondefault",
+                $"Unrecognized table variable name 'Variables'. If you intended to access the variables, use '{dimensions[1]}' for this table instead.");
+        }
+
+        return new JgsRuntimeException(line, col, "MATLAB:table:UnrecognizedVarName", $"Unrecognized table variable name '{name}'.");
+    }
+
+    /// <summary>
     /// A table column as a script value — what <c>T.Code</c> reads: numeric columns come back as
     /// column vectors, text columns as cells of char (so <c>T.Code{2}</c> braces in).
     /// </summary>
@@ -770,8 +793,7 @@ internal static partial class JgsBuiltins
         if (table.RowTimes is { } time && columnName == time.Name) return TableColumnValue(new Table([time]), columnName, line, col);
         if (!table.TryGetColumn(columnName, out TableColumn column))
         {
-            throw new JgsRuntimeException(line, col,
-                $"The table has no variable '{columnName}'. Its variables are: {string.Join(", ", table.ColumnNames)}.");
+            throw UnknownTableDot(table, columnName, line, col);
         }
 
         if (column is JgsTimeColumn times) return times.ToValue();

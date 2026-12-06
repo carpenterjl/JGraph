@@ -742,9 +742,14 @@ internal sealed partial class Interpreter
         _ => false,
     };
 
-    /// <summary>The right-hand sides R2025b reads as a deletion: the literal <c>[]</c> and <c>''</c> (probe p9d3 e1 to e5).</summary>
+    /// <summary>
+    /// The right-hand sides R2025b reads as a deletion: the literal <c>[]</c> and <c>''</c> (probe p9d3 e1 to e5),
+    /// also bracketed once more, <c>[[]]</c> and <c>['']</c> (open item 366, ADR 0402: probe p10b2 lt3, lt8; never
+    /// <c>[[] []]</c> or <c>[[]; []]</c>).
+    /// </summary>
     private static bool IsDeletionLiteral(Expr value) =>
         value is ArrayLiteral { Elements.Count: 0 } or StringLiteral { IsChar: true, Value.Length: 0 }
+        || (value is ArrayLiteral { Elements: [var only] } && IsDeletionLiteral(only))
         || (value is MatrixLiteral literal && literal.Rows.All(static row => row.Count == 0));
 
     /// <summary>A value of a built-in kind a colon write takes whole: numbers, text, cells and plain structs.</summary>
@@ -785,6 +790,12 @@ internal sealed partial class Interpreter
         if (deletion)
         {
             throw new JgsRuntimeException(assign.Line, assign.Column, "MATLAB:badnullindex", "Deletion requires an existing variable.");
+        }
+
+        // x(:) = seconds(1) is the class's own colon on nothing: its 0-by-0 (open item 366, ADR 0402).
+        if (subscripts is [AllExpr] && ColonOfObjectOnNothing(container, rhs, assign, env) is { } objectEmpty)
+        {
+            return objectEmpty;
         }
 
         if (!IsPlainWriteKind(rhs))

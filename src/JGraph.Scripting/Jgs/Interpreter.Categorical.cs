@@ -113,7 +113,8 @@ internal sealed partial class Interpreter
         double[] codes = JgsCategorical.CodesOf(existing);
         int rows = existing.Rows;
         int cols = existing.Cols;
-        bool deleting = rhs.Type == JgsType.Array && rhs.ArrayLength == 0 && !rhs.IsStringArray && !rhs.IsCategorical;
+        bool deleting = rhs.Type == JgsType.Array && rhs.ArrayLength == 0 && !rhs.IsStringArray && !rhs.IsCategorical
+            && DeletionSyntaxAllows; // only a deletion literal deletes (open item 366, ADR 0402)
         if (subscripts.Count is not (1 or 2))
         {
             throw new JgsRuntimeException(at.Line, at.Column, "A categorical is written with one or two subscripts.");
@@ -129,7 +130,9 @@ internal sealed partial class Interpreter
             }
             else
             {
-                string?[] names = JgsCategorical.TextNames(rhs) ?? (IsBareMissing(rhs) ? new string?[] { null } : null)
+                // An empty number that does not delete is no text (open item 366, ADR 0402; probe p10b2 vr33).
+                bool emptyNumber = Dialect.IsMatlab && rhs.Type == JgsType.Array && rhs.ArrayLength == 0 && !rhs.IsStringArray;
+                string?[] names = (emptyNumber ? null : JgsCategorical.TextNames(rhs)) ?? (IsBareMissing(rhs) ? new string?[] { null } : null)
                     ?? throw new JgsRuntimeException(at.Line, at.Column, "MATLAB:categorical:InvalidRHS",
                         "Right hand side of an assignment to a categorical array must be a categorical or text representing a category name.");
                 (written, tag) = JgsCategorical.Absorb(tag, names, at.Line, at.Column);
@@ -157,7 +160,8 @@ internal sealed partial class Interpreter
                     var drop = new HashSet<int>(WritePicks(index, codes.Length, at));
                     if (drop.Any(slot => slot >= codes.Length))
                     {
-                        throw new JgsRuntimeException(at.Line, at.Column, "MATLAB:subsdeldimmismatch", "Index exceeds array bounds.");
+                        throw new JgsRuntimeException(at.Line, at.Column, "MATLAB:subsdeldimmismatch",
+                            Dialect.IsMatlab ? "Matrix index is out of range for deletion." : "Index exceeds array bounds."); // probe p10b2 vr34
                     }
 
                     result = [.. codes.Where((_, i) => !drop.Contains(i))];

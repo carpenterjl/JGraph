@@ -636,6 +636,17 @@ internal sealed partial class Interpreter
         }
 
         JgsValue written = WriteIntoSlot(current, level, target, assign, rhs, env, out JgsValue result);
+
+        // T.v(2) = [] deletes from the variable only where the rows stay: R2025b refuses a deletion that would
+        // change the table's height (open item 366, ADR 0402; probe p10b2 vr43), where the height was refused after.
+        if (Dialect.IsMatlab && known && _deletionSyntax == true && field != "Properties" && table.RowCount > 0
+            && target is CallExpr or IndexExpr && ReferenceEquals(InnerOf(target), level)
+            && written.Type is JgsType.Array or JgsType.Cell or JgsType.String && written.Rows != table.RowCount)
+        {
+            throw new JgsRuntimeException(level.Line, level.Column, "MATLAB:table:EmptyAssignmentToVariableRows",
+                "When deleting elements from a table variable using indexed assignment, the number of rows must not change. Specify the first subscript as a colon (':') and exactly one other subscript that is not a colon.");
+        }
+
         StoreBack(holderExpr, JgsValue.Table(SetTableMember(table, field, written, whole: false, level)), assign, env);
         return result;
     }
@@ -931,17 +942,35 @@ internal sealed partial class Interpreter
     /// their own name, a variable replaced, added or — <c>T.Var = []</c>, the whole variable set
     /// to the empty double — removed.
     /// </summary>
-    private static Table SetTableMember(Table table, string field, JgsValue value, bool whole, Node at)
+    private Table SetTableMember(Table table, string field, JgsValue value, bool whole, Node at)
     {
         if (field == "Properties")
         {
             return JgsBuiltins.WithTableProperties(table, value, at.Line, at.Column);
         }
 
-        if (whole && value.Type == JgsType.Array && value.ArrayLength == 0 && !value.IsStringArray
-            && table.TryGetColumn(field, out TableColumn doomed) && string.Equals(doomed.Name, field, StringComparison.Ordinal))
+        // In the MATLAB dialect only the literal [] deletes, as R2025b reads the statement: T.x = zeros(0) or
+        // T.x = e with e = [] is a variable written (the height refused), and the literal on a name the table
+        // has no variable for is MATLAB:table:UnrecognizedVarNameDeleting (open item 366, ADR 0402; probe p10b7).
+        bool deletes = whole && value.Type == JgsType.Array && value.ArrayLength == 0 && !value.IsStringArray && DeletionSyntaxAllows;
+        if (deletes && table.TryGetColumn(field, out TableColumn doomed) && string.Equals(doomed.Name, field, StringComparison.Ordinal))
         {
             return JgsBuiltins.WithoutColumn(table, field);
+        }
+
+        if (deletes && Dialect.IsMatlab && _deletionSyntax == true && !(table.RowTimes is { } rowTimes && rowTimes.Name == field)
+            && !(table.RowTimes is null && field == (table.DimensionNames?[0] ?? "Row")))
+        {
+            throw new JgsRuntimeException(at.Line, at.Column, "MATLAB:table:UnrecognizedVarNameDeleting",
+                $"Cannot delete '{field}' from the table because it does not exist. Assigning the literal value [] to a variable in a table deletes the variable. To create a new variable in the table with the value [], use T.{field} = zeros(0) or assign first to a temporary workspace variable.");
+        }
+
+        // An empty that does not delete has the wrong height before it has the wrong type: t.x = '' on a table of
+        // two rows is R2025b's RowDimensionMismatch (probe p10b7 td7).
+        if (Dialect.IsMatlab && whole && table.RowCount != 0 && value.Type is JgsType.String && IsEmptyPlain(value))
+        {
+            throw new JgsRuntimeException(at.Line, at.Column, "MATLAB:table:RowDimensionMismatch",
+                "To assign to or create a variable in a table, the number of rows must match the height of the table.");
         }
 
         TableColumn column = JgsBuiltins.TableColumnFrom("table", field, value, at.Line, at.Column);

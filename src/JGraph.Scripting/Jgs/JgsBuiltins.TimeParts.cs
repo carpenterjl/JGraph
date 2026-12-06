@@ -64,7 +64,7 @@ internal static partial class JgsBuiltins
             var values = new double[source.Length * 6];
             for (int r = 0; r < source.Length; r++)
             {
-                DateTime at = JgsTime.WallClock(source[r], zone, out int cycles);
+                DateTime at = JgsTime.WallClock(source[r], zone, out double cycles);
                 double[] row = [JgsTime.YearOf(at, cycles), at.Month, at.Day, at.Hour, at.Minute, JgsTime.SecondsOf(at)];
 
                 // A serial in [0, 1) is R2025b's year 0, month 0, day 0 and its time (open item 342,
@@ -114,7 +114,7 @@ internal static partial class JgsBuiltins
             JgsTimeTag? tag = moment.TimeTag;
             return MapMs(moment, ms =>
             {
-                DateTime at = JgsTime.WallClock(ms, tag, out int cycles);
+                DateTime at = JgsTime.WallClock(ms, tag, out double cycles);
                 return (JgsTime.YearOf(at, cycles) * 10000) + (at.Month * 100) + at.Day;
             });
         });
@@ -320,7 +320,7 @@ internal static partial class JgsBuiltins
     /// wall clock and how many four-hundred-year cycles back it was read, which only the year needs
     /// (open item 66).
     /// </summary>
-    private static Func<JgsValue, int, int, JgsValue> FieldReader(string name, Func<DateTime, int, int> read) =>
+    private static Func<JgsValue, int, int, JgsValue> FieldReader(string name, Func<DateTime, double, double> read) =>
         (argument, line, col) =>
         {
             JgsValue moment = RequireDatetime(name, argument, line, col);
@@ -329,7 +329,7 @@ internal static partial class JgsBuiltins
             // zoned datetime stores the instant. An unzoned one is its own wall clock, so nothing
             // that never mentions a zone reads differently.
             JgsTimeTag? tag = moment.TimeTag;
-            return MapMs(moment, ms => read(JgsTime.WallClock(ms, tag, out int cycles), cycles), keepsInfinity: name == "year");
+            return MapMs(moment, ms => read(JgsTime.WallClock(ms, tag, out double cycles), cycles), keepsInfinity: name == "year");
         };
 
     /// <summary>
@@ -365,7 +365,7 @@ internal static partial class JgsBuiltins
             return cell;
         }
 
-        Func<DateTime, int, int> read = (name, kind) switch
+        Func<DateTime, double, double> read = (name, kind) switch
         {
             ("day", "dayofmonth") => static (m, _) => m.Day,
             ("day", "dayofweek") => static (m, _) => (int)m.DayOfWeek + 1,
@@ -397,7 +397,7 @@ internal static partial class JgsBuiltins
     /// Declares one of the grouped accessors, which hands back its parts as several outputs —
     /// <c>[y, m, d] = ymd(t)</c> — and as a single row when only one output is wanted.
     /// </summary>
-    private static void Parts(JgsEnvironment env, string name, Func<DateTime, int, double[]> read)
+    private static void Parts(JgsEnvironment env, string name, Func<DateTime, double, double[]> read)
     {
         JgsValue[] Split(IReadOnlyList<JgsValue> args, int wanted, int line, int col)
         {
@@ -415,7 +415,7 @@ internal static partial class JgsBuiltins
             JgsTimeTag? tag = moment.TimeTag;
             for (int i = 0; i < source.Length; i++)
             {
-                double[] parts = read(JgsTime.WallClock(source[i], tag, out int cycles), cycles);
+                double[] parts = read(JgsTime.WallClock(source[i], tag, out double cycles), cycles);
                 for (int f = 0; f < fields; f++)
                 {
                     columns[f][i] = parts[f];
@@ -500,7 +500,7 @@ internal static partial class JgsBuiltins
             return ms;
         }
 
-        DateTime at = JgsTime.WallClock(ms, tag, out int cycles);
+        DateTime at = JgsTime.WallClock(ms, tag, out double cycles);
         DateTime start = unit switch
         {
             "year" => new DateTime(at.Year, 1, 1),

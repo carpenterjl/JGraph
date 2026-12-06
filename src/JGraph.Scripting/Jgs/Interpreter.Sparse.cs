@@ -42,6 +42,14 @@ internal sealed partial class Interpreter
                 JgsBuiltins.SparseSubscript(held, read, Dialect, at.Line, at.Column), rhs, at);
         }
 
+        // An empty that is not the literal [] does not delete from a sparse matrix: R2025b's count refusal in its
+        // sparse words (open item 366, ADR 0402; probe p10b2 vr30).
+        if (op == TokenType.Assign && !DeletionSyntaxAllows && rhs.Type == JgsType.Array && rhs.ArrayLength == 0 && !rhs.IsStringArray)
+        {
+            throw new JgsRuntimeException(at.Line, at.Column, "MATLAB:index_assign_element_count_mismatch",
+                "In an assignment  A(I) = B, the number of elements in B and I must be the same.");
+        }
+
         // A complex matrix, or a complex value written into a real one, is written part by part; a
         // logical or single matrix keeps its class (open item 331, ADR 0369).
         StoreBack(target, JgsBuiltins.SparseAssignedAnyKind(held, indices, rhs, Dialect, at.Line, at.Column), at, env);

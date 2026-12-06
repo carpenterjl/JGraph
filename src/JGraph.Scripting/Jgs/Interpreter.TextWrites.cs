@@ -29,6 +29,19 @@ internal sealed partial class Interpreter
         "Unable to perform assignment because the left and right sides have a different number of elements.";
 
     /// <summary>
+    /// An empty number, logical or char that a write does not delete with (open item 366, ADR 0402): R2025b counts
+    /// it before it converts it. A string, time, categorical, struct or cell empty keeps its own refusal.
+    /// </summary>
+    private static bool IsEmptyPlainWritten(JgsValue rhs) =>
+        !rhs.IsStringArray && !rhs.IsTime && !rhs.IsCategorical
+        && ((rhs.Type == JgsType.Array && rhs.ArrayLength == 0) || (rhs.Type == JgsType.String && rhs.AsString.Length == 0));
+
+    /// <summary>The count mismatch of a text or cell write, with R2025b's identifier in MATLAB code (open item 366, ADR 0402).</summary>
+    private static JgsRuntimeException TextCountMismatch(Node at) => JgsRunningDialect.ThreadIsMatlab
+        ? new JgsRuntimeException(at.Line, at.Column, "MATLAB:matrix:singleSubscriptNumelMismatch", CountMismatch)
+        : new JgsRuntimeException(at.Line, at.Column, CountMismatch);
+
+    /// <summary>
     /// The value an <c>A(...) = rhs</c> write actually stores when either side is a string array: the
     /// element of a 1-by-1 string array rather than the array, a number spelled as text for a string
     /// array target, a text read as a number for a double target, and MATLAB's refusal for the
@@ -36,9 +49,17 @@ internal sealed partial class Interpreter
     /// </summary>
     private JgsValue ReconcileWrittenValue(JgsValue target, JgsValue rhs, Node at)
     {
-        // [] on the right is a deletion for every target; the write paths handle it themselves.
-        if (rhs.Type == JgsType.Array && rhs.ArrayLength == 0 && !rhs.IsStringArray)
+        // [] on the right is a deletion for every target; the write paths handle it themselves. An empty
+        // time that is not a deletion is converted, and refused, as any time is (open item 366, ADR 0402).
+        if (rhs.Type == JgsType.Array && rhs.ArrayLength == 0 && !rhs.IsStringArray
+            && !(rhs.IsTime && !target.IsTime && Dialect.IsMatlab && !DeletionSyntaxAllows))
         {
+            // A datetime takes no number, an empty one that does not delete included (probe p10b2 vr36).
+            if (target.IsDatetime && Dialect.IsMatlab && !DeletionSyntaxAllows && IsPlainNumeric(rhs))
+            {
+                throw new JgsRuntimeException(at.Line, at.Column, "MATLAB:datetime:InvalidNumericAssignment", NumericIntoDatetime);
+            }
+
             return rhs;
         }
 
@@ -263,6 +284,15 @@ internal sealed partial class Interpreter
 
         string text = callee.AsString;
         Expr subscript = subscripts[0];
+
+        // c(1, :) = [], c(:, :) = [] and c(1, 2) = [] delete from the 1-by-n matrix the row is: 0-by-n,
+        // 0-by-n and badnullassign (open item 366, ADR 0402: probe p10b1 chr_e_r1, chr_e_cc, chr_e_b).
+        if (Dialect.IsMatlab && subscripts.Count == 2 && rhs.Type == JgsType.Array && rhs.ArrayLength == 0
+            && !rhs.IsStringArray && DeletionSyntaxAllows)
+        {
+            return AssignIntoCharRowAsMatrix(target, text, subscripts, rhs, at, env);
+        }
+
         if (subscripts.Count == 2)
         {
             // c(1, k): the one row there is. Growing a char row downwards into a char matrix by
@@ -270,6 +300,19 @@ internal sealed partial class Interpreter
             int[] extents = [1, text.Length];
             JgsValue? rowIndex = EvaluateIndexArgument(subscripts[0], extents, 0, env);
             int[] rowPicks = WritePicks(rowIndex, 1, at);
+
+            // An empty text that does not delete ('' in a variable, "", char(zeros(0, 0))) is R2025b's 0-by-0
+            // against the block it names (open item 366, ADR 0402; probe p10b1 chr_eq_*, chr_dq_*, chr_ch00_*).
+            if (Dialect.IsMatlab && (IsEmptyCharRow(rhs)
+                || (rhs.IsStringArray && rhs.ArrayLength == 1 && rhs.ElementAt(0).AsString.Length == 0 && !JgsBuiltins.IsMissingText(rhs.ElementAt(0).AsString))))
+            {
+                int[] colPicks = WritePicks(EvaluateIndexArgument(subscripts[1], extents, 1, env), text.Length, at);
+                if (rowPicks.Length * colPicks.Length != 0)
+                {
+                    throw new JgsRuntimeException(at.Line, at.Column, "MATLAB:subsassigndimmismatch",
+                        $"Unable to perform assignment because the size of the left side is {rowPicks.Length}-by-{colPicks.Length} and the size of the right side is 0-by-0.");
+                }
+            }
             if (rowPicks.Length != 1 || rowPicks[0] != 0)
             {
                 return AssignIntoCharRowAsMatrix(target, text, subscripts, rhs, at, env);
@@ -283,13 +326,15 @@ internal sealed partial class Interpreter
         }
 
         JgsValue? index = EvaluateIndexArgument(subscript, text.Length, env);
-        bool deleting = (rhs.Type == JgsType.Array && rhs.ArrayLength == 0 && !rhs.IsStringArray)
-            || (rhs.Type == JgsType.String && rhs.AsString.Length == 0);
+        bool deleting = ((rhs.Type == JgsType.Array && rhs.ArrayLength == 0 && !rhs.IsStringArray)
+            || (rhs.Type == JgsType.String && rhs.AsString.Length == 0)) && DeletionSyntaxAllows; // open item 366, ADR 0402
         if (deleting)
         {
             string kept = string.Empty;
             if (index is not null)
             {
+                RefuseNonPositive(index, 0, at);
+                RefuseDeletionPastEnd(index, text.Length, at); // c(5) = [] on three (open item 366, ADR 0402)
                 var drop = new HashSet<int>(ComputePicks(AsIndexArray(index), text.Length, "char", at.Line, at.Column));
                 var builder = new StringBuilder(text.Length);
                 for (int i = 0; i < text.Length; i++)
@@ -317,7 +362,7 @@ internal sealed partial class Interpreter
 
         if (written.Length != 1 && written.Length != picks.Length)
         {
-            throw new JgsRuntimeException(at.Line, at.Column, CountMismatch);
+            throw TextCountMismatch(at);
         }
 
         int needed = Math.Max(text.Length, Highest(picks) + 1);
@@ -393,7 +438,7 @@ internal sealed partial class Interpreter
         // A time has no characters to give; R2025b's refusal is the count mismatch (measured).
         if (rhs.IsTime)
         {
-            throw new JgsRuntimeException(at.Line, at.Column, CountMismatch);
+            throw TextCountMismatch(at);
         }
 
         if (rhs.Type is JgsType.Number or JgsType.Complex || (rhs.Type == JgsType.Array && !JgsBuiltins.IsLogicalValue(rhs)))
@@ -402,8 +447,10 @@ internal sealed partial class Interpreter
             return Array.ConvertAll(numbers, static n => (char)(int)(n.Type == JgsType.Complex ? n.AsComplex.Real : n.AsNumber));
         }
 
-        throw new JgsRuntimeException(at.Line, at.Column,
-            $"Conversion to char from {MatlabClassWord(rhs)} is not possible.");
+        throw JgsRunningDialect.ThreadIsMatlab
+            ? new JgsRuntimeException(at.Line, at.Column, "MATLAB:invalidConversion", // open item 366, ADR 0402
+                $"Conversion to char from {JgsBuiltins.ClassOf(rhs, JgsDialect.Matlab)} is not possible.")
+            : new JgsRuntimeException(at.Line, at.Column, $"Conversion to char from {MatlabClassWord(rhs)} is not possible.");
     }
 
     // --- cells --------------------------------------------------------------------------------
@@ -422,11 +469,22 @@ internal sealed partial class Interpreter
             throw new JgsRuntimeException(at.Line, at.Column, "A cell takes a plain assignment, c(k) = {v}.");
         }
 
-        bool deleting = rhs.Type == JgsType.Array && rhs.ArrayLength == 0 && !rhs.IsStringArray;
+        bool deleting = rhs.Type == JgsType.Array && rhs.ArrayLength == 0 && !rhs.IsStringArray && DeletionSyntaxAllows; // ADR 0402
+        // An empty that is not a deletion is counted before it is converted: c(2) = zeros(0, 0) is the
+        // count mismatch, c([]) = int8([]) writes nothing (open item 366, ADR 0402: probe p10b1 cel_z00_*).
+        if (!deleting && rhs.Type != JgsType.Cell && Dialect.IsMatlab && IsEmptyPlainWritten(rhs))
+        {
+            int[] emptyShape = JgsBuiltins.SizeDims(rhs); // its own shape, which the size refusals name (cel_z10_*)
+            rhs = JgsValue.Cell(System.Array.Empty<JgsValue>());
+            rhs.Reshape(emptyShape.Length == 2 ? emptyShape[0] : 0, emptyShape.Length == 2 ? emptyShape[1] : 0);
+        }
+
         if (!deleting && rhs.Type != JgsType.Cell)
         {
             throw rhs.IsStringArray
                 ? NotConvertible("string", "cell", at)
+                : Dialect.IsMatlab && rhs.IsTime
+                ? NotConvertible(JgsBuiltins.ClassOf(rhs, JgsDialect.Matlab), "cell", at) // open item 366, ADR 0402
                 : Dialect.IsMatlab
                 ? new JgsRuntimeException(at.Line, at.Column, "MATLAB:invalidConversion", // R2025b's identifier (ADR 0354)
                     $"Conversion to cell from {MatlabClassWord(rhs)} is not possible.")
@@ -557,6 +615,8 @@ internal sealed partial class Interpreter
                         "Deleting from a cell matrix takes a whole row or column: c(i, :) = [] or c(:, j) = [].");
                 }
 
+                RefuseNonPositive(index, 0, at);
+                RefuseDeletionPastEnd(index, cells.Length, at); // c(5) = [] on three (open item 366, ADR 0402)
                 var drop = new HashSet<int>(ComputePicks(AsIndexArray(index), cells.Length, "cell", at.Line, at.Column));
                 var kept = new List<JgsValue>(cells.Length);
                 for (int i = 0; i < cells.Length; i++)
@@ -612,6 +672,40 @@ internal sealed partial class Interpreter
         if (deleting)
         {
             bool deletingRows = colIndex is null;
+
+            // c(:, :) = [] takes every row, c(1, 2) = [] is badnullassign, past the end subsdeldimmismatch,
+            // and what is left keeps its shape: c(1, :) = [] on a 1-by-3 is 0-by-3 (open item 366, ADR 0402).
+            if (Dialect.IsMatlab)
+            {
+                if (rowIndex is not null && colIndex is not null)
+                {
+                    throw NullAssignmentOneNonColon(at);
+                }
+
+                if (rowIndex is not null || colIndex is not null)
+                {
+                    RefuseNonPositive(deletingRows ? rowIndex! : colIndex!, deletingRows ? 1 : 2, at);
+                    RefuseDeletionPastEnd(deletingRows ? rowIndex! : colIndex!, deletingRows ? rows : cols, at);
+                }
+
+                int[] leftRows = rowIndex is null && colIndex is null ? []
+                    : deletingRows ? Remaining(rows, [.. ComputePicks(AsIndexArray(rowIndex!), rows, "row", at.Line, at.Column)]) : AllPicks(rows);
+                int[] leftCols = deletingRows ? AllPicks(cols) : Remaining(cols, [.. ComputePicks(AsIndexArray(colIndex!), cols, "column", at.Line, at.Column)]);
+                var left = new JgsValue[leftRows.Length * leftCols.Length];
+                for (int c = 0; c < leftCols.Length; c++)
+                {
+                    for (int r = 0; r < leftRows.Length; r++)
+                    {
+                        left[r + (c * leftRows.Length)] = cells[leftRows[r] + (leftCols[c] * rows)];
+                    }
+                }
+
+                JgsValue shaped = JgsValue.Cell(left);
+                shaped.Reshape(leftRows.Length, leftCols.Length);
+                StoreBack(target, shaped, at, env);
+                return rhs;
+            }
+
             if (deletingRows == (rowIndex is null))
             {
                 throw new JgsRuntimeException(at.Line, at.Column,
@@ -682,7 +776,7 @@ internal sealed partial class Interpreter
     {
         if (source.Length != 1 && source.Length != slots)
         {
-            throw new JgsRuntimeException(at.Line, at.Column, CountMismatch);
+            throw TextCountMismatch(at);
         }
     }
 

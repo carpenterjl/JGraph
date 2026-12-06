@@ -159,7 +159,7 @@ internal static partial class JgsBuiltins
                     "Deleting elements of a sparse matrix by one subscript needs a vector; name the rows or the columns.");
             }
 
-            int[] gone = SparseReadPicks(subscripts[0]!, matrix.Rows * matrix.Cols, dialect, line, col);
+            int[] gone = SparseReadPicks(subscripts[0]!, matrix.Rows * matrix.Cols, dialect, line, col, linear: true);
             return matrix.Rows == 1
                 ? SparseWithout(matrix, [], gone)
                 : SparseWithout(matrix, gone, []);
@@ -316,14 +316,17 @@ internal static partial class JgsBuiltins
     }
 
     /// <summary>The positions a deletion names, each inside the extent.</summary>
-    private static int[] SparseReadPicks(JgsValue index, int extent, JgsDialect dialect, int line, int col)
+    private static int[] SparseReadPicks(JgsValue index, int extent, JgsDialect dialect, int line, int col, bool linear = false)
     {
         int[] picks = SparseWritePicks(index, extent, dialect, line, col);
         foreach (int pick in picks)
         {
             if (pick >= extent)
             {
-                throw new JgsRuntimeException(line, col, "Matrix index is out of range for deletion.");
+                // One subscript past a sparse vector's end is R2025b's own words (open item 366, ADR 0402; probe p10b2 vr31).
+                throw linear && dialect.IsMatlab
+                    ? new JgsRuntimeException(line, col, "MATLAB:index_to_remove_exceeds_matrix_dimensions", "Index of element to remove exceeds matrix dimensions.")
+                    : new JgsRuntimeException(line, col, "Matrix index is out of range for deletion.");
             }
         }
 

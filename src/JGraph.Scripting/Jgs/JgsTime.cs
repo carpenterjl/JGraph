@@ -79,6 +79,12 @@ internal static class JgsTime
     /// <summary>The instant milliseconds are counted from: the OLE automation epoch.</summary>
     public static readonly DateTime Epoch = new(1899, 12, 30, 0, 0, 0, DateTimeKind.Unspecified);
 
+    /// <summary>The milliseconds from this epoch to 1970-01-01, where R2025b's posix time starts.</summary>
+    private const double PosixEpochMs = 25569 * MsPerDay;
+
+    /// <summary>How far from 1970 R2025b starts writing a moment as its year and era alone: 2^52 ms (probe p10b6).</summary>
+    private const double YearOnlyMs = 4503599627370496.0;
+
     /// <summary>MATLAB's default datetime display when a value has a time of day.</summary>
     public const string DefaultDatetimeFormat = "dd-MMM-uuuu HH:mm:ss";
 
@@ -266,18 +272,45 @@ internal static class JgsTime
             return 0; // an infinite moment has no offset of its own; any reading leaves it infinite (open item 356)
         }
 
-        double cycle = 146097 * MsPerDay;
-        while (ms < earliest)
+        return MovedHome(ms, CyclesOutOfRange(ms)); // in one step, a year of 1e10 included (open item 366, ADR 0402)
+    }
+
+    /// <summary>
+    /// How many four-hundred-year cycles a moment lies past the years .NET holds: 0 inside them, otherwise the
+    /// whole number of cycles that moves it to the years 2000 to 2399, found by an exact remainder rather than a
+    /// walk, so that a year of 1e10 or 1e297 is read at once (open item 366, ADR 0402; it was clamped to four
+    /// million years, which a walk could still afford).
+    /// </summary>
+    private static double CyclesOutOfRange(double ms)
+    {
+        double earliest = (DateTime.MinValue - Epoch).TotalMilliseconds + MsPerDay;
+        double latest = (DateTime.MaxValue - Epoch).TotalMilliseconds - MsPerDay;
+        if (!double.IsFinite(ms) || (ms >= earliest && ms <= latest))
         {
-            ms += cycle;
+            return 0;
         }
 
-        while (ms > latest)
+        double home = (new DateTime(2000, 1, 1) - Epoch).TotalMilliseconds;
+        double rest = (ms - home) % CycleMs;
+        if (rest < 0)
         {
-            ms -= cycle;
+            rest += CycleMs;
         }
 
-        return ms;
+        return Math.Round((ms - (home + rest)) / CycleMs);
+    }
+
+    /// <summary>A moment moved by <see cref="CyclesOutOfRange"/> cycles: its wall clock in the years .NET holds.</summary>
+    private static double MovedHome(double ms, double cycles)
+    {
+        if (cycles == 0)
+        {
+            return ms;
+        }
+
+        double home = (new DateTime(2000, 1, 1) - Epoch).TotalMilliseconds;
+        double rest = (ms - home) % CycleMs;
+        return home + (rest < 0 ? rest + CycleMs : rest);
     }
 
     /// <summary>
@@ -307,36 +340,48 @@ internal static class JgsTime
     /// day, weekday, week and time of day are the moment's own and its year is
     /// <c>Year + 400 * cycles</c> (open item 66). A moment .NET can hold is read where it is.
     /// </summary>
-    public static DateTime WallClock(double ms, JgsTimeTag? tag, out int cycles)
+    public static DateTime WallClock(double ms, JgsTimeTag? tag, out double cycles)
     {
-        double earliest = (DateTime.MinValue - Epoch).TotalMilliseconds + MsPerDay;
-        double latest = (DateTime.MaxValue - Epoch).TotalMilliseconds - MsPerDay;
         cycles = 0;
         if (!double.IsFinite(ms))
         {
             return DateTime.MinValue; // an infinite moment has no wall clock; its readers answer for it (open item 356)
         }
 
-        while (ms < earliest)
-        {
-            ms += CycleMs;
-            cycles--;
-        }
-
-        while (ms > latest)
-        {
-            ms -= CycleMs;
-            cycles++;
-        }
-
-        return WallClock(ms, tag);
+        // The cycles counted as a double and found in one step: a year of 1e10 has more of them than an int
+        // holds, and a walk never reached it (open item 366, ADR 0402).
+        cycles = CyclesOutOfRange(ms);
+        return WallClock(MovedHome(ms, cycles), tag);
     }
 
     /// <summary>The year of a wall clock read <paramref name="cycles"/> cycles back.</summary>
-    public static int YearOf(DateTime wall, int cycles) => wall.Year + (400 * cycles);
+    public static double YearOf(DateTime wall, double cycles) => wall.Year + (400 * cycles);
+
+    /// <summary>
+    /// The year of a moment, as a number of any size: a year past two billion has more cycles than an
+    /// <see cref="int"/> counts (open item 366, ADR 0402: <c>year(datetime(1e10, 1, 1))</c> is 1e10). An infinite
+    /// moment's year is its infinity.
+    /// </summary>
+    public static double YearNumber(double ms, JgsTimeTag? tag)
+    {
+        if (!double.IsFinite(ms))
+        {
+            return ms;
+        }
+
+        double moved = CyclesOutOfRange(ms);
+        DateTime wall = WallClock(MovedHome(ms, moved), tag);
+
+        // A moment a double can only hold to within its spacing there (8 s at the year 2^31) that rounded to
+        // the last instant of a year is the first of the next: datetime(2147483647, 1, 1) is the year 2147483647,
+        // which R2025b's wider storage holds exactly (open item 366, ADR 0402; probe p10b5 y14).
+        double spacing = System.Math.Min(System.Math.BitIncrement(System.Math.Abs(ms)) - System.Math.Abs(ms), MsPerDay);
+        int year = wall.Year < 9999 && wall.AddMilliseconds(spacing).Year != wall.Year ? wall.Year + 1 : wall.Year;
+        return year + (400 * moved);
+    }
 
     /// <summary>The storage of a wall clock read <paramref name="cycles"/> cycles back, moved home.</summary>
-    public static double FromWallClock(DateTime wall, JgsTimeTag? tag, int cycles) =>
+    public static double FromWallClock(DateTime wall, JgsTimeTag? tag, double cycles) =>
         FromWallClock(wall, tag) + (cycles * CycleMs);
 
     /// <summary>The storage value for a wall-clock moment read in <paramref name="tag"/>'s zone.</summary>
@@ -389,7 +434,13 @@ internal static class JgsTime
         // A year .NET has no DateTime for — 0, which a date picker's lower limit is, or 10000 and
         // beyond — is built four hundred years on or back, which the Gregorian calendar repeats
         // exactly, and moved by that many days (U9).
-        double whole = System.Math.Clamp(System.Math.Floor(year), -4000000, 4000000);
+        double whole = System.Math.Floor(year);
+        if (JgsRunningDialect.ThreadIsMatlab && (whole < 1 || whole > 9999 || month < 1 || month > 13))
+        {
+            return FromAnyComponents(whole, month, day, hour, minute, second);
+        }
+
+        whole = System.Math.Clamp(whole, -4000000, 4000000);
         int blocks = 0;
         while (whole < 1)
         {
@@ -405,6 +456,30 @@ internal static class JgsTime
 
         var start = new DateTime((int)whole, 1, 1);
         double ms = FromDateTime(start.AddMonths((int)month - 1)) - (blocks * 146097 * MsPerDay);
+        return ms
+            + ((day - 1) * MsPerDay)
+            + (hour * MsPerHour)
+            + (minute * MsPerMinute)
+            + (second * MsPerSecond);
+    }
+
+    /// <summary>
+    /// <see cref="FromComponents"/> for a year .NET has no <see cref="DateTime"/> for, or a month past its
+    /// range, in MATLAB code: whole years of months fold into the year, and the year is built in the years
+    /// 2000 to 2399 and moved by its four-hundred-year cycles in one step, so that <c>datetime(1e10, 1, 1)</c>
+    /// is the year 1e10 (and <c>datetime(1e298, 1, 1)</c> the infinity its milliseconds overflow to) where the
+    /// year was clamped to four million and a month past 120000 refused (open item 366, ADR 0402; probe p10b5).
+    /// </summary>
+    private static double FromAnyComponents(double whole, double month, double day, double hour, double minute, double second)
+    {
+        double months = System.Math.Truncate(month) - 1;
+        double carried = System.Math.Floor(months / 12);
+        whole += carried;
+        months -= 12 * carried;
+        double rest = whole % 400;
+        double home = 2000 + (rest < 0 ? rest + 400 : rest);
+        double cycles = (whole - home) / 400;
+        double ms = FromDateTime(new DateTime((int)home, 1, 1).AddMonths((int)months)) + (cycles * CycleMs);
         return ms
             + ((day - 1) * MsPerDay)
             + (hour * MsPerHour)
@@ -446,20 +521,21 @@ internal static class JgsTime
         // which the Gregorian calendar repeats exactly, and the year is written back.
         // A day's margin at either end: at this magnitude a double cannot tell the last tick of
         // year 9999 from the first of 10000.
-        double earliest = (DateTime.MinValue - Epoch).TotalMilliseconds + MsPerDay;
-        double latest = (DateTime.MaxValue - Epoch).TotalMilliseconds - MsPerDay;
-        int centuriesOn = 0;
-        while (ms < earliest)
+        // R2025b writes a moment more than 2^52 ms from 1970 as its year and era alone, whatever the format:
+        // 262143 CE, 1000000 BCE, 1.0000e+10 CE (open item 366, ADR 0402; probe p10b5, p10b6).
+        if (JgsRunningDialect.ThreadIsMatlab && System.Math.Abs(ms - PosixEpochMs) >= YearOnlyMs)
         {
-            ms += 146097 * MsPerDay;
-            centuriesOn += 4;
+            double whole = YearNumber(ms, tag);
+            double size = System.Math.Abs(whole);
+            string written = size < 1e10
+                ? size.ToString("F0", CultureInfo.InvariantCulture)
+                : size.ToString("0.0000e+00", CultureInfo.InvariantCulture);
+            return written + (whole >= 1 ? " CE" : " BCE");
         }
 
-        while (ms > latest)
-        {
-            ms -= 146097 * MsPerDay;
-            centuriesOn -= 4;
-        }
+        double cycles = CyclesOutOfRange(ms);
+        int centuriesOn = (int)System.Math.Clamp(-4 * cycles, int.MinValue / 2, int.MaxValue / 2);
+        ms = MovedHome(ms, cycles);
 
         // The wall clock in the value's own zone, which for an unzoned value is the stored moment
         // itself. Only the reading moves; the storage stays the instant (M82).
@@ -1284,6 +1360,15 @@ internal static class JgsTime
             // sitting on midnight in its own zone stores an offset instant, and testing the storage
             // would make every zoned date print a time of day it does not have (M82).
             anyMoment = true;
+
+            // A moment R2025b writes as its year alone (2^52 ms and more from 1970) says nothing about a time of
+            // day, which a double cannot hold there anyway: [datetime(1e10, 1, 1), datetime(2020, 1, 1)] is
+            // date-only (open item 366, ADR 0402; probe p10b5 m11).
+            if (JgsRunningDialect.ThreadIsMatlab && System.Math.Abs(ms - PosixEpochMs) >= YearOnlyMs)
+            {
+                continue;
+            }
+
             if (WallClock(ms, zoned, out _).TimeOfDay != TimeSpan.Zero)
             {
                 return zoned;
