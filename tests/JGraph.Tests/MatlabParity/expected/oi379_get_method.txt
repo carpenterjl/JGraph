@@ -1,0 +1,20 @@
+CHK|cls_Plain_get|function_handle [0 0] empty=1|exact
+CHK|cls_Plain_set|function_handle [0 0] empty=1|exact
+CHK|cls_Both_get|function_handle [1 1]|exact
+CHK|cls_Both_set|function_handle [1 1]|exact
+CHK|cls_Dep_get|function_handle [1 1]|exact
+CHK|cls_Dep_set|function_handle [0 0] empty=1|exact
+CHK|find_plain_get|function_handle [0 0] empty=1|exact
+CHK|find_both_set|function_handle [1 1]|exact
+CHK|g_isa|1 0 0 0 0|exact
+CHK|g_empty|1 0 2|exact
+CHK|g_eq|0 0|exact
+CHK|g_eq_self|1|exact
+CHK|g_cellfun|1|exact
+CHK|g_func2str|ERR MATLAB:character:MustBeScalar / Function_handle argument must be scalar.|exact
+CHK|g_echo|\ng =\n\n  0×0 empty <a href="matlab:helpPopup('function_handle')" style="font-weight:bold">function_handle</a> array\n\n|exact
+CHK|g_disp|[]|exact
+CHK|g_cat_handle|function_handle [1 1] sin|exact
+CHK|line_get|function_handle [0 0] empty=1|exact
+CHK|line_set|function_handle [0 0] empty=1|exact
+CHK|div_button_text_get|function_handle [1 1]|div=ADR0406|diverges|function_handle [0 0] empty=1

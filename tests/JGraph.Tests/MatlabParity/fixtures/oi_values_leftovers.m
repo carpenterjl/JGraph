@@ -6,7 +6,7 @@
 % fieldnames and isprop of metadata (st, sm, d, h); datetime format letters R2025b refuses or prints
 % (f, y, zt); a datetime or duration built from an empty part (e, ze); num2str under several conversions
 % (n, k, zn); namelengthmax and isvarname (l, zw). Each row runs in a fresh workspace and prints r
-% (class, size, value) or the error. Two rows record what this build leaves open (div).
+% (class, size, value) or the error. One row records what this build leaves open (div).
 rows = {
     'm1', 'm = containers.Map(''KeyType'', ''char'', ''ValueType'', ''double''); m(''a'') = ''x''; r = m(''a'');'
     'm2', 'm = containers.Map(''KeyType'', ''char'', ''ValueType'', ''double''); m(''a'') = int32(7); r = m(''a'');'
@@ -384,8 +384,8 @@ end
 
 % struct of a metaproperty holds R2025b's hidden properties too (Access, Type, NeverAmbiguous, Sealed).
 fprintf('CHK|div_struct_metaproperty|%s|div=ADR0371\n', run_row('mc = ?Lv324Cls; p = mc.PropertyList(1); r = numel(fieldnames(struct(p)));'));
-% An empty GetMethod is an empty function handle in R2025b; this build has no empty handle.
-fprintf('CHK|div_empty_get_method|%s|div=ADR0371\n', run_row('mc = ?Lv324Cls; p = mc.PropertyList(1); r = class(p.GetMethod);'));
+% An empty GetMethod is an empty function handle (open item 379, ADR 0406).
+fprintf('CHK|div_empty_get_method|%s|exact\n', run_row('mc = ?Lv324Cls; p = mc.PropertyList(1); r = class(p.GetMethod);'));
 
 function out = run_row(code__)
 try

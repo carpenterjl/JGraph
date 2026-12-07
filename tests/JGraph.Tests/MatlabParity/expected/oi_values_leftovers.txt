@@ -368,4 +368,4 @@ CHK|zs17|char [1 22] 'calendarDuration [1 2]'|exact
 CHK|zst1|char [1 21] 'MATLAB:structOnObject'|exact
 CHK|zst2|char [1 8] 'Lv324Cls'|exact
 CHK|div_struct_metaproperty|double [1 1] double:26|div=ADR0371|diverges|double [1 1] double:22
-CHK|div_empty_get_method|char [1 15] 'function_handle'|div=ADR0371|diverges|char [1 6] 'double'
+CHK|div_empty_get_method|char [1 15] 'function_handle'|exact

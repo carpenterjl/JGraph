@@ -123,8 +123,10 @@ internal static partial class JgsGraphicsProperties
         fields["PartialMatchPriority"] = JgsValue.Number(1);
         fields["HasDefault"] = JgsValue.Bool(false);
         fields["DefaultValue"] = JgsEmpty.Zero();
-        fields["GetMethod"] = JgsEmpty.Zero();
-        fields["SetMethod"] = JgsEmpty.Zero();
+        // 0-by-0 function handles, R2025b's for a graphics property (probe p379d); a component's
+        // property with an accessor names R2025b's own internal file there, which this build has not.
+        fields["GetMethod"] = JgsBuiltins.EmptyFunctionHandle();
+        fields["SetMethod"] = JgsBuiltins.EmptyFunctionHandle();
         fields["Validation"] = JgsEmpty.Zero();
         fields["DefiningClass"] = definer;
         JgsValue meta = JgsValue.Struct(fields);

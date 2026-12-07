@@ -691,6 +691,12 @@ internal static partial class JgsBuiltins
                 return JgsValue.Null;
             }
 
+            // Nor does a 0-by-0 function handle (open item 379, ADR 0406, probe p379b).
+            if (dialect.IsMatlab && IsEmptyFunctionHandle(args[0]))
+            {
+                return JgsValue.Null;
+            }
+
             // A char matrix shows its rows, one per line, the way MATLAB's disp does and the way a
             // char row here already showed its bare text — the bracketed one-liner Display() gives is
             // for a value inside a larger message, not for the whole of what disp was asked to print.

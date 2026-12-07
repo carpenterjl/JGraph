@@ -2517,6 +2517,17 @@ internal sealed partial class Interpreter
             return;
         }
 
+        // A 0-by-0 function handle (a metaproperty's GetMethod) echoes as R2025b's (open item 379, ADR 0406).
+        if (Dialect.IsMatlab && JgsBuiltins.IsEmptyFunctionHandle(value))
+        {
+            _echo(string.Empty); // R2025b opens this echo with a blank line (probe p379b)
+            _echo($"{name} =");
+            _echo(string.Empty);
+            _echo("  0×0 empty <a href=\"matlab:helpPopup('function_handle')\" style=\"font-weight:bold\">function_handle</a> array");
+            _echo(string.Empty);
+            return;
+        }
+
         // A vartype shows R2025b's description of the subscript under its name (open item 128).
         if (Dialect.IsMatlab && JgsBuiltins.IsVartype(value))
         {

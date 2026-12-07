@@ -11,6 +11,7 @@ public static class UiHtmlPages
 {
     private static readonly object Gate = new();
     private static bool _triedHidden;
+    private static IUiHtmlPageHost? _loadedHidden;
 
     /// <summary>Opens hidden pages: under <c>-batch</c>, and for a figure that has no window.</summary>
     public static IUiHtmlPageHost? Hidden { get; set; }
@@ -18,13 +19,22 @@ public static class UiHtmlPages
     /// <summary>
     /// Loads the WebView2 host (<c>JGraph.Controls.Web</c>, beside the program) and has it install its
     /// hidden host, once; a missing assembly or runtime leaves <see cref="Unavailable"/> saying why.
+    /// Asked again after <see cref="Hidden"/> was cleared, it puts back the host it loaded (open item
+    /// 371, ADR 0406): a stand-in that came and went left no hidden host at all, and the next page
+    /// asked for silently had none.
     /// </summary>
     public static void TryLoadHidden()
     {
         lock (Gate)
         {
-            if (_triedHidden || Hidden is not null)
+            if (Hidden is not null)
             {
+                return;
+            }
+
+            if (_triedHidden)
+            {
+                Hidden = _loadedHidden;
                 return;
             }
 
@@ -40,6 +50,7 @@ public static class UiHtmlPages
 
                 System.Reflection.Assembly assembly = System.Reflection.Assembly.LoadFrom(path);
                 assembly.GetType("JGraph.Controls.Web.UiHtmlHidden")?.GetMethod("Install")?.Invoke(null, null);
+                _loadedHidden = Hidden;
             }
             catch (Exception ex) when (ex is FileLoadException or BadImageFormatException or System.Reflection.TargetInvocationException or TypeLoadException)
             {

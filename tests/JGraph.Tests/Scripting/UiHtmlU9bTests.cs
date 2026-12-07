@@ -265,6 +265,14 @@ public class UiHtmlU9bTests : IAsyncLifetime
     /// The echo page in WebView2, in a hidden window: it starts, hears MATLAB's Data and events and
     /// answers with its own. Runs when the WebView2 runtime is installed (Windows 11 ships it); passes
     /// without asserting anything where it is not, as the U7b MATLAB cross-check does without MATLAB.
+    /// <para>
+    /// The callbacks keep what they hear in the component's <c>UserData</c> through <c>set</c>, an
+    /// expression an anonymous function may hold. They used to <c>eval('global SEEN; ...')</c>, which
+    /// adds a variable to the anonymous function's static workspace: R2025b refuses that
+    /// (<c>MATLAB:err_static_workspace_violation</c>) and so has this build since ADR 0385, so every
+    /// callback failed and nothing was seen (open item 371, ADR 0406; the page itself answered in
+    /// under half a second throughout).
+    /// </para>
     /// </summary>
     [Fact]
     public async Task TheEchoPageRunsInARealWebView2_WhenTheRuntimeIsThere()
@@ -273,36 +281,52 @@ public class UiHtmlU9bTests : IAsyncLifetime
         UiHtmlPages.TryLoadHidden();
         if (UiHtmlPages.Hidden is null)
         {
+            Assert.NotNull(UiHtmlPages.Unavailable); // no runtime or no host, and the loader says why
             return;
         }
 
         string echo = Path.Combine(AppContext.BaseDirectory, "MatlabParity", "fixtures", "helpers", EchoHtmlPageHost.EchoFile);
         Assert.True(File.Exists(echo), echo);
         await Exec($$"""
-            global SEEN
-            SEEN = {};
             f = uifigure('Visible', 'off');
-            h = uihtml(f, 'Data', 5, 'HTMLSource', '{{echo}}');
-            h.HTMLEventReceivedFcn = @(s, e) eval('global SEEN; SEEN{end+1} = [e.HTMLEventName '' '' char(e.HTMLEventData)];');
-            h.DataChangedFcn = @(s, e) eval('global SEEN; SEEN{end+1} = [''data '' mat2str(s.Data)];');
+            h = uihtml(f, 'Data', 5, 'HTMLSource', '{{echo}}', 'UserData', {});
+            h.HTMLEventReceivedFcn = @(s, e) set(s, 'UserData', [s.UserData, {[e.HTMLEventName ' ' char(e.HTMLEventData)]}]);
+            h.DataChangedFcn = @(s, e) set(s, 'UserData', [s.UserData, {['data ' mat2str(s.Data)]}]);
             t = tic;
-            while toc(t) < 30 && ~any(startsWith(SEEN, 'echo'))
+            while toc(t) < 30 && ~any(startsWith(h.UserData, 'echo'))
                 pause(0.05);
             end
             sendEventToHTMLSource(h, 'ping', [1;2;3]);
             sendEventToHTMLSource(h, 'set', '[4,5]');
             t = tic;
-            while toc(t) < 15 && ~any(startsWith(SEEN, 'setdone'))
+            while toc(t) < 15 && ~any(startsWith(h.UserData, 'setdone'))
                 pause(0.05);
             end
-            for k = 1:numel(SEEN)
-                disp(['seen: ' SEEN{k}]);
+            seen = h.UserData;
+            for k = 1:numel(seen)
+                disp(['seen: ' seen{k}]);
             end
             delete(f);
             """);
         string[] seen = [.. _output.NormalLines.Where(static l => l.StartsWith("seen: ", StringComparison.Ordinal))];
-        Assert.Equal(
-            ["seen: ready 5", "seen: echo 5", "seen: pong [1,2,3]", "seen: data [4;5]", "seen: setdone [4,5]"],
-            seen);
+        string[] expected = ["seen: ready 5", "seen: echo 5", "seen: pong [1,2,3]", "seen: data [4;5]", "seen: setdone [4,5]"];
+        Assert.True(expected.SequenceEqual(seen), $"seen [{string.Join(", ", seen)}]; errors: {_output.ErrorText}");
+    }
+
+    /// <summary>
+    /// Open item 371 (ADR 0406): the loader puts back the hidden host it loaded once a stand-in has come
+    /// and gone, so a later page is not left with no host - and the real-page test above with nothing to
+    /// assert - because an earlier test in the run asked first.
+    /// </summary>
+    [Fact]
+    public void TheLoaderPutsBackItsHostAfterAStandInLeaves()
+    {
+        UiHtmlPages.Hidden = null;
+        UiHtmlPages.TryLoadHidden();
+        IUiHtmlPageHost? loaded = UiHtmlPages.Hidden;
+        UiHtmlPages.Hidden = new ListeningHost();
+        UiHtmlPages.Hidden = null;
+        UiHtmlPages.TryLoadHidden();
+        Assert.Same(loaded, UiHtmlPages.Hidden);
     }
 }

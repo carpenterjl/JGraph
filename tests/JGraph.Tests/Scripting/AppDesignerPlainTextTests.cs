@@ -1412,8 +1412,11 @@ public class AppDesignerPlainTextRunTests : IAsyncLifetime
             fprintf('found %d %d %d\n', numel(findall(f, '-property', 'RunningInstanceFullFileName')), isprop(f, 'RunningInstanceFullFileName'), numel(findall(f, '-property', 'RunningAppInstance')));
             fprintf('cased %d %d\n', isprop(b, 'ad_codename'), numel(findprop(b, 'ad_codename')));
             fprintf('meta class %d\n', any(strcmp({metaclass(b).PropertyList.Name}, 'AD_CodeName')));
+            fprintf('accessors %s %s %s %d %d %d\n', class(p.GetMethod), class(q.SetMethod), mat2str(size(p.SetMethod)), isa(p.GetMethod, 'function_handle'), isempty(p.GetMethod), isobject(p.SetMethod));
             """);
         string all = _output.NormalText + _output.ErrorText;
+        // Open item 379 (ADR 0406, probe p379d): no accessor is R2025b's 0-by-0 function_handle.
+        Assert.True(Printed("accessors function_handle function_handle [0 0] 1 1 0"), all);
         Assert.True(Printed("meta matlab.metadata.DynamicProperty AD_CodeName 1 0 1 0 0 public public"), all);
         Assert.True(Printed("kinds 1 1 matlab.metadata.Class [0 0]"), all);
         Assert.True(Printed("default MATLAB:class:NoDefaultPermitted|Property AD_CodeName is dynamic and therefore cannot have a default value."), all);

@@ -104,8 +104,8 @@ switch as it opens; one already open keeps how it opened.
 
 ## Divergences
 
-- **A dynamic metaproperty's `GetMethod` and `SetMethod` are 0-by-0 doubles**, where R2025b's are
-  0-by-0 `function_handle`s, as for every metaproperty this build makes; `isempty` agrees.
+Closed since: ADR 0406 (open item 379, chips wave 11) made a dynamic metaproperty's `GetMethod` and
+`SetMethod`, and every other metaproperty's with no accessor, R2025b's 0-by-0 `function_handle`.
 
 ## Still open
 

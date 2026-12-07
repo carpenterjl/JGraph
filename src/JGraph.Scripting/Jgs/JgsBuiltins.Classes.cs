@@ -37,6 +37,11 @@ internal static partial class JgsBuiltins
         Define("isobject", (args, line, col) =>
         {
             Arity("isobject", args, 1, line, col);
+            if (IsEmptyFunctionHandle(args[0]))
+            {
+                return JgsValue.Bool(false); // a 0-by-0 handle is no object, as no handle is (open item 379, ADR 0406)
+            }
+
             // A categorical is an object (open item 115), and so are the other classes R2025b writes in
             // MATLAB code: a string, table, timetable, datetime, duration or calendarDuration (stage K9, measured).
             return JgsValue.Bool(IsObjectValue(args[0]) || args[0].IsCategorical

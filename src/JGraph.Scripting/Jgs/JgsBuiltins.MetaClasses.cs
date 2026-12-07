@@ -481,8 +481,8 @@ internal static partial class JgsBuiltins
             ["PartialMatchPriority"] = JgsValue.Number(1),
             ["HasDefault"] = JgsValue.Bool(false),
             ["DefaultValue"] = JgsEmpty.Zero(),
-            ["GetMethod"] = JgsEmpty.Zero(),
-            ["SetMethod"] = JgsEmpty.Zero(),
+            ["GetMethod"] = EmptyFunctionHandle(),
+            ["SetMethod"] = EmptyFunctionHandle(),
             ["Validation"] = EmptyMetaArray(MetaValidationClassName, MetaValidationFieldNames, 0, 0),
             ["DefiningClass"] = EmptyMetaArray(JgsRunningDialect.ThreadIsMatlab ? "matlab.metadata.Class" : MetaClassName, [], 0, 0),
         };
@@ -498,6 +498,23 @@ internal static partial class JgsBuiltins
         empty.SetClassName(className);
         return empty;
     }
+
+    /// <summary>The class of a function handle, and of R2025b's 0-by-0 one.</summary>
+    internal const string FunctionHandleClassName = "function_handle";
+
+    /// <summary>
+    /// R2025b's 0-by-0 <c>function_handle</c>: a metaproperty's <c>GetMethod</c> and <c>SetMethod</c> when the
+    /// property has no accessor (open item 379, ADR 0406, probe p379). A handle here is always one
+    /// callable, so the empty one is an empty array that carries the class's name, as an empty
+    /// metadata array does: <c>class</c>, <c>isa</c>, <c>size</c>, <c>isempty</c> and <c>numel</c> answer
+    /// R2025b's, <c>isnumeric</c>, <c>isstruct</c> and <c>isobject</c> are false, and it equals no
+    /// <c>[]</c>.
+    /// </summary>
+    internal static JgsValue EmptyFunctionHandle() => EmptyMetaArray(FunctionHandleClassName, [], 0, 0);
+
+    /// <summary>Whether a value is <see cref="EmptyFunctionHandle"/>'s empty handle.</summary>
+    internal static bool IsEmptyFunctionHandle(JgsValue value) =>
+        value.Type == JgsType.Struct && string.Equals(value.ClassName, FunctionHandleClassName, StringComparison.Ordinal);
 
     /// <summary>Elements as a column of a metadata class, a 0-by-1 when there are none (R2025b's shape for every member list).</summary>
     private static JgsValue MetaColumn(List<Dictionary<string, JgsValue>> elements, string[] fields, string className)
@@ -1118,10 +1135,10 @@ internal static partial class JgsBuiltins
                 ["DefaultValue"] = hasDefault && owner is not null ? DefaultValueOf(owner, property!) : JgsEmpty.Zero(),
                 ["GetMethod"] = owner is not null && property is not null && owner.TryGetter(property.Spec.Name, out ClassMethod? getter)
                     ? JgsValue.Function(owner.Callable(getter))
-                    : JgsEmpty.Zero(),
+                    : EmptyFunctionHandle(),
                 ["SetMethod"] = owner is not null && property is not null && owner.TrySetter(property.Spec.Name, out ClassMethod? setter)
                     ? JgsValue.Function(owner.Callable(setter))
-                    : JgsEmpty.Zero(),
+                    : EmptyFunctionHandle(),
                 ["Validation"] = property is not null && owner is not null ? ValidationOf(property.Spec, owner, depth) : EmptyMetaArray(MetaValidationClassName, MetaValidationFieldNames, 0, 0),
                 ["DefiningClass"] = model.Definer.Length == 0 ? EmptyMetaArray(ClassValueName, [], 0, 0) : Definer(model.Definer, depth),
             };

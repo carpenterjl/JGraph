@@ -158,10 +158,10 @@ dictionaries); the audit's `cell2struct` problem is gone. The other two are left
 - **`struct` of a metadata value holds only its visible properties**: R2025b's also holds the hidden
   ones (`Access`, `Type`, `NeverAmbiguous`, `Sealed` of a metaproperty, seventeen more of a metaclass,
   four of a metamethod), which this build does not model. Fixture row `div_struct_metaproperty`.
-- **An empty `GetMethod` or `SetMethod` is a 0-by-0 double**: R2025b's is a 0-by-0 function handle.
-  This build's function handle is one callable, 1-by-1 wherever its size is read (`size`, `numel`,
-  `isempty`, display, concatenation, `func2str`, saving), so an empty one is a value-model change the
-  item said to stop on. Fixture row `div_empty_get_method`.
+
+Closed since: ADR 0406 (open item 379, chips wave 11) made an empty `GetMethod` or `SetMethod`
+R2025b's 0-by-0 `function_handle`, an empty array carrying the class's name rather than a handle
+value, so the fixture row `div_empty_get_method` is exact.
 
 ## Still open
 

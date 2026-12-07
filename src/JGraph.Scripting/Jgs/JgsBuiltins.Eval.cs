@@ -325,6 +325,12 @@ internal static partial class JgsBuiltins
     /// </summary>
     internal static string SourceTextOf(string name, JgsValue value, int line, int col, bool matlab = false)
     {
+        if (name == "func2str" && IsEmptyFunctionHandle(value))
+        {
+            // R2025b's refusal of a 0-by-0 handle (open item 379, ADR 0406, probe p379b).
+            throw new JgsRuntimeException(line, col, "MATLAB:character:MustBeScalar", "Function_handle argument must be scalar.");
+        }
+
         if (value.Type != JgsType.Function)
         {
             throw new JgsRuntimeException(line, col, $"{name} expects a function handle.");
