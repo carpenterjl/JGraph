@@ -163,6 +163,8 @@ internal static partial class JgsBuiltins
         MathX(Define, "sin", System.Math.Sin, Always, Complex.Sin, PackedMath.UnaryOp.Sin);
         MathX(Define, "cos", System.Math.Cos, Always, Complex.Cos, PackedMath.UnaryOp.Cos);
         MathX(Define, "tan", System.Math.Tan, Always, Complex.Tan, PackedMath.UnaryOp.Tan);
+        MathX(Define, "sinpi", SinPi, Always, SinPiComplex); // open item 374, ADR 0408
+        MathX(Define, "cospi", CosPi, Always, CosPiComplex);
         MathX(Define, "asin", System.Math.Asin, InsideUnit, ComplexAsin);
         MathX(Define, "acos", System.Math.Acos, InsideUnit, ComplexAcos);
         MathX(Define, "atan", System.Math.Atan, Always, Complex.Atan);

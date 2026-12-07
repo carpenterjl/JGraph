@@ -548,6 +548,7 @@ internal static partial class JgsBuiltins
         // ADR 0374 (probes p7b_b, p7b_c): the degree forms, the angle conversions and the powers of two.
         "sind", "cosd", "tand", "asind", "acosd", "atand", "rad2deg", "deg2rad", "nextpow2", "pow2", "factorial",
         "sec", "csc", "cot",
+        "sinpi", "cospi", // open item 374 (ADR 0408)
     ];
 
     /// <summary>

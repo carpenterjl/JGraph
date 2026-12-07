@@ -182,7 +182,7 @@ internal static partial class JgsBuiltins
         // An integer never reaches these in MATLAB code (MATLAB:math:mustBeFloat refuses it first).
         "asec", "acsc", "acot", "sech", "csch", "coth", "asech", "acsch", "acoth",
         "sind", "cosd", "tand", "secd", "cscd", "cotd", "asind", "acosd", "atand", "asecd", "acscd", "acotd",
-        "atan2d", "deg2rad", "rad2deg",
+        "atan2d", "deg2rad", "rad2deg", "sinpi", "cospi",
         "gammaln", "erfinv", "erfcinv", "erfcx", "reallog", "realsqrt", "pow2", "psi",
     ];
 

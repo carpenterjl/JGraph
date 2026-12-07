@@ -51,6 +51,28 @@ internal static partial class JgsBuiltins
         TokenType op, JgsValue left, JgsValue right, int line, int col,
         Func<TokenType, JgsValue, JgsValue, JgsValue> numeric)
     {
+        JgsValue answer = TimeBinaryCore(op, left, right, line, col, numeric);
+
+        // In MATLAB code a datetime with the default format shows a time of day by its moments, worked
+        // out again for the answer: datetime(2020, 1, 1) + hours(1) shows 01:00:00 and
+        // datetime(2020, 1, 1, 1, 0, 0) - hours(1) shows the date alone (open item 373, ADR 0408; probe p11c6).
+        if (JgsRunningDialect.ThreadIsMatlab && answer.IsDatetime && answer.TimeTag is { FormatSet: false } tag
+            && tag.Format is JgsTime.DefaultDatetimeFormat or JgsTime.DateOnlyFormat)
+        {
+            JgsTimeTag fresh = JgsTime.DatetimeTag(TimeMs(answer), tag.TimeZone);
+            if (fresh.Format != tag.Format)
+            {
+                answer = answer.WithTimeTag(fresh);
+            }
+        }
+
+        return answer;
+    }
+
+    private static JgsValue TimeBinaryCore(
+        TokenType op, JgsValue left, JgsValue right, int line, int col,
+        Func<TokenType, JgsValue, JgsValue, JgsValue> numeric)
+    {
         string symbol = TimeOperatorSymbol(op);
         bool leftIsTime = left.IsTime;
         bool rightIsTime = right.IsTime;

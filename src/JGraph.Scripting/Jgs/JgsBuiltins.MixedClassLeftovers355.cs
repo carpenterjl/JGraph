@@ -161,6 +161,24 @@ internal static partial class JgsBuiltins
             return null;
         }
 
+        if (TryDurationTexts(texts, out double[] ms, out string? bad))
+        {
+            return new McOperand(ms, dims, JgsNumericClass.Double, false, false);
+        }
+
+        throw new JgsRuntimeException(line, col, "MATLAB:duration:AutoConvertString",
+            $"Unable to convert the text '{bad}' to a duration value because its format was not recognized.");
+    }
+
+    /// <summary>
+    /// R2025b's <c>tryTextFormats</c> over <c>getDetectionFormats</c>: hh:mm:ss first unless the first
+    /// element with a colon has three (dd:hh:mm:ss first then); the first format under which any element is
+    /// finite answers, an element it does not read being NaN; elements that are all NaN, Inf or empty text
+    /// answer as such. False, with the first other element, when nothing reads (shared by open items 364
+    /// and 373; ADR 0401, ADR 0408).
+    /// </summary>
+    private static bool TryDurationTexts(string[] texts, out double[] ms, out string? bad)
+    {
         int firstColons = 0;
         foreach (string t in texts)
         {
@@ -175,7 +193,7 @@ internal static partial class JgsBuiltins
         bool[] literal = Array.ConvertAll(texts, static t => McLiteralNonFinite(t, out _));
         foreach (int count in parts)
         {
-            var ms = new double[texts.Length];
+            ms = new double[texts.Length];
             bool anyFinite = false;
             for (int i = 0; i < texts.Length; i++)
             {
@@ -187,13 +205,15 @@ internal static partial class JgsBuiltins
 
             if (anyFinite || Array.TrueForAll(literal, static l => l))
             {
-                return new McOperand(ms, dims, JgsNumericClass.Double, false, false);
+                bad = null;
+                return true;
             }
         }
 
-        string bad = texts[Array.FindIndex(literal, static l => !l)];
-        throw new JgsRuntimeException(line, col, "MATLAB:duration:AutoConvertString",
-            $"Unable to convert the text '{bad}' to a duration value because its format was not recognized.");
+        ms = [];
+        int at = Array.FindIndex(literal, static l => !l);
+        bad = at >= 0 ? texts[at] : null;
+        return false;
     }
 
     /// <summary>Whether text is a literal NaN, Inf (signed) or empty, and the value it reads as.</summary>

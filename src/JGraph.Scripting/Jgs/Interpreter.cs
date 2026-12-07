@@ -5701,6 +5701,20 @@ internal sealed partial class Interpreter
             return JgsBuiltins.TableOperator(op, left, right, (o, l, r) => ApplyBinary(o, l, r, at), Host, at.Line, at.Column);
         }
 
+        // A time or categorical on the left of a table refuses it in its own class's words (open item
+        // 374, ADR 0408); text beside a datetime or duration under a sum or a comparison is the time it
+        // reads as, or R2025b's refusal (open item 373, ADR 0408).
+        if (Dialect.IsMatlab && right.Type == JgsType.Table && JgsBuiltins.TimeTableOperatorName(op) is { } tableOpName
+            && JgsBuiltins.TimeLeftOfTableRefusal(tableOpName, left, right, at.Line, at.Column) is { } timeTableRefusal)
+        {
+            throw timeTableRefusal;
+        }
+
+        if (Dialect.IsMatlab && (left.IsTime || right.IsTime) && JgsBuiltins.TimeTextOperands(op, ref left, ref right, at.Line, at.Column))
+        {
+            reuse = JgsReuse.Operands.None;
+        }
+
         // A categorical compares by name and refuses arithmetic (open item 115); asked before a char
         // operand is read as its codes.
         if (left.IsCategorical || right.IsCategorical)

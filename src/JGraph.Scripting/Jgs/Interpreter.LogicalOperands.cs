@@ -118,6 +118,15 @@ internal sealed partial class Interpreter
             throw notAnException;
         }
 
+        // A time, calendarDuration, categorical, cell, struct or string array has no not (open item 374,
+        // ADR 0408; probe p11c4 u_not, op_not).
+        if (operand.IsTime || operand.IsCategorical || operand.IsStringArray || operand.Type == JgsType.Cell
+            || (operand.Type == JgsType.Struct && operand.ClassName is null) || JgsBuiltins.IsCalendarDuration(operand))
+        {
+            throw new JgsRuntimeException(line, column, "MATLAB:math:mustBeNumericCharOrLogical",
+                "Invalid data type. Argument must be numeric, char, or logical.");
+        }
+
         if (operand.Type != JgsType.Sparse && JgsBuiltins.McAnyComplex(operand))
         {
             throw new JgsRuntimeException(line, column, "MATLAB:Not:operandsNotReal", "Operands must be real.");

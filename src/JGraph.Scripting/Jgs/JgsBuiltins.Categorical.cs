@@ -534,8 +534,11 @@ internal static partial class JgsBuiltins
                 : AnyCategorical(args) ? throw JgsCategorical.NotNumeric(line, col) : null);
         foreach (string arithmetic in (string[])["abs", "sqrt", "exp", "log", "log10", "floor", "ceil", "fix", "sign", "prod", "diff", "mod", "rem", "power", "plus", "minus", "rdivide", "mtimes"])
         {
-            // The arithmetic verbs are R2025b's refusal on a categorical (probe_115b).
-            Wrap(arithmetic, (args, wanted, line, col) => AnyCategorical(args)
+            // The arithmetic verbs are R2025b's refusal on a categorical (probe_115b). In MATLAB code sqrt,
+            // exp, log and log10 are the floating verbs' mustBeFloat in R2025b 25.2, given by
+            // RefuseNonFloatSubjects (open item 374, ADR 0408; probe p11c4); JGS keeps this refusal.
+            bool floating = arithmetic is "sqrt" or "exp" or "log" or "log10";
+            Wrap(arithmetic, (args, wanted, line, col) => AnyCategorical(args) && !(floating && JgsRunningDialect.ThreadIsMatlab)
                 ? throw new JgsRuntimeException(line, col, "MATLAB:math:mustBeNumericCharOrLogical", "Invalid data type. Argument must be numeric, char, or logical.")
                 : null);
         }

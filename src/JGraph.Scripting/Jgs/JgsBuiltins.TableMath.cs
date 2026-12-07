@@ -1183,6 +1183,12 @@ internal static partial class JgsBuiltins
                 return;
             }
 
+            // A time or categorical on the left of a table is its own class's refusal (open item 374, ADR 0408).
+            var measured = answer;
+            answer = (call, args, wanted, line, col) => args.Count >= 2 && TimeLeftOfTableRefusal(name, args[0], args[1], line, col) is { } refusal
+                ? throw refusal
+                : measured(call, args, wanted, line, col);
+
             // Each variable goes to the verb under this wrapper; a variable that is itself a table goes
             // to the verb as the session has it, so it is the table's math again (measured: abs and sum
             // of a table inside a table).

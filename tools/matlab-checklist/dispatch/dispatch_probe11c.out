@@ -1,0 +1,5 @@
+[Warning: Function sinpi has the same name as a MATLAB built-in. We suggest you rename the function to avoid a potential name conflict.] 
+[> In dispatch_probe11c (line 44)] 
+[Warning: Function cospi has the same name as a MATLAB built-in. We suggest you rename the function to avoid a potential name conflict.] 
+[> In dispatch_probe11c (line 44)] 
+dispatch probe 11c done

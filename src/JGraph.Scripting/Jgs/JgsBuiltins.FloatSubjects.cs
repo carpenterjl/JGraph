@@ -67,11 +67,14 @@ internal static partial class JgsBuiltins
         const string mustBeFloat = "Invalid data type. Argument must be double or single.";
         foreach (string name in MustBeFloatBuiltins)
         {
+            // A categorical, a time, a cell, a struct or a string array is refused the same way by all but
+            // these (open item 374, ADR 0408; probe p11c4).
+            bool refusesContainers = name is not ("realsqrt" or "reallog" or "det" or "rcond" or "airy" or "besselj");
             GuardSubjects(env, dialect, name, (args, line, col) =>
             {
                 foreach (JgsValue arg in args)
                 {
-                    if (NonFloatClassName(arg) is not null)
+                    if (NonFloatClassName(arg) is not null || (refusesContainers && IsNonNumericFloatSubject(arg)))
                     {
                         throw new JgsRuntimeException(line, col, "MATLAB:math:mustBeFloat", mustBeFloat);
                     }
@@ -158,6 +161,15 @@ internal static partial class JgsBuiltins
 
         return value.NumericClass.IsInteger() ? value.NumericClass.MatlabName() : null;
     }
+
+    /// <summary>
+    /// A value R2025b's floating-only verbs refuse as <c>mustBeFloat</c> that is not a number at all: a
+    /// categorical, datetime, duration, calendarDuration, cell, plain struct or string array (open item 374,
+    /// ADR 0408; probe p11c4).
+    /// </summary>
+    private static bool IsNonNumericFloatSubject(JgsValue value) =>
+        value.IsTime || value.IsCategorical || value.IsStringArray || value.Type == JgsType.Cell
+        || (value.Type == JgsType.Struct && value.ClassName is null) || IsCalendarDuration(value);
 
     /// <summary>Re-registers <paramref name="name"/> with <paramref name="refuse"/> asked first, in MATLAB code only.</summary>
     private static void GuardSubjects(JgsEnvironment env, JgsRunningDialect dialect, string name,

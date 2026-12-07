@@ -139,6 +139,8 @@ public static class JgsBuiltinCatalog
         Add("acoth", "Inverse hyperbolic cotangent of x.", P("x"));
         Add("sind", "Sine of x in degrees; exact zero at multiples of 180.", P("x"));
         Add("cosd", "Cosine of x in degrees; exact zero at odd multiples of 90.", P("x"));
+        Add("sinpi", "sin(pi*x) without rounding pi*x; exact zero at integers.", P("x"));
+        Add("cospi", "cos(pi*x) without rounding pi*x; exact zero at odd multiples of 1/2.", P("x"));
         Add("tand", "Tangent of x in degrees.", P("x"));
         Add("secd", "Secant of x in degrees.", P("x"));
         Add("cscd", "Cosecant of x in degrees.", P("x"));

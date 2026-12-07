@@ -1,0 +1,3 @@
+name,kind,method_classes
+sinpi,builtin,codistributed;double;gpuArray;half;single;sym;tabular
+cospi,builtin,codistributed;double;gpuArray;half;single;sym;tabular
