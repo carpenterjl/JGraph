@@ -130,6 +130,9 @@ internal sealed partial class Interpreter
             }
             else
             {
+                // An empty char row is one empty text, the undefined element (open item 373, ADR 0410).
+                rhs = EmptyCharAsText(existing, rhs);
+
                 // An empty number that does not delete is no text (open item 366, ADR 0402; probe p10b2 vr33).
                 bool emptyNumber = Dialect.IsMatlab && rhs.Type == JgsType.Array && rhs.ArrayLength == 0 && !rhs.IsStringArray;
                 string?[] names = (emptyNumber ? null : JgsCategorical.TextNames(rhs)) ?? (IsBareMissing(rhs) ? new string?[] { null } : null)

@@ -107,9 +107,11 @@ internal static class Lexer
 
         // Inside a MATLAB matrix or cell a newline separates rows, so it must reach the parser — but only
         // where a separator can stand, otherwise '[1 2;\n3 4]' would report two row breaks instead of one.
+        // A line break after a comma is still a row break: R2025b reads [1, 2,\n3, 4] as two rows (open item
+        // 373, ADR 0410); a continuation ('...') swallows its line break before it gets here.
         bool NewlineIsSignificant() => matlab
             ? parenDepth == 0 && (matrixDepth == 0 || tokens.Count == 0 || tokens[^1].Type is not (
-                TokenType.Newline or TokenType.Semicolon or TokenType.Comma
+                TokenType.Newline or TokenType.Semicolon
                 or TokenType.LBracket or TokenType.LBrace))
             : parenDepth == 0 && matrixDepth == 0;
 

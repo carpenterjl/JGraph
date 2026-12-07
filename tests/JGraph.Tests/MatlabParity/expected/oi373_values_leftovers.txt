@@ -1,0 +1,303 @@
+CHK|ps1|double [0 0] double:[]|exact
+CHK|ps2|double [0 0] double:[]|exact
+CHK|ps3|double [0 0] double:[]|exact
+CHK|ps4|double [0 0] double:[]|exact
+CHK|ps5|double [0 0] double:[]|exact
+CHK|ps6|double [0 0] double:[]|exact
+CHK|ps7|double [0 0] double:[]|exact
+CHK|ps8|double [1 1] double:1|exact
+CHK|ps9|double [1 1] double:1|exact
+CHK|ps10|double [1 1] double:1|exact
+CHK|ps11|double [1 1] double:1|exact
+CHK|ps13|double [2 1] double:[1;2]|exact
+CHK|ps14|cell [0 0] {}|exact
+CHK|ps15|cell [0 0] {}|exact
+CHK|ps16|cell [0 0] {}|exact
+CHK|ps17|cell [1 1] {double:1}|exact
+CHK|ps18|cell [1 1] {double:1}|exact
+CHK|ps19|double [0 0] double:[]|exact
+CHK|ps20|double [0 0] double:[]|exact
+CHK|ps21|double [2 1] double:[1;2]|exact
+CHK|ps22|double [2 2] double:[1 2;3 4]|exact
+CHK|ps23|double [2 1] double:[1;2]|exact
+CHK|ps25|double [0 0] double:[]|exact
+CHK|ps26|double [2 1] double:[1;2]|exact
+CHK|ps27|double [1 1] double:1|exact
+CHK|ps28|double [0 0] double:[]|exact
+CHK|ps29|cell [2 1] {double:1,double:2}|exact
+CHK|ps30|cell [0 0] {}|exact
+CHK|ps31|cell [0 0] {}|exact
+CHK|ps32|double [0 0] double:[]|exact
+CHK|ps33|double [0 0] double:[]|exact
+CHK|ps34|double [0 0] double:[]|exact
+CHK|ps35|double [2 1] double:[1;2]|exact
+CHK|ps36|double [1 1] double:1|exact
+CHK|ps37|double [1 1] double:1|exact
+CHK|ps38|double [2 1] double:[1;2]|exact
+CHK|ps39|double [1 1] double:1|exact
+CHK|ps40|double [1 1] double:1|exact
+CHK|ps41|char [1 6] 'double'|exact
+CHK|ps42|cell [2 1] {double:1,double:2}|exact
+CHK|ps43|cell [1 1] {double:1}|exact
+CHK|ps44|double [1 1] double:2|exact
+CHK|ps45|double [2 1] double:[1;2]|exact
+CHK|ps46|double [0 0] double:[]|exact
+CHK|ps47|double [0 0] double:[]|exact
+CHK|ps48|double [1 1] double:1|exact
+CHK|ps50|cell [1 1] {double:1}|exact
+CHK|ps51|double [1 2] double:[1 2]|exact
+CHK|ps52|double [1 2] double:[1 3]|exact
+CHK|ps53|double [1 2] double:[1 3]|exact
+CHK|ps54|double [1 2] double:[1 3]|exact
+CHK|ps55|ERR MATLAB:invalidConversion / Conversion to double from cell is not possible.|exact
+CHK|ps56|double [1 2] double:[1 3]|exact
+CHK|ps57|ERR MATLAB:matrix:singleSubscriptNumelMismatch / Unable to perform assignment because the left and right sides have a different number of elements.|exact
+CHK|ps58|ERR MATLAB:matrix:singleSubscriptNumelMismatch / Unable to perform assignment because the left and right sides have a different number of elements.|exact
+CHK|pn1|double [2 1] double:[1;2]|exact
+CHK|pn2|double [2 1] double:[1;2]|exact
+CHK|pn3|double [2 1] double:[1;2]|exact
+CHK|pn4|double [2 1] double:[1;2]|exact
+CHK|pn5|cell [2 1] {double:1,double:2}|exact
+CHK|pn6|double [2 1] double:[1;2]|exact
+CHK|pn8|double [0 0] double:[]|exact
+CHK|pn9|double [1 2] double:[1 2]|exact
+CHK|pn10|double [1 2] double:[1 2]|exact
+CHK|pn11|double [0 0] double:[]|exact
+CHK|pn12|double [1 1] double:1|exact
+CHK|pn13|double [2 1] double:[1;2]|exact
+CHK|pn14|double [2 1] double:[1;2]|exact
+CHK|pn15|double [2 1] double:[1;2]|exact
+CHK|pn16|double [1 2] double:[1 2]|exact
+CHK|pn17|double [1 2] double:[1 2]|exact
+CHK|pn18|double [2 2] double:[1 2;3 4]|exact
+CHK|pn19|cell [1 1] {'a'}|exact
+CHK|pn21|double [2 1] double:[1;2]|exact
+CHK|pn22|double [1 1] double:1|exact
+CHK|pn23|double [2 2] double:[1 2;3 4]|exact
+CHK|pn24|double [1 2] double:[0 0]|exact
+CHK|pn25|double [1 2] double:[0 0]|exact
+CHK|pn26|double [0 0] double:[]|exact
+CHK|pn27|cell [2 1] {'a','b'}|exact
+CHK|pn28|double [2 2] double:[1 2;3 4]|exact
+CHK|pn29|double [1 4] double:[1 2 3 4]|exact
+CHK|pn30|double [2 2] double:[1 2;3 4]|exact
+CHK|pn31|double [2 2] double:[1 2;3 4]|exact
+CHK|pe1|parse error|exact
+CHK|pe2|parse error|exact
+CHK|pe3|parse error|exact
+CHK|pe4|parse error|exact
+CHK|pe5|parse error|exact
+CHK|pe6|parse error|exact
+CHK|pe7|parse error|exact
+CHK|pe8|parse error|exact
+CHK|pe9|parse error|exact
+CHK|tr1|table [2 1] [Var1] dims=Row,Variables rows=[0 0] {} : double [2 1] double:[1;2]|exact
+CHK|tr2|table [2 1] [Var1] dims=Row,Variables rows=[0 0] {} : double [2 1] double:[1;2]|exact
+CHK|tr3|ERR MATLAB:table:InvalidRowNames / The RowNames property must be a string array or a cell array, with each name containing one or more characters.|exact
+CHK|tr4|ERR MATLAB:table:RowDimensionMismatch / To assign to or create a variable in a table, the number of rows must match the height of the table.|exact
+CHK|tr5|ERR MATLAB:table:RowDimensionMismatch / To assign to or create a variable in a table, the number of rows must match the height of the table.|exact
+CHK|tr6|ERR MATLAB:table:RowDimensionMismatch / To assign to or create a variable in a table, the number of rows must match the height of the table.|exact
+CHK|tr7|ERR MATLAB:table:RowDimensionMismatch / To assign to or create a variable in a table, the number of rows must match the height of the table.|exact
+CHK|tr8|ERR MATLAB:table:RowDimensionMismatch / To assign to or create a variable in a table, the number of rows must match the height of the table.|exact
+CHK|tr9|ERR MATLAB:table:RowDimensionMismatch / To assign to or create a variable in a table, the number of rows must match the height of the table.|exact
+CHK|tr10|table [2 1] [Var1] dims=Row,Variables rows=[0 0] {} : double [2 1] double:[1;2]|exact
+CHK|tr11|table [2 1] [Var1] dims=Row,Variables rows=[0 0] {} : double [2 1] double:[1;2]|exact
+CHK|tr12|table [2 1] [Var1] dims=Name,Variables rows=[0 0] {} : double [2 1] double:[1;2]|exact
+CHK|tr13|ERR MATLAB:table:UnrecognizedVarNameDeleting / Cannot delete 'Row' from the table because it does not exist. Assigning the literal value [] to a variable in a table deletes the variable. To create a new variable in the table with the value [], use T.Row = zeros(0) or assign first to a temporary workspace variable.|exact
+CHK|tr14|ERR MATLAB:table:RowDimensionMismatch / To assign to or create a variable in a table, the number of rows must match the height of the table.|exact
+CHK|tr15|ERR MATLAB:table:RowDimensionMismatch / To assign to or create a variable in a table, the number of rows must match the height of the table.|exact
+CHK|tr16|ERR MATLAB:table:InvalidRowNames / The RowNames property must be a string array or a cell array, with each name containing one or more characters.|exact
+CHK|tr17|ERR MATLAB:table:IncorrectNumberOfRowNames / The RowNames property must contain one name for each row in the table.|exact
+CHK|tr18|ERR MATLAB:table:RowDimensionMismatch / To assign to or create a variable in a table, the number of rows must match the height of the table.|exact
+CHK|tr19|table [2 1] [Var1] dims=Row,Variables rows=[0 0] {} : double [2 1] double:[1;2]|exact
+CHK|tr20|ERR MATLAB:table:NestedSubscriptingWithDotRowsDeletion / Using '.Row' with more than one level of subscripting to delete rows of a table is not supported. Use parenthesis subscripting directly on the table instead.|exact
+CHK|tr21|table [2 1] [Var1] dims=Row,Variables rows=[2 1] {'z','b'} : double [2 1] double:[1;2]|exact
+CHK|tr22|table [0 1] [Var1] dims=Row,Variables rows=[0 0] {} : double [0 1] double:zeros(0,1)|exact
+CHK|tr23|ERR MATLAB:table:RowDimensionMismatch / To assign to or create a variable in a table, the number of rows must match the height of the table.|exact
+CHK|tr24|ERR MATLAB:table:InvalidRowNames / The RowNames property must be a string array or a cell array, with each name containing one or more characters.|exact
+CHK|tr25|table [2 1] [Var1] dims=Row,Variables rows=[0 0] {} : double [2 1] double:[1;2]|exact
+CHK|tr26|ERR MATLAB:timetable:CannotRemoveRowTimes / Deleting row times from timetable is not supported.|exact
+CHK|tr27|table [2 1] [Var1] dims=Row,Variables rows=[2 1] {'c','d'} : double [2 1] double:[1;2]|exact
+CHK|tr28|table [0 1] [Var1] dims=Row,Variables rows=[0 1] {} : double [0 1] double:zeros(0,1)|exact
+CHK|tr29|ERR MATLAB:table:RowDimensionMismatch / To assign to or create a variable in a table, the number of rows must match the height of the table.|exact
+CHK|tr30|table [2 1] [Var1] dims=Row,Variables rows=[0 0] {} : double [2 1] double:[1;2]|exact
+CHK|tr31|ERR MATLAB:invalidConversion / Conversion to cell from char is not possible.|exact
+CHK|tr32|table [2 1] [Var1] dims=Row,Variables rows=[2 1] {'z','b'} : double [2 1] double:[1;2]|exact
+CHK|tr33|ERR MATLAB:table:IncorrectNumberOfRowNames / The RowNames property must contain one name for each row in the table.|exact
+CHK|tr34|ERR MATLAB:table:DuplicateRowNames / Duplicate table row name: 'b'.|exact
+CHK|tr35|ERR MATLAB:table:InvalidRowNames / The RowNames property must be a string array or a cell array, with each name containing one or more characters.|exact
+CHK|tr36|table [2 1] [Var1] dims=Row,Variables rows=[2 1] {'a','b'} : double [2 1] double:[1;2]|exact
+CHK|tr37|ERR MATLAB:table:InvalidRowNames / The RowNames property must be a string array or a cell array, with each name containing one or more characters.|exact
+CHK|tr38|ERR MATLAB:table:InvalidRowNames / The RowNames property must be a string array or a cell array, with each name containing one or more characters.|exact
+CHK|tr39|table [2 1] [Var1] dims=Row,Variables rows=[2 1] {'a','q'} : double [2 1] double:[1;2]|exact
+CHK|tr40|table [2 1] [Var1] dims=Row,Variables rows=[2 1] {'p','q'} : double [2 1] double:[1;2]|exact
+CHK|tr41|table [2 1] [Var1] dims=Row,Variables rows=[2 1] {'a','b'} : double [2 1] double:[1;2]|exact
+CHK|tr42|table [2 1] [Var1] dims=Row,Variables rows=[2 1] {'a','b'} : double [2 1] double:[1;2]|exact
+CHK|tr43|ERR MATLAB:table:IncorrectNumberOfRowNames / The RowNames property must contain one name for each row in the table.|exact
+CHK|tr44|ERR MATLAB:table:IncorrectNumberOfRowNames / The RowNames property must contain one name for each row in the table.|exact
+CHK|tr45|ERR MATLAB:table:RowDimensionMismatch / To assign to or create a variable in a table, the number of rows must match the height of the table.|exact
+CHK|tr46|table [2 1] [Var2] dims=Row,Variables rows=[0 0] {} : double [2 1] double:[3;4]|exact
+CHK|tr47|table [2 1] [Var1] dims=Row,Variables rows=[0 0] {} : double [2 1] double:[1;2]|exact
+CHK|rw_c01|ERR MATLAB:table:RowDimensionMismatch / To assign to or create a variable in a table, the number of rows must match the height of the table.|exact
+CHK|rp_c01|ERR MATLAB:table:IncorrectNumberOfRowNames / The RowNames property must contain one name for each row in the table.|exact
+CHK|rn_c01|ERR MATLAB:table:RowDimensionMismatch / To assign to or create a variable in a table, the number of rows must match the height of the table.|exact
+CHK|rw_c10|ERR MATLAB:table:RowDimensionMismatch / To assign to or create a variable in a table, the number of rows must match the height of the table.|exact
+CHK|rp_c10|ERR MATLAB:table:IncorrectNumberOfRowNames / The RowNames property must contain one name for each row in the table.|exact
+CHK|rn_c10|ERR MATLAB:table:RowDimensionMismatch / To assign to or create a variable in a table, the number of rows must match the height of the table.|exact
+CHK|rw_s10|ERR MATLAB:table:RowDimensionMismatch / To assign to or create a variable in a table, the number of rows must match the height of the table.|exact
+CHK|rp_s10|ERR MATLAB:table:IncorrectNumberOfRowNames / The RowNames property must contain one name for each row in the table.|exact
+CHK|rn_s10|ERR MATLAB:table:RowDimensionMismatch / To assign to or create a variable in a table, the number of rows must match the height of the table.|exact
+CHK|rw_s01|ERR MATLAB:table:RowDimensionMismatch / To assign to or create a variable in a table, the number of rows must match the height of the table.|exact
+CHK|rp_s01|ERR MATLAB:table:IncorrectNumberOfRowNames / The RowNames property must contain one name for each row in the table.|exact
+CHK|rn_s01|ERR MATLAB:table:RowDimensionMismatch / To assign to or create a variable in a table, the number of rows must match the height of the table.|exact
+CHK|rw_dup|ERR MATLAB:table:DuplicateRowNames / Duplicate table row name: 'a'.|exact
+CHK|rp_dup|ERR MATLAB:table:DuplicateRowNames / Duplicate table row name: 'a'.|exact
+CHK|rn_dup|ERR MATLAB:table:DuplicateRowNames / Duplicate table row name: 'a'.|exact
+CHK|rw_emp|ERR MATLAB:table:InvalidRowNames / The RowNames property must be a string array or a cell array, with each name containing one or more characters.|exact
+CHK|rp_emp|ERR MATLAB:table:InvalidRowNames / The RowNames property must be a string array or a cell array, with each name containing one or more characters.|exact
+CHK|rn_emp|ERR MATLAB:table:InvalidRowNames / The RowNames property must be a string array or a cell array, with each name containing one or more characters.|exact
+CHK|rw_row|table [2 1] [Var1] dims=Row,Variables rows=[2 1] {'a','b'} : double [2 1] double:[1;2]|exact
+CHK|rp_row|table [2 1] [Var1] dims=Row,Variables rows=[2 1] {'a','b'} : double [2 1] double:[1;2]|exact
+CHK|rn_row|table [2 1] [Var1] dims=Row,Variables rows=[2 1] {'a','b'} : double [2 1] double:[1;2]|exact
+CHK|rw_str|table [2 1] [Var1] dims=Row,Variables rows=[2 1] {'a','b'} : double [2 1] double:[1;2]|exact
+CHK|rp_str|table [2 1] [Var1] dims=Row,Variables rows=[2 1] {'a','b'} : double [2 1] double:[1;2]|exact
+CHK|rn_str|table [2 1] [Var1] dims=Row,Variables rows=[2 1] {'a','b'} : double [2 1] double:[1;2]|exact
+CHK|rw_num|ERR MATLAB:table:InvalidRowNames / The RowNames property must be a string array or a cell array, with each name containing one or more characters.|exact
+CHK|rp_num|ERR MATLAB:table:InvalidRowNames / The RowNames property must be a string array or a cell array, with each name containing one or more characters.|exact
+CHK|rn_num|ERR MATLAB:table:InvalidRowNames / The RowNames property must be a string array or a cell array, with each name containing one or more characters.|exact
+CHK|rw_cnum|ERR MATLAB:table:InvalidRowNames / The RowNames property must be a string array or a cell array, with each name containing one or more characters.|exact
+CHK|rp_cnum|ERR MATLAB:table:InvalidRowNames / The RowNames property must be a string array or a cell array, with each name containing one or more characters.|exact
+CHK|rn_cnum|ERR MATLAB:table:InvalidRowNames / The RowNames property must be a string array or a cell array, with each name containing one or more characters.|exact
+CHK|rw_chr|ERR MATLAB:table:InvalidRowNames / The RowNames property must be a string array or a cell array, with each name containing one or more characters.|exact
+CHK|rp_chr|ERR MATLAB:table:InvalidRowNames / The RowNames property must be a string array or a cell array, with each name containing one or more characters.|exact
+CHK|rn_chr|ERR MATLAB:table:InvalidRowNames / The RowNames property must be a string array or a cell array, with each name containing one or more characters.|exact
+CHK|rw_one|ERR MATLAB:table:RowDimensionMismatch / To assign to or create a variable in a table, the number of rows must match the height of the table.|exact
+CHK|rp_one|ERR MATLAB:table:IncorrectNumberOfRowNames / The RowNames property must contain one name for each row in the table.|exact
+CHK|rn_one|ERR MATLAB:table:RowDimensionMismatch / To assign to or create a variable in a table, the number of rows must match the height of the table.|exact
+CHK|rw_three|ERR MATLAB:table:RowDimensionMismatch / To assign to or create a variable in a table, the number of rows must match the height of the table.|exact
+CHK|rp_three|ERR MATLAB:table:IncorrectNumberOfRowNames / The RowNames property must contain one name for each row in the table.|exact
+CHK|rn_three|ERR MATLAB:table:RowDimensionMismatch / To assign to or create a variable in a table, the number of rows must match the height of the table.|exact
+CHK|rw_ok|table [2 1] [Var1] dims=Row,Variables rows=[2 1] {'x','y'} : double [2 1] double:[1;2]|exact
+CHK|rp_ok|table [2 1] [Var1] dims=Row,Variables rows=[2 1] {'x','y'} : double [2 1] double:[1;2]|exact
+CHK|rn_ok|table [2 1] [Var1] dims=Row,Variables rows=[2 1] {'x','y'} : double [2 1] double:[1;2]|exact
+CHK|rw_sms|ERR MATLAB:table:InvalidRowNames / The RowNames property must be a string array or a cell array, with each name containing one or more characters.|exact
+CHK|rp_sms|ERR MATLAB:table:InvalidRowNames / The RowNames property must be a string array or a cell array, with each name containing one or more characters.|exact
+CHK|rn_sms|ERR MATLAB:table:InvalidRowNames / The RowNames property must be a string array or a cell array, with each name containing one or more characters.|exact
+CHK|rw_c00|ERR MATLAB:table:RowDimensionMismatch / To assign to or create a variable in a table, the number of rows must match the height of the table.|exact
+CHK|rp_c00|table [2 1] [Var1] dims=Row,Variables rows=[0 0] {} : double [2 1] double:[1;2]|exact
+CHK|rn_c00|ERR MATLAB:table:RowDimensionMismatch / To assign to or create a variable in a table, the number of rows must match the height of the table.|exact
+CHK|rw_sp|ERR MATLAB:table:InvalidRowNames / The RowNames property must be a string array or a cell array, with each name containing one or more characters.|exact
+CHK|rp_sp|ERR MATLAB:table:InvalidRowNames / The RowNames property must be a string array or a cell array, with each name containing one or more characters.|exact
+CHK|rn_sp|ERR MATLAB:table:InvalidRowNames / The RowNames property must be a string array or a cell array, with each name containing one or more characters.|exact
+CHK|rw_chm|ERR MATLAB:table:InvalidRowNames / The RowNames property must be a string array or a cell array, with each name containing one or more characters.|exact
+CHK|rp_chm|ERR MATLAB:table:InvalidRowNames / The RowNames property must be a string array or a cell array, with each name containing one or more characters.|exact
+CHK|rn_chm|ERR MATLAB:table:InvalidRowNames / The RowNames property must be a string array or a cell array, with each name containing one or more characters.|exact
+CHK|rw_cat|ERR MATLAB:table:InvalidRowNames / The RowNames property must be a string array or a cell array, with each name containing one or more characters.|exact
+CHK|rp_cat|ERR MATLAB:table:InvalidRowNames / The RowNames property must be a string array or a cell array, with each name containing one or more characters.|exact
+CHK|rn_cat|ERR MATLAB:table:InvalidRowNames / The RowNames property must be a string array or a cell array, with each name containing one or more characters.|exact
+CHK|rw_lit|table [2 1] [Var1] dims=Row,Variables rows=[0 0] {} : double [2 1] double:[1;2]|exact
+CHK|rp_lit|ERR MATLAB:table:InvalidRowNames / The RowNames property must be a string array or a cell array, with each name containing one or more characters.|exact
+CHK|rn_lit|table [2 1] [Var1] dims=Row,Variables rows=[0 0] {} : double [2 1] double:[1;2]|exact
+CHK|rw_dq|ERR MATLAB:table:RowDimensionMismatch / To assign to or create a variable in a table, the number of rows must match the height of the table.|exact
+CHK|rp_dq|ERR MATLAB:table:InvalidRowNames / The RowNames property must be a string array or a cell array, with each name containing one or more characters.|exact
+CHK|rn_dq|ERR MATLAB:table:RowDimensionMismatch / To assign to or create a variable in a table, the number of rows must match the height of the table.|exact
+CHK|ez1|string [0 0] ""|exact
+CHK|ez2|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the size of the left side is 1-by-1 and the size of the right side is 0-by-0-by-0.|exact
+CHK|ez3|ERR MATLAB:matrix:singleSubscriptNumelMismatch / Unable to perform assignment because the left and right sides have a different number of elements.|exact
+CHK|ez4|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the size of the left side is 1-by-3 and the size of the right side is 0-by-0-by-0.|exact
+CHK|ez5|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the size of the left side is 1-by-1 and the size of the right side is 0-by-0-by-0.|exact
+CHK|ez6|string [1 3] "a","","c"|exact
+CHK|ez7|string [1 3] "a","","c"|exact
+CHK|ez8|duration [1 3] [1 sec,,3 sec]|exact
+CHK|ez9|duration [1 3] [1 sec,,3 sec]|exact
+CHK|ez10|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the size of the left side is 1-by-1 and the size of the right side is 0-by-0.|exact
+CHK|ez11|ERR MATLAB:matrix:singleSubscriptNumelMismatch / Unable to perform assignment because the left and right sides have a different number of elements.|exact
+CHK|ez12|ERR MATLAB:invalidConversion / Conversion to char from logical is not possible.|exact
+CHK|ez13|ERR MATLAB:invalidConversion / Conversion to char from logical is not possible.|exact
+CHK|ez14|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the size of the left side is 1-by-1 and the size of the right side is 0-by-0.|exact
+CHK|ez15|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the size of the left side is 1-by-1 and the size of the right side is 1-by-0.|exact
+CHK|ez16|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the size of the left side is 1-by-1 and the size of the right side is 0-by-0.|exact
+CHK|ez17|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the size of the left side is 1-by-1 and the size of the right side is 0-by-0.|exact
+CHK|ez18|ERR MATLAB:invalidConversion / Conversion to char from cell is not possible.|exact
+CHK|ez19|string [1 3] "a","","c"|exact
+CHK|ez20|ERR MATLAB:matrix:singleSubscriptNumelMismatch / Unable to perform assignment because the left and right sides have a different number of elements.|exact
+CHK|ez21|duration [1 3] [1 sec,,3 sec]|exact
+CHK|ez22|ERR MATLAB:matrix:singleSubscriptNumelMismatch / Unable to perform assignment because the left and right sides have a different number of elements.|exact
+CHK|ez23|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the size of the left side is 1-by-1 and the size of the right side is 0-by-0.|exact
+CHK|ez24|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the size of the left side is 1-by-1 and the size of the right side is 1-by-0-by-0.|exact
+CHK|ez25|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the size of the left side is 1-by-1 and the size of the right side is 0-by-0.|exact
+CHK|ez26|ERR MATLAB:UnableToConvert / Unable to perform assignment because value of type 'duration' is not convertible to 'double'.|exact
+CHK|ez27|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the size of the left side is 1-by-1 and the size of the right side is 0-by-0.|exact
+CHK|ez28|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the size of the left side is 1-by-1 and the size of the right side is 0-by-0.|exact
+CHK|ez29|ERR MATLAB:invalidConversion / Conversion to char from logical is not possible.|exact
+CHK|ez30|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the size of the left side is 1-by-1 and the size of the right side is 0-by-0.|exact
+CHK|ez31|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the size of the left side is 1-by-1 and the size of the right side is 0-by-0.|exact
+CHK|ez32|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the size of the left side is 1-by-1 and the size of the right side is 0-by-0.|exact
+CHK|ez33|ERR MATLAB:matrix:singleSubscriptNumelMismatch / Unable to perform assignment because the left and right sides have a different number of elements.|exact
+CHK|ez34|string [1 3] "a","",""|exact
+CHK|ez35|duration [1 3] [1 sec,,]|exact
+CHK|ez36|duration [1 3] [1 day,,3 days]|exact
+CHK|ez37|string [1 3] "","",""|exact
+CHK|ez38|string [1 1] ""|exact
+CHK|ez39|ERR MATLAB:invalidConversion / Conversion to char from logical is not possible.|exact
+CHK|ez40|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the size of the left side is 1-by-1 and the size of the right side is 0-by-0.|exact
+CHK|ez41|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the size of the left side is 1-by-1 and the size of the right side is 0-by-0-by-0-by-0.|exact
+CHK|ez42|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the size of the left side is 1-by-1 and the size of the right side is 0-by-0-by-0.|exact
+CHK|ez43|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the size of the left side is 1-by-1 and the size of the right side is 0-by-0.|exact
+CHK|ez44|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the size of the left side is 1-by-2 and the size of the right side is 0-by-0-by-0.|exact
+CHK|cs1|double [1 3] double:[0 0 0]|exact
+CHK|cs2|double [1 3] double:[1 0 0]|exact
+CHK|cs3|double [1 2] double:[0 0]|exact
+CHK|cs4|double [1 4] double:[0 0 0 0]|exact
+CHK|cs5|double [1 2] double:[0 0]|exact
+CHK|cs6|double [1 3] double:[2 0 0]|exact
+CHK|cs7|double [1 2] double:[0 0]|exact
+CHK|cs8|double [1 2] double:[0 0]|exact
+CHK|cs9|double [1 2] double:[0 0]|exact
+CHK|cs10|double [1 3] double:[0 0 0]|exact
+CHK|cs11|double [1 3] double:[2 3 0]|exact
+CHK|cs12|double [1 3] double:[0 0 0]|exact
+CHK|cs13|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the size of the left side is 1-by-1 and the size of the right side is 2-by-0-by-0.|exact
+CHK|cs14|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the size of the left side is 1-by-1 and the size of the right side is 0-by-0-by-2.|exact
+CHK|cs16|char [1 3] 'azc'|exact
+CHK|cs18|char [1 3] 'azz'|exact
+CHK|cs21|char [1 3] 'azc'|exact
+CHK|cs22|ERR MATLAB:matrix:singleSubscriptNumelMismatch / Unable to perform assignment because the left and right sides have a different number of elements.|exact
+CHK|cs24|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the size of the left side is 1-by-2 and the size of the right side is 0-by-0-by-0.|exact
+CHK|cs25|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the size of the left side is 1-by-1 and the size of the right side is 1-by-0-by-1-by-0.|exact
+CHK|cs26|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the size of the left side is 1-by-2 and the size of the right side is 0-by-0-by-0.|exact
+CHK|cs27|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the size of the left side is 1-by-1 and the size of the right side is 0-by-0.|exact
+CHK|cs28|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the size of the left side is 1-by-1 and the size of the right side is 0-by-0.|exact
+CHK|cs29|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the size of the left side is 1-by-1 and the size of the right side is 0-by-0.|exact
+CHK|cs30|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the size of the left side is 1-by-1 and the size of the right side is 0-by-0.|exact
+CHK|cs31|double [1 3] double:[0 0 3]|exact
+CHK|cs32|double [1 3] double:[3 0 0]|exact
+CHK|cs33|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the size of the left side is 1-by-3 and the size of the right side is 0-by-0-by-0.|exact
+CHK|cs35|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the size of the left side is 1-by-1 and the size of the right side is 0-by-0-by-0.|exact
+CHK|cs36|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the size of the left side is 1-by-1 and the size of the right side is 0-by-0.|exact
+CHK|cs37|duration [1 3] [1 sec,,3 sec]|exact
+CHK|cs38|datetime [1 3] [01-Jan-2020,,03-Jan-2020]|exact
+CHK|cs39|categorical [1 2] [a,]|exact
+CHK|cs40|ERR MATLAB:matrix:singleSubscriptNumelMismatch / Unable to perform assignment because the left and right sides have a different number of elements.|exact
+CHK|cs41|string [1 2] "a",""|exact
+CHK|cs42|string [1 2] "a",""|exact
+CHK|cs43|ERR MATLAB:matrix:singleSubscriptNumelMismatch / Unable to perform assignment because the left and right sides have a different number of elements.|exact
+CHK|cs44|ERR MATLAB:calendarDuration:InvalidAssignment / Right hand side of an assignment must be a calendarDuration or a duration array.|exact
+CHK|cs45|string [1 3] "a","b",""|exact
+CHK|cs46|duration [1 4] [1 sec,2 sec,0 sec,]|exact
+CHK|cs47|ERR MATLAB:calendarDuration:InvalidAssignment / Right hand side of an assignment must be a calendarDuration or a duration array.|exact
+CHK|cs48|ERR MATLAB:calendarDuration:InvalidAssignment / Right hand side of an assignment must be a calendarDuration or a duration array.|exact
+CHK|cs49|string [1 2] "a",""|exact
+CHK|cs50|categorical [1 2] [a,]|exact
+CHK|cs51|categorical [1 2] [a,]|exact
+CHK|cs52|string [1 2] "a",""|exact
+CHK|cs53|ERR MATLAB:UnableToConvert / Unable to perform assignment because value of type 'duration' is not convertible to 'double'.|exact
+CHK|cs54|ERR MATLAB:UnableToConvert / Unable to perform assignment because value of type 'duration' is not convertible to 'double'.|exact
+CHK|sa3|ERR MATLAB:matrix:singleSubscriptNumelMismatch / Unable to perform assignment because the left and right sides have a different number of elements.|exact
+CHK|sa7|ERR MATLAB:matrix:singleSubscriptNumelMismatch / Unable to perform assignment because the left and right sides have a different number of elements.|exact
+CHK|sa8|ERR MATLAB:matrix:singleSubscriptNumelMismatch / Unable to perform assignment because the left and right sides have a different number of elements.|exact
+CHK|sa10|ERR MATLAB:invalidConversion / Conversion to double from cell is not possible.|exact
+CHK|sa11|ERR MATLAB:matrix:singleSubscriptNumelMismatch / Unable to perform assignment because the left and right sides have a different number of elements.|exact
+CHK|sa20|ERR MATLAB:UnableToConvert / Unable to perform assignment because value of type 'duration' is not convertible to 'double'.|exact
+CHK|sa1|ERR MATLAB:structRefFromNonStruct / Dot indexing is not supported for variables of this type.|div=ADR0410|diverges|ERR MATLAB:UnableToConvert / Unable to perform assignment because value of type 'duration' is not convertible to 'double'.
+CHK|sa2|ERR MATLAB:structRefFromNonStruct / Dot indexing is not supported for variables of this type.|div=ADR0410|diverges|ERR MATLAB:UnableToConvert / Unable to perform assignment because value of type 'duration' is not convertible to 'double'.

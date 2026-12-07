@@ -98,6 +98,13 @@ internal sealed partial class Interpreter
             return;
         }
 
+        // An empty calendarDuration into a char is char's 0-by-0 of it, refused by size where it is written
+        // (open item 373, ADR 0410; probe p11b5 cs30).
+        if (JgsBuiltins.IsCalendarDuration(rhs) && held.Type == JgsType.String && EmptyCharShapeOf(rhs) is not null)
+        {
+            return;
+        }
+
         bool data = !held.IsStringArray && !held.IsTime && !held.IsCategorical && held.ClassName is null
             && (held.Type is JgsType.Number or JgsType.Bool or JgsType.Complex or JgsType.String or JgsType.Cell or JgsType.Sparse
                 || (held.Type == JgsType.Array && held.AsExternalOrNull() is null));

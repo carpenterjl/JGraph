@@ -316,7 +316,7 @@ internal sealed partial class Interpreter
         // probe p10b2 vr46, p10b3 q1): a number's count, and '' no calendarDuration.
         if (Dialect.IsMatlab && !deleting && JgsBuiltins.IsCalendarDuration(existing) && IsEmptyPlain(rhs))
         {
-            throw rhs.Type == JgsType.String
+            throw rhs.Type == JgsType.String || rhs.IsCharMatrix // char(zeros(1, 0)) too (open item 373, ADR 0410)
                 ? new JgsRuntimeException(at.Line, at.Column, "MATLAB:calendarDuration:InvalidAssignment",
                     "Right hand side of an assignment must be a calendarDuration or a duration array.")
                 : new JgsRuntimeException(at.Line, at.Column, "MATLAB:matrix:singleSubscriptNumelMismatch",

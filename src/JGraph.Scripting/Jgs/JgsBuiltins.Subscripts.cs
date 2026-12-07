@@ -88,7 +88,7 @@ internal static partial class JgsBuiltins
             KeepsStringArguments = true,
         }));
 
-        JgsValue Assign(IReadOnlyList<JgsValue> args, int line, int col)
+        JgsValue Assign(IReadOnlyList<JgsValue> args, int line, int col, bool deletesByValue = true)
         {
             // No value is an assignment of nothing, as R2025b reads it (k12_cpp_shared_library: subsasgn_two_args).
             if (args.Count == 2)
@@ -115,12 +115,12 @@ internal static partial class JgsBuiltins
 
             // subsasgn deletes by the value, where a statement deletes by its text: a 0-by-0 double or
             // char is written back as the literal that deletes (open item 366, ADR 0402; probe p10b3 sa1-sa16).
-            string right = SubsasgnDeletionLiteral(args[2]) ?? SubscriptRight;
+            string right = (deletesByValue ? SubsasgnDeletionLiteral(args[2]) : null) ?? SubscriptRight;
             interpreter.EvaluateSource(SubscriptValue + chain + " = " + right + ";", scope, line, col, asStatement: true);
             return scope.TryGet(SubscriptValue, out JgsValue changed) ? changed : args[0];
         }
 
-        env.Builtins.Register("subsasgn", JgsValue.Function(new BuiltinFunction("subsasgn", Assign)
+        env.Builtins.Register("subsasgn", JgsValue.Function(new BuiltinFunction("subsasgn", (args, line, col) => Assign(args, line, col))
         {
             // R2025b refuses a subsasgn whose answer goes nowhere (k12_cpp_shared_library: subsasgn_no_output).
             MultiOutput = (args, wanted, line, col) => wanted == 0
@@ -188,10 +188,12 @@ internal static partial class JgsBuiltins
 
             JgsValue chain = levels.Count == 1 ? JgsValue.Struct(levels[0]) : JgsValue.StructArray([.. levels]);
 
-            // A plain s.(name) = v is the dot write itself in setfield.m, and its refusal is its own.
+            // A plain s.(name) = v is the dot write itself in setfield.m, and its refusal is its own; v is a
+            // variable there, so [] never deletes (setfield(t, 'Row', []) is the table's height refusal; open
+            // item 373, ADR 0410).
             if (args.Count == 3)
             {
-                return Assign([args[0], chain, args[2]], line, col);
+                return Assign([args[0], chain, args[2]], line, col, deletesByValue: false);
             }
 
             try

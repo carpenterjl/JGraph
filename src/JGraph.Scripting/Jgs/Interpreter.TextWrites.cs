@@ -49,6 +49,11 @@ internal sealed partial class Interpreter
     /// </summary>
     private JgsValue ReconcileWrittenValue(JgsValue target, JgsValue rhs, Node at)
     {
+        // R2025b's empty sizes: char's empty of an empty string or time into a char matrix, one empty text of an
+        // empty char row into a string or time (open item 373, ADR 0410).
+        rhs = EmptyAsCharFor(target, rhs);
+        rhs = EmptyCharAsText(target, rhs);
+
         // [] on the right is a deletion for every target; the write paths handle it themselves. An empty
         // time that is not a deletion is converted, and refused, as any time is (open item 366, ADR 0402).
         if (rhs.Type == JgsType.Array && rhs.ArrayLength == 0 && !rhs.IsStringArray
@@ -300,6 +305,12 @@ internal sealed partial class Interpreter
             int[] extents = [1, text.Length];
             JgsValue? rowIndex = EvaluateIndexArgument(subscripts[0], extents, 0, env);
             int[] rowPicks = WritePicks(rowIndex, 1, at);
+
+            // An empty string, time or categorical is char's empty of it against the block (open item 373, ADR 0410).
+            if (Dialect.IsMatlab && EmptyCharShapeOf(rhs) is not null)
+            {
+                RefuseEmptyCharShapeIntoBlock(rhs, rowPicks.Length, WritePicks(EvaluateIndexArgument(subscripts[1], extents, 1, env), text.Length, at).Length, at);
+            }
 
             // An empty text that does not delete ('' in a variable, "", char(zeros(0, 0))) is R2025b's 0-by-0
             // against the block it names (open item 366, ADR 0402; probe p10b1 chr_eq_*, chr_dq_*, chr_ch00_*).

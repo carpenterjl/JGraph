@@ -66,6 +66,13 @@ internal static partial class JgsBuiltins
                 return JgsValue.Str(string.Empty);
             }
 
+            // char of an empty string array is R2025b's empty of [d1 0 d2 ...]: char(strings(0)) is 0-by-0-by-0
+            // (open item 373, ADR 0410; probe p11b5 cs1 to cs32).
+            if (args.Count == 1 && args[0].IsStringArray && args[0].ArrayLength == 0 && JgsRunningDialect.ThreadIsMatlab)
+            {
+                return EmptyCharOfShape(EmptyStringCharShape(SizeDims(args[0])));
+            }
+
             // char of a System.String is its text, of a char[] its characters, of an enum member its
             // name; char of any other .NET object is refused (ADR 0174).
             if (args.Count == 1 && args[0].Type == JgsType.External)

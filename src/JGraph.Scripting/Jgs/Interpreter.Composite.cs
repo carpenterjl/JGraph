@@ -623,6 +623,23 @@ internal sealed partial class Interpreter
         // A variable the write names for the first time starts from the empty of its kind, as a
         // field does; a name the table answers to is read out as the value it is.
         bool known = field == "Properties" || table.TryGetColumn(field, out _) || table.RowTimes?.Name == field;
+
+        // A write into the row names reads them first; T.Row(1) = [] is R2025b's refusal, not a deletion
+        // (open item 373, ADR 0410).
+        if (Dialect.IsMatlab && !known && TableDimensionDot(table, field) == 0)
+        {
+            if (_deletionSyntax == true && target is CallExpr or IndexExpr && ReferenceEquals(InnerOf(target), level))
+            {
+                throw new JgsRuntimeException(level.Line, level.Column, "MATLAB:table:NestedSubscriptingWithDotRowsDeletion",
+                    $"Using '.{field}' with more than one level of subscripting to delete rows of a table is not supported. Use parenthesis subscripting directly on the table instead.");
+            }
+
+            JgsValue names = JgsBuiltins.TableRowNamesValue(table);
+            JgsValue renamed = WriteIntoSlot(names, level, target, assign, rhs, env, out JgsValue named);
+            StoreBack(holderExpr, JgsValue.Table(SetTableMember(table, field, renamed, whole: false, level)), assign, env);
+            return named;
+        }
+
         JgsValue current = known
             ? JgsBuiltins.TableColumnValue(table, field, level.Line, level.Column)
             : EmptyOfKind(rhs);
@@ -946,7 +963,20 @@ internal sealed partial class Interpreter
     {
         if (field == "Properties")
         {
-            return JgsBuiltins.WithTableProperties(table, value, at.Line, at.Column);
+            return JgsBuiltins.WithTableProperties(table, value, at.Line, at.Column, Dialect.IsMatlab);
+        }
+
+        // T.Row = v writes the row names, as R2025b's tabular/dotAssign.m does (open item 373, ADR 0410).
+        if (Dialect.IsMatlab && TableDimensionDot(table, field) == 0)
+        {
+            return WithRowNamesWritten(table, value, whole, at);
+        }
+
+        if (Dialect.IsMatlab && whole && _deletionSyntax == true && table.RowTimes is { } kept && kept.Name == field
+            && value.Type == JgsType.Array && value.ArrayLength == 0 && !value.IsStringArray)
+        {
+            throw new JgsRuntimeException(at.Line, at.Column, "MATLAB:timetable:CannotRemoveRowTimes",
+                "Deleting row times from timetable is not supported.");
         }
 
         // In the MATLAB dialect only the literal [] deletes, as R2025b reads the statement: T.x = zeros(0) or
@@ -986,5 +1016,40 @@ internal sealed partial class Interpreter
         }
 
         return JgsBuiltins.WithColumn(table, column, grows: !whole, at.Line, at.Column);
+    }
+
+    /// <summary>
+    /// <c>T.Row = v</c> in the MATLAB dialect, R2025b's tabular/dotAssign.m: the literal <c>[]</c> removes the row
+    /// names; any other value whole is read as a column when it is a vector and must have the table's height
+    /// (<c>MATLAB:table:RowDimensionMismatch</c>, a 0-by-0 table excepted) before it is checked as names. A write
+    /// into the names (<c>T.Row{1} = 'z'</c>) sets the changed list (open item 373, ADR 0410; probe p11b4).
+    /// </summary>
+    private Table WithRowNamesWritten(Table table, JgsValue value, bool whole, Node at)
+    {
+        if (whole)
+        {
+            if (_deletionSyntax == true && value.Type == JgsType.Array && value.ArrayLength == 0 && !value.IsStringArray)
+            {
+                return table.WithRowLabels(null, null);
+            }
+
+            int[] dims = JgsBuiltins.SizeDims(value);
+            bool vector = dims.Length == 2 && (dims[0] == 1 || dims[1] == 1);
+            int height = vector ? dims[0] * dims[1] : dims[0];
+            if (height != table.RowCount && table.RowCount + table.ColumnCount > 0)
+            {
+                throw new JgsRuntimeException(at.Line, at.Column, "MATLAB:table:RowDimensionMismatch",
+                    "To assign to or create a variable in a table, the number of rows must match the height of the table.");
+            }
+        }
+        else if (value.Type == JgsType.Cell && value.AsCell.Length < table.RowCount)
+        {
+            // A write into the names that leaves fewer than the rows is lengthened with empties by dotAssign.m,
+            // which are no names (t = table([1; 2]); t.Row{1} = 'z'; probe p11b5 cs53).
+            throw new JgsRuntimeException(at.Line, at.Column, "MATLAB:table:InvalidRowNames",
+                "The RowNames property must be a string array or a cell array, with each name containing one or more characters.");
+        }
+
+        return table.WithRowLabels(JgsBuiltins.MatlabRowNamesWritten(value, table.RowCount, at.Line, at.Column), null);
     }
 }

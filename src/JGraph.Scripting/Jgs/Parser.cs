@@ -2021,40 +2021,35 @@ internal sealed partial class Parser
         _literalDepth++;
 
         SkipLeadingRowBreaks();
+        if (_matlab)
+        {
+            // R2025b skips separators before the first element: [;] and [,] are [], {;} is {}, [;1] is 1
+            // (open item 373, ADR 0410).
+            SkipSeparatorRun();
+        }
+
         if (!Check(closer))
         {
             while (true)
             {
                 current.Add(ParseExpression());
-                if (Match(TokenType.Comma))
-                {
-                    SkipLeadingRowBreaks(); // a trailing comma may be followed by a continuation
-                    if (Check(closer))
-                    {
-                        break; // MATLAB takes a trailing comma: [1, 2,] (App Designer window plan W10)
-                    }
 
-                    if (!IsRowSeparator())
-                    {
-                        continue;
-                    }
-                }
-
-                // ';' (and a line break in MATLAB) starts a new row: [1, 2; 3, 4], or vertical
-                // concatenation when the elements are themselves arrays.
-                if (IsRowSeparator())
+                // A run of separators after an element: ',' keeps the row, ';' (and a line break in MATLAB)
+                // starts a new one — [1, 2; 3, 4], [1;;2], [1, ;2] and [1;,2] alike — and two commas in a row
+                // are refused as R2025b refuses [1,,2]. A trailing run before the closer is tolerated
+                // ([1, 2,], App Designer window plan W10; [1;]).
+                if (SkipSeparatorRun(out bool rowBreak))
                 {
-                    rowed = true;
-                    rows.Add(current);
-                    current = new List<Expr>();
-                    while (IsRowSeparator())
+                    if (rowBreak)
                     {
-                        Advance(); // consecutive separators are still one row break
+                        rowed = true;
+                        rows.Add(current);
+                        current = new List<Expr>();
                     }
 
                     if (Check(closer))
                     {
-                        break; // tolerate a trailing separator before the closer
+                        break;
                     }
 
                     continue;
@@ -2126,16 +2121,43 @@ internal sealed partial class Parser
     private bool OpensANewLiteralElement() =>
         _matlab && _literalDepth > 0 && Current.PrecededByWhitespace;
 
-    /// <summary>Whether the current token ends a row, consuming it when it does.</summary>
-    private bool IsRowSeparator()
-    {
-        if (Check(TokenType.Semicolon) || (_matlab && Check(TokenType.Newline)))
-        {
-            Advance();
-            return true;
-        }
+    /// <summary>Consumes a run of literal separators (see <see cref="SkipSeparatorRun(out bool)"/>).</summary>
+    private bool SkipSeparatorRun() => SkipSeparatorRun(out _);
 
-        return false;
+    /// <summary>
+    /// Consumes a run of a literal's separators — ',', ';' and, in MATLAB, a line break — reporting whether
+    /// there was one and whether it held a row break. A comma straight after a comma is R2025b's parse error
+    /// (<c>[1,,2]</c>, <c>[,,]</c>); every other run is one separator (open item 373, ADR 0410).
+    /// </summary>
+    private bool SkipSeparatorRun(out bool rowBreak)
+    {
+        rowBreak = false;
+        bool any = false;
+        bool afterComma = false;
+        while (true)
+        {
+            if (Check(TokenType.Comma))
+            {
+                if (afterComma)
+                {
+                    throw Error(Current, $"Expected an expression, but found {Current.Describe()}.");
+                }
+
+                afterComma = true;
+            }
+            else if (Check(TokenType.Semicolon) || (_matlab && Check(TokenType.Newline)))
+            {
+                rowBreak = true;
+                afterComma = false;
+            }
+            else
+            {
+                return any;
+            }
+
+            Advance();
+            any = true;
+        }
     }
 
     /// <summary>Consumes line breaks between a MATLAB literal's opener (or comma) and the next element.</summary>

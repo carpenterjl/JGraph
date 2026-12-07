@@ -610,7 +610,7 @@ internal static partial class JgsBuiltins
     /// set half of a write through <c>T.Properties</c> (V6): the struct is read out, written like
     /// any struct, and put back here, where each property is checked in R2025b's words.
     /// </summary>
-    internal static Table WithTableProperties(Table table, JgsValue properties, int line, int col)
+    internal static Table WithTableProperties(Table table, JgsValue properties, int line, int col, bool matlab = false)
     {
         if (properties.Type != JgsType.Struct || properties.IsStructArray)
         {
@@ -662,8 +662,12 @@ internal static partial class JgsBuiltins
             columns[i] = RenamedColumn(table[i], variableNames[i]);
         }
 
-        string[] rowNames = NameList(given["RowNames"], "RowNames", line, col);
-        if (rowNames.Length != 0 && (rowNames.Length != table.RowCount || rowNames.Distinct().Count() != rowNames.Length || rowNames.Any(string.IsNullOrEmpty)))
+        // In the MATLAB dialect R2025b's checks and words: [] and '' are not names, cell(1, 0) is the wrong count,
+        // only a 0-by-0 cell or string array removes the names (open item 373, ADR 0410).
+        string[] rowNames = matlab
+            ? MatlabRowNamesWritten(given["RowNames"], table.RowCount, line, col) ?? []
+            : NameList(given["RowNames"], "RowNames", line, col);
+        if (!matlab && rowNames.Length != 0 && (rowNames.Length != table.RowCount || rowNames.Distinct().Count() != rowNames.Length || rowNames.Any(string.IsNullOrEmpty)))
         {
             throw new JgsRuntimeException(line, col, "The RowNames property must be a cell array or string array, with each name containing one or more characters and one name for each row.");
         }

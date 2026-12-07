@@ -135,6 +135,21 @@ internal static partial class JgsBuiltins
         // strings(n) / strings(r, c): an array of empty strings, the way zeros(n) is one of zeros.
         env.Builtins.Register("strings", JgsValue.Function(new BuiltinFunction("strings", (args, line, col) =>
         {
+            // strings(0, 0, 0), strings(2, 3, 0) and strings([0 0 0]): any number of sizes, or one size vector, as
+            // zeros takes them (open item 373, ADR 0410; probe p11b5 cs10 to cs12).
+            if (args.Count > 2 || (args.Count == 1 && args[0].Type == JgsType.Array && !args[0].IsStringArray && args[0].ArrayLength > 1))
+            {
+                int[] size = args.Count == 1
+                    ? [.. args[0].BoxedElements().Select(e => (int)Math.Max(0, e.AsNumber))]
+                    : [.. Enumerable.Range(0, args.Count).Select(i => Math.Max(0, Count("strings", args, i, line, col)))];
+                int count = size.Aggregate(1, static (a, b) => a * b);
+                var texts = new JgsValue[count];
+                Array.Fill(texts, JgsValue.Str(string.Empty));
+                JgsValue made = JgsValue.StringArray(texts);
+                made.ReshapeDims(size);
+                return made;
+            }
+
             ArityRange("strings", args, 0, 2, line, col);
             int rows = args.Count == 0 ? 1 : Count("strings", args, 0, line, col);
             int cols = args.Count switch

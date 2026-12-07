@@ -12133,6 +12133,11 @@ internal sealed partial class Interpreter
         // (measured: w{2} = "p" is refused). The write itself is the paren write of that row.
         if (target.IsStringArray)
         {
+            if (Dialect.IsMatlab && JgsBuiltins.IsEmptyCharRow(value))
+            {
+                value = JgsValue.Str(string.Empty); // w{2} = char(zeros(1, 0)) is "" (open item 373, ADR 0410)
+            }
+
             if (value.Type != JgsType.String)
             {
                 throw new JgsRuntimeException(brace.Line, brace.Column,
