@@ -1632,6 +1632,27 @@ internal static partial class JgsBuiltins
             // always did, decided at the call by the calling code's dialect (V11, ADR 0172).
             if (!dialect.IsMatlab) return inner.Call(args, line, col);
             if (name == "median") return MedianReduction(args, line, col);
+
+            // prod reads its arguments first, and a complex single prod asked for 'double' runs in
+            // double (open item 378, ADR 0407).
+            if (name == "prod")
+            {
+                args = CheckedProdArguments(args, line, col);
+                if (args.Count > 1 && IsComplexDense(args[0]) && args[0].NumericClass == JgsNumericClass.Single
+                    && args.Skip(1).Any(static a => IsTextScalar(a) && TextOf(a).Equals("double", StringComparison.OrdinalIgnoreCase)))
+                {
+                    JgsValue widened = args[0].Type == JgsType.Complex ? JgsValue.ComplexNum(args[0].AsComplex)
+                        : ComplexStorage(ColumnComplex(name, args[0], line, col), SizeDims(args[0]), preserveComplex: true);
+                    args = [widened, .. args.Skip(1)];
+                }
+            }
+
+            // An integer sum or prod asked for 'native' saturates at every step (open item 378, ADR 0407).
+            if (name is "sum" or "prod" && SaturatingNativeFold(name, args, line, col) is { } saturated)
+            {
+                return saturated;
+            }
+
             var normalized = args.ToArray();
             bool sparse = args.Count > 0 && args[0].Type == JgsType.Sparse;
 
@@ -1663,6 +1684,11 @@ internal static partial class JgsBuiltins
             if (!sparse && name is "var" or "std" && args.Count > 0 && IsDenseSingle(args[0])
                 && SingleDenseSpread(name, args, line, col) is { } spread)
                 return spread;
+
+            // A dense complex var or std is var.m's abs(x - m).^2 (open item 378, ADR 0407).
+            if (!sparse && name is "var" or "std" && args.Count > 0 && IsComplexDense(args[0])
+                && ComplexDenseSpread(name, args, line, col) is { } complexSpread)
+                return complexSpread;
 
             if (sparse && name == "sum" && !args[0].IsComplexSparse)
             {
@@ -1717,6 +1743,7 @@ internal static partial class JgsBuiltins
             }
 
             JgsNumericClass numericClass = subject.NumericClass;
+            bool single = numericClass == JgsNumericClass.Single; // open item 378, ADR 0407
             int[] dims = subject.Type == JgsType.Array ? JgsMatrix.DimsOf(subject) : [1, 1];
             var flat = new System.Numerics.Complex[subject.Type == JgsType.Array ? subject.ArrayLength : 1];
             for (int i = 0; i < flat.Length; i++)
@@ -1727,22 +1754,39 @@ internal static partial class JgsBuiltins
             JgsValue answer;
             if (all || (dim is null && vecdim is null && !keepShape && flat.Length == 0 && dims.Length == 2 && dims[0] == 0 && dims[1] == 0))
             {
-                System.Numerics.Complex[] whole = ComplexFold(flat, order, omitNan, reverse);
+                System.Numerics.Complex[] whole = ComplexFold(flat, order, omitNan, reverse, single);
                 answer = Shaped(whole, [1, whole.Length]);
+            }
+            else if (vecdim is not null && single && name == "prod" && LeadingBlockDims(dims, vecdim) is { } merged)
+            {
+                // A complex single prod over a leading block of dimensions folds the block as one run
+                // (open item 378, ADR 0407; oi378 cs_prod_vecdim); the answer keeps the array's
+                // dimensions, each named one made 1.
+                (System.Numerics.Complex[] values, _) = ComplexAlong(flat, merged, 1, order, omitNan, reverse, single);
+                int[] kept = (int[])dims.Clone();
+                foreach (int d in vecdim)
+                {
+                    if (d - 1 < kept.Length)
+                    {
+                        kept[d - 1] = 1;
+                    }
+                }
+
+                answer = Shaped(values, kept);
             }
             else if (vecdim is not null)
             {
                 (System.Numerics.Complex[] running, int[] shape) = (flat, dims);
                 foreach (int one in vecdim)
                 {
-                    (running, shape) = ComplexAlong(running, shape, one, order, omitNan, reverse);
+                    (running, shape) = ComplexAlong(running, shape, one, order, omitNan, reverse, single);
                 }
 
                 answer = Shaped(running, shape);
             }
             else
             {
-                (System.Numerics.Complex[] values, int[] shape) = ComplexAlong(flat, dims, dim ?? JgsMatrix.DefaultDim(dims), order, omitNan, reverse);
+                (System.Numerics.Complex[] values, int[] shape) = ComplexAlong(flat, dims, dim ?? JgsMatrix.DefaultDim(dims), order, omitNan, reverse, single);
                 answer = Shaped(values, shape);
             }
 
@@ -1750,7 +1794,7 @@ internal static partial class JgsBuiltins
         }
 
         (System.Numerics.Complex[] Values, int[] Shape) ComplexAlong(
-            System.Numerics.Complex[] flat, int[] dims, int dim, int order, bool omitNan, bool reverse)
+            System.Numerics.Complex[] flat, int[] dims, int dim, int order, bool omitNan, bool reverse, bool single)
         {
             double[] re = System.Array.ConvertAll(flat, static z => z.Real);
             double[] im = System.Array.ConvertAll(flat, static z => z.Imaginary);
@@ -1765,7 +1809,7 @@ internal static partial class JgsBuiltins
                     slice[i] = new System.Numerics.Complex(reSlices[s][i], imSlices[s][i]);
                 }
 
-                folded[s] = ComplexFold(slice, order, omitNan, reverse);
+                folded[s] = ComplexFold(slice, order, omitNan, reverse, single);
             }
 
             if (!keepShape)
@@ -1774,7 +1818,7 @@ internal static partial class JgsBuiltins
             }
 
             int span = folded.Length > 0 ? folded[0].Length
-                : ComplexFold(new System.Numerics.Complex[dim - 1 < dims.Length ? dims[dim - 1] : 1], order, omitNan, reverse).Length;
+                : ComplexFold(new System.Numerics.Complex[dim - 1 < dims.Length ? dims[dim - 1] : 1], order, omitNan, reverse, single).Length;
             (double[] reJoined, int[] shape) = folded.Length == 0
                 ? ([], JgsMatrix.ShapeAlong(dims, dim, span))
                 : JgsMatrix.JoinAlong(System.Array.ConvertAll(folded, static f => System.Array.ConvertAll(f, static z => z.Real)), dims, dim);
@@ -1789,7 +1833,7 @@ internal static partial class JgsBuiltins
             return (joined, shape);
         }
 
-        System.Numerics.Complex[] ComplexFold(System.Numerics.Complex[] slice, int order, bool omitNan, bool reverse)
+        System.Numerics.Complex[] ComplexFold(System.Numerics.Complex[] slice, int order, bool omitNan, bool reverse, bool single)
         {
             static bool IsNan(System.Numerics.Complex z) => double.IsNaN(z.Real) || double.IsNaN(z.Imaginary);
             System.Numerics.Complex[] x = slice;
@@ -1825,10 +1869,11 @@ internal static partial class JgsBuiltins
 
                 case "prod":
                 {
+                    // A left fold from the first element, each step R2025b's (open item 378, ADR 0407).
                     System.Numerics.Complex p = System.Numerics.Complex.One;
-                    foreach (System.Numerics.Complex z in x)
+                    for (int i = 0; i < x.Length; i++)
                     {
-                        p *= z;
+                        p = i == 0 ? x[0] : ComplexProductStep(p, x[i], single);
                     }
 
                     result = [p];
@@ -1837,12 +1882,13 @@ internal static partial class JgsBuiltins
 
                 case "cumsum":
                 {
+                    // A single run adds in single, part by part (open item 378, ADR 0407).
                     result = new System.Numerics.Complex[x.Length];
                     double re = 0, im = 0;
                     for (int i = 0; i < x.Length; i++)
                     {
-                        re += x[i].Real;
-                        im += x[i].Imaginary;
+                        re = single ? (float)re + (float)x[i].Real : re + x[i].Real;
+                        im = single ? (float)im + (float)x[i].Imaginary : im + x[i].Imaginary;
                         result[i] = new(re, im);
                     }
 
@@ -1855,7 +1901,7 @@ internal static partial class JgsBuiltins
                     System.Numerics.Complex p = System.Numerics.Complex.One;
                     for (int i = 0; i < x.Length; i++)
                     {
-                        p *= x[i];
+                        p = i == 0 ? x[0] : ComplexProductStep(p, x[i], single);
                         result[i] = p;
                     }
 
@@ -2385,6 +2431,12 @@ internal static partial class JgsBuiltins
             if (Reduces(rest))
             {
                 return Both(rest, omitNan, linear, line, col);
+            }
+
+            // A scalar's extreme is itself, found at the first position (open item 378, ADR 0407).
+            if (rest.Count > 0 && rest[0].Type is JgsType.Number or JgsType.Bool && (rest.Count == 1 || (rest.Count == 3 && IsDimForm(rest))))
+            {
+                return [rest[0], JgsValue.Number(dialect.IndexBase)];
             }
 
             return inner is IJgsMultiCallable multi

@@ -1,0 +1,970 @@
+CHK|ac_nofun_int8|double [3 1] real=1 sparse=0 re=[205 0 -1] im=[0 0 0]|exact
+CHK|ac_nofun_fill7_int8|double [4 1] real=1 sparse=0 re=[205 7 -1 7] im=[0 0 0 0]|exact
+CHK|ac_nofun_filli8_int8|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_nofun_fillz_int8|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_scalarval_int8|int8 [3 1] real=1 sparse=0 re=[100 0 100] im=[0 0 0]|exact
+CHK|ac_rowsub_int8|int8 [2 3] real=1 sparse=0 re=[0 0 0 0 0 100] im=[0 0 0 0 0 0]|exact
+CHK|ac_f1_int8|double [3 1] real=1 sparse=0 re=[205 0 -1] im=[0 0 0]|exact
+CHK|ac_f2_int8|int8 [3 1] real=1 sparse=0 re=[100 0 2] im=[0 0 0]|exact
+CHK|ac_f3_int8|int8 [3 1] real=1 sparse=0 re=[5 0 -3] im=[0 0 0]|exact
+CHK|ac_f4_int8|double [3 1] real=1 sparse=0 re=[68.333333333333329 0 -0.5] im=[0 0 0]|exact
+CHK|ac_f5_int8|double [3 1] real=1 sparse=0 re=[3 0 2] im=[0 0 0]|exact
+CHK|ac_f6_int8|int8 [3 1] real=1 sparse=0 re=[127 0 -1] im=[0 0 0]|exact
+CHK|ac_f7_int8|single [3 1] real=1 sparse=0 re=[205 0 -1] im=[0 0 0]|exact
+CHK|ac_f8_int8|int8 [3 1] real=1 sparse=0 re=[100 0 2] im=[0 0 0]|exact
+CHK|ac_f9_int8|logical [3 1] real=1 sparse=0 re=[1 0 1] im=[0 0 0]|exact
+CHK|ac_f10_int8|char [3 1] codes=[97 0 97]|exact
+CHK|ac_f11_int8|logical [3 1] real=1 sparse=0 re=[1 0 1] im=[0 0 0]|exact
+CHK|ac_f12_int8|uint8 [3 1] real=1 sparse=0 re=[3 0 2] im=[0 0 0]|exact
+CHK|ac_f13_int8|double [3 1] real=1 sparse=0 re=[205 0 -1] im=[0 0 0]|exact
+CHK|ac_f14_int8|double [3 1] real=1 sparse=0 re=[3 0 2] im=[0 0 0]|exact
+CHK|ac_f15_int8|logical [3 1] real=1 sparse=0 re=[1 0 1] im=[0 0 0]|exact
+CHK|ac_f16_int8|int8 [3 1] real=1 sparse=0 re=[5 0 -3] im=[0 0 0]|exact
+CHK|ac_f17_int8|int8 [3 1] real=1 sparse=0 re=[-100 0 -2] im=[0 0 0]|exact
+CHK|ac_f18_int8|double [3 1] real=1 sparse=0 re=[100 0 2] im=[0 0 0]|exact
+CHK|ac_fill1_sum_int8|double [3 1] real=1 sparse=0 re=[205 0 -1] im=[0 0 0]|exact
+CHK|ac_fill1_max_int8|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_fill1_i8_int8|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_fill2_sum_int8|double [3 1] real=1 sparse=0 re=[205 7 -1] im=[0 0 0]|exact
+CHK|ac_fill2_max_int8|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_fill2_i8_int8|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_fill3_sum_int8|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_fill3_max_int8|int8 [3 1] real=1 sparse=0 re=[100 7 2] im=[0 0 0]|exact
+CHK|ac_fill3_i8_int8|int8 [3 1] real=1 sparse=0 re=[127 7 -1] im=[0 0 0]|exact
+CHK|ac_fill4_sum_int8|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_fill4_max_int8|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_fill4_i8_int8|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_fill5_sum_int8|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_fill5_max_int8|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_fill5_i8_int8|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_fill6_sum_int8|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_fill6_max_int8|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_fill6_i8_int8|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_fill7_sum_int8|double [3 1] real=1 sparse=0 re=[205 NaN -1] im=[0 0 0]|exact
+CHK|ac_fill7_max_int8|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_fill7_i8_int8|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_fill8_sum_int8|double [3 1] real=1 sparse=0 re=[205 0 -1] im=[0 0 0]|exact
+CHK|ac_fill8_max_int8|int8 [3 1] real=1 sparse=0 re=[100 0 2] im=[0 0 0]|exact
+CHK|ac_fill8_i8_int8|int8 [3 1] real=1 sparse=0 re=[127 0 -1] im=[0 0 0]|exact
+CHK|ac_fill9_sum_int8|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_fill9_max_int8|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_fill9_i8_int8|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_fill10_sum_int8|double [3 1] real=1 sparse=0 re=[205 -1.5 -1] im=[0 0 0]|exact
+CHK|ac_fill10_max_int8|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_fill10_i8_int8|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_sp_t_int8|ERR MATLAB:accumarray:nonfloatValues Input values for sparse accumulation must be double or single.|exact
+CHK|ac_sp_f_max_int8|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_nb_sum_int8|double [3 1] real=1 sparse=0 re=[0 0 0] im=[0 0 0]|exact
+CHK|ac_nb_max_int8|double [3 1] real=1 sparse=0 re=[0 0 0] im=[0 0 0]|exact
+CHK|ac_nb_i8_int8|double [3 1] real=1 sparse=0 re=[0 0 0] im=[0 0 0]|exact
+CHK|ac_nb_fill_i8_int8|int8 [3 1] real=1 sparse=0 re=[7 7 7] im=[0 0 0]|exact
+CHK|ac_nb_fill_max_sg_int8|single [3 1] real=1 sparse=0 re=[7 7 7] im=[0 0 0]|exact
+CHK|ac_nb_fill_max_dbl_int8|double [3 1] real=1 sparse=0 re=[7 7 7] im=[0 0 0]|exact
+CHK|ac_nb_fill_sum_dbl_int8|double [3 1] real=1 sparse=0 re=[7 7 7] im=[0 0 0]|exact
+CHK|ac_nb_fill_none_lg_int8|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_mat_int8|int8 [2 3] real=1 sparse=0 re=[2 1 1 1 -1 -1] im=[0 0 0 0 0 0]|exact
+CHK|ac_nd_int8|int8 [2 2 2] real=1 sparse=0 re=[100 0 5 0 0 -3 0 2] im=[0 0 0 0 0 0 0 0]|exact
+CHK|ac_mixed_int8|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)mixedc(x)' did not have the same class.|exact
+CHK|ac_cumsum_int8|ERR MATLAB:accumarray:nonscalarFunOutput The function 'cumsum' returned a non-scalar value.|exact
+CHK|ac_nofun_uint16|double [3 1] real=1 sparse=0 re=[120005 0 5] im=[0 0 0]|exact
+CHK|ac_nofun_fill7_uint16|double [4 1] real=1 sparse=0 re=[120005 7 5 7] im=[0 0 0 0]|exact
+CHK|ac_nofun_filli8_uint16|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_nofun_fillz_uint16|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_scalarval_uint16|uint16 [3 1] real=1 sparse=0 re=[60000 0 60000] im=[0 0 0]|exact
+CHK|ac_rowsub_uint16|uint16 [2 3] real=1 sparse=0 re=[0 0 0 0 0 60000] im=[0 0 0 0 0 0]|exact
+CHK|ac_f1_uint16|double [3 1] real=1 sparse=0 re=[120005 0 5] im=[0 0 0]|exact
+CHK|ac_f2_uint16|uint16 [3 1] real=1 sparse=0 re=[60000 0 3] im=[0 0 0]|exact
+CHK|ac_f3_uint16|uint16 [3 1] real=1 sparse=0 re=[5 0 2] im=[0 0 0]|exact
+CHK|ac_f4_uint16|double [3 1] real=1 sparse=0 re=[40001.666666666664 0 2.5] im=[0 0 0]|exact
+CHK|ac_f5_uint16|double [3 1] real=1 sparse=0 re=[3 0 2] im=[0 0 0]|exact
+CHK|ac_f6_uint16|int8 [3 1] real=1 sparse=0 re=[127 0 5] im=[0 0 0]|exact
+CHK|ac_f7_uint16|single [3 1] real=1 sparse=0 re=[120005 0 5] im=[0 0 0]|exact
+CHK|ac_f8_uint16|uint16 [3 1] real=1 sparse=0 re=[60000 0 2] im=[0 0 0]|exact
+CHK|ac_f9_uint16|logical [3 1] real=1 sparse=0 re=[1 0 1] im=[0 0 0]|exact
+CHK|ac_f10_uint16|char [3 1] codes=[97 0 97]|exact
+CHK|ac_f11_uint16|logical [3 1] real=1 sparse=0 re=[1 0 1] im=[0 0 0]|exact
+CHK|ac_f12_uint16|uint8 [3 1] real=1 sparse=0 re=[3 0 2] im=[0 0 0]|exact
+CHK|ac_f13_uint16|double [3 1] real=1 sparse=0 re=[120005 0 5] im=[0 0 0]|exact
+CHK|ac_f14_uint16|double [3 1] real=1 sparse=0 re=[3 0 2] im=[0 0 0]|exact
+CHK|ac_f15_uint16|logical [3 1] real=1 sparse=0 re=[1 0 1] im=[0 0 0]|exact
+CHK|ac_f16_uint16|uint16 [3 1] real=1 sparse=0 re=[5 0 3] im=[0 0 0]|exact
+CHK|ac_f17_uint16|uint16 [3 1] real=1 sparse=0 re=[0 0 0] im=[0 0 0]|exact
+CHK|ac_f18_uint16|double [3 1] real=1 sparse=0 re=[60000 0 2] im=[0 0 0]|exact
+CHK|ac_fill1_sum_uint16|double [3 1] real=1 sparse=0 re=[120005 0 5] im=[0 0 0]|exact
+CHK|ac_fill1_max_uint16|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_fill1_i8_uint16|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_fill2_sum_uint16|double [3 1] real=1 sparse=0 re=[120005 7 5] im=[0 0 0]|exact
+CHK|ac_fill2_max_uint16|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_fill2_i8_uint16|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_fill3_sum_uint16|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_fill3_max_uint16|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_fill3_i8_uint16|int8 [3 1] real=1 sparse=0 re=[127 7 5] im=[0 0 0]|exact
+CHK|ac_fill4_sum_uint16|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_fill4_max_uint16|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_fill4_i8_uint16|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_fill5_sum_uint16|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_fill5_max_uint16|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_fill5_i8_uint16|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_fill6_sum_uint16|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_fill6_max_uint16|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_fill6_i8_uint16|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_fill7_sum_uint16|double [3 1] real=1 sparse=0 re=[120005 NaN 5] im=[0 0 0]|exact
+CHK|ac_fill7_max_uint16|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_fill7_i8_uint16|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_fill8_sum_uint16|double [3 1] real=1 sparse=0 re=[120005 0 5] im=[0 0 0]|exact
+CHK|ac_fill8_max_uint16|uint16 [3 1] real=1 sparse=0 re=[60000 0 3] im=[0 0 0]|exact
+CHK|ac_fill8_i8_uint16|int8 [3 1] real=1 sparse=0 re=[127 0 5] im=[0 0 0]|exact
+CHK|ac_fill9_sum_uint16|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_fill9_max_uint16|uint16 [3 1] real=1 sparse=0 re=[60000 7 3] im=[0 0 0]|exact
+CHK|ac_fill9_i8_uint16|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_fill10_sum_uint16|double [3 1] real=1 sparse=0 re=[120005 -1.5 5] im=[0 0 0]|exact
+CHK|ac_fill10_max_uint16|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_fill10_i8_uint16|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_sp_t_uint16|ERR MATLAB:accumarray:nonfloatValues Input values for sparse accumulation must be double or single.|exact
+CHK|ac_sp_f_max_uint16|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_nb_sum_uint16|double [3 1] real=1 sparse=0 re=[0 0 0] im=[0 0 0]|exact
+CHK|ac_nb_max_uint16|double [3 1] real=1 sparse=0 re=[0 0 0] im=[0 0 0]|exact
+CHK|ac_nb_i8_uint16|double [3 1] real=1 sparse=0 re=[0 0 0] im=[0 0 0]|exact
+CHK|ac_nb_fill_i8_uint16|int8 [3 1] real=1 sparse=0 re=[7 7 7] im=[0 0 0]|exact
+CHK|ac_nb_fill_max_sg_uint16|single [3 1] real=1 sparse=0 re=[7 7 7] im=[0 0 0]|exact
+CHK|ac_nb_fill_max_dbl_uint16|double [3 1] real=1 sparse=0 re=[7 7 7] im=[0 0 0]|exact
+CHK|ac_nb_fill_sum_dbl_uint16|double [3 1] real=1 sparse=0 re=[7 7 7] im=[0 0 0]|exact
+CHK|ac_nb_fill_none_lg_uint16|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_mat_uint16|int8 [2 3] real=1 sparse=0 re=[2 1 1 1 -1 -1] im=[0 0 0 0 0 0]|exact
+CHK|ac_nd_uint16|uint16 [2 2 2] real=1 sparse=0 re=[60000 0 5 0 0 3 0 2] im=[0 0 0 0 0 0 0 0]|exact
+CHK|ac_mixed_uint16|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)mixedc(x)' did not have the same class.|exact
+CHK|ac_cumsum_uint16|ERR MATLAB:accumarray:nonscalarFunOutput The function 'cumsum' returned a non-scalar value.|exact
+CHK|ac_nofun_int32|double [3 1] real=1 sparse=0 re=[21 0 -1] im=[0 0 0]|exact
+CHK|ac_nofun_fill7_int32|double [4 1] real=1 sparse=0 re=[21 7 -1 7] im=[0 0 0 0]|exact
+CHK|ac_nofun_filli8_int32|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_nofun_fillz_int32|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_scalarval_int32|int32 [3 1] real=1 sparse=0 re=[7 0 7] im=[0 0 0]|exact
+CHK|ac_rowsub_int32|int32 [2 3] real=1 sparse=0 re=[0 0 0 0 0 7] im=[0 0 0 0 0 0]|exact
+CHK|ac_f1_int32|double [3 1] real=1 sparse=0 re=[21 0 -1] im=[0 0 0]|exact
+CHK|ac_f2_int32|int32 [3 1] real=1 sparse=0 re=[9 0 2] im=[0 0 0]|exact
+CHK|ac_f3_int32|int32 [3 1] real=1 sparse=0 re=[5 0 -3] im=[0 0 0]|exact
+CHK|ac_f4_int32|double [3 1] real=1 sparse=0 re=[7 0 -0.5] im=[0 0 0]|exact
+CHK|ac_f5_int32|double [3 1] real=1 sparse=0 re=[3 0 2] im=[0 0 0]|exact
+CHK|ac_f6_int32|int8 [3 1] real=1 sparse=0 re=[21 0 -1] im=[0 0 0]|exact
+CHK|ac_f7_int32|single [3 1] real=1 sparse=0 re=[21 0 -1] im=[0 0 0]|exact
+CHK|ac_f8_int32|int32 [3 1] real=1 sparse=0 re=[7 0 2] im=[0 0 0]|exact
+CHK|ac_f9_int32|logical [3 1] real=1 sparse=0 re=[1 0 1] im=[0 0 0]|exact
+CHK|ac_f10_int32|char [3 1] codes=[97 0 97]|exact
+CHK|ac_f11_int32|logical [3 1] real=1 sparse=0 re=[1 0 1] im=[0 0 0]|exact
+CHK|ac_f12_int32|uint8 [3 1] real=1 sparse=0 re=[3 0 2] im=[0 0 0]|exact
+CHK|ac_f13_int32|double [3 1] real=1 sparse=0 re=[21 0 -1] im=[0 0 0]|exact
+CHK|ac_f14_int32|double [3 1] real=1 sparse=0 re=[3 0 2] im=[0 0 0]|exact
+CHK|ac_f15_int32|logical [3 1] real=1 sparse=0 re=[1 0 1] im=[0 0 0]|exact
+CHK|ac_f16_int32|int32 [3 1] real=1 sparse=0 re=[5 0 -3] im=[0 0 0]|exact
+CHK|ac_f17_int32|int32 [3 1] real=1 sparse=0 re=[-7 0 -2] im=[0 0 0]|exact
+CHK|ac_f18_int32|double [3 1] real=1 sparse=0 re=[7 0 2] im=[0 0 0]|exact
+CHK|ac_fill1_sum_int32|double [3 1] real=1 sparse=0 re=[21 0 -1] im=[0 0 0]|exact
+CHK|ac_fill1_max_int32|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_fill1_i8_int32|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_fill2_sum_int32|double [3 1] real=1 sparse=0 re=[21 7 -1] im=[0 0 0]|exact
+CHK|ac_fill2_max_int32|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_fill2_i8_int32|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_fill3_sum_int32|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_fill3_max_int32|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_fill3_i8_int32|int8 [3 1] real=1 sparse=0 re=[21 7 -1] im=[0 0 0]|exact
+CHK|ac_fill4_sum_int32|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_fill4_max_int32|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_fill4_i8_int32|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_fill5_sum_int32|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_fill5_max_int32|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_fill5_i8_int32|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_fill6_sum_int32|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_fill6_max_int32|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_fill6_i8_int32|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_fill7_sum_int32|double [3 1] real=1 sparse=0 re=[21 NaN -1] im=[0 0 0]|exact
+CHK|ac_fill7_max_int32|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_fill7_i8_int32|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_fill8_sum_int32|double [3 1] real=1 sparse=0 re=[21 0 -1] im=[0 0 0]|exact
+CHK|ac_fill8_max_int32|int32 [3 1] real=1 sparse=0 re=[9 0 2] im=[0 0 0]|exact
+CHK|ac_fill8_i8_int32|int8 [3 1] real=1 sparse=0 re=[21 0 -1] im=[0 0 0]|exact
+CHK|ac_fill9_sum_int32|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_fill9_max_int32|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_fill9_i8_int32|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_fill10_sum_int32|double [3 1] real=1 sparse=0 re=[21 -1.5 -1] im=[0 0 0]|exact
+CHK|ac_fill10_max_int32|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_fill10_i8_int32|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_sp_t_int32|ERR MATLAB:accumarray:nonfloatValues Input values for sparse accumulation must be double or single.|exact
+CHK|ac_sp_f_max_int32|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_nb_sum_int32|double [3 1] real=1 sparse=0 re=[0 0 0] im=[0 0 0]|exact
+CHK|ac_nb_max_int32|double [3 1] real=1 sparse=0 re=[0 0 0] im=[0 0 0]|exact
+CHK|ac_nb_i8_int32|double [3 1] real=1 sparse=0 re=[0 0 0] im=[0 0 0]|exact
+CHK|ac_nb_fill_i8_int32|int8 [3 1] real=1 sparse=0 re=[7 7 7] im=[0 0 0]|exact
+CHK|ac_nb_fill_max_sg_int32|single [3 1] real=1 sparse=0 re=[7 7 7] im=[0 0 0]|exact
+CHK|ac_nb_fill_max_dbl_int32|double [3 1] real=1 sparse=0 re=[7 7 7] im=[0 0 0]|exact
+CHK|ac_nb_fill_sum_dbl_int32|double [3 1] real=1 sparse=0 re=[7 7 7] im=[0 0 0]|exact
+CHK|ac_nb_fill_none_lg_int32|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_mat_int32|int8 [2 3] real=1 sparse=0 re=[2 1 1 1 -1 -1] im=[0 0 0 0 0 0]|exact
+CHK|ac_nd_int32|int32 [2 2 2] real=1 sparse=0 re=[9 0 5 0 0 -3 0 2] im=[0 0 0 0 0 0 0 0]|exact
+CHK|ac_mixed_int32|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)mixedc(x)' did not have the same class.|exact
+CHK|ac_cumsum_int32|ERR MATLAB:accumarray:nonscalarFunOutput The function 'cumsum' returned a non-scalar value.|exact
+CHK|ac_nofun_logical|double [3 1] real=1 sparse=0 re=[2 0 1] im=[0 0 0]|exact
+CHK|ac_nofun_fill7_logical|double [4 1] real=1 sparse=0 re=[2 7 1 7] im=[0 0 0 0]|exact
+CHK|ac_nofun_filli8_logical|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_nofun_fillz_logical|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_scalarval_logical|logical [3 1] real=1 sparse=0 re=[1 0 1] im=[0 0 0]|exact
+CHK|ac_rowsub_logical|logical [2 3] real=1 sparse=0 re=[0 0 0 0 0 1] im=[0 0 0 0 0 0]|exact
+CHK|ac_f1_logical|double [3 1] real=1 sparse=0 re=[2 0 1] im=[0 0 0]|exact
+CHK|ac_f2_logical|logical [3 1] real=1 sparse=0 re=[1 0 1] im=[0 0 0]|exact
+CHK|ac_f3_logical|logical [3 1] real=1 sparse=0 re=[0 0 0] im=[0 0 0]|exact
+CHK|ac_f4_logical|double [3 1] real=1 sparse=0 re=[0.66666666666666663 0 0.5] im=[0 0 0]|exact
+CHK|ac_f5_logical|double [3 1] real=1 sparse=0 re=[3 0 2] im=[0 0 0]|exact
+CHK|ac_f6_logical|int8 [3 1] real=1 sparse=0 re=[2 0 1] im=[0 0 0]|exact
+CHK|ac_f7_logical|single [3 1] real=1 sparse=0 re=[2 0 1] im=[0 0 0]|exact
+CHK|ac_f8_logical|logical [3 1] real=1 sparse=0 re=[1 0 0] im=[0 0 0]|exact
+CHK|ac_f9_logical|logical [3 1] real=1 sparse=0 re=[1 0 1] im=[0 0 0]|exact
+CHK|ac_f10_logical|char [3 1] codes=[97 0 97]|exact
+CHK|ac_f11_logical|logical [3 1] real=1 sparse=0 re=[1 0 1] im=[0 0 0]|exact
+CHK|ac_f12_logical|uint8 [3 1] real=1 sparse=0 re=[3 0 2] im=[0 0 0]|exact
+CHK|ac_f13_logical|double [3 1] real=1 sparse=0 re=[2 0 1] im=[0 0 0]|exact
+CHK|ac_f14_logical|double [3 1] real=1 sparse=0 re=[3 0 2] im=[0 0 0]|exact
+CHK|ac_f15_logical|logical [3 1] real=1 sparse=0 re=[1 0 1] im=[0 0 0]|exact
+CHK|ac_f16_logical|logical [3 1] real=1 sparse=0 re=[0 0 1] im=[0 0 0]|exact
+CHK|ac_f17_logical|double [3 1] real=1 sparse=0 re=[-1 0 0] im=[0 0 0]|exact
+CHK|ac_f18_logical|double [3 1] real=1 sparse=0 re=[1 0 0] im=[0 0 0]|exact
+CHK|ac_fill1_sum_logical|double [3 1] real=1 sparse=0 re=[2 0 1] im=[0 0 0]|exact
+CHK|ac_fill1_max_logical|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_fill1_i8_logical|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_fill2_sum_logical|double [3 1] real=1 sparse=0 re=[2 7 1] im=[0 0 0]|exact
+CHK|ac_fill2_max_logical|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_fill2_i8_logical|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_fill3_sum_logical|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_fill3_max_logical|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_fill3_i8_logical|int8 [3 1] real=1 sparse=0 re=[2 7 1] im=[0 0 0]|exact
+CHK|ac_fill4_sum_logical|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_fill4_max_logical|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_fill4_i8_logical|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_fill5_sum_logical|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_fill5_max_logical|logical [3 1] real=1 sparse=0 re=[1 1 1] im=[0 0 0]|exact
+CHK|ac_fill5_i8_logical|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_fill6_sum_logical|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_fill6_max_logical|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_fill6_i8_logical|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_fill7_sum_logical|double [3 1] real=1 sparse=0 re=[2 NaN 1] im=[0 0 0]|exact
+CHK|ac_fill7_max_logical|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_fill7_i8_logical|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_fill8_sum_logical|double [3 1] real=1 sparse=0 re=[2 0 1] im=[0 0 0]|exact
+CHK|ac_fill8_max_logical|logical [3 1] real=1 sparse=0 re=[1 0 1] im=[0 0 0]|exact
+CHK|ac_fill8_i8_logical|int8 [3 1] real=1 sparse=0 re=[2 0 1] im=[0 0 0]|exact
+CHK|ac_fill9_sum_logical|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_fill9_max_logical|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_fill9_i8_logical|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_fill10_sum_logical|double [3 1] real=1 sparse=0 re=[2 -1.5 1] im=[0 0 0]|exact
+CHK|ac_fill10_max_logical|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_fill10_i8_logical|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_sp_t_logical|ERR MATLAB:accumarray:nonfloatValues Input values for sparse accumulation must be double or single.|exact
+CHK|ac_sp_f_max_logical|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_nb_sum_logical|double [3 1] real=1 sparse=0 re=[0 0 0] im=[0 0 0]|exact
+CHK|ac_nb_max_logical|double [3 1] real=1 sparse=0 re=[0 0 0] im=[0 0 0]|exact
+CHK|ac_nb_i8_logical|double [3 1] real=1 sparse=0 re=[0 0 0] im=[0 0 0]|exact
+CHK|ac_nb_fill_i8_logical|int8 [3 1] real=1 sparse=0 re=[7 7 7] im=[0 0 0]|exact
+CHK|ac_nb_fill_max_sg_logical|single [3 1] real=1 sparse=0 re=[7 7 7] im=[0 0 0]|exact
+CHK|ac_nb_fill_max_dbl_logical|double [3 1] real=1 sparse=0 re=[7 7 7] im=[0 0 0]|exact
+CHK|ac_nb_fill_sum_dbl_logical|double [3 1] real=1 sparse=0 re=[7 7 7] im=[0 0 0]|exact
+CHK|ac_nb_fill_none_lg_logical|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_mat_logical|int8 [2 3] real=1 sparse=0 re=[2 1 1 1 -1 -1] im=[0 0 0 0 0 0]|exact
+CHK|ac_nd_logical|logical [2 2 2] real=1 sparse=0 re=[1 0 0 0 0 1 0 0] im=[0 0 0 0 0 0 0 0]|exact
+CHK|ac_mixed_logical|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)mixedc(x)' did not have the same class.|exact
+CHK|ac_cumsum_logical|ERR MATLAB:accumarray:nonscalarFunOutput The function 'cumsum' returned a non-scalar value.|exact
+CHK|ac_nofun_char|double [3 1] real=1 sparse=0 re=[297 0 198] im=[0 0 0]|exact
+CHK|ac_nofun_fill7_char|double [4 1] real=1 sparse=0 re=[297 7 198 7] im=[0 0 0 0]|exact
+CHK|ac_nofun_filli8_char|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_nofun_fillz_char|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_scalarval_char|char [3 1] codes=[97 0 97]|exact
+CHK|ac_rowsub_char|char [2 3] codes=[0 0 0 0 0 97]|exact
+CHK|ac_f1_char|double [3 1] real=1 sparse=0 re=[297 0 198] im=[0 0 0]|exact
+CHK|ac_f2_char|char [3 1] codes=[101 0 100]|exact
+CHK|ac_f3_char|char [3 1] codes=[97 0 98]|exact
+CHK|ac_f4_char|double [3 1] real=1 sparse=0 re=[99 0 99] im=[0 0 0]|exact
+CHK|ac_f5_char|double [3 1] real=1 sparse=0 re=[3 0 2] im=[0 0 0]|exact
+CHK|ac_f6_char|int8 [3 1] real=1 sparse=0 re=[127 0 127] im=[0 0 0]|exact
+CHK|ac_f7_char|single [3 1] real=1 sparse=0 re=[297 0 198] im=[0 0 0]|exact
+CHK|ac_f8_char|char [3 1] codes=[97 0 98]|exact
+CHK|ac_f9_char|logical [3 1] real=1 sparse=0 re=[1 0 1] im=[0 0 0]|exact
+CHK|ac_f10_char|char [3 1] codes=[97 0 97]|exact
+CHK|ac_f11_char|logical [3 1] real=1 sparse=0 re=[1 0 1] im=[0 0 0]|exact
+CHK|ac_f12_char|uint8 [3 1] real=1 sparse=0 re=[3 0 2] im=[0 0 0]|exact
+CHK|ac_f13_char|double [3 1] real=1 sparse=0 re=[297 0 198] im=[0 0 0]|exact
+CHK|ac_f14_char|double [3 1] real=1 sparse=0 re=[3 0 2] im=[0 0 0]|exact
+CHK|ac_f15_char|logical [3 1] real=1 sparse=0 re=[1 0 1] im=[0 0 0]|exact
+CHK|ac_f16_char|char [3 1] codes=[101 0 100]|exact
+CHK|ac_f17_char|double [3 1] real=1 sparse=0 re=[-97 0 -98] im=[0 0 0]|exact
+CHK|ac_f18_char|double [3 1] real=1 sparse=0 re=[97 0 98] im=[0 0 0]|exact
+CHK|ac_fill1_sum_char|double [3 1] real=1 sparse=0 re=[297 0 198] im=[0 0 0]|exact
+CHK|ac_fill1_max_char|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_fill1_i8_char|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_fill2_sum_char|double [3 1] real=1 sparse=0 re=[297 7 198] im=[0 0 0]|exact
+CHK|ac_fill2_max_char|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_fill2_i8_char|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_fill3_sum_char|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_fill3_max_char|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_fill3_i8_char|int8 [3 1] real=1 sparse=0 re=[127 7 127] im=[0 0 0]|exact
+CHK|ac_fill4_sum_char|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_fill4_max_char|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_fill4_i8_char|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_fill5_sum_char|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_fill5_max_char|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_fill5_i8_char|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_fill6_sum_char|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_fill6_max_char|char [3 1] codes=[101 122 100]|exact
+CHK|ac_fill6_i8_char|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_fill7_sum_char|double [3 1] real=1 sparse=0 re=[297 NaN 198] im=[0 0 0]|exact
+CHK|ac_fill7_max_char|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_fill7_i8_char|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_fill8_sum_char|double [3 1] real=1 sparse=0 re=[297 0 198] im=[0 0 0]|exact
+CHK|ac_fill8_max_char|char [3 1] codes=[101 0 100]|exact
+CHK|ac_fill8_i8_char|int8 [3 1] real=1 sparse=0 re=[127 0 127] im=[0 0 0]|exact
+CHK|ac_fill9_sum_char|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_fill9_max_char|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_fill9_i8_char|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_fill10_sum_char|double [3 1] real=1 sparse=0 re=[297 -1.5 198] im=[0 0 0]|exact
+CHK|ac_fill10_max_char|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_fill10_i8_char|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_sp_t_char|ERR MATLAB:accumarray:nonfloatValues Input values for sparse accumulation must be double or single.|exact
+CHK|ac_sp_f_max_char|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_nb_sum_char|double [3 1] real=1 sparse=0 re=[0 0 0] im=[0 0 0]|exact
+CHK|ac_nb_max_char|double [3 1] real=1 sparse=0 re=[0 0 0] im=[0 0 0]|exact
+CHK|ac_nb_i8_char|double [3 1] real=1 sparse=0 re=[0 0 0] im=[0 0 0]|exact
+CHK|ac_nb_fill_i8_char|int8 [3 1] real=1 sparse=0 re=[7 7 7] im=[0 0 0]|exact
+CHK|ac_nb_fill_max_sg_char|single [3 1] real=1 sparse=0 re=[7 7 7] im=[0 0 0]|exact
+CHK|ac_nb_fill_max_dbl_char|double [3 1] real=1 sparse=0 re=[7 7 7] im=[0 0 0]|exact
+CHK|ac_nb_fill_sum_dbl_char|double [3 1] real=1 sparse=0 re=[7 7 7] im=[0 0 0]|exact
+CHK|ac_nb_fill_none_lg_char|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_mat_char|int8 [2 3] real=1 sparse=0 re=[2 1 1 1 -1 -1] im=[0 0 0 0 0 0]|exact
+CHK|ac_nd_char|char [2 2 2] codes=[99 0 101 0 0 100 0 98]|exact
+CHK|ac_mixed_char|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)mixedc(x)' did not have the same class.|exact
+CHK|ac_nofun_single|single [3 1] real=1 sparse=0 re=[9.5 0 6.25] im=[0 0 0]|exact
+CHK|ac_nofun_fill7_single|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_nofun_filli8_single|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_nofun_fillz_single|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_scalarval_single|single [3 1] real=1 sparse=0 re=[1.5 0 1.5] im=[0 0 0]|exact
+CHK|ac_rowsub_single|single [2 3] real=1 sparse=0 re=[0 0 0 0 0 1.5] im=[0 0 0 0 0 0]|exact
+CHK|ac_f1_single|single [3 1] real=1 sparse=0 re=[9.5 0 6.25] im=[0 0 0]|exact
+CHK|ac_f2_single|single [3 1] real=1 sparse=0 re=[5 0 4] im=[0 0 0]|exact
+CHK|ac_f3_single|single [3 1] real=1 sparse=0 re=[1.5 0 2.25] im=[0 0 0]|exact
+CHK|ac_f4_single|single [3 1] real=1 sparse=0 re=[3.1666667461395264 0 3.125] im=[0 0 0]|exact
+CHK|ac_f5_single|double [3 1] real=1 sparse=0 re=[3 0 2] im=[0 0 0]|exact
+CHK|ac_f6_single|int8 [3 1] real=1 sparse=0 re=[10 0 6] im=[0 0 0]|exact
+CHK|ac_f7_single|single [3 1] real=1 sparse=0 re=[9.5 0 6.25] im=[0 0 0]|exact
+CHK|ac_f8_single|single [3 1] real=1 sparse=0 re=[1.5 0 2.25] im=[0 0 0]|exact
+CHK|ac_f9_single|logical [3 1] real=1 sparse=0 re=[1 0 1] im=[0 0 0]|exact
+CHK|ac_f10_single|char [3 1] codes=[97 0 97]|exact
+CHK|ac_f11_single|logical [3 1] real=1 sparse=0 re=[1 0 1] im=[0 0 0]|exact
+CHK|ac_f12_single|uint8 [3 1] real=1 sparse=0 re=[3 0 2] im=[0 0 0]|exact
+CHK|ac_f13_single|double [3 1] real=1 sparse=0 re=[9.5 0 6.25] im=[0 0 0]|exact
+CHK|ac_f14_single|double [3 1] real=1 sparse=0 re=[3 0 2] im=[0 0 0]|exact
+CHK|ac_f15_single|logical [3 1] real=1 sparse=0 re=[1 0 1] im=[0 0 0]|exact
+CHK|ac_f16_single|single [3 1] real=1 sparse=0 re=[5 0 4] im=[0 0 0]|exact
+CHK|ac_f17_single|single [3 1] real=1 sparse=0 re=[-1.5 0 -2.25] im=[0 0 0]|exact
+CHK|ac_f18_single|double [3 1] real=1 sparse=0 re=[1.5 0 2.25] im=[0 0 0]|exact
+CHK|ac_fill1_sum_single|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_fill1_max_single|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_fill1_i8_single|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_fill2_sum_single|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_fill2_max_single|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_fill2_i8_single|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_fill3_sum_single|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_fill3_max_single|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_fill3_i8_single|int8 [3 1] real=1 sparse=0 re=[10 7 6] im=[0 0 0]|exact
+CHK|ac_fill4_sum_single|single [3 1] real=1 sparse=0 re=[9.5 7 6.25] im=[0 0 0]|exact
+CHK|ac_fill4_max_single|single [3 1] real=1 sparse=0 re=[5 7 4] im=[0 0 0]|exact
+CHK|ac_fill4_i8_single|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_fill5_sum_single|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_fill5_max_single|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_fill5_i8_single|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_fill6_sum_single|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_fill6_max_single|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_fill6_i8_single|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_fill7_sum_single|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_fill7_max_single|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_fill7_i8_single|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_fill8_sum_single|single [3 1] real=1 sparse=0 re=[9.5 0 6.25] im=[0 0 0]|exact
+CHK|ac_fill8_max_single|single [3 1] real=1 sparse=0 re=[5 0 4] im=[0 0 0]|exact
+CHK|ac_fill8_i8_single|int8 [3 1] real=1 sparse=0 re=[10 0 6] im=[0 0 0]|exact
+CHK|ac_fill9_sum_single|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_fill9_max_single|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_fill9_i8_single|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_fill10_sum_single|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_fill10_max_single|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_fill10_i8_single|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_sp_t_single|single [3 1] real=1 sparse=1 re=[9.5 0 6.25] im=[0 0 0]|exact
+CHK|ac_sp_f_max_single|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_nb_sum_single|single [3 1] real=1 sparse=0 re=[0 0 0] im=[0 0 0]|exact
+CHK|ac_nb_max_single|double [3 1] real=1 sparse=0 re=[0 0 0] im=[0 0 0]|exact
+CHK|ac_nb_i8_single|double [3 1] real=1 sparse=0 re=[0 0 0] im=[0 0 0]|exact
+CHK|ac_nb_fill_i8_single|int8 [3 1] real=1 sparse=0 re=[7 7 7] im=[0 0 0]|exact
+CHK|ac_nb_fill_max_sg_single|single [3 1] real=1 sparse=0 re=[7 7 7] im=[0 0 0]|exact
+CHK|ac_nb_fill_max_dbl_single|double [3 1] real=1 sparse=0 re=[7 7 7] im=[0 0 0]|exact
+CHK|ac_nb_fill_sum_dbl_single|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_nb_fill_none_lg_single|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_mat_single|int8 [2 3] real=1 sparse=0 re=[2 1 1 1 -1 -1] im=[0 0 0 0 0 0]|exact
+CHK|ac_nd_single|single [2 2 2] real=1 sparse=0 re=[3 0 5 0 0 4 0 2.25] im=[0 0 0 0 0 0 0 0]|exact
+CHK|ac_mixed_single|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)mixedc(x)' did not have the same class.|exact
+CHK|ac_cumsum_single|ERR MATLAB:accumarray:nonscalarFunOutput The function 'cumsum' returned a non-scalar value.|exact
+CHK|ac_nofun_double|double [3 1] real=1 sparse=0 re=[9.5 0 6.25] im=[0 0 0]|exact
+CHK|ac_nofun_fill7_double|double [4 1] real=1 sparse=0 re=[9.5 7 6.25 7] im=[0 0 0 0]|exact
+CHK|ac_nofun_filli8_double|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_nofun_fillz_double|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_scalarval_double|double [3 1] real=1 sparse=0 re=[1.5 0 1.5] im=[0 0 0]|exact
+CHK|ac_rowsub_double|double [2 3] real=1 sparse=0 re=[0 0 0 0 0 1.5] im=[0 0 0 0 0 0]|exact
+CHK|ac_f1_double|double [3 1] real=1 sparse=0 re=[9.5 0 6.25] im=[0 0 0]|exact
+CHK|ac_f2_double|double [3 1] real=1 sparse=0 re=[5 0 4] im=[0 0 0]|exact
+CHK|ac_f3_double|double [3 1] real=1 sparse=0 re=[1.5 0 2.25] im=[0 0 0]|exact
+CHK|ac_f4_double|double [3 1] real=1 sparse=0 re=[3.1666666666666665 0 3.125] im=[0 0 0]|exact
+CHK|ac_f5_double|double [3 1] real=1 sparse=0 re=[3 0 2] im=[0 0 0]|exact
+CHK|ac_f6_double|int8 [3 1] real=1 sparse=0 re=[10 0 6] im=[0 0 0]|exact
+CHK|ac_f7_double|single [3 1] real=1 sparse=0 re=[9.5 0 6.25] im=[0 0 0]|exact
+CHK|ac_f8_double|double [3 1] real=1 sparse=0 re=[1.5 0 2.25] im=[0 0 0]|exact
+CHK|ac_f9_double|logical [3 1] real=1 sparse=0 re=[1 0 1] im=[0 0 0]|exact
+CHK|ac_f10_double|char [3 1] codes=[97 0 97]|exact
+CHK|ac_f11_double|logical [3 1] real=1 sparse=0 re=[1 0 1] im=[0 0 0]|exact
+CHK|ac_f12_double|uint8 [3 1] real=1 sparse=0 re=[3 0 2] im=[0 0 0]|exact
+CHK|ac_f13_double|double [3 1] real=1 sparse=0 re=[9.5 0 6.25] im=[0 0 0]|exact
+CHK|ac_f14_double|double [3 1] real=1 sparse=0 re=[3 0 2] im=[0 0 0]|exact
+CHK|ac_f15_double|logical [3 1] real=1 sparse=0 re=[1 0 1] im=[0 0 0]|exact
+CHK|ac_f16_double|double [3 1] real=1 sparse=0 re=[5 0 4] im=[0 0 0]|exact
+CHK|ac_f17_double|double [3 1] real=1 sparse=0 re=[-1.5 0 -2.25] im=[0 0 0]|exact
+CHK|ac_f18_double|double [3 1] real=1 sparse=0 re=[1.5 0 2.25] im=[0 0 0]|exact
+CHK|ac_fill1_sum_double|double [3 1] real=1 sparse=0 re=[9.5 0 6.25] im=[0 0 0]|exact
+CHK|ac_fill1_max_double|double [3 1] real=1 sparse=0 re=[5 0 4] im=[0 0 0]|exact
+CHK|ac_fill1_i8_double|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_fill2_sum_double|double [3 1] real=1 sparse=0 re=[9.5 7 6.25] im=[0 0 0]|exact
+CHK|ac_fill2_max_double|double [3 1] real=1 sparse=0 re=[5 7 4] im=[0 0 0]|exact
+CHK|ac_fill2_i8_double|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_fill3_sum_double|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_fill3_max_double|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_fill3_i8_double|int8 [3 1] real=1 sparse=0 re=[10 7 6] im=[0 0 0]|exact
+CHK|ac_fill4_sum_double|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_fill4_max_double|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_fill4_i8_double|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_fill5_sum_double|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_fill5_max_double|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_fill5_i8_double|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_fill6_sum_double|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_fill6_max_double|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_fill6_i8_double|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_fill7_sum_double|double [3 1] real=1 sparse=0 re=[9.5 NaN 6.25] im=[0 0 0]|exact
+CHK|ac_fill7_max_double|double [3 1] real=1 sparse=0 re=[5 NaN 4] im=[0 0 0]|exact
+CHK|ac_fill7_i8_double|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_fill8_sum_double|double [3 1] real=1 sparse=0 re=[9.5 0 6.25] im=[0 0 0]|exact
+CHK|ac_fill8_max_double|double [3 1] real=1 sparse=0 re=[5 0 4] im=[0 0 0]|exact
+CHK|ac_fill8_i8_double|int8 [3 1] real=1 sparse=0 re=[10 0 6] im=[0 0 0]|exact
+CHK|ac_fill9_sum_double|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_fill9_max_double|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'max' did not have the same class.|exact
+CHK|ac_fill9_i8_double|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_fill10_sum_double|double [3 1] real=1 sparse=0 re=[9.5 -1.5 6.25] im=[0 0 0]|exact
+CHK|ac_fill10_max_double|double [3 1] real=1 sparse=0 re=[5 -1.5 4] im=[0 0 0]|exact
+CHK|ac_fill10_i8_double|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)int8(sum(x))' did not have the same class.|exact
+CHK|ac_sp_t_double|double [3 1] real=1 sparse=1 re=[9.5 0 6.25] im=[0 0 0]|exact
+CHK|ac_sp_f_max_double|double [3 1] real=1 sparse=0 re=[5 7 4] im=[0 0 0]|exact
+CHK|ac_nb_sum_double|double [3 1] real=1 sparse=0 re=[0 0 0] im=[0 0 0]|exact
+CHK|ac_nb_max_double|double [3 1] real=1 sparse=0 re=[0 0 0] im=[0 0 0]|exact
+CHK|ac_nb_i8_double|double [3 1] real=1 sparse=0 re=[0 0 0] im=[0 0 0]|exact
+CHK|ac_nb_fill_i8_double|int8 [3 1] real=1 sparse=0 re=[7 7 7] im=[0 0 0]|exact
+CHK|ac_nb_fill_max_sg_double|single [3 1] real=1 sparse=0 re=[7 7 7] im=[0 0 0]|exact
+CHK|ac_nb_fill_max_dbl_double|double [3 1] real=1 sparse=0 re=[7 7 7] im=[0 0 0]|exact
+CHK|ac_nb_fill_sum_dbl_double|double [3 1] real=1 sparse=0 re=[7 7 7] im=[0 0 0]|exact
+CHK|ac_nb_fill_none_lg_double|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function 'sum' did not have the same class.|exact
+CHK|ac_mat_double|int8 [2 3] real=1 sparse=0 re=[2 1 1 1 -1 -1] im=[0 0 0 0 0 0]|exact
+CHK|ac_nd_double|double [2 2 2] real=1 sparse=0 re=[3 0 5 0 0 4 0 2.25] im=[0 0 0 0 0 0 0 0]|exact
+CHK|ac_mixed_double|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)mixedc(x)' did not have the same class.|exact
+CHK|ac_cumsum_double|ERR MATLAB:accumarray:nonscalarFunOutput The function 'cumsum' returned a non-scalar value.|exact
+CHK|ac_dbl_i8fun|int8 [3 1] real=1 sparse=0 re=[4 0 2] im=[0 0 0]|exact
+CHK|ac_dbl_char_fill|char [3 1] codes=[113 45 113]|exact
+CHK|ac_dbl_char_fill_dbl|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)'q'' did not have the same class.|exact
+CHK|ac_dbl_true_fill_true|logical [3 1] real=1 sparse=0 re=[1 1 1] im=[0 0 0]|exact
+CHK|ac_dbl_true_fill_dbl|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)true' did not have the same class.|exact
+CHK|ac_dbl_mixed_sg|ERR MATLAB:accumarray:inconsistentFillvalAndFunOutput Fifth input and output from the function '@(x)mixs(x)' did not have the same class.|exact
+CHK|ac_dbl_i8_two|ERR MATLAB:accumarray:nonscalarFunOutput The function '@(x)int8([1,2])' returned a non-scalar value.|exact
+CHK|ac_dbl_i8_empty|ERR MATLAB:accumarray:nonscalarFunOutput The function '@(x)int8([])' returned a non-scalar value.|exact
+CHK|ac_sum_bad|ERR MATLAB:accumarray:nonscalarFunOutput The function '@(x)[1,2]' returned a non-scalar value.|exact
+CHK|ac_i8_sat|double [1 1] real=1 sparse=0 re=150 im=0|exact
+CHK|ac_i8_native|int8 [1 1] real=1 sparse=0 re=77 im=0|exact
+CHK|ac_u8_nofun|double [2 1] real=1 sparse=0 re=[300 3] im=[0 0]|exact
+CHK|ac_i8_cplx_out|double [2 1] real=0 sparse=0 re=[4 2] im=[1 1]|exact
+CHK|ac_cplx_single_fun|single [2 1] real=0 sparse=0 re=[5 3] im=[2 0]|exact
+CHK|ac_cplx_single_nofun|single [2 1] real=0 sparse=0 re=[5 3] im=[2 0]|exact
+CHK|ac_cplx_nofun|double [3 1] real=0 sparse=0 re=[5 0 3] im=[1 0 0]|exact
+CHK|ac_cplx_nofun_sz|double [2 2] real=0 sparse=0 re=[5 0 0 3] im=[1 0 0 0]|exact
+CHK|ac_sp_single_i8|ERR MATLAB:sparsfcn:nondoubleFunctionOutput Function output values for sparse accumulation must be double.|exact
+CHK|ac_sp_logical|ERR MATLAB:sparsfcn:nondoubleFunctionOutput Function output values for sparse accumulation must be double.|exact
+CHK|ac_sp_single_out|single [3 1] real=1 sparse=1 re=[4 0 2] im=[0 0 0]|exact
+CHK|ac_size_row_char|ERR MATLAB:accumarray:badSzInputVecInd If the first input is a column vector, then the third input must be of the form [N 1].|exact
+CHK|ac_class_i8|char [1 4] codes=[105 110 116 56]|exact
+CHK|cs_sum_1|single [1 1] real=0 sparse=0 re=139 im=-3.5625|exact
+CHK|cs_mean_1|single [1 1] real=0 sparse=0 re=139 im=-3.5625|exact
+CHK|cs_prod_1|single [1 1] real=0 sparse=0 re=1.1055999994277954 im=-0.090800002217292786|exact
+CHK|cs_prodrow_1|single [1 1] real=0 sparse=0 re=1.1055999994277954 im=-0.090800002217292786|exact
+CHK|cs_var_1|single [1 1] real=1 sparse=0 re=0 im=0|exact
+CHK|cs_std_1|single [1 1] real=1 sparse=0 re=0 im=0|exact
+CHK|cs_cumsum_1|single [1 1] real=0 sparse=0 re=139 im=-3.5625|exact
+CHK|cs_cumprod_1|single [1 1] real=0 sparse=0 re=1.1055999994277954 im=-0.090800002217292786|exact
+CHK|cs_max_1|single [1 2] real=0 sparse=0 re=[139 1] im=[-3.5625 0]|exact
+CHK|cs_min_1|single [1 2] real=0 sparse=0 re=[139 1] im=[-3.5625 0]|exact
+CHK|cs_sum_2|single [1 1] real=0 sparse=0 re=825483 im=-415.5625|exact
+CHK|cs_mean_2|single [1 1] real=0 sparse=0 re=412741.5 im=-207.78125|exact
+CHK|cs_prod_2|single [1 1] real=0 sparse=0 re=1.1641587018966675 im=-0.186879962682724|exact
+CHK|cs_prodrow_2|single [1 1] real=0 sparse=0 re=1.1641587018966675 im=-0.186879962682724|exact
+CHK|cs_var_2|single [1 1] real=1 sparse=0 re=340480000000 im=0|exact
+CHK|cs_std_2|single [1 1] real=1 sparse=0 re=583510 im=0|exact
+CHK|cs_cumsum_2|single [1 1] real=0 sparse=0 re=825483 im=-415.5625|exact
+CHK|cs_cumprod_2|single [1 1] real=0 sparse=0 re=1.1641587018966675 im=-0.186879962682724|exact
+CHK|cs_max_2|single [1 2] real=0 sparse=0 re=[825344 2] im=[-412 0]|exact
+CHK|cs_min_2|single [1 2] real=0 sparse=0 re=[139 1] im=[-3.5625 0]|exact
+CHK|cs_sum_3|single [1 1] real=0 sparse=0 re=825484.9375 im=-47519.5625|exact
+CHK|cs_mean_3|single [1 1] real=0 sparse=0 re=275161.65625 im=-15839.8544921875|exact
+CHK|cs_prod_3|single [1 1] real=0 sparse=0 re=1.1665445566177368 im=-0.27467530965805054|exact
+CHK|cs_prodrow_3|single [1 1] real=0 sparse=0 re=1.1665445566177368 im=-0.27467530965805054|exact
+CHK|cs_var_3|single [1 1] real=1 sparse=0 re=227759996928 im=0|exact
+CHK|cs_std_3|single [1 1] real=1 sparse=0 re=477240 im=0|exact
+CHK|cs_cumsum_3|single [1 1] real=0 sparse=0 re=825484.9375 im=-47519.5625|exact
+CHK|cs_cumprod_3|single [1 1] real=0 sparse=0 re=1.1665445566177368 im=-0.27467530965805054|exact
+CHK|cs_max_3|single [1 2] real=0 sparse=0 re=[825344 2] im=[-412 0]|exact
+CHK|cs_min_3|single [1 2] real=0 sparse=0 re=[139 1] im=[-3.5625 0]|exact
+CHK|cs_sum_10|single [1 1] real=0 sparse=0 re=11606346 im=-6580773.5|exact
+CHK|cs_mean_10|single [1 1] real=0 sparse=0 re=1160634.625 im=-658077.375|exact
+CHK|cs_prod_10|single [1 1] real=0 sparse=0 re=1.0544606447219849 im=-0.58005702495574951|exact
+CHK|cs_prodrow_10|single [1 1] real=0 sparse=0 re=1.0544606447219849 im=-0.58005702495574951|exact
+CHK|cs_var_10|single [1 1] real=1 sparse=0 re=13880999804928 im=0|exact
+CHK|cs_std_10|single [1 1] real=1 sparse=0 re=3725800 im=0|exact
+CHK|cs_cumsum_10|single [1 1] real=0 sparse=0 re=11606346 im=-6580773.5|exact
+CHK|cs_cumprod_10|single [1 1] real=0 sparse=0 re=1.0544606447219849 im=-0.58005702495574951|exact
+CHK|cs_max_10|single [1 2] real=0 sparse=0 re=[10600448 7] im=[-12288 0]|exact
+CHK|cs_min_10|single [1 2] real=0 sparse=0 re=[-0.013671875 5] im=[-1.09375 0]|exact
+CHK|cs_sum_43|single [1 1] real=0 sparse=0 re=7640690 im=-4354658|exact
+CHK|cs_mean_43|single [1 1] real=0 sparse=0 re=177690.46875 im=-101271.1171875|exact
+CHK|cs_prod_43|single [1 1] real=0 sparse=0 re=1.2441372871398926 im=-0.2045375257730484|exact
+CHK|cs_prodrow_43|single [1 1] real=0 sparse=0 re=1.2441372871398926 im=-0.2045375257730484|exact
+CHK|cs_var_43|single [1 1] real=1 sparse=0 re=4583999930368 im=0|exact
+CHK|cs_std_43|single [1 1] real=1 sparse=0 re=2141000 im=0|exact
+CHK|cs_cumsum_43|single [1 1] real=0 sparse=0 re=7640690 im=-4354658|exact
+CHK|cs_cumprod_43|single [1 1] real=0 sparse=0 re=1.2441372871398926 im=-0.2045375257730484|exact
+CHK|cs_max_43|single [1 2] real=0 sparse=0 re=[10600448 7] im=[-12288 0]|exact
+CHK|cs_min_43|single [1 2] real=0 sparse=0 re=[0.0615234375 17] im=[0.12109375 0]|exact
+CHK|cs_sum_44|single [1 1] real=0 sparse=0 re=7640706 im=-4347634|exact
+CHK|cs_mean_44|single [1 1] real=0 sparse=0 re=173652.40625 im=-98809.8671875|exact
+CHK|cs_prod_44|single [1 1] real=0 sparse=0 re=1.1976066827774048 im=-0.084189116954803467|exact
+CHK|cs_prodrow_44|single [1 1] real=0 sparse=0 re=1.1976066827774048 im=-0.084189116954803467|exact
+CHK|cs_var_44|single [1 1] real=1 sparse=0 re=4478399938560 im=0|exact
+CHK|cs_std_44|single [1 1] real=1 sparse=0 re=2116200 im=0|exact
+CHK|cs_cumsum_44|single [1 1] real=0 sparse=0 re=7640705.5 im=-4347634|exact
+CHK|cs_cumprod_44|single [1 1] real=0 sparse=0 re=1.1976066827774048 im=-0.084189116954803467|exact
+CHK|cs_max_44|single [1 2] real=0 sparse=0 re=[10600448 7] im=[-12288 0]|exact
+CHK|cs_min_44|single [1 2] real=0 sparse=0 re=[0.0615234375 17] im=[0.12109375 0]|exact
+CHK|cs_sum_45|single [1 1] real=0 sparse=0 re=7140994 im=-3358449.5|exact
+CHK|cs_mean_45|single [1 1] real=0 sparse=0 re=158688.75 im=-74632.2109375|exact
+CHK|cs_prod_45|single [1 1] real=0 sparse=0 re=1.0886470079421997 im=0.040212430059909821|exact
+CHK|cs_prodrow_45|single [1 1] real=0 sparse=0 re=1.0886470079421997 im=0.040212430059909821|exact
+CHK|cs_var_45|single [1 1] real=1 sparse=0 re=4413000253440 im=0|exact
+CHK|cs_std_45|single [1 1] real=1 sparse=0 re=2100700 im=0|exact
+CHK|cs_cumsum_45|single [1 1] real=0 sparse=0 re=7140993.5 im=-3358450|exact
+CHK|cs_cumprod_45|single [1 1] real=0 sparse=0 re=1.0886470079421997 im=0.040212430059909821|exact
+CHK|cs_max_45|single [1 2] real=0 sparse=0 re=[10600448 7] im=[-12288 0]|exact
+CHK|cs_min_45|single [1 2] real=0 sparse=0 re=[0.0615234375 17] im=[0.12109375 0]|exact
+CHK|cs_sum_47|single [1 1] real=0 sparse=0 re=7215357.5 im=-3358476.5|exact
+CHK|cs_mean_47|single [1 1] real=0 sparse=0 re=153518.25 im=-71456.9453125|exact
+CHK|cs_prod_47|single [1 1] real=0 sparse=0 re=1.0361099243164062 im=-0.15446402132511139|exact
+CHK|cs_prodrow_47|single [1 1] real=0 sparse=0 re=1.0361099243164062 im=-0.15446402132511139|exact
+CHK|cs_var_47|single [1 1] real=1 sparse=0 re=4222000037888 im=0|exact
+CHK|cs_std_47|single [1 1] real=1 sparse=0 re=2054800 im=0|exact
+CHK|cs_cumsum_47|single [1 1] real=0 sparse=0 re=7215357 im=-3358477|exact
+CHK|cs_cumprod_47|single [1 1] real=0 sparse=0 re=1.0361099243164062 im=-0.15446402132511139|exact
+CHK|cs_max_47|single [1 2] real=0 sparse=0 re=[10600448 7] im=[-12288 0]|exact
+CHK|cs_min_47|single [1 2] real=0 sparse=0 re=[0.0615234375 17] im=[0.12109375 0]|exact
+CHK|cs_sum_100|single [1 1] real=0 sparse=0 re=42697632 im=-9618355|exact
+CHK|cs_mean_100|single [1 1] real=0 sparse=0 re=426976.3125 im=-96183.546875|exact
+CHK|cs_prod_100|single [1 1] real=0 sparse=0 re=0.951133131980896 im=-0.71889334917068481|exact
+CHK|cs_prodrow_100|single [1 1] real=0 sparse=0 re=0.951133131980896 im=-0.71889334917068481|exact
+CHK|cs_var_100|single [1 1] real=1 sparse=0 re=5952800030720 im=0|exact
+CHK|cs_std_100|single [1 1] real=1 sparse=0 re=2439800 im=0|exact
+CHK|cs_cumsum_100|single [1 1] real=0 sparse=0 re=42697632 im=-9618356|exact
+CHK|cs_cumprod_100|single [1 1] real=0 sparse=0 re=0.951133131980896 im=-0.71889334917068481|exact
+CHK|cs_max_100|single [1 2] real=0 sparse=0 re=[13893632 81] im=[292 0]|exact
+CHK|cs_min_100|single [1 2] real=0 sparse=0 re=[0.0615234375 17] im=[0.12109375 0]|exact
+CHK|cs_sum_257|single [1 1] real=0 sparse=0 re=85909944 im=-13875815|exact
+CHK|cs_mean_257|single [1 1] real=0 sparse=0 re=334279.9375 im=-53991.5|exact
+CHK|cs_prod_257|single [1 1] real=0 sparse=0 re=0.38865339756011963 im=-0.29929345846176147|exact
+CHK|cs_prodrow_257|single [1 1] real=0 sparse=0 re=0.38865339756011963 im=-0.29929345846176147|exact
+CHK|cs_var_257|single [1 1] real=1 sparse=0 re=5760900136960 im=0|exact
+CHK|cs_std_257|single [1 1] real=1 sparse=0 re=2400200 im=0|exact
+CHK|cs_cumsum_257|single [1 1] real=0 sparse=0 re=85909936 im=-13875824|exact
+CHK|cs_cumprod_257|single [1 1] real=0 sparse=0 re=0.38865339756011963 im=-0.29929345846176147|exact
+CHK|cs_max_257|single [1 2] real=0 sparse=0 re=[20414464 205] im=[-453 0]|exact
+CHK|cs_min_257|single [1 2] real=0 sparse=0 re=[-0.0390625 203] im=[0.02783203125 0]|exact
+CHK|cs_sum_1000|single [1 1] real=0 sparse=0 re=366008480 im=-12472561|exact
+CHK|cs_mean_1000|single [1 1] real=0 sparse=0 re=366008.46875 im=-12472.560546875|exact
+CHK|cs_prod_1000|single [1 1] real=0 sparse=0 re=0.15645921230316162 im=-0.037033163011074066|exact
+CHK|cs_prodrow_1000|single [1 1] real=0 sparse=0 re=0.15645921230316162 im=-0.037033163011074066|exact
+CHK|cs_var_1000|single [1 1] real=1 sparse=0 re=5905800232960 im=0|exact
+CHK|cs_std_1000|single [1 1] real=1 sparse=0 re=2430200 im=0|exact
+CHK|cs_cumsum_1000|single [1 1] real=0 sparse=0 re=366008480 im=-12472566|exact
+CHK|cs_cumprod_1000|single [1 1] real=0 sparse=0 re=0.15645921230316162 im=-0.037033163011074066|exact
+CHK|cs_max_1000|single [1 2] real=0 sparse=0 re=[20414464 205] im=[-453 0]|exact
+CHK|cs_min_1000|single [1 2] real=0 sparse=0 re=[0.01177978515625 899] im=[0.01055908203125 0]|exact
+CHK|cs_cumsum_all|single [100 1] real=0 sparse=0 re=[139 825483 825484.9375 831692.9375 831692.9375 831274.9375 11431723 11431754 11606346 11606346 11606906 11606906 11606770 14002930 14002937 14038649 14038649 14038541 8140301 8140385.5 8675938 8675939 8682883 8682883 8682794 6700330 6700349 6818365 6818365.5 6819605.5 6819605.5 6819568 8263408 8263412.5 8288948.5 8288948.5 8289134.5 7306094.5 7306081 7635297 7635298 7640690 7640690 7640705.5 7140993.5 7140989 7215357 7215357 7216457 11214153 11214149 11025733 11025736 11042344 11042344 11042557 11534077 11534074 11471098 11471099 11474755 11474755 11474793 11470697 11470696 11515560 11515560 11516350 15481278 15481284 15448516 15448516 15458740 15458740 15458906 16196186 16196186 16180058 16180058 16182366 30075998 30076032 30196864 30196864 30190848 30190848 30191364 33156868 33156874 33171210 33171210 33169210 33169210 33169324 33783724 33783724 33783340 33783340 33784736 42697632] im=[-3.5625 -415.5625 -47519.5625 -5355935.5 -5355936.5 -5356054.5 -5368342.5 -6580758.5 -6580758.5 -6580773.5 -6581285.5 -6466597.5 -6466597.5 -6466583 -6464023 -6046231 -6046231 -6046213 -6043525 -5654405 -5654405 -5654390.5 -5656330.5 -5882122.5 -5882122.5 -5882128 -5882746 -5950586 -5950586 -5950587.5 -5950720.5 -5962112.5 -6699392.5 -6699392.5 -6699371 -6693803 -5620651 -5620650.5 -5620596 -5612180 -4354708 -4354707.5 -4354658 -4347634 -3358450 -3358450.25 -3358477 -3361533 -3707645 -3707645 -3707652.75 -3708476.75 -3791420.75 -3791420.75 -3791422 -3791482 -3787898 -3787898 -3787897.25 -3787751.25 -3763431.25 70424.75 70425.8359375 70586.8359375 94010.8359375 3452730.75 3452731.75 3452607 3438047 1754591 1754590.625 1754550.25 1750086.25 1268806.25 1268806.125 1268797 1267973 1207557 1207557 1207557.875 1207849.875 1267753.875 1267753.875 1267757.125 1268255.125 1343263.125 1343263.125 1343266.125 1343691.125 1403723.125 -6526133 -6526134.5 -6526332.5 -6548860.5 -9071996 -9071997 -9072052 -9077684 -9618356 -9618356]|exact
+CHK|cs_cumprod_all|single [100 1] real=0 sparse=0 re=[1.1055999994277954 1.1641587018966675 1.1665445566177368 1.1114093065261841 1.005760669708252 0.86354160308837891 0.96399390697479248 1.0344436168670654 1.0661953687667847 1.0544606447219849 0.99937528371810913 0.90615719556808472 0.78434288501739502 0.88367640972137451 0.95833343267440796 0.99802660942077637 0.99519693851470947 0.94686716794967651 0.85591411590576172 0.99034702777862549 1.0964018106460571 1.1567054986953735 1.1650201082229614 1.1097489595413208 0.99865609407424927 0.84790247678756714 0.93490946292877197 0.98762351274490356 0.9989127516746521 0.96662604808807373 0.89414936304092407 0.7898104190826416 0.90436118841171265 0.99888914823532104 1.0629178285598755 1.0878605842590332 1.0686092376708984 1.0047887563705444 0.90134680271148682 1.0410500764846802 1.1551262140274048 1.2273787260055542 1.2441372871398926 1.1976066827774048 1.0886470079421997 0.93597227334976196 1.0361099243164062 1.0939972400665283 1.1009302139282227 1.0550253391265869 0.96186453104019165 0.83340835571289062 0.93773168325424194 1.015238881111145 1.0567197799682617 1.0562859773635864 1.012556791305542 0.92912280559539795 0.81415098905563354 0.92561805248260498 1.0128525495529175 1.0640158653259277 1.0698120594024658 1.0257019996643066 0.93357968330383301 1.0848829746246338 1.2052247524261475 1.274040699005127 1.2774763107299805 1.2138357162475586 1.0917550325393677 0.92837285995483398 1.0264217853546143 1.0888904333114624 1.1077851057052612 1.0800914764404297 1.0084542036056519 0.90073513984680176 0.76856899261474609 0.85795003175735474 0.92359083890914917 0.95709842443466187 0.95256888866424561 0.90792381763458252 0.82579779624938965 0.96361953020095825 1.0801622867584229 1.159259557723999 1.1865092515945435 1.152684211730957 1.0409319400787354 0.8830866813659668 0.96991449594497681 1.0179128646850586 1.0200966596603394 0.97548884153366089 0.88948673009872437 0.77278381586074829 0.87306642532348633 0.951133131980896] im=[-0.090800002217292786 -0.186879962682724 -0.27467530965805054 -0.34098368883132935 -0.37618130445480347 -0.37664204835891724 -0.4595123827457428 -0.52763861417770386 -0.57042723894119263 -0.58005702495574951 -0.55360066890716553 -0.4941265881061554 -0.41030243039131165 -0.43868950009346008 -0.44006475806236267 -0.41048288345336914 -0.35097625851631165 -0.26813602447509766 -0.17323853075504303 -0.1323772668838501 -0.060668207705020905 0.039372280240058899 -0.072211921215057373 -0.17146778106689453 -0.24406594038009644 -0.28151556849479675 -0.36820319294929504 -0.44576790928840637 -0.5029338002204895 -0.53050261735916138 -0.52367979288101196 -0.48346608877182007 -0.56292343139648438 -0.62151175737380981 -0.6488802433013916 -0.63813614845275879 -0.58794909715652466 -0.50355476140975952 -0.39614838361740112 -0.40054976940155029 -0.37058007717132568 -0.30381429195404053 -0.2045375257730484 -0.084189116954803467 0.040212430059909821 -0.067463457584381104 -0.15446402132511139 -0.24358834326267242 -0.32229337096214294 -0.37865924835205078 -0.4042930006980896 -0.39647737145423889 -0.47881186008453369 -0.54581493139266968 -0.58696091175079346 -0.5944632887840271 -0.5654023289680481 -0.50287425518035889 -0.41566047072410583 -0.44218900799751282 -0.44020739197731018 -0.4056069552898407 -0.33957290649414062 -0.24926348030567169 -0.14692613482475281 -0.091905839741230011 -0.0024491921067237854 -0.12238886952400208 -0.23921218514442444 -0.33545693755149841 -0.39709621667861938 -0.41703364253044128 -0.52288836240768433 -0.61495596170425415 -0.67991477251052856 -0.70714515447616577 -0.69141364097595215 -0.63446009159088135 -0.54486870765686035 -0.60107433795928955 -0.62787598371505737 -0.61851483583450317 -0.57135576009750366 -0.49095320701599121 -0.38763934373855591 -0.39287668466567993 -0.36419868469238281 -0.29872128367424011 -0.20016859471797943 -0.079511940479278564 -0.18345075845718384 -0.24965038895606995 -0.34934544563293457 -0.44333556294441223 -0.51839989423751831 -0.56298834085464478 -0.57005137205123901 -0.53892689943313599 -0.63872653245925903 -0.71889334917068481]|exact
+CHK|cs_cumsum_rev|single [100 1] real=0 sparse=0 re=[42697628 42697488 41872144 41872144 41865936 41865936 41866352 31265904 31265874 31091282 31091282 31090722 31090722 31090858 28694698 28694692 28658980 28658980 28659088 34557328 34557244 34021692 34021692 34014748 34014748 34014836 35997300 35997280 35879264 35879264 35878024 35878024 35878060 34434220 34434216 34408680 34408680 34408492 35391532 35391544 35062328 35062328 35056936 35056936 35056920 35556632 35556636 35482268 35482268 35481168 31483474 31483478 31671894 31671892 31655284 31655284 31655072 31163552 31163554 31226530 31226530 31222874 31222874 31222836 31226932 31226934 31182070 31182070 31181280 27216352 27216346 27249114 27249114 27238890 27238890 27238724 26501444 26501444 26517572 26517572 26515264 12621632 12621598 12500766 12500766 12506782 12506782 12506267 9540763 9540756 9526420 9526420 9528420 9528420 9528307 8913907 8913906 8914290 8914290 8912896] im=[-9618355 -9618351 -9617939 -9570835 -4262419 -4262418 -4262300 -4250012 -3037596 -3037595.75 -3037580.75 -3037068.75 -3151756.75 -3151756.75 -3151771.25 -3154331.25 -3572123.25 -3572123.25 -3572141.5 -3574829.5 -3963949.5 -3963949.5 -3963964 -3962024 -3736232 -3736232 -3736226.5 -3735608.5 -3667768.5 -3667768.5 -3667767 -3667634 -3656242 -2918962 -2918962 -2918983.5 -2924551.5 -3997703.5 -3997703.75 -3997758.5 -4006174.5 -5263646.5 -5263647 -5263696.5 -5270720.5 -6259904.5 -6259904.5 -6259878 -6256822 -5910710 -5910710 -5910702 -5909878 -5826934 -5826934 -5826933 -5826873 -5830457 -5830457 -5830458 -5830604 -5854924 -9688780 -9688781 -9688942 -9712366 -13071086 -13071087 -13070962 -13056402 -11372946 -11372946 -11372906 -11368442 -10887162 -10887162 -10887153 -10886329 -10825913 -10825913 -10825914 -10826206 -10886110 -10886110 -10886113 -10886611 -10961619 -10961619 -10961622 -10962047 -11022079 -3092223.25 -3092221.5 -3092023.5 -3069495.5 -546359.5625 -546359.0625 -546304.0625 -540672.0625 -0.0859375]|exact
+CHK|cs_cumprod_rev|single [100 1] real=0 sparse=0 re=[0.95113283395767212 0.90756672620773315 0.89312732219696045 0.90999507904052734 0.96354293823242188 1.0641587972640991 1.2304567098617554 1.0936403274536133 1.0109256505966187 0.97401773929595947 0.98037612438201904 1.0331695079803467 1.1425144672393799 1.3285541534423828 1.187532901763916 1.1041326522827148 1.0685203075408936 1.07657790184021 1.1289712190628052 1.2308247089385986 1.0388709306716919 0.90102624893188477 0.80019509792327881 0.85138535499572754 0.93484336137771606 1.0647462606430054 1.2639188766479492 1.1429158449172974 1.0730007886886597 1.048677921295166 1.069884181022644 1.14266037940979 1.2813103199005127 1.1146482229232788 1.0092628002166748 0.95267820358276367 0.9388887882232666 0.96736490726470947 1.04316246509552 1.1781888008117676 1.0272488594055176 0.92759090662002563 0.86680209636688232 0.8368680477142334 0.83227944374084473 0.84813368320465088 1.0660203695297241 0.99921458959579468 0.9677472710609436 0.97181051969528198 1.0152995586395264 1.1073527336120605 1.2652649879455566 1.1150281429290771 1.0221173763275146 0.97663760185241699 0.97474509477615356 1.0182825326919556 1.1156479120254517 1.2843005657196045 1.1387177705764771 1.0493311882019043 1.0053693056106567 1.0014628171920776 1.0364174842834473 1.1124376058578491 0.92620408535003662 0.79038393497467041 0.79343175888061523 0.8211250901222229 0.88003796339035034 0.98092788457870483 1.1419355869293213 1.0189990997314453 0.94495290517807007 0.91297012567520142 0.92141187191009521 0.97404348850250244 1.0815287828445435 1.2649154663085938 1.1373872756958008 1.0662142038345337 1.0434131622314453 1.0672122240066528 1.1418662071228027 1.2786673307418823 1.1071664094924927 0.99215543270111084 0.91922622919082642 0.87882649898529053 0.86405545473098755 1.0042543411254883 1.2104541063308716 1.1043338775634766 1.0439594984054565 1.0256514549255371 1.0504629611968994 1.1251461505889893 1.2645386457443237 1.1019999980926514] im=[-0.71889358758926392 -0.57569330930709839 -0.47415006160736084 -0.40199092030525208 -0.35121271014213562 -0.31675213575363159 -0.29581868648529053 -0.22443318367004395 -0.17931385338306427 -0.15314944088459015 -0.142460897564888 -0.14702203869819641 -0.17033110558986664 -0.22156700491905212 -0.22399064898490906 -0.24313417077064514 -0.28083834052085876 -0.34268608689308167 -0.4395289421081543 -0.59079188108444214 -0.58703714609146118 -0.60582691431045532 -0.64873802661895752 -0.56429338455200195 -0.50335502624511719 -0.45964264869689941 -0.42821004986763 -0.31882014870643616 -0.2435988187789917 -0.19168610870838165 -0.15654131770133972 -0.1347707211971283 -0.12588240206241608 -0.10110095888376236 -0.091726556420326233 -0.094757355749607086 -0.11008253693580627 -0.14049285650253296 -0.19268116354942322 -0.27975437045097351 -0.29530665278434753 -0.32476678490638733 -0.37115401029586792 -0.44024276733398438 -0.54176759719848633 -0.69168317317962646 -0.69123399257659912 -0.54487520456314087 -0.44164770841598511 -0.36849316954612732 -0.31699782609939575 -0.28195065259933472 -0.26066979765892029 -0.19728945195674896 -0.15858961641788483 -0.13782761991024017 -0.13201260566711426 -0.14137868583202362 -0.16990499198436737 -0.22730454802513123 -0.23267123103141785 -0.25370904803276062 -0.29239076375961304 -0.35410293936729431 -0.44901171326637268 -0.59496486186981201 -0.5841825008392334 -0.59487450122833252 -0.48804256319999695 -0.40898621082305908 -0.34904101490974426 -0.30168908834457397 -0.26139044761657715 -0.18128077685832977 -0.12654063105583191 -0.088601484894752502 -0.062329314649105072 -0.045045558363199234 -0.036310907453298569 -0.038617856800556183 -0.041073530912399292 -0.053533531725406647 -0.076822631061077118 -0.11456964910030365 -0.17434331774711609 -0.27032232284545898 -0.29463231563568115 -0.33101660013198853 -0.38326266407966614 -0.45762801170349121 -0.56406658887863159 -0.51363801956176758 -0.47187107801437378 -0.34343171119689941 -0.25156280398368835 -0.18350791931152344 -0.13069859147071838 -0.087131515145301819 -0.048395879566669464 -0.017200000584125519]|exact
+CHK|cs_cumsum_dim2|single [3 50] real=0 sparse=0 re=[139 825344 1.953125 6347 825344 -416.046875 10606795 825374.875 174175.953125 10606795 825934.875 174175.953125 10606660 3222095 174182.703125 10642372 3222095 174074.703125 4744132 3222179.5 709626.6875 4744133.5 3229123.5 709626.6875 4744044.5 1246659.5 709645.875 4862060.5 1246659.75 710885.875 4862060.5 1246622 2154726 4862065 1272158 2154726 4862251 289118 2154712.75 5191467 289118.96875 2160104.75 5191467 289134.46875 1660392.75 5191462.5 363502.46875 1660393 5192562.5 4361198.5 1660389.125 5004146.5 4361201 1676997.125 5004146.5 4361414 2168517 5004143.5 4298438 2168517.5 5007799.5 4298438 2168555.25 5003703.5 4298437 2213419.25 5003703.5 4299227 6178347 5003709 4266459 6178346.5 5013933 4266459 6178513 5751213 4266459.5 6162385 5751213 4268767.5 20056016 5751247 4389599.5 20056016 5745231 4389599.5 20056532 8710735 4389606 20070868 8710735 4387606 20070868 8710848 5002006 20070870 8710464 5002006 20072264 17623360 5002030.5 20194120 17623360 5000942.5 20194120 17623678 6975214.5 20194126 17646206 6975214.5 20193606 8372862 6975286 20623686 8372863 6978934 20623686 8372671 12418422 20623702 8464319 12418422 20624118 8464319 12418358 21857014 8464323 12437302 21857014 8464303 9766710 21857058 8740783 9766711 21860802 8740783 9766675 20939202 8740793 9827859 20939202 8741481 10450451 20939186 8447593 10450453 20952498 8447593 10450563 20600242] im=[-3.5625 -412 -47104 -5308419.5 -413.09375 -47222 -5320707.5 -1212829.125 -47222.203125 -5320722.5 -1213341.125 67465.796875 -5320722.5 -1213326.625 70025.796875 -4902930.5 -1213326.5 70044.046875 -4900242.5 -824206.5 70044.1484375 -4900228 -826146.5 -155747.84375 -4900228 -826152 -156365.84375 -4968068 -826152 -156367.21875 -4968201 -837544 -893647.25 -4968201 -837522.5 -888079.25 -3895049 -837522.1875 -888024.5 -3886633 419949.8125 -888024.1875 -3886583.5 426973.8125 101159.8125 -3886583.75 426947.1875 98103.8125 -4232696 426947.125 98096 -4233520 344003.125 98095.984375 -4233521 343943.125 101679.984375 -4233521 343943.9375 101825.984375 -4209201 4177800 101827.0703125 -4209040 4201224 3460547 -4209039 4201099 3445987 -5892495 4201098.5 3445946.5 -5896959 3719818.5 3445946.5 -5896968 3718994.5 3385530.5 -5896968 3718995.5 3385822.5 -5837064 3718995.5 3385825.75 -5836566 3794003.5 3385825.75 -5836563 3794428.5 3445857.75 -13766419 3794426.75 3445659.75 -13788947 1271290.75 3445659.25 -13789002 1265658.75 2904987.25 -13789002 1265653.25 2904987.25 -13698890 1265653.25 2904995.5 -13697482 1490933.25 2904995.5 -13697472 1492341.25 3107747.5 -13697472 1492348.75 3106809.5 -13806272 1492348.75 3106806.75 -13806565 1460476.75 -251913.25 -13806566 1460418.25 -256585.25 -14044134 1460418.25 -256570.5 -14040838 2062530.25 -256570.3125 -14040809 2066994.25 404933.6875 -14040809 2067020 408573.6875 -14550761 2067019.875 408560.875 -14552225 1902155.875 408560.84375 -14552229 1901775.875 371184.84375 -14552229 1901775.375 371170.84375 -14548389 3114191.5 371171.3125]|exact
+CHK|cs_cumprod_omitnan|single [100 1] real=0 sparse=0 re=[1 1.0597000122070312 1.0683214664459229 1.0236791372299194 0.9313586950302124 0.80361932516098022 0.89998292922973633 0.96830350160598755 0.96830350160598755 0.95904213190078735 0.9092789888381958 0.82377719879150391 0.71151047945022583 0.79955136775970459 0.86396962404251099 0.86396962404251099 0.858498215675354 0.81339913606643677 0.73168540000915527 0.84308075904846191 0.92891663312911987 0.97465395927429199 0.97465395927429199 0.94189763069152832 0.85939472913742065 0.73941904306411743 0.82288390398025513 0.87674051523208618 0.89359980821609497 0.89359980821609497 0.83196783065795898 0.73828935623168945 0.84688907861709595 0.93536889553070068 0.9932941198348999 1.0123715400695801 1.0123715400695801 0.94478046894073486 0.83947765827178955 0.9613456130027771 1.0560024976730347 1.1090426445007324 1.1092232465744019 1.1092232465744019 1.0004993677139282 0.86700898408889771 0.96510273218154907 1.024404764175415 1.0360558032989502 0.99752324819564819 0.99752324819564819 0.87005305290222168 0.98303455114364624 1.0677003860473633 1.1136704683303833 1.1141772270202637 1.0674973726272583 1.0674973726272583 0.93234455585479736 1.0562753677368164 1.1504803895950317 1.2016394138336182 1.1998326778411865 1.1410220861434937 1.1410220861434937 1.323041558265686 1.4661307334899902 1.5542564392089844 1.5627385377883911 1.4888709783554077 1.3426418304443359 1.3426418304443359 1.4933243989944458 1.5928651094436646 1.628305196762085 1.5939539670944214 1.492713451385498 1.3356961011886597 1.3356961011886597 1.4897931814193726 1.6004575490951538 1.6529632806777954 1.6374908685684204 1.5514708757400513 1.4009456634521484 1.4009456634521484 1.5644239187240601 1.6717795133590698 1.7028241157531738 1.6452944278717041 1.4945107698440552 1.2752346992492676 1.2752346992492676 1.3504770994186401 1.3650991916656494 1.3160451650619507 1.2089883089065552 1.0572744607925415 1.1991994380950928 1.1991994380950928] im=[0 -0.082000002264976501 -0.16070164740085602 -0.22434303164482117 -0.26376083493232727 -0.27466845512390137 -0.3417094349861145 -0.39771765470504761 -0.39771765470504761 -0.40704092383384705 -0.38908925652503967 -0.34604755043983459 -0.28454390168190002 -0.30027562379837036 -0.2949090301990509 -0.2949090301990509 -0.24480967223644257 -0.17736466228961945 -0.10194647312164307 -0.060481328517198563 0.0055610910058021545 0.093156196177005768 0.093156196177005768 0.0036690160632133484 -0.071063406765460968 -0.12188462913036346 -0.18227678537368774 -0.23961403965950012 -0.28549125790596008 -0.28549125790596008 -0.29160282015800476 -0.27502334117889404 -0.32270866632461548 -0.35623010993003845 -0.36865127086639404 -0.35561561584472656 -0.35561561584472656 -0.2916128933429718 -0.21337281167507172 -0.19698169827461243 -0.15447159111499786 -0.086081214249134064 0.0024932622909545898 0.0024932622909545898 0.10984408110380173 0.00041275471448898315 -0.073062919080257416 -0.15132054686546326 -0.22338366508483887 -0.27839407324790955 -0.27839407324790955 -0.2866879403591156 -0.3547806441783905 -0.41111379861831665 -0.44646880030632019 -0.45391079783439636 -0.4307364821434021 -0.4307364821434021 -0.35038310289382935 -0.36546236276626587 -0.35263997316360474 -0.30891650915145874 -0.23671291768550873 -0.14433489739894867 -0.14433489739894867 -0.071835003793239594 0.041413016617298126 -0.10194740444421768 -0.24392524361610413 -0.36334183812141418 -0.44281673431396484 -0.44281673431396484 -0.57498663663864136 -0.69321936368942261 -0.78025722503662109 -0.82186019420623779 -0.8104172945022583 -0.74720293283462524 -0.74720293283462524 -0.82253360748291016 -0.85447388887405396 -0.83355790376663208 -0.75816553831100464 -0.6360129714012146 -0.4833340048789978 -0.4833340048789978 -0.43344491720199585 -0.33415532112121582 -0.19188658893108368 -0.02296079695224762 -0.17949381470680237 -0.28596591949462891 -0.28596591949462891 -0.39659398794174194 -0.49066510796546936 -0.55380594730377197 -0.57629567384719849 -0.55560982227325439 -0.66527360677719116 -0.66527360677719116]|exact
+CHK|cs_sum_cols|single [1 3] real=0 sparse=0 re=[42697632 21167024 54469108] im=[-9618355 2100155.5 2327218]|exact
+CHK|cs_sum_rows|single [3 1] real=0 sparse=0 re=[62571056 11295345 44467364] im=[-7553629.5 665189.5625 1697456.25]|exact
+CHK|cs_sum_all|single [1 1] real=0 sparse=0 re=118333752 im=-5190977|exact
+CHK|cs_sum_dim3|single [2 3] real=0 sparse=0 re=[34680892 3879564.75 30766686 27890170 7415778 13700672] im=[-4005467 -1306563.125 -5837709.5 -3548161.5 1971752.125 7535167]|exact
+CHK|cs_sum_omitnan|single [1 1] real=0 sparse=0 re=44373744 im=-13665402|exact
+CHK|cs_sum_double|double [1 1] real=0 sparse=0 re=42697629.372558594 im=-9618355.9425048828|exact
+CHK|cs_prod_cols|single [1 3] real=0 sparse=0 re=[0.951133131980896 0.75964933633804321 0.70111888647079468] im=[-0.71889334917068481 0.20234635472297668 -0.17994466423988342]|exact
+CHK|cs_prod_rows|single [3 1] real=0 sparse=0 re=[0.43880653381347656 0.75224423408508301 1.8811347484588623] im=[-0.10908957570791245 -0.26071035861968994 -0.11459199339151382]|exact
+CHK|cs_prod_all|single [1 1] real=0 sparse=0 re=0.54492884874343872 im=-0.40414035320281982|exact
+CHK|cs_prod_vecdim|single [1 1 3] real=0 sparse=0 re=[0.951133131980896 0.75964933633804321 0.70111888647079468] im=[-0.71889334917068481 0.20234635472297668 -0.17994466423988342]|exact
+CHK|cs_prod_omitnan|single [1 1] real=0 sparse=0 re=0.97401875257492065 im=-0.73109197616577148|exact
+CHK|cs_prod_double|double [1 1] real=0 sparse=0 re=0.95113314386408176 im=-0.71889362971707604|exact
+CHK|cs_prod_native|single [1 1] real=0 sparse=0 re=0.951133131980896 im=-0.71889334917068481|exact
+CHK|cs_mean_cols|single [1 3] real=0 sparse=0 re=[426976.3125 211670.234375 544691.0625] im=[-96183.546875 21001.5546875 23272.1796875]|exact
+CHK|cs_mean_rows|single [3 1] real=0 sparse=0 re=[625710.5625 112953.453125 444673.625] im=[-75536.296875 6651.8955078125 16974.5625]|exact
+CHK|cs_mean_omitnan|single [1 1] real=0 sparse=0 re=515973.78125 im=-158900.015625|exact
+CHK|cs_mean_double|double [1 1] real=0 sparse=0 re=426976.29372558591 im=-96183.559425048821|exact
+CHK|cs_var_cols|single [1 3] real=1 sparse=0 re=[5952800030720 3760099950592 9648699604992] im=[0 0 0]|exact
+CHK|cs_var_rows|single [3 1] real=1 sparse=0 re=[12464000335872 1746500059136 5076800241664] im=[0 0 0]|exact
+CHK|cs_var1|single [1 1] real=1 sparse=0 re=5893300158464 im=0|exact
+CHK|cs_var_w|single [1 1] real=1 sparse=0 re=4756800012288 im=0|exact
+CHK|cs_var_wdouble|single [1 1] real=1 sparse=0 re=4756800012288 im=0|exact
+CHK|cs_var_w_omitnan|single [1 1] real=1 sparse=0 re=5297099767808 im=0|exact
+CHK|cs_var_omitnan|single [1 1] real=1 sparse=0 re=6704100016128 im=0|exact
+CHK|cs_var_omitnan_imag|single [1 1] real=1 sparse=0 re=6704100016128 im=0|exact
+CHK|cs_var_nan|single [1 1] real=1 sparse=0 re=NaN im=0|exact
+CHK|cs_var_all|single [1 1] real=1 sparse=0 re=6432899989504 im=0|exact
+CHK|cs_var_vecdim|single [1 1 3] real=1 sparse=0 re=[5952800030720 3760099950592 9648699604992] im=[0 0 0]|exact
+CHK|cs_std_rows1|single [3 1] real=1 sparse=0 re=[3512700 1314900 2241900] im=[0 0 0]|exact
+CHK|cs_std_w|single [1 1] real=1 sparse=0 re=2181000 im=0|exact
+CHK|cs_var_scalar|single [1 1] real=1 sparse=0 re=0 im=0|exact
+CHK|cs_var_class|char [1 6] codes=[115 105 110 103 108 101]|exact
+CHK|cs_std_inf|single [1 1] real=1 sparse=0 re=NaN im=0|exact
+CHK|cs_max_cols|single [1 6] real=0 sparse=0 re=[13893632 10518528 20414464 81 74 5] im=[292 0.01080322265625 -453 0 0 0]|exact
+CHK|cs_min_rows|single [3 2] real=0 sparse=0 re=[0.08349609375 -0.0390625 0.15869140625 85 68 47] im=[-0.081787109375 0.02783203125 -0.033935546875 0 0 0]|exact
+CHK|cs_max_tie|single [1 2] real=1 sparse=0 re=[-5 3] im=[0 0]|exact
+CHK|cs_min_tie|single [1 2] real=0 sparse=0 re=[4 2] im=[3 0]|exact
+CHK|cs_max_absclose|single [1 2] real=0 sparse=0 re=[16777216 1] im=[1 0]|exact
+CHK|cs_max_nan|single [1 2] real=1 sparse=0 re=[2 3] im=[0 0]|exact
+CHK|cs_max_real|single [1 2] real=1 sparse=0 re=[2 3] im=[0 0]|exact
+CHK|cs_prod_overflow|single [1 1] real=0 sparse=0 re=0 im=Inf|exact
+CHK|cs_prod_inf|single [1 1] real=0 sparse=0 re=Inf im=2|exact
+CHK|cd_var|double [1 1] real=1 sparse=0 re=4.666666666666667 im=0|exact
+CHK|cd_std|double [1 1] real=1 sparse=0 re=2.1602468994692869 im=0|exact
+CHK|cd_var_cols|double [1 2] real=1 sparse=0 re=[4.6666999999999996 2.6667000000000001] im=[0 0]|exact
+CHK|cd_var_w|double [1 1] real=1 sparse=0 re=2.2777777777777777 im=0|exact
+CHK|cd_var_scalar|double [1 1] real=1 sparse=0 re=0 im=0|exact
+CHK|cd_var_omit|double [1 1] real=1 sparse=0 re=8.9999999999999982 im=0|exact
+CHK|cd_var_all|double [1 1] real=1 sparse=0 re=3.1666666666666665 im=0|exact
+CHK|cd_var_vecdim|double [1 1 2] real=1 sparse=0 re=[3.1666666666666665 13.666666666666666] im=[0 0]|exact
+CHK|cd_var_long|double [1 1] real=1 sparse=0 re=0.98769844147475916 im=0|exact
+CHK|pz_d1|double [1 1] real=0 sparse=0 re=Inf im=2|exact
+CHK|pz_s1|single [1 1] real=0 sparse=0 re=Inf im=2|exact
+CHK|pz_cd1|double [1 2] real=0 sparse=0 re=[2 Inf] im=[0 2]|exact
+CHK|pz_cs1|single [1 2] real=0 sparse=0 re=[2 Inf] im=[0 2]|exact
+CHK|pz_d2|double [1 1] real=0 sparse=0 re=0 im=Inf|exact
+CHK|pz_s2|single [1 1] real=0 sparse=0 re=0 im=Inf|exact
+CHK|pz_cd2|double [1 2] real=0 sparse=0 re=[0 0] im=[1 Inf]|exact
+CHK|pz_cs2|single [1 2] real=0 sparse=0 re=[0 0] im=[1 Inf]|exact
+CHK|pz_d3|double [1 1] real=0 sparse=0 re=-1 im=Inf|exact
+CHK|pz_s3|single [1 1] real=0 sparse=0 re=-1 im=Inf|exact
+CHK|pz_cd3|double [1 2] real=0 sparse=0 re=[Inf -1] im=[1 Inf]|exact
+CHK|pz_cs3|single [1 2] real=0 sparse=0 re=[Inf -1] im=[1 Inf]|exact
+CHK|pz_d4|double [1 1] real=0 sparse=0 re=-Inf im=Inf|exact
+CHK|pz_s4|single [1 1] real=0 sparse=0 re=-Inf im=Inf|exact
+CHK|pz_cd4|double [1 2] real=0 sparse=0 re=[Inf -Inf] im=[Inf Inf]|exact
+CHK|pz_cs4|single [1 2] real=0 sparse=0 re=[Inf -Inf] im=[Inf Inf]|exact
+CHK|pz_d5|double [1 1] real=0 sparse=0 re=Inf im=Inf|exact
+CHK|pz_s5|single [1 1] real=0 sparse=0 re=Inf im=Inf|exact
+CHK|pz_cd5|double [1 2] real=0 sparse=0 re=[Inf Inf] im=[1 Inf]|exact
+CHK|pz_cs5|single [1 2] real=0 sparse=0 re=[Inf Inf] im=[1 Inf]|exact
+CHK|pz_d6|double [1 1] real=0 sparse=0 re=0 im=NaN|exact
+CHK|pz_s6|single [1 1] real=0 sparse=0 re=0 im=NaN|exact
+CHK|pz_cd6|double [1 2] real=0 sparse=0 re=[NaN 0] im=[0 NaN]|exact
+CHK|pz_cs6|single [1 2] real=0 sparse=0 re=[NaN 0] im=[0 NaN]|exact
+CHK|pz_d7|double [1 1] real=0 sparse=0 re=0 im=NaN|exact
+CHK|pz_s7|single [1 1] real=0 sparse=0 re=0 im=NaN|exact
+CHK|pz_cd7|double [1 2] real=0 sparse=0 re=[0 0] im=[1 NaN]|exact
+CHK|pz_cs7|single [1 2] real=0 sparse=0 re=[0 0] im=[1 NaN]|exact
+CHK|pz_d8|double [1 1] real=0 sparse=0 re=0 im=Inf|exact
+CHK|pz_s8|single [1 1] real=0 sparse=0 re=0 im=Inf|exact
+CHK|pz_cd8|double [1 2] real=0 sparse=0 re=[Inf 0] im=[0 Inf]|exact
+CHK|pz_cs8|single [1 2] real=0 sparse=0 re=[Inf 0] im=[0 Inf]|exact
+CHK|pz_d9|double [1 1] real=0 sparse=0 re=NaN im=NaN|exact
+CHK|pz_s9|single [1 1] real=0 sparse=0 re=NaN im=NaN|exact
+CHK|pz_cd9|double [1 2] real=0 sparse=0 re=[0 NaN] im=[0 NaN]|exact
+CHK|pz_cs9|single [1 2] real=0 sparse=0 re=[0 NaN] im=[0 NaN]|exact
+CHK|pz_d10|double [1 1] real=0 sparse=0 re=NaN im=NaN|exact
+CHK|pz_s10|single [1 1] real=0 sparse=0 re=NaN im=NaN|exact
+CHK|pz_cd10|double [1 2] real=0 sparse=0 re=[Inf NaN] im=[1 NaN]|exact
+CHK|pz_cs10|single [1 2] real=0 sparse=0 re=[Inf NaN] im=[1 NaN]|exact
+CHK|pz_d11|double [1 1] real=1 sparse=0 re=-Inf im=0|exact
+CHK|pz_s11|single [1 1] real=1 sparse=0 re=-Inf im=0|exact
+CHK|pz_cd11|double [1 2] real=0 sparse=0 re=[0 -Inf] im=[9.9999999999999997e+199 0]|exact
+CHK|pz_cs11|single [1 2] real=0 sparse=0 re=[0 -Inf] im=[Inf 0]|exact
+CHK|pz_d12|double [1 1] real=1 sparse=0 re=-Inf im=0|exact
+CHK|pz_s12|single [1 1] real=1 sparse=0 re=-Inf im=0|exact
+CHK|pz_cd12|double [1 3] real=0 sparse=0 re=[Inf 0 -Inf] im=[0 Inf 0]|exact
+CHK|pz_cs12|single [1 3] real=0 sparse=0 re=[Inf 0 -Inf] im=[0 Inf 0]|exact
+CHK|pz_d13|double [1 1] real=0 sparse=0 re=Inf im=Inf|exact
+CHK|pz_s13|single [1 1] real=0 sparse=0 re=Inf im=Inf|exact
+CHK|pz_cd13|double [1 2] real=0 sparse=0 re=[1 Inf] im=[1 Inf]|exact
+CHK|pz_cs13|single [1 2] real=0 sparse=0 re=[1 Inf] im=[1 Inf]|exact
+CHK|pz_d14|double [1 1] real=1 sparse=0 re=1 im=0|exact
+CHK|pz_s14|single [1 1] real=1 sparse=0 re=1 im=0|exact
+CHK|pz_cd14|double [1 4] real=0 sparse=0 re=[0 -1 0 1] im=[1 0 -1 0]|exact
+CHK|pz_cs14|single [1 4] real=0 sparse=0 re=[0 -1 0 1] im=[1 0 -1 0]|exact
+CHK|pz_d15|double [1 1] real=0 sparse=0 re=0 im=-1|exact
+CHK|pz_s15|single [1 1] real=0 sparse=0 re=0 im=-1|exact
+CHK|pz_cd15|double [1 2] real=0 sparse=0 re=[-1 0] im=[0 -1]|exact
+CHK|pz_cs15|single [1 2] real=0 sparse=0 re=[-1 0] im=[0 -1]|exact
+CHK|po_def_i8|double [1 1] real=1 sparse=0 re=600 im=0|exact
+CHK|po_dbl_i8|double [1 1] real=1 sparse=0 re=600 im=0|exact
+CHK|po_nat_i8|int8 [1 1] real=1 sparse=0 re=127 im=0|exact
+CHK|po_dflt_i8|double [1 1] real=1 sparse=0 re=600 im=0|exact
+CHK|po_dim_dbl_i8|double [1 1] real=1 sparse=0 re=600 im=0|exact
+CHK|po_all_nat_i8|int8 [1 1] real=1 sparse=0 re=127 im=0|exact
+CHK|po_omit_dbl_i8|double [1 1] real=1 sparse=0 re=600 im=0|exact
+CHK|po_empty_dbl_i8|double [1 1] real=1 sparse=0 re=1 im=0|exact
+CHK|po_empty_nat_i8|int8 [1 1] real=1 sparse=0 re=1 im=0|exact
+CHK|po_cols_dbl_i8|double [1 3] real=1 sparse=0 re=[10000 4 9] im=[0 0 0]|exact
+CHK|po_def_u8|double [1 1] real=1 sparse=0 re=600 im=0|exact
+CHK|po_dbl_u8|double [1 1] real=1 sparse=0 re=600 im=0|exact
+CHK|po_nat_u8|uint8 [1 1] real=1 sparse=0 re=255 im=0|exact
+CHK|po_dflt_u8|double [1 1] real=1 sparse=0 re=600 im=0|exact
+CHK|po_dim_dbl_u8|double [1 1] real=1 sparse=0 re=600 im=0|exact
+CHK|po_all_nat_u8|uint8 [1 1] real=1 sparse=0 re=255 im=0|exact
+CHK|po_omit_dbl_u8|double [1 1] real=1 sparse=0 re=600 im=0|exact
+CHK|po_empty_dbl_u8|double [1 1] real=1 sparse=0 re=1 im=0|exact
+CHK|po_empty_nat_u8|uint8 [1 1] real=1 sparse=0 re=1 im=0|exact
+CHK|po_cols_dbl_u8|double [1 3] real=1 sparse=0 re=[400 900 1] im=[0 0 0]|exact
+CHK|po_def_i32|double [1 1] real=1 sparse=0 re=4900000000 im=0|exact
+CHK|po_dbl_i32|double [1 1] real=1 sparse=0 re=4900000000 im=0|exact
+CHK|po_nat_i32|int32 [1 1] real=1 sparse=0 re=2147483647 im=0|exact
+CHK|po_dflt_i32|double [1 1] real=1 sparse=0 re=4900000000 im=0|exact
+CHK|po_dim_dbl_i32|double [1 1] real=1 sparse=0 re=4900000000 im=0|exact
+CHK|po_all_nat_i32|int32 [1 1] real=1 sparse=0 re=2147483647 im=0|exact
+CHK|po_omit_dbl_i32|double [1 1] real=1 sparse=0 re=4900000000 im=0|exact
+CHK|po_empty_dbl_i32|double [1 1] real=1 sparse=0 re=1 im=0|exact
+CHK|po_empty_nat_i32|int32 [1 1] real=1 sparse=0 re=1 im=0|exact
+CHK|po_cols_dbl_i32|double [1 3] real=1 sparse=0 re=[4900000000 4900000000 1] im=[0 0 0]|exact
+CHK|po_def_sg|single [1 1] real=1 sparse=0 re=0.0037500001490116119 im=0|exact
+CHK|po_dbl_sg|double [1 1] real=1 sparse=0 re=0.0037500001781154424 im=0|exact
+CHK|po_nat_sg|single [1 1] real=1 sparse=0 re=0.0037500001490116119 im=0|exact
+CHK|po_dflt_sg|single [1 1] real=1 sparse=0 re=0.0037500001490116119 im=0|exact
+CHK|po_dim_dbl_sg|double [1 1] real=1 sparse=0 re=0.0037500001781154424 im=0|exact
+CHK|po_all_nat_sg|single [1 1] real=1 sparse=0 re=0.0037500001490116119 im=0|exact
+CHK|po_omit_dbl_sg|double [1 1] real=1 sparse=0 re=0.0037500001781154424 im=0|exact
+CHK|po_empty_dbl_sg|double [1 1] real=1 sparse=0 re=1 im=0|exact
+CHK|po_empty_nat_sg|single [1 1] real=1 sparse=0 re=1 im=0|exact
+CHK|po_cols_dbl_sg|double [1 3] real=1 sparse=0 re=[2.25 6.25 1.0000000949949049e-06] im=[0 0 0]|exact
+CHK|po_def_lg|double [1 1] real=1 sparse=0 re=0 im=0|exact
+CHK|po_dbl_lg|double [1 1] real=1 sparse=0 re=0 im=0|exact
+CHK|po_nat_lg|logical [1 1] real=1 sparse=0 re=0 im=0|exact
+CHK|po_dflt_lg|double [1 1] real=1 sparse=0 re=0 im=0|exact
+CHK|po_dim_dbl_lg|double [1 1] real=1 sparse=0 re=0 im=0|exact
+CHK|po_all_nat_lg|logical [1 1] real=1 sparse=0 re=0 im=0|exact
+CHK|po_omit_dbl_lg|double [1 1] real=1 sparse=0 re=0 im=0|exact
+CHK|po_empty_dbl_lg|double [1 1] real=1 sparse=0 re=1 im=0|exact
+CHK|po_empty_nat_lg|logical [1 1] real=1 sparse=0 re=1 im=0|exact
+CHK|po_cols_dbl_lg|double [1 3] real=1 sparse=0 re=[1 1 0] im=[0 0 0]|exact
+CHK|po_def_lg1|double [1 1] real=1 sparse=0 re=1 im=0|exact
+CHK|po_dbl_lg1|double [1 1] real=1 sparse=0 re=1 im=0|exact
+CHK|po_nat_lg1|logical [1 1] real=1 sparse=0 re=1 im=0|exact
+CHK|po_dflt_lg1|double [1 1] real=1 sparse=0 re=1 im=0|exact
+CHK|po_dim_dbl_lg1|double [1 1] real=1 sparse=0 re=1 im=0|exact
+CHK|po_all_nat_lg1|logical [1 1] real=1 sparse=0 re=1 im=0|exact
+CHK|po_omit_dbl_lg1|double [1 1] real=1 sparse=0 re=1 im=0|exact
+CHK|po_empty_dbl_lg1|double [1 1] real=1 sparse=0 re=1 im=0|exact
+CHK|po_empty_nat_lg1|logical [1 1] real=1 sparse=0 re=1 im=0|exact
+CHK|po_cols_dbl_lg1|double [1 2] real=1 sparse=0 re=[1 1] im=[0 0]|exact
+CHK|po_def_ch|ERR MATLAB:prod:charInput PROD does not work with char inputs.|exact
+CHK|po_dbl_ch|ERR MATLAB:prod:charInput PROD does not work with char inputs.|exact
+CHK|po_nat_ch|ERR MATLAB:prod:charInput PROD does not work with char inputs.|exact
+CHK|po_dflt_ch|ERR MATLAB:prod:charInput PROD does not work with char inputs.|exact
+CHK|po_dim_dbl_ch|ERR MATLAB:prod:charInput PROD does not work with char inputs.|exact
+CHK|po_all_nat_ch|ERR MATLAB:prod:charInput PROD does not work with char inputs.|exact
+CHK|po_omit_dbl_ch|ERR MATLAB:prod:charInput PROD does not work with char inputs.|exact
+CHK|po_empty_dbl_ch|ERR MATLAB:prod:charInput PROD does not work with char inputs.|exact
+CHK|po_empty_nat_ch|ERR MATLAB:prod:charInput PROD does not work with char inputs.|exact
+CHK|po_cols_dbl_ch|ERR MATLAB:prod:charInput PROD does not work with char inputs.|exact
+CHK|po_def_sgbig|single [1 1] real=1 sparse=0 re=50331648 im=0|exact
+CHK|po_dbl_sgbig|double [1 1] real=1 sparse=0 re=50331648 im=0|exact
+CHK|po_nat_sgbig|single [1 1] real=1 sparse=0 re=50331648 im=0|exact
+CHK|po_dflt_sgbig|single [1 1] real=1 sparse=0 re=50331648 im=0|exact
+CHK|po_dim_dbl_sgbig|double [1 1] real=1 sparse=0 re=50331648 im=0|exact
+CHK|po_all_nat_sgbig|single [1 1] real=1 sparse=0 re=50331648 im=0|exact
+CHK|po_omit_dbl_sgbig|double [1 1] real=1 sparse=0 re=50331648 im=0|exact
+CHK|po_empty_dbl_sgbig|double [1 1] real=1 sparse=0 re=1 im=0|exact
+CHK|po_empty_nat_sgbig|single [1 1] real=1 sparse=0 re=1 im=0|exact
+CHK|po_cols_dbl_sgbig|double [1 3] real=1 sparse=0 re=[281474976710656 9 1] im=[0 0 0]|exact
+CHK|po_dbl_long_sg|double [1 1] real=1 sparse=0 re=1.0074681374032983 im=0|exact
+CHK|po_dbl_long_sg_cols|double [1 3] real=1 sparse=0 re=[1.0074681374032983 0.66995757427367109 0.60233548869878106] im=[0 0 0]|exact
+CHK|po_dbl_long_i16|double [1 1] real=1 sparse=0 re=3656158440062976 im=0|exact
+CHK|po_nat_long_i16|int16 [1 1] real=1 sparse=0 re=128 im=0|exact
+CHK|po_bad_opt|ERR MATLAB:prod:unknownOption Invalid option. Option must be 'all', 'double', 'native', 'default', 'omitnan', 'includenan', 'omitmissing' or 'includemissing'.|exact
+CHK|po_two_opts|ERR MATLAB:prod:repeatedFlagOutType Invalid option combination. Can only set one of 'double', 'native', and 'default'.|exact
+CHK|po_char_opt|ERR MATLAB:prod:charInput PROD does not work with char inputs.|exact
+CHK|po_double_double|ERR MATLAB:prod:repeatedFlagOutType Invalid option combination. Can only set one of 'double', 'native', and 'default'.|exact
+CHK|po_native_default|ERR MATLAB:prod:repeatedFlagOutType Invalid option combination. Can only set one of 'double', 'native', and 'default'.|exact
+CHK|po_two_nan|ERR MATLAB:prod:repeatedFlagNaN Invalid option combination. Can only set one of 'omitnan', 'includenan', 'omitmissing' and 'includemissing'.|exact
+CHK|po_two_missing|ERR MATLAB:prod:repeatedFlagNaN Invalid option combination. Can only set one of 'omitnan', 'includenan', 'omitmissing' and 'includemissing'.|exact
+CHK|po_dim_foo|ERR MATLAB:prod:unknownFlag Invalid option. Option must be 'double', 'native', 'default', 'omitnan', 'includenan', 'omitmissing' or 'includemissing'.|exact
+CHK|po_foo_dim|ERR MATLAB:prod:unknownOption Invalid option. Option must be 'all', 'double', 'native', 'default', 'omitnan', 'includenan', 'omitmissing' or 'includemissing'.|exact
+CHK|po_char_dim|ERR MATLAB:prod:charInput PROD does not work with char inputs.|exact
+CHK|po_char_native|ERR MATLAB:prod:charInput PROD does not work with char inputs.|exact
+CHK|po_cell|ERR MATLAB:prod:wrongInput Invalid data type. First argument must be numeric or logical.|exact
+CHK|po_word_case|double [1 1] real=1 sparse=0 re=2 im=0|exact
+CHK|po_word_string|double [1 1] real=1 sparse=0 re=2 im=0|exact
+CHK|po_word_prefix|ERR MATLAB:prod:unknownOption Invalid option. Option must be 'all', 'double', 'native', 'default', 'omitnan', 'includenan', 'omitmissing' or 'includemissing'.|exact
+CHK|po_all_all|ERR MATLAB:prod:unknownFlag Invalid option. Option must be 'double', 'native', 'default', 'omitnan', 'includenan', 'omitmissing' or 'includemissing'.|exact
+CHK|po_all_dbl_omit|double [1 1] real=1 sparse=0 re=2 im=0|exact
+CHK|po_empty_logical_native|logical [1 3] real=1 sparse=0 re=[1 1 1] im=[0 0 0]|exact
+CHK|po_cplx_native|single [1 1] real=0 sparse=0 re=3 im=6|exact
+CHK|po_i16_native|int16 [1 1] real=1 sparse=0 re=32767 im=0|exact
+CHK|po_i16_double|double [1 1] real=1 sparse=0 re=90000 im=0|exact
+CHK|po_dim_dim|ERR MATLAB:prod:unknownFlag Invalid option. Option must be 'double', 'native', 'default', 'omitnan', 'includenan', 'omitmissing' or 'includemissing'.|exact
+CHK|po_one_char|double [1 1] real=1 sparse=0 re=97 im=0|exact
+CHK|po_empty_char|ERR MATLAB:prod:charInput PROD does not work with char inputs.|exact
+CHK|po_empty_dim|double [1 1] real=1 sparse=0 re=2 im=0|exact
+CHK|nf_prod_row|int8 [1 1] real=1 sparse=0 re=-127 im=0|exact
+CHK|nf_prod_col|int8 [1 1] real=1 sparse=0 re=-127 im=0|exact
+CHK|nf_prod_dim1|int8 [1 3] real=1 sparse=0 re=[127 8 -5] im=[0 0 0]|exact
+CHK|nf_prod_dim2|int8 [2 1] real=1 sparse=0 re=[-127 60] im=[0 0]|exact
+CHK|nf_prod_u8_zero|uint8 [1 1] real=1 sparse=0 re=0 im=0|exact
+CHK|nf_prod_i16|int16 [1 1] real=1 sparse=0 re=-32768 im=0|exact
+CHK|nf_prod_min_neg|int8 [1 1] real=1 sparse=0 re=127 im=0|exact
+CHK|nf_prod_min_neg2|int8 [1 1] real=1 sparse=0 re=-127 im=0|exact
+CHK|nf_prod_all|int8 [1 1] real=1 sparse=0 re=-128 im=0|exact
+CHK|nf_prod_vecdim|int8 [1 1 2] real=1 sparse=0 re=[-128 20] im=[0 0]|exact
+CHK|nf_prod_empty|int8 [1 3] real=1 sparse=0 re=[1 1 1] im=[0 0 0]|exact
+CHK|nf_sum_row|int8 [1 1] real=1 sparse=0 re=77 im=0|exact
+CHK|nf_sum_dim2|int8 [2 1] real=1 sparse=0 re=[77 3] im=[0 0]|exact
+CHK|nf_sum_all|int8 [1 1] real=1 sparse=0 re=78 im=0|exact
+CHK|nf_sum_vecdim|int8 [1 1 2] real=1 sparse=0 re=[127 -93] im=[0 0]|exact
+CHK|nf_sum_u8|uint8 [1 1] real=1 sparse=0 re=255 im=0|exact
+CHK|nf_sum_empty|int8 [1 1] real=1 sparse=0 re=0 im=0|exact
+CHK|nf_sum_default|double [1 1] real=1 sparse=0 re=150 im=0|exact
+CHK|nf_cumprod|int8 [1 3] real=1 sparse=0 re=[100 127 -127] im=[0 0 0]|exact
+CHK|mx_scalar_cplx|double [1 2] real=0 sparse=0 re=[1 1] im=[2 0]|exact
+CHK|mx_scalar_cplx_single|single [1 2] real=0 sparse=0 re=[1 1] im=[2 0]|exact
+CHK|mx_scalar_single|single [1 2] real=1 sparse=0 re=[3 1] im=[0 0]|exact
+CHK|mx_scalar|double [1 2] real=1 sparse=0 re=[3 1] im=[0 0]|exact
+CHK|mx_scalar_nan|double [1 2] real=1 sparse=0 re=[NaN 1] im=[0 0]|exact
+CHK|mx_scalar_dim|double [1 2] real=1 sparse=0 re=[4 1] im=[0 0]|exact
+CHK|mx_scalar_all|double [1 2] real=1 sparse=0 re=[4 1] im=[0 0]|exact
+CHK|mx_scalar_logical|double [1 2] real=1 sparse=0 re=[1 1] im=[0 0]|exact
+CHK|mx_scalar_i8|char [1 9] codes=[105 110 116 56 32 45 51 32 49]|exact
+CHK|v3_var_2|single [1 1] real=1 sparse=0 re=340481638400 im=0|exact
+CHK|v3_vard_2|single [1 1] real=1 sparse=0 re=340481638400 im=0|exact
+CHK|v3_std_2|single [1 1] real=1 sparse=0 re=583508.0625 im=0|exact
+CHK|v3_var1_2|single [1 1] real=1 sparse=0 re=170240819200 im=0|exact
+CHK|v3_mean_2|single [1 1] real=1 sparse=0 re=412741.5 im=0|exact
+CHK|v3_sum_2|single [1 1] real=1 sparse=0 re=825483 im=0|exact
+CHK|v3_prod_2|single [1 1] real=1 sparse=0 re=1.1716042757034302 im=0|exact
+CHK|v3_w_2|single [1 1] real=1 sparse=0 re=155514109952 im=0|exact
+CHK|v3_omit_2|single [1 1] real=1 sparse=0 re=0 im=0|exact
+CHK|v3_stdomitw_2|single [1 1] real=1 sparse=0 re=0 im=0|exact
+CHK|v3_c_var_2|single [1 1] real=1 sparse=0 re=340480000000 im=0|exact
+CHK|v3_var_3|single [1 1] real=1 sparse=0 re=227025485824 im=0|exact
+CHK|v3_vard_3|single [1 1] real=1 sparse=0 re=227025485824 im=0|exact
+CHK|v3_std_3|single [1 1] real=1 sparse=0 re=476471.90625 im=0|exact
+CHK|v3_var1_3|single [1 1] real=1 sparse=0 re=151350329344 im=0|exact
+CHK|v3_mean_3|single [1 1] real=1 sparse=0 re=275161.65625 im=0|exact
+CHK|v3_sum_3|single [1 1] real=1 sparse=0 re=825484.9375 im=0|exact
+CHK|v3_prod_3|single [1 1] real=1 sparse=0 re=1.1877723932266235 im=0|exact
+CHK|v3_w_3|single [1 1] real=1 sparse=0 re=168557084672 im=0|exact
+CHK|v3_omit_3|single [1 1] real=1 sparse=0 re=9390.9228515625 im=0|exact
+CHK|v3_stdomitw_3|single [1 1] real=1 sparse=0 re=64.604515075683594 im=0|exact
+CHK|v3_c_var_3|single [1 1] real=1 sparse=0 re=227759996928 im=0|exact
+CHK|v3_var_10|single [1 1] real=1 sparse=0 re=11067830829056 im=0|exact
+CHK|v3_vard_10|single [1 1] real=1 sparse=0 re=11067830829056 im=0|exact
+CHK|v3_std_10|single [1 1] real=1 sparse=0 re=3326835 im=0|exact
+CHK|v3_var1_10|single [1 1] real=1 sparse=0 re=9961047326720 im=0|exact
+CHK|v3_mean_10|single [1 1] real=1 sparse=0 re=1160634.625 im=0|exact
+CHK|v3_sum_10|single [1 1] real=1 sparse=0 re=11606346 im=0|exact
+CHK|v3_prod_10|single [1 1] real=1 sparse=0 re=1.1848741769790649 im=0|exact
+CHK|v3_w_10|single [1 1] real=1 sparse=0 re=12410140229632 im=0|exact
+CHK|v3_omit_10|single [1 1] real=1 sparse=0 re=12435697172480 im=0|exact
+CHK|v3_stdomitw_10|single [1 1] real=1 sparse=0 re=3793027.5 im=0|exact
+CHK|v3_c_var_10|single [1 1] real=1 sparse=0 re=13880999804928 im=0|exact
+CHK|v3_var_43|single [1 1] real=1 sparse=0 re=3801112379392 im=0|exact
+CHK|v3_vard_43|single [1 1] real=1 sparse=0 re=3801112379392 im=0|exact
+CHK|v3_std_43|single [1 1] real=1 sparse=0 re=1949644.125 im=0|exact
+CHK|v3_var1_43|single [1 1] real=1 sparse=0 re=3712714276864 im=0|exact
+CHK|v3_mean_43|single [1 1] real=1 sparse=0 re=177690.46875 im=0|exact
+CHK|v3_sum_43|single [1 1] real=1 sparse=0 re=7640690 im=0|exact
+CHK|v3_prod_43|single [1 1] real=1 sparse=0 re=1.1825592517852783 im=0|exact
+CHK|v3_w_43|single [1 1] real=1 sparse=0 re=4434412699648 im=0|exact
+CHK|v3_omit_43|single [1 1] real=1 sparse=0 re=4263695089664 im=0|exact
+CHK|v3_stdomitw_43|single [1 1] real=1 sparse=0 re=2230275.5 im=0|exact
+CHK|v3_c_var_43|single [1 1] real=1 sparse=0 re=4583999930368 im=0|exact
+CHK|v3_var_44|single [1 1] real=1 sparse=0 re=3713431502848 im=0|exact
+CHK|v3_vard_44|single [1 1] real=1 sparse=0 re=3713431502848 im=0|exact
+CHK|v3_std_44|single [1 1] real=1 sparse=0 re=1927026.625 im=0|exact
+CHK|v3_var1_44|single [1 1] real=1 sparse=0 re=3629035290624 im=0|exact
+CHK|v3_mean_44|single [1 1] real=1 sparse=0 re=173652.40625 im=0|exact
+CHK|v3_sum_44|single [1 1] real=1 sparse=0 re=7640706 im=0|exact
+CHK|v3_prod_44|single [1 1] real=1 sparse=0 re=1.1211843490600586 im=0|exact
+CHK|v3_w_44|single [1 1] real=1 sparse=0 re=4256081903616 im=0|exact
+CHK|v3_omit_44|single [1 1] real=1 sparse=0 re=4152571199488 im=0|exact
+CHK|v3_stdomitw_44|single [1 1] real=1 sparse=0 re=2179073.5 im=0|exact
+CHK|v3_c_var_44|single [1 1] real=1 sparse=0 re=4478399938560 im=0|exact
+CHK|v3_var_45|single [1 1] real=1 sparse=0 re=3639111319552 im=0|exact
+CHK|v3_vard_45|single [1 1] real=1 sparse=0 re=3639111319552 im=0|exact
+CHK|v3_std_45|single [1 1] real=1 sparse=0 re=1907645.5 im=0|exact
+CHK|v3_var1_45|single [1 1] real=1 sparse=0 re=3558241992704 im=0|exact
+CHK|v3_mean_45|single [1 1] real=1 sparse=0 re=158688.75 im=0|exact
+CHK|v3_sum_45|single [1 1] real=1 sparse=0 re=7140994 im=0|exact
+CHK|v3_prod_45|single [1 1] real=1 sparse=0 re=1.0115325450897217 im=0|exact
+CHK|v3_w_45|single [1 1] real=1 sparse=0 re=4200485879808 im=0|exact
+CHK|v3_omit_45|single [1 1] real=1 sparse=0 re=4058332790784 im=0|exact
+CHK|v3_stdomitw_45|single [1 1] real=1 sparse=0 re=2162892.25 im=0|exact
+CHK|v3_c_var_45|single [1 1] real=1 sparse=0 re=4413000253440 im=0|exact
+CHK|v3_var_100|single [1 1] real=1 sparse=0 re=4618369630208 im=0|exact
+CHK|v3_vard_100|single [1 1] real=1 sparse=0 re=4618369630208 im=0|exact
+CHK|v3_std_100|single [1 1] real=1 sparse=0 re=2149039.25 im=0|exact
+CHK|v3_var1_100|single [1 1] real=1 sparse=0 re=4572186148864 im=0|exact
+CHK|v3_mean_100|single [1 1] real=1 sparse=0 re=426976.3125 im=0|exact
+CHK|v3_sum_100|single [1 1] real=1 sparse=0 re=42697632 im=0|exact
+CHK|v3_prod_100|single [1 1] real=1 sparse=0 re=1.0074678659439087 im=0|exact
+CHK|v3_w_100|single [1 1] real=1 sparse=0 re=3814877036544 im=0|exact
+CHK|v3_omit_100|single [1 1] real=1 sparse=0 re=5151506563072 im=0|exact
+CHK|v3_stdomitw_100|single [1 1] real=1 sparse=0 re=2053207 im=0|exact
+CHK|v3_c_var_100|single [1 1] real=1 sparse=0 re=5952800030720 im=0|exact
+CHK|v3_var_257|single [1 1] real=1 sparse=0 re=4795805466624 im=0|exact
+CHK|v3_vard_257|single [1 1] real=1 sparse=0 re=4795805466624 im=0|exact
+CHK|v3_std_257|single [1 1] real=1 sparse=0 re=2189932.75 im=0|exact
+CHK|v3_var1_257|single [1 1] real=1 sparse=0 re=4777144483840 im=0|exact
+CHK|v3_mean_257|single [1 1] real=1 sparse=0 re=334279.9375 im=0|exact
+CHK|v3_sum_257|single [1 1] real=1 sparse=0 re=85909944 im=0|exact
+CHK|v3_prod_257|single [1 1] real=1 sparse=0 re=0.31654474139213562 im=0|exact
+CHK|v3_w_257|single [1 1] real=1 sparse=0 re=5624290607104 im=0|exact
+CHK|v3_omit_257|single [1 1] real=1 sparse=0 re=5224678817792 im=0|exact
+CHK|v3_stdomitw_257|single [1 1] real=1 sparse=0 re=2463362 im=0|exact
+CHK|v3_c_var_257|single [1 1] real=1 sparse=0 re=5760900136960 im=0|exact
+CHK|v3_var_1000|single [1 1] real=1 sparse=0 re=4893379657728 im=0|exact
+CHK|v3_vard_1000|single [1 1] real=1 sparse=0 re=4893379657728 im=0|exact
+CHK|v3_std_1000|single [1 1] real=1 sparse=0 re=2212098.5 im=0|exact
+CHK|v3_var1_1000|single [1 1] real=1 sparse=0 re=4888485953536 im=0|exact
+CHK|v3_mean_1000|single [1 1] real=1 sparse=0 re=366008.46875 im=0|exact
+CHK|v3_sum_1000|single [1 1] real=1 sparse=0 re=366008480 im=0|exact
+CHK|v3_prod_1000|single [1 1] real=1 sparse=0 re=0.029590722173452377 im=0|exact
+CHK|v3_w_1000|single [1 1] real=1 sparse=0 re=4826449051648 im=0|exact
+CHK|v3_omit_1000|single [1 1] real=1 sparse=0 re=4737659830272 im=0|exact
+CHK|v3_stdomitw_1000|single [1 1] real=1 sparse=0 re=2209729.25 im=0|exact
+CHK|v3_c_var_1000|single [1 1] real=1 sparse=0 re=5905800232960 im=0|exact
+CHK|v3_2x1xN|single [2 1] real=1 sparse=0 re=[4453277630464 3211019419648] im=[0 0]|exact
+CHK|v3_1x2xN|single [1 2] real=1 sparse=0 re=[4453277630464 3211019419648] im=[0 0]|exact
+CHK|v3_1x1xN_dim2|single [1 1 100] real=1 sparse=0 re=[0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0] im=[0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0]|exact
+CHK|v3_1x1xN_vecdim|single [1 1] real=1 sparse=0 re=4618369630208 im=0|exact
+CHK|v3_1x1xN_vecdim23|single [1 1] real=1 sparse=0 re=4618369630208 im=0|exact
+CHK|v3_1x1xN_all|single [1 1] real=1 sparse=0 re=4618369630208 im=0|exact
+CHK|v3_1x1x1xN|single [1 1] real=1 sparse=0 re=4618369630208 im=0|exact
+CHK|v3_1x1x1xN_def|single [1 1] real=1 sparse=0 re=2149039.25 im=0|exact
+CHK|v3_wdouble|single [1 1] real=1 sparse=0 re=3814877036544 im=0|exact
+CHK|v3_mean_omit|single [1 1] real=1 sparse=0 re=479340.09375 im=0|exact

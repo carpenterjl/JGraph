@@ -237,12 +237,12 @@ internal static partial class JgsBuiltins
     /// NaN as zero under <paramref name="omitNan"/>: a contiguous run in four lanes from 44, a strided
     /// one a left fold (ADR 0394).
     /// </summary>
-    private static double[] SingleSumsAlong(double[] x, int[] dims, int along, bool omitNan, bool inDouble = false)
+    private static double[] SingleSumsAlong(double[] x, int[] dims, int along, bool omitNan, bool inDouble = false, bool lanes = true)
     {
         double Read(double v) => omitNan && double.IsNaN(v) ? 0 : v;
         if (along == 0)
         {
-            return [SingleRunSum(Array.ConvertAll(x, Read), contiguous: true, inDouble)];
+            return [SingleRunSum(Array.ConvertAll(x, Read), contiguous: lanes, inDouble)];
         }
 
         (int inner, int count, int outer, _) = ReductionGeometry(dims, along);
@@ -257,7 +257,7 @@ internal static partial class JgsBuiltins
                     run[j] = Read(x[(o * inner * count) + (j * inner) + i]);
                 }
 
-                answer[(o * inner) + i] = SingleRunSum(run, contiguous: inner == 1, inDouble);
+                answer[(o * inner) + i] = SingleRunSum(run, contiguous: lanes && inner == 1, inDouble);
             }
         }
 
@@ -290,6 +290,37 @@ internal static partial class JgsBuiltins
             return null;
         }
 
+        return SpreadOf(name, args, x, null, dims, single: true, line, col);
+    }
+
+    /// <summary>
+    /// <c>var</c> or <c>std</c> of a dense complex single or double array as <c>var.m</c> computes
+    /// it, <c>abs(x - m).^2</c> over the sums (open item 378, ADR 0407): in single over R2025b's single
+    /// sums, in double over left folds. Null hands the call back.
+    /// </summary>
+    private static JgsValue? ComplexDenseSpread(string name, IReadOnlyList<JgsValue> args, int line, int col)
+    {
+        JgsValue given = args[0];
+        if (!IsComplexDense(given) || !(given.NumericClass is JgsNumericClass.Double or JgsNumericClass.Single))
+        {
+            return null;
+        }
+
+        System.Numerics.Complex[] z = given.Type == JgsType.Array ? ColumnComplex(name, given, line, col) : [given.AsComplex];
+        if (z.Length == 0)
+        {
+            return null;
+        }
+
+        int[] dims = given.Type == JgsType.Array ? SizeDims(given) : [1, 1];
+        return SpreadOf(name, args, Array.ConvertAll(z, static v => v.Real), Array.ConvertAll(z, static v => v.Imaginary), dims,
+            single: given.NumericClass == JgsNumericClass.Single, line, col);
+    }
+
+    /// <summary>var.m's options read for <see cref="SpreadAlong"/>; null for one it does not take.</summary>
+    private static JgsValue? SpreadOf(
+        string name, IReadOnlyList<JgsValue> args, double[] x, double[]? xi, int[] dims, bool single, int line, int col)
+    {
         // The words first: var.m's four NaN flags, whole and case-blind here.
         bool omitNan = false;
         var rest = new List<JgsValue>();
@@ -339,6 +370,12 @@ internal static partial class JgsBuiltins
             }
         }
 
+        // A double array weighted in single answers single (var.m's w .* x): not measured.
+        if (!single && weightSingle)
+        {
+            return null;
+        }
+
         // The dimension: a number, 'all', or a vector of dimensions that is a leading block.
         int along;
         if (rest.Count == 2)
@@ -370,7 +407,7 @@ internal static partial class JgsBuiltins
                     }
                 }
 
-                JgsValue? onMerged = SingleSpreadAlong(name, x, merged, 1, w, null, false, omitNan);
+                JgsValue? onMerged = SpreadAlong(name, x, xi, merged, 1, w, null, false, omitNan, single);
                 return onMerged is null ? null : Reshaped(onMerged, reducedShape);
             }
             else
@@ -388,7 +425,7 @@ internal static partial class JgsBuiltins
             return null;
         }
 
-        return SingleSpreadAlong(name, x, dims, along, w, weights, weightSingle, omitNan);
+        return SpreadAlong(name, x, xi, dims, along, w, weights, weightSingle, omitNan, single);
     }
 
     private static JgsValue Reshaped(JgsValue value, int[] shape)
@@ -402,17 +439,83 @@ internal static partial class JgsBuiltins
         return value;
     }
 
-    /// <summary>var.m's two branches along one dimension (0: every element), in single.</summary>
-    private static JgsValue? SingleSpreadAlong(
-        string name, double[] x, int[] dims, int along, double w, double[]? weights, bool weightSingle, bool omitNan)
+    /// <summary>
+    /// |z| of a single complex number in single: the square root of the exact sum of squares,
+    /// rounded once (an infinite part makes it infinite, as hypot does).
+    /// </summary>
+    private static float SingleMagnitude(float re, float im)
+    {
+        if (float.IsInfinity(re) || float.IsInfinity(im))
+        {
+            return float.PositiveInfinity;
+        }
+
+        // The magnitude rounded once from double, which is exact for single parts. R2025b's single
+        // abs is a vector library's and is off by an ulp here and there (oi378 p11: 4 of 257 values
+        // matched no model, a fused or single-rounded sum included); a divergence (ADR 0407).
+        return (float)Math.Sqrt(((double)re * re) + ((double)im * im));
+    }
+
+    /// <summary>
+    /// var.m's two branches along one dimension (0: every element): in single for a single array,
+    /// in double for a double one; <paramref name="xi"/> holds a complex array's imaginary parts.
+    /// </summary>
+    private static JgsValue? SpreadAlong(
+        string name, double[] x, double[]? xi, int[] dims, int along, double w, double[]? weights, bool weightSingle, bool omitNan, bool single)
     {
         (int inner, int count, int outer, int[] shape) = along == 0 ? (1, x.Length, 1, new[] { 1, 1 }) : ReductionGeometry(dims, along);
         int outputs = inner * outer;
         var y = new double[outputs];
-        static float Sq(double d)
+
+        // A complex element with a NaN part is missing as a whole (isnan of it is true).
+        if (xi is not null && omitNan)
         {
-            float a = Math.Abs((float)d);
-            return a * a;
+            x = (double[])x.Clone();
+            xi = (double[])xi.Clone();
+            for (int k = 0; k < x.Length; k++)
+            {
+                if (double.IsNaN(x[k]) || double.IsNaN(xi[k]))
+                {
+                    x[k] = xi[k] = double.NaN;
+                }
+            }
+        }
+
+        double Round(double v) => single ? (float)v : v;
+        double[] Sums(double[] a, bool omit) => single
+            ? SingleSumsAlong(a, dims, along, omit)
+            : SingleSumsAlong(a, dims, along, omit, inDouble: true, lanes: false);
+
+        // abs(x - m).^2 of element k, m the mean of its output (re, im).
+        double Spread2(int k, double[] mRe, double[]? mIm)
+        {
+            if (single)
+            {
+                float dr = (float)x[k] - (float)ReducedAt(mRe, dims, along, k);
+                float a = xi is null ? Math.Abs(dr) : SingleMagnitude(dr, (float)xi[k] - (float)ReducedAt(mIm!, dims, along, k));
+                return a * a;
+            }
+
+            double r = x[k] - ReducedAt(mRe, dims, along, k);
+            double m = xi is null ? Math.Abs(r) : double.Hypot(r, xi[k] - ReducedAt(mIm!, dims, along, k));
+            return m * m;
+        }
+
+        // The weighted values w .* x, real and imaginary parts.
+        (double[] Re, double[]? Im) Weighted(Func<int, double> weightOf)
+        {
+            var re = new double[x.Length];
+            double[]? im = xi is null ? null : new double[x.Length];
+            for (int k = 0; k < x.Length; k++)
+            {
+                re[k] = single ? (float)weightOf(k) * (float)x[k] : weightOf(k) * x[k];
+                if (im is not null)
+                {
+                    im[k] = single ? (float)weightOf(k) * (float)xi![k] : weightOf(k) * xi![k];
+                }
+            }
+
+            return (re, im);
         }
 
         if (weights is null)
@@ -421,46 +524,52 @@ internal static partial class JgsBuiltins
             {
                 int n = count;
                 double denom = w == 0 ? (n > 1 ? n - 1 : n) : n;
-                double[] sums = SingleSumsAlong(x, dims, along, false);
-                var m = Array.ConvertAll(sums, s => (double)(float)(s / n));
+                double[] mRe = Array.ConvertAll(Sums(x, false), s => Round(s / n));
+                double[]? mIm = xi is null ? null : Array.ConvertAll(Sums(xi, false), s => Round(s / n));
                 var squares = new double[x.Length];
                 for (int k = 0; k < x.Length; k++)
                 {
-                    squares[k] = Sq((float)x[k] - (float)ReducedAt(m, dims, along, k));
+                    squares[k] = Spread2(k, mRe, mIm);
                 }
 
-                double[] total = SingleSumsAlong(squares, dims, along, false);
+                double[] total = Sums(squares, false);
                 for (int k = 0; k < outputs; k++)
                 {
-                    y[k] = (float)(total[k] / denom);
+                    y[k] = Round(total[k] / denom);
                 }
             }
             else
             {
                 var present = Array.ConvertAll(x, static v => double.IsNaN(v) ? 0.0 : 1.0);
                 double[] counts = SingleSumsAlong(present, dims, along, false, inDouble: true);
-                double[] sums = SingleSumsAlong(x, dims, along, true);
-                var m = new double[outputs];
+                double[] sums = Sums(x, true);
+                double[]? sumsIm = xi is null ? null : Sums(xi, true);
+                var mRe = new double[outputs];
+                double[]? mIm = xi is null ? null : new double[outputs];
                 for (int k = 0; k < outputs; k++)
                 {
-                    m[k] = (float)(sums[k] / counts[k]);
+                    mRe[k] = Round(sums[k] / counts[k]);
+                    if (mIm is not null)
+                    {
+                        mIm[k] = Round(sumsIm![k] / counts[k]);
+                    }
                 }
 
                 var squares = new double[x.Length];
                 var finite = new double[x.Length];
                 for (int k = 0; k < x.Length; k++)
                 {
-                    squares[k] = Sq((float)x[k] - (float)ReducedAt(m, dims, along, k));
+                    squares[k] = Spread2(k, mRe, mIm);
                     finite[k] = double.IsNaN(squares[k]) ? 0 : 1;
                 }
 
-                double[] total = SingleSumsAlong(squares, dims, along, true);
+                double[] total = Sums(squares, true);
                 double[] kept = SingleSumsAlong(finite, dims, along, false, inDouble: true);
                 for (int k = 0; k < outputs; k++)
                 {
                     double n = counts[k];
                     double denom = w == 0 ? (n == 0 ? 0 : n == 1 ? 1 : n - 1) : n;
-                    y[k] = kept[k] < n ? double.NaN : (float)(total[k] / denom);
+                    y[k] = kept[k] < n ? double.NaN : Round(total[k] / denom);
                 }
             }
         }
@@ -475,30 +584,27 @@ internal static partial class JgsBuiltins
 
             if (!omitNan)
             {
-                double wsum = SingleRunSum(weights, contiguous: true, inDouble: !weightSingle);
-                var wn = Array.ConvertAll(weights, v => (double)(float)(weightSingle ? (float)v / (float)wsum : v / wsum));
-                var products = new double[x.Length];
-                for (int k = 0; k < x.Length; k++)
-                {
-                    products[k] = (float)wn[WeightIndex(dims, along, k)] * (float)x[k];
-                }
-
-                double[] m = SingleSumsAlong(products, dims, along, false);
+                double wsum = SingleRunSum(weights, contiguous: single, inDouble: !weightSingle);
+                var wn = Array.ConvertAll(weights, v => single ? (double)(float)(weightSingle ? (float)v / (float)wsum : v / wsum) : v / wsum);
+                (double[] products, double[]? productsIm) = Weighted(k => wn[WeightIndex(dims, along, k)]);
+                double[] m = Sums(products, false);
+                double[]? mIm = productsIm is null ? null : Sums(productsIm, false);
                 var squares = new double[x.Length];
                 for (int k = 0; k < x.Length; k++)
                 {
-                    squares[k] = (float)wn[WeightIndex(dims, along, k)] * Sq((float)x[k] - (float)ReducedAt(m, dims, along, k));
+                    double weight = wn[WeightIndex(dims, along, k)];
+                    squares[k] = single ? (float)weight * (float)Spread2(k, m, mIm) : weight * Spread2(k, m, mIm);
                 }
 
-                double[] total = SingleSumsAlong(squares, dims, along, false);
+                double[] total = Sums(squares, false);
                 for (int k = 0; k < outputs; k++)
                 {
-                    y[k] = (float)total[k];
+                    y[k] = Round(total[k]);
                 }
             }
             else
             {
-                if (!weightSingle)
+                if (single && !weightSingle)
                 {
                     return null;
                 }
@@ -506,38 +612,39 @@ internal static partial class JgsBuiltins
                 var spread = new double[x.Length];
                 for (int k = 0; k < x.Length; k++)
                 {
-                    spread[k] = double.IsNaN(x[k]) ? double.NaN : (float)weights[WeightIndex(dims, along, k)];
+                    spread[k] = double.IsNaN(x[k]) ? double.NaN : Round(weights[WeightIndex(dims, along, k)]);
                 }
 
-                double[] denom = SingleSumsAlong(spread, dims, along, true);
-                var products = new double[x.Length];
-                for (int k = 0; k < x.Length; k++)
-                {
-                    products[k] = (float)spread[k] * (float)x[k];
-                }
-
-                double[] sums = SingleSumsAlong(products, dims, along, true);
+                double[] denom = Sums(spread, true);
+                (double[] products, double[]? productsIm) = Weighted(k => spread[k]);
+                double[] sums = Sums(products, true);
+                double[]? sumsIm = productsIm is null ? null : Sums(productsIm, true);
                 var m = new double[outputs];
+                double[]? mIm = sumsIm is null ? null : new double[outputs];
                 for (int k = 0; k < outputs; k++)
                 {
-                    m[k] = (float)(sums[k] / denom[k]);
+                    m[k] = Round(sums[k] / denom[k]);
+                    if (mIm is not null)
+                    {
+                        mIm[k] = Round(sumsIm![k] / denom[k]);
+                    }
                 }
 
                 var wx2 = new double[x.Length];
                 var flagged = new bool[outputs];
                 for (int k = 0; k < x.Length; k++)
                 {
-                    wx2[k] = (float)spread[k] * Sq((float)x[k] - (float)ReducedAt(m, dims, along, k));
+                    wx2[k] = single ? (float)spread[k] * (float)Spread2(k, m, mIm) : spread[k] * Spread2(k, m, mIm);
                     if (double.IsNaN(wx2[k]) && !double.IsNaN(spread[k]))
                     {
                         flagged[OutputIndex(dims, along, k)] = true;
                     }
                 }
 
-                double[] total = SingleSumsAlong(wx2, dims, along, true);
+                double[] total = Sums(wx2, true);
                 for (int k = 0; k < outputs; k++)
                 {
-                    y[k] = flagged[k] ? double.NaN : (float)(total[k] / denom[k]);
+                    y[k] = flagged[k] ? double.NaN : Round(total[k] / denom[k]);
                 }
             }
         }
@@ -546,11 +653,16 @@ internal static partial class JgsBuiltins
         {
             for (int k = 0; k < outputs; k++)
             {
-                y[k] = (float)Math.Sqrt(y[k]);
+                y[k] = Round(Math.Sqrt(y[k]));
             }
         }
 
-        return SingleAnswer(y, shape);
+        if (single)
+        {
+            return SingleAnswer(y, shape);
+        }
+
+        return y.Length == 1 ? JgsValue.Number(y[0]) : JgsMatrix.FromColumnMajorDims(y, shape);
     }
 
     /// <summary>The position along the reduced dimension of element <paramref name="index"/>.</summary>
