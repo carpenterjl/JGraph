@@ -15,6 +15,10 @@ internal static partial class JgsBuiltins
             {
                 JG.MakeCurrent(selectedAxes);
             }
+            else
+            {
+                JG.RememberAxes(selectedAxes); // its figure's CurrentAxes all the same (open item 372, ADR 0409)
+            }
 
             return args[0];
         }

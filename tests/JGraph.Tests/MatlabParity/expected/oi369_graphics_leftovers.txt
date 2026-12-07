@@ -18,7 +18,7 @@ CHK|nt4_other|cell[1 2]{logical[1 1] 1;onoff off}|exact
 CHK|tl_other|logical[1 1] 1|exact
 CHK|sp_other|cell[1 2]{logical[1 1] 1;logical[1 1] 1}|exact
 CHK|spax_other|cell[1 2]{logical[1 1] 1;onoff off}|exact
-CHK|spax_current_axes|logical[1 1] 1|div=ADR0403|diverges|logical[1 1] 0
+CHK|spax_current_axes|logical[1 1] 1|exact
 CHK|axax_current_visible|onoff on|exact
 CHK|pan_other|logical[1 1] 1|exact
 CHK|pan_axax|cell[1 2]{logical[1 1] 1;onoff on}|exact

@@ -2979,6 +2979,7 @@ internal static partial class JgsBuiltins
         WrapSparseStringSizes(env, dialect); // sparse refuses a string as a size (open item 353, ADR 0394)
         WrapCalendarVerbs(env, dialect); // repmat, isnan, isinf, isfinite and ismissing of a calendarDuration (open item 347, ADR 0384)
         SettleMakersAxes369(env, dialect); // the box, grids and view a maker leaves on its axes (open item 369, ADR 0403)
+        SettleMakersAxes372(env, dialect); // the minor ticks, limit methods, layer, polar box and y direction a maker sets (open item 372, ADR 0409)
         RefuseGroupsAtAxesVerbs(env); // last, round whatever each axes verb ended up as (open item 168)
         RefuseDeadTargetsAtAxesVerbs(env); // and a deleted object first (open item 313)
 

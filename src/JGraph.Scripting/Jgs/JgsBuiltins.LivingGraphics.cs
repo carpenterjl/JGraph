@@ -64,6 +64,9 @@ internal static partial class JgsBuiltins
             }
         };
 
+        // A MATLAB figure selected again goes back to its own CurrentAxes (open item 372, ADR 0409).
+        JG.FiguresKeepCurrentAxes = static () => JgsRunningDialect.ThreadIsMatlab;
+
         Define("frame2im", Frame2Im);
         Define("im2frame", Im2Frame);
     }

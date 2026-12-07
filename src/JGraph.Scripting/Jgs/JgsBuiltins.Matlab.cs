@@ -451,6 +451,12 @@ internal static partial class JgsBuiltins
 
         Define("fieldnames", (args, line, col) =>
         {
+            // A graphics handle's property names in the MATLAB dialect (open item 372, ADR 0409).
+            if (FieldNamesOfHandle372(args) is { } handleNames)
+            {
+                return handleNames;
+            }
+
             Arity("fieldnames", args, 1, line, col);
 
             // A column, as MATLAB's is (measured): fieldnames(s)' is the row a script compares with.

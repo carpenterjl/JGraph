@@ -26,8 +26,87 @@ public static class JG
     private static readonly Dictionary<int, long> TouchStamps = new();
     private static FigureModel? _currentFigure;
     private static int _currentNumber;
-    private static AxesModel? _currentAxes;
+    private static AxesModel? s_currentAxes;
     private static long _touchCounter;
+
+    /// <summary>
+    /// The current axes. Each one made current is also remembered as its figure's own (open item
+    /// 372, ADR 0409), which is what a figure selected again goes back to when
+    /// <see cref="FiguresKeepCurrentAxes"/> says so.
+    /// </summary>
+    private static AxesModel? _currentAxes
+    {
+        get => s_currentAxes;
+        set
+        {
+            s_currentAxes = value;
+            if (value?.Parent is FigureModel home)
+            {
+                RememberAxes(value, home);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Each figure's own current axes: the axes last made current in it, and the figure's last axes
+    /// at that moment, so an axes added since (which becomes current in MATLAB) takes over.
+    /// </summary>
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<FigureModel, RememberedAxes> FigureAxes = new();
+
+    private sealed record RememberedAxes(AxesModel Axes, AxesModel Last);
+
+    /// <summary>
+    /// Whether selecting a figure goes back to that figure's own current axes rather than its last
+    /// one: R2025b's figure keeps a <c>CurrentAxes</c> of its own (open item 372, ADR 0409). The
+    /// script layer answers for its dialect; with nothing installed the last axes is taken, as ever.
+    /// </summary>
+    public static Func<bool>? FiguresKeepCurrentAxes { get; set; }
+
+    /// <summary>
+    /// Records <paramref name="axes"/> as its figure's own current axes without making it, or its
+    /// figure, current: R2025b's <c>subplot(ax)</c> and <c>set(f, 'CurrentAxes', ax)</c> for a figure
+    /// that is not current (open item 372, ADR 0409).
+    /// </summary>
+    public static void RememberAxes(AxesModel axes)
+    {
+        ArgumentNullException.ThrowIfNull(axes);
+        if (axes.Parent is FigureModel home)
+        {
+            RememberAxes(axes, home);
+        }
+    }
+
+    private static void RememberAxes(AxesModel axes, FigureModel home)
+    {
+        if (home.Axes.Count > 0)
+        {
+            FigureAxes.AddOrUpdate(home, new RememberedAxes(axes, home.Axes[^1]));
+        }
+    }
+
+    /// <summary>
+    /// A figure's own current axes: the one last made current in it while no axes has been added to
+    /// it since, otherwise its last axes; null when it has none (open item 372, ADR 0409).
+    /// </summary>
+    public static AxesModel? FigureCurrentAxes(FigureModel figure)
+    {
+        ArgumentNullException.ThrowIfNull(figure);
+        if (figure.Axes.Count == 0)
+        {
+            return null;
+        }
+
+        return FigureAxes.TryGetValue(figure, out RememberedAxes? held)
+            && ReferenceEquals(figure.Axes[^1], held.Last) && figure.Axes.Contains(held.Axes)
+            ? held.Axes
+            : figure.Axes[^1];
+    }
+
+    /// <summary>The axes selecting <paramref name="figure"/> makes current: its own, or its last.</summary>
+    private static AxesModel? SelectedAxesOf(FigureModel figure) =>
+        FiguresKeepCurrentAxes?.Invoke() == true
+            ? FigureCurrentAxes(figure)
+            : figure.Axes.Count > 0 ? figure.Axes[^1] : null;
 
     /// <summary>Raised when <see cref="Show"/> is called, so a host can open a window for the figure.</summary>
     public static event EventHandler<FigureModel>? FigureShown;
@@ -115,7 +194,7 @@ public static class JG
 
             _currentFigure = figure;
             _currentNumber = number;
-            _currentAxes = figure.Axes.Count > 0 ? figure.Axes[^1] : null;
+            _currentAxes = SelectedAxesOf(figure);
             Touch(number);
         }
 
@@ -268,7 +347,7 @@ public static class JG
 
             _currentFigure = figure;
             _currentNumber = number;
-            _currentAxes = figure.Axes.Count > 0 ? figure.Axes[^1] : null;
+            _currentAxes = SelectedAxesOf(figure);
             Touch(number);
             return number;
         }

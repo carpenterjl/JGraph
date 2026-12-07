@@ -477,7 +477,7 @@ internal static partial class JgsBuiltins
     private static IEnumerable<string> Writable(JgsHandleEntry entry) =>
         JgsGraphicsProperties.NamesOf(entry.Target)
             .Where(name => JgsGraphicsProperties.TryFind(entry.Target, name, out GraphicsProperty property)
-                && property.Write is not null);
+                && JgsGraphicsProperties.ListsAsWritable372(entry.Target, property));
 
     // --- findobj / findall --------------------------------------------------------------------
 

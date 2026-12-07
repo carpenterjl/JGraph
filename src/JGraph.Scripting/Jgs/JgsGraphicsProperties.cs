@@ -3573,7 +3573,7 @@ internal static partial class JgsGraphicsProperties
             throw Unknown(entry.Target, name, line, col);
         }
 
-        if (property.Write is null)
+        if (!ListsAsWritable372(entry.Target, property))
         {
             throw new JgsRuntimeException(line, col, "MATLAB:class:SetProhibited",
                 $"Unable to set the '{property.Name}' property of class ''{JgsGraphicsCallbackValues.ClassWord(entry.Target)}'' because it is read-only.");
@@ -3591,10 +3591,16 @@ internal static partial class JgsGraphicsProperties
         var fields = new Dictionary<string, JgsValue>(StringComparer.Ordinal);
         foreach (string name in NamesOf(entry.Target))
         {
-            if (TryFind(entry.Target, name, out GraphicsProperty property) && property.Write is not null)
+            if (TryFind(entry.Target, name, out GraphicsProperty property) && ListsAsWritable372(entry.Target, property))
             {
                 fields[name] = WordsFor(entry.Target, property);
             }
+        }
+
+        // Then the visible properties App Designer's run added, which take anything (open item 372, ADR 0409).
+        foreach (string name in ListedAddedProperties(entry))
+        {
+            fields.TryAdd(name, WordsCell(null));
         }
 
         return JgsValue.Struct(fields);

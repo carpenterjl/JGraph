@@ -65,7 +65,7 @@ u9b_chk('sp_other', @() {isequal(gcf, f2), isequal(f1.CurrentAxes, s)});
 s2 = subplot(2, 1, 2, 'Parent', f1);
 subplot(s);
 u9b_chk('spax_other', @() {isequal(gcf, f2), f1.Visible});
-u9b_chkdiv('spax_current_axes', @() isequal(f1.CurrentAxes, s), 'ADR0403');
+u9b_chk('spax_current_axes', @() isequal(f1.CurrentAxes, s));
 close all force
 h1 = figure('Visible', 'off');
 c = axes(h1);

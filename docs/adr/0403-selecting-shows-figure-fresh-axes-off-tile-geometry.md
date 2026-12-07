@@ -137,9 +137,10 @@ that end label's width rounded up.
   rows): this build's tick count for so narrow a ruler is larger.
 - **A flowing grid's shape** grows a column, then a row, here (nine rows, `tl_flow_*`): R2025b's rule
   is not pinned (Context).
-- **A figure's `CurrentAxes` after `subplot(ax)` of a figure that is not current** reads its last
-  axes here, where R2025b reads `ax` (`spax_current_axes`): the figure's own current axes is not kept
-  apart from the session's.
+
+Closed since: a figure's `CurrentAxes` after `subplot(ax)` of a figure that is not current reads `ax`
+as R2025b's does (`spax_current_axes`, now exact): ADR 0409 keeps each MATLAB-dialect figure's own
+current axes apart from the session's.
 
 ## Still open
 
@@ -153,6 +154,5 @@ that end label's width rounded up.
   fresh axes drawn without box and grid, a `scatter` or `surf` axes without a box, a held 2-D axes
   under `surf` drawn flat; tiles drawn at R2025b's places, a tile's font at its default-layout size,
   `'none'` padding; and ADR 0395's list (its window checks, carried over).
-- **Polar axes' `Box`**: R2025b reads `'on'` for a `polarplot` axes where this build reads `'off'`;
-  `loglog` turns `XMinorTick` on and `contour` sets `Layer` `'top'` in R2025b. Seen in passing, not
-  this item's, and left out of the fixture.
+- ~~**Polar axes' `Box`**~~: settled by ADR 0409 (a replacing `polarplot` turns its box on, `loglog`
+  its minor ticks, `contour` its layer to `'top'`).
