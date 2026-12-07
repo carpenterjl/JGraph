@@ -333,11 +333,26 @@ internal static partial class JgsBuiltins
             (double[] indices, int height, int width, bool fromMatrix) =
                 IndexPlane("ind2rgb", args, 0, line, col, dialect);
             double[,] map = ColormapRows("ind2rgb", args, 1, line, col);
+
+            // In MATLAB code a floating index that is not whole once clamped to the map is refused as
+            // cm(indexedImage, 1) refuses it (open item 376, ADR 0404).
+            if (dialect == JgsDialect.Matlab)
+            {
+                RefuseFractionalIndices(indices, map.GetLength(0), line, col);
+            }
+
             return ImageOfTriples(IndexedImages.Expand(indices, map), height, width, fromMatrix);
         });
 
         define("ind2gray", (args, line, col) =>
         {
+            // In MATLAB code ind2gray's parse_inputs and iptcheckmap run first, and a floating or logical
+            // plane is answered as ind2gray.m answers it (open item 376, ADR 0404).
+            if (dialect == JgsDialect.Matlab && MatlabInd2gray(args, line, col) is { } matlabGray)
+            {
+                return matlabGray;
+            }
+
             Arity("ind2gray", args, 2, line, col);
             (double[] indices, int height, int width, bool fromMatrix) =
                 IndexPlane("ind2gray", args, 0, line, col, dialect);
@@ -822,6 +837,12 @@ internal static partial class JgsBuiltins
     private static JgsValue[] GrayToIndOutputs(
         IReadOnlyList<JgsValue> args, int wanted, int line, int col, JgsDialect dialect)
     {
+        // In MATLAB code, R2025b's gray2ind.m with its classes and zero-based levels (open item 376, ADR 0404).
+        if (dialect.IsMatlab && MatlabGray2indOutputs(args, wanted, line, col) is { } matlabLevels)
+        {
+            return matlabLevels;
+        }
+
         ArityRange("gray2ind", args, 1, 2, line, col);
         using ImgArg source = ImgLike("gray2ind", args, 0, line, col);
         if (source.Buffer.Channels != 1)
@@ -884,6 +905,12 @@ internal static partial class JgsBuiltins
     private static JgsValue[] ImApproxOutputs(
         IReadOnlyList<JgsValue> args, int wanted, int line, int col, JgsDialect dialect)
     {
+        // In MATLAB code, R2025b's imapprox.m with its classes and index bases (open item 376, ADR 0404).
+        if (dialect.IsMatlab && MatlabImapproxOutputs(args, wanted, line, col) is { } matlabApprox)
+        {
+            return matlabApprox;
+        }
+
         ArityRange("imapprox", args, 3, 4, line, col);
         (double[] indices, int height, int width, _) = IndexPlane("imapprox", args, 0, line, col, dialect);
         double[,] map = ColormapRows("imapprox", args, 1, line, col);
@@ -902,6 +929,12 @@ internal static partial class JgsBuiltins
     private static JgsValue[] CmPermuteOutputs(
         IReadOnlyList<JgsValue> args, int wanted, int line, int col, Random random, JgsDialect dialect)
     {
+        // In MATLAB code, R2025b's cmpermute.m with its classes and index bases (open item 376, ADR 0404).
+        if (dialect.IsMatlab)
+        {
+            return MatlabCmpermuteOutputs(args, wanted, line, col, random);
+        }
+
         ArityRange("cmpermute", args, 2, 3, line, col);
         (double[] indices, int height, int width, _) = IndexPlane("cmpermute", args, 0, line, col, dialect);
         double[,] map = ColormapRows("cmpermute", args, 1, line, col);
@@ -976,6 +1009,12 @@ internal static partial class JgsBuiltins
     private static JgsValue[] CmUniqueOutputs(
         IReadOnlyList<JgsValue> args, int wanted, int line, int col, JgsDialect dialect)
     {
+        // In MATLAB code, R2025b's cmunique.m with its classes and index bases (open item 376, ADR 0404).
+        if (dialect.IsMatlab && MatlabCmuniqueOutputs(args, wanted, line, col) is { } matlabUnique)
+        {
+            return matlabUnique;
+        }
+
         ArityRange("cmunique", args, 1, 2, line, col);
 
         double[,] rgb;

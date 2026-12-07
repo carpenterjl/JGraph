@@ -290,14 +290,16 @@ public sealed class MatlabColorBuiltinTests : IDisposable
             [X, map] = gray2ind(I, 5);
             assert(isequal(size(X), [2 2]));
             assert(isequal(size(map), [5 3]));
-            assert(X(1, 1) == 1);           % black is the first colormap row
-            assert(X(2, 2) == 5);           % white is the last
+            % R2025b answers uint8 levels counting from zero (open item 376, ADR 0404).
+            assert(isa(X, 'uint8'));
+            assert(X(1, 1) == 0);           % black is the first colormap row
+            assert(X(2, 2) == 4);           % white is the last
             assert(abs(map(3, 1) - 0.5) < 1e-12);
 
-            % An index plane and its map reconstruct the picture.
+            % An index plane and its map reconstruct the picture, a uint8 one in uint8.
             G = ind2gray(X, map);
-            assert(abs(G(2, 2) - 1) < 1e-9);
-            assert(abs(G(1, 1)) < 1e-9);
+            assert(G(2, 2) == 255);
+            assert(G(1, 1) == 0);
 
             C = ind2rgb(X, map);
             assert(size(C, 3) == 3);

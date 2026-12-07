@@ -106,6 +106,13 @@ internal static partial class JgsBuiltins
         Wrap("cmpermute", (args, wanted, line, col) => CmPermuteOutputs(args, wanted, line, col, random, dialect));
         Wrap("cmunique", (args, wanted, line, col) => CmUniqueOutputs(args, wanted, line, col, dialect));
 
+        // [R, G, B] = ind2rgb(X, map): the picture's three planes (open item 376, ADR 0404).
+        if (env.TryGet("ind2rgb", out JgsValue ind2rgb) && ind2rgb.Type == JgsType.Function)
+        {
+            IJgsCallable expand = ind2rgb.AsCallable;
+            Wrap("ind2rgb", (args, wanted, line, col) => Ind2rgbPlanes(expand.Call(args, line, col), wanted));
+        }
+
         // M46 wave E. Each hands back the thing it measured alongside the picture it produced — the
         // mapping histeq built, the histogram it was matched to, the transmission map the haze
         // estimate found, the noise level non-local means chose for itself.
