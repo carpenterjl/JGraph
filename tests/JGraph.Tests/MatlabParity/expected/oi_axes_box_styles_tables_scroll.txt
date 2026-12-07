@@ -132,13 +132,13 @@ CHK|g_string|double[1 2] [1 -409]|exact
 CHK|g_off_again|double[1 2] [1 1]|exact
 CHK|g_names|logical[1 3] [1 0 0]|exact
 CHK|p_start_x|double[1 1] 1|exact
-CHK|p_start_y|double[1 1] 108.765625|div=ADR0230|diverges|double[1 1] 100
+CHK|p_start_y|double[1 1] 108.765625|exact
 CHK|p_right_x|double[1 1] 219|exact
 CHK|p_left_x|double[1 1] 1|exact
 CHK|p_bottom_x|double[1 1] 1|exact
-CHK|p_bottom_y|double[1 1] 0.765625|div=ADR0230|diverges|double[1 1] 1
+CHK|p_bottom_y|double[1 1] 0.765625|exact
 CHK|p_pair_x|double[1 1] 50|exact
-CHK|p_pair_y|double[1 1] 50.765625|div=ADR0230|diverges|double[1 1] 50
+CHK|p_pair_y|double[1 1] 50.765625|exact
 CHK|p_fits|double[1 2] [1 1]|exact
 CHK|p_off|double[1 2] [1 1]|exact
 CHK|tab_right_x|double[1 1] 149|exact

@@ -858,11 +858,12 @@ internal static partial class JgsGraphicsProperties
             entry => OnOff(Panel(entry).Clipping),
             (entry, value, line, col) => Panel(entry).Clipping = ComponentOnOff(entry, "Clipping", value, line, col));
 
-        // The inner area is a measurement, in the panel's own units and its parent's coordinates.
+        // The inner area is a measurement, in the panel's own units and its parent's coordinates, in a
+        // uifigure in whole pixels (open item 377, ADR 0411).
         Put(table, "InnerPosition", entry =>
         {
             UiPanelModel panel = Panel(entry);
-            return RectRow(UiUnitConverter.FromPixels(panel.InnerPixelRect(), panel.Units, panel.ReferenceSize()));
+            return RectRow(UiUnitConverter.FromPixels(panel.ReadInnerPixelRect(), panel.Units, panel.ReferenceSize()));
         });
 
         foreach (string name in new[] { "SizeChangedFcn", "ResizeFcn" })

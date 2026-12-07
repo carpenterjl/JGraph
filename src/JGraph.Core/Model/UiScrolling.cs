@@ -116,13 +116,31 @@ public static class UiScrolling
         return (right, top);
     }
 
-    /// <summary>A panel's, a tab's or a button group's measure, from its model.</summary>
+    /// <summary>
+    /// A panel's, a tab's or a button group's measure, from its model. A panel scrolls its content
+    /// box (<see cref="UiPanelModel.GridArea"/>), which under a title in a <c>uifigure</c> is the band
+    /// of a line and its border shorter than <c>InnerPosition</c> (open item 377, ADR 0411: probe_47's
+    /// panel shows 61.23 pixels at once, not 70).
+    /// </summary>
     public static UiScrollMeasure MeasureContainer(UiContainerModel container)
     {
         ArgumentNullException.ThrowIfNull(container);
         (double right, double top) = Extent(container.Components);
-        return Measure(container.InnerPixelSize, right, top, container is UiTabModel ? UiGridMath.TabGroupBorder : 0);
+        Size2D inner = container is UiPanelModel panel ? panel.GridArea() : container.InnerPixelSize;
+        return Measure(inner, right, top, container is UiTabModel ? UiGridMath.TabGroupBorder : 0);
     }
+
+    /// <summary>
+    /// How far a panel, a tab or a button group can scroll down in the whole pixels a browser scrolls
+    /// (open item 377, ADR 0411): the content's height less the viewport's, each rounded a half up. A
+    /// titled panel's viewport is a fraction of a pixel: probe_47's 61.23 pixels over 169 of content
+    /// scroll 108 (where the exact <see cref="UiScrollMeasure.MaxY"/> is 107.77), so its location at
+    /// the bottom reads 0.77; a 9-pixel title's 64.92 pixels scroll 104 and read 1.08.
+    /// </summary>
+    public static double WholeMaxY(UiScrollMeasure measure) =>
+        measure.MaxY <= 0
+            ? 0
+            : System.Math.Max(0, System.Math.Floor(measure.Content.Height + 0.5) - System.Math.Floor(measure.Viewport.Height + 0.5));
 
     /// <summary>A <c>uifigure</c>'s measure, from its model.</summary>
     public static UiScrollMeasure MeasureFigure(FigureModel figure)

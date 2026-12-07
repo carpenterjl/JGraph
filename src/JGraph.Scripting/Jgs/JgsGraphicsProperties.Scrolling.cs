@@ -76,10 +76,22 @@ internal static partial class JgsGraphicsProperties
 
         UiScrollMeasure measure = MeasureOf(target);
         double x = 1 + measure.ClampX(scrollX);
-        double down = measure.ClampY(scrollY);
+        double down = ScrollsWholePixels(target) ? ClampWholeY(measure, scrollY) : measure.ClampY(scrollY);
         double y = ScrollsFromTop(target) ? 1 - down : 1 + (measure.MaxY - down);
         return Row(x, y);
     }
+
+    /// <summary>
+    /// Whether a container scrolls in a browser's whole pixels with its location read from the exact
+    /// viewport (open item 377, ADR 0411): a panel, a tab and a button group do. A titled panel's
+    /// viewport is a fraction of a pixel, so its location carries the fraction (probe_47: 108.77 at
+    /// the top, 0.77 at the bottom, 50.77 when scrolled to 50).
+    /// </summary>
+    private static bool ScrollsWholePixels(GraphObject target) => target is UiContainerModel and not UiGridLayoutModel;
+
+    /// <summary>A downward scroll kept within the whole pixels a panel scrolls (<see cref="UiScrolling.WholeMaxY"/>).</summary>
+    private static double ClampWholeY(UiScrollMeasure measure, double down) =>
+        double.IsNaN(down) ? 0 : System.Math.Clamp(down, 0, UiScrolling.WholeMaxY(measure));
 
     private static void SetViewportLocation(JgsHandleEntry entry, JgsValue value, int line, int col)
     {
@@ -117,10 +129,18 @@ internal static partial class JgsGraphicsProperties
     {
         (bool _, double scrollX, double scrollY, Point2D? _) = ScrollStateOf(target);
         UiScrollMeasure measure = MeasureOf(target);
+        bool whole = ScrollsWholePixels(target);
         double x = measure.ClampX(scrollX);
-        double y = measure.ClampY(scrollY);
+        double y = whole ? ClampWholeY(measure, scrollY) : measure.ClampY(scrollY);
         bool fromTop = ScrollsFromTop(target);
-        if (pair is not null)
+        if (pair is not null && whole)
+        {
+            // A browser scrolls whole pixels and cuts the asked offset down (open item 377, ADR 0411:
+            // 50.3, 50.5 and 50.7 all show x 50, and y 51 in an 88-pixel scroll).
+            x = measure.ClampX(System.Math.Floor(pair[0] - 1));
+            y = ClampWholeY(measure, System.Math.Floor(measure.MaxY - (pair[1] - 1)));
+        }
+        else if (pair is not null)
         {
             x = measure.ClampX(pair[0] - 1);
             y = measure.ClampY(fromTop ? 1 - pair[1] : measure.MaxY - (pair[1] - 1));
@@ -133,7 +153,7 @@ internal static partial class JgsGraphicsProperties
                     y = 0;
                     break;
                 case "bottom":
-                    y = measure.MaxY;
+                    y = whole ? UiScrolling.WholeMaxY(measure) : measure.MaxY;
                     break;
                 case "left":
                     x = 0;

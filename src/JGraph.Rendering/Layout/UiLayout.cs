@@ -455,6 +455,17 @@ public static class UiLayout
                         double scrollY = 0;
                         if (panel.Scrollable)
                         {
+                            // It scrolls its content box, which under a uifigure title is the band of a
+                            // line shorter than its inner area (UiScrolling.MeasureContainer, ADR 0411).
+                            if (panel.GridInsets is { } contentInset)
+                            {
+                                inner = new Rect2D(
+                                    box.X + contentInset.Left,
+                                    box.Y + contentInset.Top,
+                                    System.Math.Max(0, box.Width - contentInset.Left - contentInset.Right),
+                                    System.Math.Max(0, box.Height - contentInset.Top - contentInset.Bottom));
+                            }
+
                             var innerSize = new Size2D(inner.Width, inner.Height);
                             (double right, double top) = ChildrenExtent(panel.Children, innerSize);
                             UiScrollMeasure measure = UiScrolling.Measure(innerSize, right, top, panel.FillsParent ? UiGridMath.TabGroupBorder : 0);

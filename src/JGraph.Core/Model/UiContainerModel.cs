@@ -109,6 +109,14 @@ public abstract class UiContainerModel : UiObject, IUiContainer
             System.Math.Max(0, outer.Height - inset.Top - inset.Bottom));
     }
 
+    /// <summary>
+    /// The inner rectangle a script reads as <c>InnerPosition</c>, in pixels: in a <c>uifigure</c>
+    /// R2025b reports it with its edges in whole pixels (open item 377, ADR 0411: a 233.6-by-141.3 tab
+    /// group's inner area reads 232 by 116); in a classic figure the exact one.
+    /// </summary>
+    public virtual Rect2D ReadInnerPixelRect() =>
+        Figure is { IsUiFigure: true } ? UiGridMath.WholePixels(InnerPixelRect()) : InnerPixelRect();
+
     /// <inheritdoc />
     [Browsable(false)]
     public Size2D InnerPixelSize
@@ -351,22 +359,49 @@ public class UiPanelModel : UiContainerModel
 
     /// <summary>
     /// How far a grid placed in this panel stands in from each edge, once R2025b's layout has
-    /// settled (probe <c>u5_grid</c>). In a <c>uifigure</c> a title takes a line of its font and 6
-    /// pixels, and the border a pixel on every side; elsewhere it is <see cref="Insets"/>.
+    /// settled (probe <c>u5_grid</c>): the panel's content box, which is also what a scrollable
+    /// panel scrolls (open item 377, ADR 0411). In a <c>uifigure</c> a title takes a band of a line
+    /// of its font, 4 pixels and the <c>BorderWidth</c> — even with no border drawn — and a
+    /// <c>'line'</c> border its width on every side besides (probes <c>pd</c>, <c>ph</c>: a 100-pixel
+    /// panel's grid is 78.23 high at width 1, 72.23 at 3, 80.23 borderless, 81.23 at width 0);
+    /// elsewhere it is <see cref="Insets"/>.
     /// </summary>
     public Thickness GridInsets()
     {
         Thickness inset = Insets();
-        if (Figure is not { IsUiFigure: true } || _borderType == UiBorderType.None || !HasTitle)
+        if (Figure is not { IsUiFigure: true } || !HasTitle)
         {
             return inset;
         }
 
+        double width = double.IsFinite(_borderWidth) ? System.Math.Max(0, _borderWidth) : 0;
+        double border = _borderType == UiBorderType.None ? 0 : inset.Left;
         bool bottomTitle = _titlePosition is UiTitlePosition.LeftBottom or UiTitlePosition.CenterBottom or UiTitlePosition.RightBottom;
-        double strip = UiFit.LineHeight(FontSizeInPixels()) + 6;
+        double strip = UiFit.LineHeight(FontSizeInPixels()) + 4 + width + (_borderType == UiBorderType.None ? 0 : width);
         return bottomTitle
-            ? new Thickness(inset.Left, inset.Left, inset.Right, strip)
-            : new Thickness(inset.Left, strip, inset.Right, inset.Left);
+            ? new Thickness(border, border, border, strip)
+            : new Thickness(border, strip, border, border);
+    }
+
+    /// <summary>
+    /// <inheritdoc />
+    /// In a grid R2025b measures it from the content box (<see cref="GridInsets"/>: a titled panel
+    /// 480 high reads 458 inside, where a free one reads its <see cref="Insets"/>).
+    /// </summary>
+    public override Rect2D ReadInnerPixelRect()
+    {
+        if (Parent is not UiGridLayoutModel || Figure is not { IsUiFigure: true })
+        {
+            return base.ReadInnerPixelRect();
+        }
+
+        Rect2D outer = PixelPosition();
+        Thickness inset = GridInsets();
+        return UiGridMath.WholePixels(new Rect2D(
+            outer.X + inset.Left,
+            outer.Y + inset.Bottom,
+            System.Math.Max(0, outer.Width - inset.Left - inset.Right),
+            System.Math.Max(0, outer.Height - inset.Top - inset.Bottom)));
     }
 
     /// <summary>The size of the area a grid placed in this panel fills.</summary>

@@ -1,0 +1,257 @@
+CHK|row_panel_1|[11 352 74 139]|exact
+CHK|row_panel_1_inner|[12 353 72 137]|exact
+CHK|row_button_2_x|95.285714|abs=0.01
+CHK|row_button_2_y|351.606061|abs=0.01
+CHK|row_button_2_w|74.285714|abs=0.01
+CHK|row_button_2_h|139.393939|abs=0.01
+CHK|row_panel_3|[180 352 74 139]|exact
+CHK|row_panel_3_inner|[181 353 72 137]|exact
+CHK|row_button_4_x|263.857143|abs=0.01
+CHK|row_button_4_y|351.606061|abs=0.01
+CHK|row_button_4_w|74.285714|abs=0.01
+CHK|row_button_4_h|139.393939|abs=0.01
+CHK|row_panel_5|[348 352 74 139]|exact
+CHK|row_panel_5_inner|[349 353 72 137]|exact
+CHK|row_button_6_x|432.428571|abs=0.01
+CHK|row_button_6_y|351.606061|abs=0.01
+CHK|row_button_6_w|74.285714|abs=0.01
+CHK|row_button_6_h|139.393939|abs=0.01
+CHK|row_panel_7|[517 352 74 139]|exact
+CHK|row_panel_7_inner|[518 353 72 137]|exact
+CHK|row_panel_1_outer|[11 352 74 139]|exact
+CHK|bgroup|[95 160 75 182]|exact
+CHK|bgroup_inner|[96 161 73 160]|exact
+CHK|tabgroup|[264 160 74 182]|exact
+CHK|tabgroup_inner|[265 161 72 157]|exact
+CHK|tabgroup_tab|[1 1 72 156]|exact
+CHK|tabgroup_tab_inner|[1 1 72 156]|exact
+CHK|table|[432 160 75 182]|exact
+CHK|table_inner|[432 160 75 182]|exact
+CHK|table_outer|[432 160 75 182]|exact
+CHK|titled|[517 160 74 182]|exact
+CHK|titled_inner|[518 161 72 160]|exact
+CHK|borderless_titled|[11 160 74 182]|exact
+CHK|borderless_titled_inner|[11 160 74 162]|exact
+CHK|listbox_x|95.285714|abs=0.01
+CHK|listbox_y|11.000000|abs=0.01
+CHK|listbox_w|74.285714|abs=0.01
+CHK|listbox_h|139.393939|abs=0.01
+CHK|tree_x|263.857143|abs=0.01
+CHK|tree_y|11.000000|abs=0.01
+CHK|tree_w|74.285714|abs=0.01
+CHK|tree_h|139.393939|abs=0.01
+CHK|normalized_x|0.718333|abs=1e-06
+CHK|normalized_y|0.020000|abs=1e-06
+CHK|normalized_w|0.125000|abs=1e-06
+CHK|normalized_h|0.278000|abs=1e-06
+CHK|getpixelposition|[432 11 75 139]|exact
+CHK|normalized_back|[432 11 75 139]|exact
+CHK|pad_1|[8 252 289 239]|exact
+CHK|pad_2|[307 252 289 239]|exact
+CHK|pad_3|[8 5 289 239]|exact
+CHK|pad_button_x|307.250000|abs=0.01
+CHK|pad_button_y|4.600000|abs=0.01
+CHK|pad_button_w|288.550000|abs=0.01
+CHK|pad_button_h|239.400000|abs=0.01
+CHK|half_1|[3 4 149 497]|exact
+CHK|half_2|[152 4 150 497]|exact
+CHK|half_3|[302 4 149 497]|exact
+CHK|half_4|[451 4 150 497]|exact
+CHK|nest_outer|[151 11 170 480]|exact
+CHK|nest_grid_x|1.000000|abs=0.01
+CHK|nest_grid_y|1.000000|abs=0.01
+CHK|nest_grid_w|167.302326|abs=0.01
+CHK|nest_grid_h|478.000000|abs=0.01
+CHK|nest_inner|[11 234 51 235]|exact
+CHK|nest_button_x|71.852713|abs=0.01
+CHK|nest_button_y|234.333333|abs=0.01
+CHK|nest_button_w|86.449612|abs=0.01
+CHK|nest_button_h|234.666667|abs=0.01
+CHK|nest_borderless|[11 11 51 213]|exact
+CHK|cell_group|[95 379 75 112]|exact
+CHK|cell_group_inner|[96 380 73 87]|exact
+CHK|cell_tab|[1 1 72 88]|exact
+CHK|free_1_inner|[11 11 232 116]|exact
+CHK|free_1_tab|[1 1 232 116]|exact
+CHK|free_1_tab_outer|[1 1 232 116]|exact
+CHK|free_2_inner|[12 12 232 116]|exact
+CHK|free_2_tab|[1 1 232 116]|exact
+CHK|free_2_tab_outer|[1 1 232 116]|exact
+CHK|free_3_inner|[11 12 231 116]|exact
+CHK|free_3_tab|[1 1 231 116]|exact
+CHK|free_3_tab_outer|[1 1 231 116]|exact
+CHK|free_4_inner|[12 11 232 117]|exact
+CHK|free_4_tab|[1 1 232 117]|exact
+CHK|free_4_tab_outer|[1 1 232 117]|exact
+CHK|free_5_inner|[12 11 232 117]|exact
+CHK|free_5_tab|[1 1 232 117]|exact
+CHK|free_5_tab_outer|[1 1 232 117]|exact
+CHK|free_bottom_inner|[12 35 232 116]|exact
+CHK|free_bottom_tab|[1 1 232 116]|exact
+CHK|free_left_inner|[78 12 166 139]|exact
+CHK|free_left_tab|[1 1 166 139]|exact
+CHK|side_Mid_siz|[1 1 232 198]|exact
+CHK|side_Mid_siz_group_inner|[11 11 232 198]|exact
+CHK|side_Mid_size|[1 1 225 198]|exact
+CHK|side_Mid_size_group_inner|[11 11 225 198]|exact
+CHK|side_Second|[1 1 228 198]|exact
+CHK|side_Second_group_inner|[11 11 228 198]|exact
+CHK|side_Second_t|[1 1 222 198]|exact
+CHK|side_Second_t_group_inner|[11 11 222 198]|exact
+CHK|side_Second_ta|[1 1 215 198]|exact
+CHK|side_Second_ta_group_inner|[11 11 215 198]|exact
+CHK|side_Second_tab|[1 1 208 198]|exact
+CHK|side_Second_tab_group_inner|[11 11 208 198]|exact
+CHK|side_Twelve_chars|[1 1 199 198]|exact
+CHK|side_Twelve_chars_group_inner|[11 11 199 198]|exact
+CHK|side_MMMMMMM|[1 1 199 198]|exact
+CHK|side_MMMMMMM_group_inner|[11 11 199 198]|exact
+CHK|side_Twelve_charss|[1 1 197 198]|exact
+CHK|side_Twelve_charss_group_inner|[11 11 197 198]|exact
+CHK|side_two|[1 1 208 198]|exact
+CHK|side_two_group_inner|[101 11 208 198]|exact
+CHK|side_made_tab|[1 1 208 198]|exact
+CHK|side_made_group_inner|[77 11 232 198]|div=ADR0411|diverges|[101 11 208 198]
+CHK|box_line1_12_x|1.000000|abs=0.01
+CHK|box_line1_12_y|1.000000|abs=0.01
+CHK|box_line1_12_w|198.000000|abs=0.01
+CHK|box_line1_12_h|78.234375|abs=0.01
+CHK|box_line1_12_inner|[11 11 198 87]|exact
+CHK|box_line1_9_x|1.000000|abs=0.01
+CHK|box_line1_9_y|1.000000|abs=0.01
+CHK|box_line1_9_w|198.000000|abs=0.01
+CHK|box_line1_9_h|81.921875|abs=0.01
+CHK|box_line1_9_inner|[11 11 198 90]|exact
+CHK|box_line1_20_x|1.000000|abs=0.01
+CHK|box_line1_20_y|1.000000|abs=0.01
+CHK|box_line1_20_w|198.000000|abs=0.01
+CHK|box_line1_20_h|68.390625|abs=0.01
+CHK|box_line1_20_inner|[11 11 198 79]|exact
+CHK|box_line0_x|1.000000|abs=0.01
+CHK|box_line0_y|1.000000|abs=0.01
+CHK|box_line0_w|200.000000|abs=0.01
+CHK|box_line0_h|81.234375|abs=0.01
+CHK|box_line0_inner|[10 10 200 88]|exact
+CHK|box_line3_x|1.000000|abs=0.01
+CHK|box_line3_y|1.000000|abs=0.01
+CHK|box_line3_w|194.000000|abs=0.01
+CHK|box_line3_h|72.234375|abs=0.01
+CHK|box_line3_inner|[13 13 194 85]|exact
+CHK|box_line1p5_x|1.000000|abs=0.01
+CHK|box_line1p5_y|1.000000|abs=0.01
+CHK|box_line1p5_w|197.000000|abs=0.01
+CHK|box_line1p5_h|76.734375|abs=0.01
+CHK|box_line1p5_inner|[12 12 197 86]|exact
+CHK|box_line3_bottom_x|1.000000|abs=0.01
+CHK|box_line3_bottom_y|1.000000|abs=0.01
+CHK|box_line3_bottom_w|194.000000|abs=0.01
+CHK|box_line3_bottom_h|72.234375|abs=0.01
+CHK|box_line3_bottom_inner|[13 22 194 85]|exact
+CHK|box_none1_x|1.000000|abs=0.01
+CHK|box_none1_y|1.000000|abs=0.01
+CHK|box_none1_w|200.000000|abs=0.01
+CHK|box_none1_h|80.234375|abs=0.01
+CHK|box_none1_inner|[10 10 200 88]|exact
+CHK|box_none3_x|1.000000|abs=0.01
+CHK|box_none3_y|1.000000|abs=0.01
+CHK|box_none3_w|200.000000|abs=0.01
+CHK|box_none3_h|78.234375|abs=0.01
+CHK|box_none3_inner|[10 10 200 88]|exact
+CHK|box_none1_20_x|1.000000|abs=0.01
+CHK|box_none1_20_y|1.000000|abs=0.01
+CHK|box_none1_20_w|200.000000|abs=0.01
+CHK|box_none1_20_h|70.390625|abs=0.01
+CHK|box_none1_20_inner|[10 10 200 80]|exact
+CHK|free_panel_inner|[11 12 199 87]|exact
+CHK|p12_start|[1 108.765625]|exact
+CHK|p12_bottom|[1 0.765625]|exact
+CHK|p12_right|[219 0.765625]|exact
+CHK|p12_top|[219 108.765625]|exact
+CHK|p12_pair|[50 50.765625]|exact
+CHK|p12_one|[1 1.765625]|exact
+CHK|p12_frac_low|[50 50.765625]|exact
+CHK|p12_top_again|[50 108.765625]|exact
+CHK|p12_frac_high|[50 50.765625]|exact
+CHK|p12_over|[1 108.765625]|exact
+CHK|p12_under|[1 0.765625]|exact
+CHK|p9_start|[1 105.078125]|exact
+CHK|p9_bottom|[1 1.078125]|exact
+CHK|p9_right|[219 1.078125]|exact
+CHK|p9_top|[219 105.078125]|exact
+CHK|p9_pair|[50 50.078125]|exact
+CHK|p9_one|[1 1.078125]|exact
+CHK|p9_frac_low|[50 51.078125]|exact
+CHK|p9_top_again|[50 105.078125]|exact
+CHK|p9_frac_high|[50 51.078125]|exact
+CHK|p9_over|[1 105.078125]|exact
+CHK|p9_under|[1 1.078125]|exact
+CHK|p20_start|[1 118.609375]|exact
+CHK|p20_bottom|[1 0.609375]|exact
+CHK|p20_right|[219 0.609375]|exact
+CHK|p20_top|[219 118.609375]|exact
+CHK|p20_pair|[50 50.609375]|exact
+CHK|p20_one|[1 1.609375]|exact
+CHK|p20_frac_low|[50 50.609375]|exact
+CHK|p20_top_again|[50 118.609375]|exact
+CHK|p20_frac_high|[50 51.609375]|exact
+CHK|p20_over|[1 118.609375]|exact
+CHK|p20_under|[1 0.609375]|exact
+CHK|pbottom_start|[1 108.765625]|exact
+CHK|pbottom_bottom|[1 0.765625]|exact
+CHK|pbottom_right|[219 0.765625]|exact
+CHK|pbottom_top|[219 108.765625]|exact
+CHK|pbottom_pair|[50 50.765625]|exact
+CHK|pbottom_one|[1 1.765625]|exact
+CHK|pbottom_frac_low|[50 50.765625]|exact
+CHK|pbottom_top_again|[50 108.765625]|exact
+CHK|pbottom_frac_high|[50 50.765625]|exact
+CHK|pbottom_over|[1 108.765625]|exact
+CHK|pbottom_under|[1 0.765625]|exact
+CHK|pnone_start|[1 106.765625]|exact
+CHK|pnone_bottom|[1 0.765625]|exact
+CHK|pnone_right|[217 0.765625]|exact
+CHK|pnone_top|[217 106.765625]|exact
+CHK|pnone_pair|[50 50.765625]|exact
+CHK|pnone_one|[1 1.765625]|exact
+CHK|pnone_frac_low|[50 50.765625]|exact
+CHK|pnone_top_again|[50 106.765625]|exact
+CHK|pnone_frac_high|[50 50.765625]|exact
+CHK|pnone_over|[1 106.765625]|exact
+CHK|pnone_under|[1 0.765625]|exact
+CHK|pline3_start|[1 114.765625]|exact
+CHK|pline3_bottom|[1 0.765625]|exact
+CHK|pline3_right|[223 0.765625]|exact
+CHK|pline3_top|[223 114.765625]|exact
+CHK|pline3_pair|[50 50.765625]|exact
+CHK|pline3_one|[1 1.765625]|exact
+CHK|pline3_frac_low|[50 50.765625]|exact
+CHK|pline3_top_again|[50 114.765625]|exact
+CHK|pline3_frac_high|[50 50.765625]|exact
+CHK|pline3_over|[1 114.765625]|exact
+CHK|pline3_under|[1 0.765625]|exact
+CHK|ptall_start|[1 58.765625]|exact
+CHK|ptall_bottom|[1 0.765625]|exact
+CHK|ptall_right|[219 0.765625]|exact
+CHK|ptall_top|[219 58.765625]|exact
+CHK|ptall_pair|[50 50.765625]|exact
+CHK|ptall_one|[1 1.765625]|exact
+CHK|ptall_frac_low|[50 50.765625]|exact
+CHK|ptall_top_again|[50 58.765625]|exact
+CHK|ptall_frac_high|[50 50.765625]|exact
+CHK|ptall_over|[1 58.765625]|exact
+CHK|ptall_under|[1 0.765625]|exact
+CHK|pplain_start|[1 89]|exact
+CHK|pplain_bottom|[1 1]|exact
+CHK|pplain_right|[219 1]|exact
+CHK|pplain_top|[219 89]|exact
+CHK|pplain_pair|[50 50]|exact
+CHK|pplain_one|[1 1]|exact
+CHK|pplain_frac_low|[50 51]|exact
+CHK|pplain_top_again|[50 89]|exact
+CHK|pplain_frac_high|[50 51]|exact
+CHK|pplain_over|[1 89]|exact
+CHK|pplain_under|[1 1]|exact
+CHK|tall_only_0_start|[1 231.765625]|exact
+CHK|tall_only_0_bottom|[1 0.765625]|exact
+CHK|tall_only_1_start|[1 212]|exact
+CHK|tall_only_1_bottom|[1 1]|exact

@@ -330,11 +330,12 @@ internal static partial class JgsGraphicsProperties
                 WarnIfResizeCallbackIsSilenced(entry, on);
             });
 
-        // What the strip of headings and the border leave, in the group's own units.
+        // What the strip of headings and the border leave, in the group's own units, in a uifigure in
+        // whole pixels (open item 377, ADR 0411).
         Put(table, "InnerPosition", entry =>
         {
             UiTabGroupModel group = TabGroup(entry);
-            return RectRow(UiUnitConverter.FromPixels(group.InnerPixelRect(), group.Units, group.ReferenceSize()));
+            return RectRow(UiUnitConverter.FromPixels(group.ReadInnerPixelRect(), group.Units, group.ReferenceSize()));
         });
 
         Put(table, "Layout",
@@ -376,7 +377,7 @@ internal static partial class JgsGraphicsProperties
             Put(table, name, entry =>
             {
                 UiTabModel tab = Tab(entry);
-                return RectRow(UiUnitConverter.FromPixels(tab.PixelPosition(), tab.Units, tab.ReferenceSize()));
+                return RectRow(UiUnitConverter.FromPixels(tab.ReadPixelPosition(), tab.Units, tab.ReferenceSize()));
             });
         }
 

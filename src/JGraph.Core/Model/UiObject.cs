@@ -155,6 +155,28 @@ public abstract class UiObject : GraphObject
     /// <summary>The rectangle this component takes of a grid's cell: all of it, for nearly everything.</summary>
     public virtual Rect2D InCell(Rect2D cell) => cell;
 
+    /// <summary>
+    /// The pixel rectangle a script reads as <c>Position</c> (open item 377, ADR 0411): what
+    /// <see cref="PixelPosition"/> places, except that R2025b reports a panel's, a button group's, a
+    /// tab group's and a table's place in a grid cell with its edges in whole pixels
+    /// (<see cref="UiGridMath.WholePixels"/>), and a tab in a <c>uifigure</c> as what its group leaves
+    /// it, its width and height each rounded a half up (probe <c>pi</c>: 72.29 by 87.5 reads 72 by
+    /// 88). Everything inside keeps laying out in the exact cell.
+    /// </summary>
+    public Rect2D ReadPixelPosition()
+    {
+        if (this is UiTabModel && Parent is UiTabGroupModel group && Figure is { IsUiFigure: true })
+        {
+            Size2D inner = group.InnerPixelSize;
+            return new Rect2D(1, 1, System.Math.Floor(inner.Width + 0.5), System.Math.Floor(inner.Height + 0.5));
+        }
+
+        Rect2D exact = PixelPosition();
+        return Parent is UiGridLayoutModel && this is UiPanelModel or UiTabGroupModel or UiTableModel
+            ? UiGridMath.WholePixels(exact)
+            : exact;
+    }
+
     /// <summary>Places the component by a pixel rectangle, keeping its <see cref="Units"/>.</summary>
     public void SetPixelPosition(Rect2D pixels) =>
         Position = UiUnitConverter.FromPixels(pixels, _units, ReferenceSize());

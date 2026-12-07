@@ -468,10 +468,11 @@ internal static partial class JgsGraphicsProperties
             Put(table, captured,
                 entry =>
                 {
-                    // A grid's child is where the grid put it, in its own units (U5).
+                    // A grid's child is where the grid put it, in its own units (U5); a panel, a tab
+                    // group or a table there in whole pixels (open item 377, ADR 0411).
                     var component = (UiObject)entry.Target;
                     Rect2D box = component.Parent is UiGridLayoutModel
-                        ? UiUnitConverter.FromPixels(component.PixelPosition(), component.Units, component.ReferenceSize())
+                        ? UiUnitConverter.FromPixels(component.ReadPixelPosition(), component.Units, component.ReferenceSize())
                         : component.Position;
                     return Row(box.X, box.Y, box.Width, box.Height);
                 },

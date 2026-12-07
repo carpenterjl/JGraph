@@ -196,10 +196,6 @@ half is decided with it, its font size is not.
   sort order of text and NaN, and the refusal of a bad `DisplayRowOrder`** are this build's own
   (R2025b runs none of it headless); a table's `KeyPressFcn` is told by a
   `UIClientComponentKeyEvent` as every component's is, where R2025b's class was not measured.
-- **A titled panel's scroll location counts from this build's inner area**: `[1 100]` at the top of
-  probe_47's panel where R2025b answers `108.77` (its title band is 8.77 pixels shorter and its
-  positions carry DPI fractions, `0.765625` at the bottom); ~~a tab's is one pixel off (`17` for
-  `18`)~~ **closed by ADR 0398**.
 - ~~**A panel whose children overflow only to the right scrolls 16 pixels vertically**, the room its
   horizontal bar takes; R2025b's does not.~~ **Closed by ADR 0398**.
 - **A scrollable `uifigure` starts at its top**; headless R2025b answered its start as `[1 1]` once
@@ -216,6 +212,13 @@ panel's, a tab's and a figure's bars as R2025b's `calculateScrollableState` does
 edge is its last whole pixel, a bar is 17 pixels, and the other direction takes a bar only when the
 minimum-size test fails (a tab's group border of grace in it), so `tab_right_y` reads `18` and is
 exact.
+
+Closed since: **a titled panel's scroll location counted from this build's inner area** (`[1 100]`
+at the top of probe_47's panel where R2025b answers `108.77`). ADR 0411 measures what R2025b
+scrolls: the panel's content box, which under a title is a band of a line of its font, 4 pixels and
+its border width (61.23 pixels shown at once there, not 70), in whole pixels with the location read
+from the exact viewport, so `p_start_y`, `p_bottom_y` and `p_pair_y` read `108.765625`,
+`0.765625` and `50.765625` and are exact.
 
 ## Consequences
 

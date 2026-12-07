@@ -131,6 +131,23 @@ public static class UiGridMath
     public const double TabGroupBorder = 1;
 
     /// <summary>
+    /// A rectangle with each of its edges snapped to the nearest whole pixel, a half up (JavaScript's
+    /// <c>Math.round</c>): how R2025b reports a panel's, a button group's, a tab group's and a table's
+    /// own rectangle in a grid cell, and a panel's or a tab group's inner one (open item 377, ADR 0411:
+    /// a 74.29-pixel column at 95.29 reads <c>x</c> 95 and width 75, at 179.57 reads 180 and 74; a
+    /// cell starting at 2.5 reads 3, one ending at 600.5 ends at 601). The layout inside keeps the
+    /// exact size.
+    /// </summary>
+    public static Rect2D WholePixels(Rect2D exact)
+    {
+        double left = System.Math.Floor(exact.X + 0.5);
+        double bottom = System.Math.Floor(exact.Y + 0.5);
+        double right = System.Math.Floor(exact.X + exact.Width + 0.5);
+        double top = System.Math.Floor(exact.Y + exact.Height + 0.5);
+        return new Rect2D(left, bottom, System.Math.Max(0, right - left), System.Math.Max(0, top - bottom));
+    }
+
+    /// <summary>
     /// A scrollable grid's own fit size with the bars it shows (<c>_computeLength</c>: the view's
     /// insets, which are its scroll bars, on the right and at the bottom; open item 312).
     /// </summary>

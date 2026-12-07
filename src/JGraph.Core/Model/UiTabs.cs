@@ -87,7 +87,12 @@ public sealed class UiTabGroupModel : UiContainerModel
         Invalidate(InvalidationKind.Ui);
     }
 
-    /// <summary>The width of a strip along a side: its widest heading and 24 pixels, within R2025b's limits.</summary>
+    /// <summary>
+    /// The width of a strip along a side: its widest heading and 29 pixels, in whole pixels a half up,
+    /// within R2025b's limits of 66 and 101 (open item 377, ADR 0411, probe <c>pf</c>: as a tab's
+    /// width reads it, "Second" makes 70, "Second t" 76, "Second tab" 90, "MMMMMMM" 99; a label of
+    /// the heading is 2 pixels wider than its text).
+    /// </summary>
     public double SideStripWidth()
     {
         double widest = 0;
@@ -96,7 +101,45 @@ public sealed class UiTabGroupModel : UiContainerModel
             widest = System.Math.Max(widest, UiFit.TextWidth([tab.Title], "Helvetica", 12, bold: false, italic: false));
         }
 
-        return System.Math.Clamp(System.Math.Ceiling(widest) + 24, 66, 101);
+        return System.Math.Clamp(System.Math.Floor(widest + 29 + 0.5), 66, 101);
+    }
+
+    /// <summary>
+    /// <inheritdoc />
+    /// R2025b measures it in the box a browser draws the group in (open item 377, ADR 0411, probe
+    /// <c>pi</c>): in a grid the cell with its edges in whole pixels; elsewhere its left, width, top
+    /// and height each rounded a half up, the top counted down from its parent's top (a group at
+    /// <c>[10.4 10.4 233.4 141.4]</c> in a 500-pixel figure is drawn at <c>[10 11 233 141]</c> and
+    /// reads <c>[11 12 231 116]</c> inside).
+    /// </summary>
+    public override Rect2D ReadInnerPixelRect()
+    {
+        if (Figure is not { IsUiFigure: true })
+        {
+            return InnerPixelRect();
+        }
+
+        Rect2D exact = PixelPosition();
+        Rect2D box;
+        if (Parent is UiGridLayoutModel)
+        {
+            box = UiGridMath.WholePixels(exact);
+        }
+        else
+        {
+            double parentHeight = ReferenceSize().Height;
+            double width = System.Math.Floor(exact.Width + 0.5);
+            double height = System.Math.Floor(exact.Height + 0.5);
+            double top = System.Math.Floor(parentHeight - (exact.Y - 1) - exact.Height + 0.5);
+            box = new Rect2D(System.Math.Floor(exact.X - 1 + 0.5) + 1, parentHeight - top - height + 1, width, height);
+        }
+
+        Thickness inset = Insets();
+        return new Rect2D(
+            box.X + inset.Left,
+            box.Y + inset.Bottom,
+            System.Math.Max(0, box.Width - inset.Left - inset.Right),
+            System.Math.Max(0, box.Height - inset.Top - inset.Bottom));
     }
 
     /// <inheritdoc />

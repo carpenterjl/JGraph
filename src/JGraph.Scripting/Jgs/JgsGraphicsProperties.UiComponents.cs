@@ -616,7 +616,7 @@ internal static partial class JgsGraphicsProperties
     private static JgsValue ComponentRect(JgsHandleEntry entry, string name)
     {
         var component = (UiObject)entry.Target;
-        Rect2D box = component.PixelPosition();
+        Rect2D box = component.ReadPixelPosition(); // a table in a grid in whole pixels (ADR 0411)
         if (component is UiGridLayoutModel grid)
         {
             if (name == "InnerPosition")

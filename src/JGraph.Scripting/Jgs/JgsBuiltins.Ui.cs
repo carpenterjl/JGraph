@@ -362,7 +362,7 @@ internal static partial class JgsBuiltins
         Rect2D box = target switch
         {
             FigureModel figure => JgsGraphicsProperties.FigurePixels(figure),
-            UiObject component => component.PixelPosition(),
+            UiObject component => component.ReadPixelPosition(), // whole pixels where R2025b reads them (ADR 0411)
             AxesModel axes => JgsGraphicsProperties.AxesPixels(axes, inner: true),
             _ => new Rect2D(0, 0, 0, 0),
         };
