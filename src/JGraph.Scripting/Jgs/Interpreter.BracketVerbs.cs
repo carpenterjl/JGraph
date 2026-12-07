@@ -263,6 +263,21 @@ internal static partial class JgsBuiltins
                             return JgsEmpty.Zero();
                         }
 
+                        // MException arrays past the second dimension (open item 375, ADR 0405).
+                        if (args[0].Type == JgsType.Number && args[0].AsNumber > 2 && args[0].AsNumber == Math.Floor(args[0].AsNumber)
+                            && args.Skip(1).Any(IsExceptionValue))
+                        {
+                            return interpreter.ExceptionCatAlong((int)args[0].AsNumber, [.. args.Skip(1)], line, col);
+                        }
+
+                        // Struct arrays past the second dimension, a lone one and 0-by-0 pieces of any class
+                        // left out (open item 375, ADR 0405).
+                        if (args[0].Type == JgsType.Number && args[0].AsNumber > 2 && args[0].AsNumber == Math.Floor(args[0].AsNumber)
+                            && Interpreter.StructCatPieces([.. args.Skip(1)]) is { } structPieces)
+                        {
+                            return interpreter.StructCatAlong((int)args[0].AsNumber, structPieces, line, col);
+                        }
+
                         // Struct arrays past the second dimension (open item 358, ADR 0390).
                         if (args[0].Type == JgsType.Number && args[0].AsNumber > 2 && args[0].AsNumber == Math.Floor(args[0].AsNumber)
                             && args.Count >= 3 && args.Skip(1).All(Interpreter.IsPlainStruct))

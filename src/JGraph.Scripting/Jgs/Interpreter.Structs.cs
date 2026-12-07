@@ -119,6 +119,20 @@ internal sealed partial class Interpreter
             return JgsValue.StructArray(new JgsStructArray(chosen, payload.EmptyFields), picks.Length, 1);
         }
 
+        // An array of subscripts picks in R2025b's linear-index shape (open item 375, ADR 0405).
+        if (Dialect.IsMatlab && index is not null && index.Type != JgsType.Number)
+        {
+            int[] shape = LinearPickShape(target.Dims, index, chosen.Length);
+            JgsValue shaped = JgsValue.StructArray(new JgsStructArray(chosen, payload.EmptyFields),
+                shape[0], shape.Length == 2 ? shape[1] : shape[0] == 0 ? 0 : chosen.Length / shape[0]);
+            if (shape.Length > 2)
+            {
+                shaped.ReshapeDims(shape);
+            }
+
+            return shaped;
+        }
+
         bool column = target.Cols == 1 && target.Rows > 1;
         return JgsValue.StructArray(
             new JgsStructArray(chosen, payload.EmptyFields),
@@ -307,6 +321,12 @@ internal sealed partial class Interpreter
                     "Right hand side of an assignment must be a calendarDuration or a duration array.")
                 : new JgsRuntimeException(at.Line, at.Column, "MATLAB:matrix:singleSubscriptNumelMismatch",
                     "Unable to perform assignment because the left and right sides have a different number of elements.");
+        }
+
+        // A value that is not an MException written into an MException array (open item 375, ADR 0405).
+        if (Dialect.IsMatlab && !deleting && JgsBuiltins.IsExceptionValue(existing) && !JgsBuiltins.IsExceptionValue(rhs))
+        {
+            throw JgsBuiltins.ExceptionAssignmentRefusal(rhs, Dialect, at.Line, at.Column);
         }
 
         if (!deleting && rhs.Type != JgsType.Struct)
@@ -553,8 +573,10 @@ internal sealed partial class Interpreter
             return BuildStructArray([], fields, r, c);
         }
 
-        // An N-D struct array joins by cat's strict N-D rule (open item 358, ADR 0390).
-        if (Dialect.IsMatlab && rows.Any(static r => r.Any(static p => p.IsNd)) && rows.All(static r => r.All(IsPlainStruct)))
+        // An N-D struct array joins by cat's strict N-D rule (open item 358, ADR 0390), an N-D MException
+        // array as well (open item 375, ADR 0405).
+        if (Dialect.IsMatlab && rows.Any(static r => r.Any(static p => p.IsNd))
+            && rows.All(static r => r.All(static p => IsPlainStruct(p) || JgsBuiltins.IsExceptionValue(p))))
         {
             JgsValue[] across = [.. rows.Select(r => r.Count == 1 ? r[0] : StructCatAlong(2, [.. r], at.Line, at.Column))];
             return across.Length == 1 ? across[0] : StructCatAlong(1, across, at.Line, at.Column);

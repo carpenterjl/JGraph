@@ -1,0 +1,442 @@
+CHK|eq_arr|logical[1 2] [true true]|exact
+CHK|ne_arr|logical[1 2] [false false]|exact
+CHK|eq_arr_flip|logical[1 2] [false false]|exact
+CHK|eq_mat|logical[2 2] [true true;true true]|exact
+CHK|eq_col_t|logical[2 1] [true;true]|exact
+CHK|eq_fn|logical[1 2] [true true]|exact
+CHK|ne_fn|logical[1 2] [false true]|exact
+CHK|eq_scalar|logical[1 1] true|exact
+CHK|eq_other|logical[1 1] false|exact
+CHK|ne_other|logical[1 1] true|exact
+CHK|eq_new_alike|logical[1 1] true|exact
+CHK|eq_new_msg|logical[1 1] false|exact
+CHK|eq_new_id|logical[1 1] false|exact
+CHK|eq_args_alike|logical[1 1] true|exact
+CHK|eq_args_text|logical[1 1] false|div=ADR0405|diverges|logical[1 1] true
+CHK|eq_copy|logical[1 1] true|exact
+CHK|eq_element|logical[1 1] true|exact
+CHK|eq_half|logical[1 2] [true false]|exact
+CHK|eq_cause|logical[1 1] false|exact
+CHK|eq_cause_alike|logical[1 1] true|exact
+CHK|eq_caught|logical[1 1] false|exact
+CHK|eq_scalar_array|ERR MATLAB:dimagree Matrix dimensions must agree.|exact
+CHK|eq_array_scalar|ERR MATLAB:dimagree Matrix dimensions must agree.|exact
+CHK|ne_scalar_array|ERR MATLAB:dimagree Matrix dimensions must agree.|exact
+CHK|eq_col_row|ERR MATLAB:dimagree Matrix dimensions must agree.|exact
+CHK|eq_longer|ERR MATLAB:dimagree Matrix dimensions must agree.|exact
+CHK|eq_empty_me|ERR MATLAB:dimagree Matrix dimensions must agree.|exact
+CHK|eq_empty_row|ERR MATLAB:dimagree Matrix dimensions must agree.|exact
+CHK|eq_empty_empty|logical[0 0] []|exact
+CHK|eq_empty_rows|logical[1 0] zeros(1,0)|exact
+CHK|eq_empty_mixed|ERR MATLAB:dimagree Matrix dimensions must agree.|exact
+CHK|eq_number|logical[1 1] false|exact
+CHK|ne_number|logical[1 1] true|exact
+CHK|eq_number_array|ERR MATLAB:dimagree Matrix dimensions must agree.|exact
+CHK|eq_numbers|logical[1 2] [false false]|exact
+CHK|ne_numbers|logical[1 2] [true true]|exact
+CHK|eq_numbers_first|logical[1 2] [false false]|exact
+CHK|eq_numbers_col|ERR MATLAB:dimagree Matrix dimensions must agree.|exact
+CHK|eq_numbers_three|ERR MATLAB:dimagree Matrix dimensions must agree.|exact
+CHK|eq_char|logical[1 1] false|exact
+CHK|eq_chars|logical[1 2] [false false]|exact
+CHK|eq_cell|logical[1 2] [false false]|exact
+CHK|eq_struct|logical[1 1] false|exact
+CHK|eq_structs|logical[1 2] [false false]|exact
+CHK|eq_string|logical[1 1] false|exact
+CHK|eq_handle|logical[1 1] false|exact
+CHK|eq_int|logical[1 1] false|exact
+CHK|eq_brackets|logical[0 0] []|exact
+CHK|eq_brackets_first|logical[0 0] []|exact
+CHK|ne_brackets_first|logical[0 0] []|exact
+CHK|eq_row0|logical[1 0] zeros(1,0)|exact
+CHK|eq_row0_array|logical[1 0] zeros(1,0)|exact
+CHK|eq_cell0|logical[0 0] []|exact
+CHK|eq_char0|logical[0 0] []|exact
+CHK|eq_struct0|logical[0 0] []|exact
+CHK|eq_empty_brackets|logical[0 0] []|exact
+CHK|eq_three|ERR MATLAB:maxrhs Too many input arguments.|exact
+CHK|eq_one|ERR MATLAB:minrhs Not enough input arguments.|exact
+CHK|op_lt|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|op_le|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|op_ge|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|op_gt|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|op_not|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|op_not_array|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|op_and|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|op_or|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|op_andand|ERR MATLAB:invalidConversion Conversion to logical from MException is not possible.|exact
+CHK|op_if|ERR MATLAB:invalidConversion Conversion to logical from MException is not possible.|exact
+CHK|op_lt_fn|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|op_not_fn|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|op_xor|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|op_plus|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|op_minus|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|cat3|MException[1 1 2]|exact
+CHK|cat3_rows|MException[1 2 2]|exact
+CHK|cat4|MException[1 1 1 2]|exact
+CHK|cat3_ids|oi375:a,oi375:b|exact
+CHK|cat3_one|MException[1 1]|exact
+CHK|cat3_brackets|MException[1 1]|exact
+CHK|cat3_struct0|MException[1 1]|exact
+CHK|cat3_row0|ERR MATLAB:catenate:dimensionMismatch Dimensions of arrays being concatenated are not consistent.|exact
+CHK|cat3_number|ERR MATLAB:UnableToConvert The following error occurred converting from double to MException: / No constructor 'MException' with matching signature found.|exact
+CHK|cat3_number_first|ERR MATLAB:UnableToConvert The following error occurred converting from double to MException: / No constructor 'MException' with matching signature found.|exact
+CHK|cat3_struct|ERR MATLAB:UnableToConvert The following error occurred converting from struct to MException: / No constructor 'MException' with matching signature found.|exact
+CHK|cat3_struct_first|ERR MATLAB:UnableToConvert The following error occurred converting from struct to MException: / No constructor 'MException' with matching signature found.|exact
+CHK|cat3_char|ERR MATLAB:UnableToConvert The following error occurred converting from char to MException: / Not enough input arguments.|exact
+CHK|cat3_cell|ERR MATLAB:UnableToConvert The following error occurred converting from cell to MException: / No constructor 'MException' with matching signature found.|exact
+CHK|cat3_mismatch|ERR MATLAB:catenate:dimensionMismatch Dimensions of arrays being concatenated are not consistent.|exact
+CHK|cat3_empties|MException[0 0 2]|exact
+CHK|cat3_empty_one|MException[1 1]|exact
+CHK|cat3_empty_brackets|MException[0 0 2]|exact
+CHK|nd_pick|MException[1 1] oi375:b two|exact
+CHK|nd_numel|2|exact
+CHK|nd_eq|logical[1 1 2] [true true]|exact
+CHK|nd_ne|logical[1 1 2] [true false]|exact
+CHK|nd_eq_mismatch|ERR MATLAB:dimagree Matrix dimensions must agree.|exact
+CHK|nd_squeeze|MException[2 1]|exact
+CHK|nd_permute|MException[2 1]|exact
+CHK|nd_reshape|MException[2 1]|exact
+CHK|nd_cat3|MException[1 1 3]|exact
+CHK|nd_horz|MException[1 2 2]|exact
+CHK|nd_vert|MException[2 1 2]|exact
+CHK|nd_horz_mismatch|ERR MATLAB:catenate:dimensionMismatch Dimensions of arrays being concatenated are not consistent.|exact
+CHK|nd_repmat|MException[1 1 2]|exact
+CHK|nd_delete|MException[1 1]|exact
+CHK|nd_transpose|ERR MATLAB:transpose:NDArray TRANSPOSE does not support N-D arrays. Use PAGETRANSPOSE/PAGECTRANSPOSE to transpose pages or PERMUTE to reorder dimensions of N-D arrays.|exact
+CHK|nd_transpose_dot|ERR MATLAB:transpose:NDArray TRANSPOSE does not support N-D arrays. Use PAGETRANSPOSE/PAGECTRANSPOSE to transpose pages or PERMUTE to reorder dimensions of N-D arrays.|exact
+CHK|nd_getreport|ERR MATLAB:class:RequireScalar Invalid input for argument 1 (rhs1): / Value must be a scalar.|exact
+CHK|nd_rethrow|ERR MATLAB:class:RequireScalar Invalid input for argument 1 (rhs1): / Value must be a scalar.|exact
+CHK|nd_throwascaller|ERR MATLAB:class:RequireScalar Invalid input for argument 1 (rhs1): / Value must be a scalar.|exact
+CHK|nd_addcause|ERR MATLAB:class:RequireScalar Invalid input for argument 1 (rhs1): / Value must be a scalar.|exact
+CHK|scat3|struct[1 1 2]|exact
+CHK|scat3_one|struct[1 1]|exact
+CHK|scat3_brackets|struct[1 1]|exact
+CHK|scat3_brackets_first|struct[1 1]|exact
+CHK|scat3_brackets_mid|struct[1 1 2]|exact
+CHK|scat4_brackets|struct[1 1]|exact
+CHK|scat3_struct0|struct[1 1]|exact
+CHK|scat3_struct0_first|struct[1 1]|exact
+CHK|scat3_struct0_only|struct[0 0 2]|exact
+CHK|scat3_fields0|ERR MATLAB:catenate:structFieldBad Names of fields in structure arrays being concatenated do not match. Concatenation of structure arrays requires that these arrays have the same set of fields.|exact
+CHK|scat3_row0|ERR MATLAB:catenate:dimensionMismatch Dimensions of arrays being concatenated are not consistent.|exact
+CHK|scat3_number|ERR MATLAB:UnableToConvert The following error occurred converting from double to struct: / Conversion to struct from double is not possible.|exact
+CHK|snd_transpose|ERR MATLAB:transpose:NDArray TRANSPOSE does not support N-D arrays. Use PAGETRANSPOSE/PAGECTRANSPOSE to transpose pages or PERMUTE to reorder dimensions of N-D arrays.|exact
+CHK|snd_transpose_dot|ERR MATLAB:transpose:NDArray TRANSPOSE does not support N-D arrays. Use PAGETRANSPOSE/PAGECTRANSPOSE to transpose pages or PERMUTE to reorder dimensions of N-D arrays.|exact
+CHK|sr_range0|struct[1 0]|exact
+CHK|sr_brackets|struct[0 0]|exact
+CHK|sr_row0|struct[1 0]|exact
+CHK|sr_col0|struct[1 0]|exact
+CHK|sr_wide0|struct[0 2]|exact
+CHK|sr_tall0|struct[2 0]|exact
+CHK|sr_mask|struct[1 0]|exact
+CHK|sr_mask_row|struct[1 0]|exact
+CHK|sr_mask_col|struct[1 0]|exact
+CHK|sr_end0|struct[1 0]|exact
+CHK|sr_pair_row|struct[1 2]|exact
+CHK|sr_pair_col|struct[1 2]|exact
+CHK|sr_square|struct[2 2]|exact
+CHK|sr_all_row|struct[1 3]|exact
+CHK|sr_all_col|struct[1 3]|exact
+CHK|sr_pages|struct[1 2]|exact
+CHK|sr_two_range0|struct[1 0]|exact
+CHK|sr_two_rows0|struct[0 3]|exact
+CHK|sc_range0|struct[0 1]|exact
+CHK|sc_brackets|struct[0 0]|exact
+CHK|sc_row0|struct[0 1]|exact
+CHK|sc_col0|struct[0 1]|exact
+CHK|sc_wide0|struct[0 2]|exact
+CHK|sc_tall0|struct[2 0]|exact
+CHK|sc_mask|struct[0 1]|exact
+CHK|sc_mask_row|struct[0 1]|exact
+CHK|sc_mask_col|struct[0 1]|exact
+CHK|sc_end0|struct[0 1]|exact
+CHK|sc_pair_row|struct[2 1]|exact
+CHK|sc_pair_col|struct[2 1]|exact
+CHK|sc_square|struct[2 2]|exact
+CHK|sc_all_row|struct[3 1]|exact
+CHK|sc_all_col|struct[3 1]|exact
+CHK|sc_pages|struct[2 1]|exact
+CHK|sc_two_range0|struct[1 0]|exact
+CHK|sc_two_rows0|struct[0 1]|exact
+CHK|sm_range0|struct[1 0]|exact
+CHK|sm_brackets|struct[0 0]|exact
+CHK|sm_row0|struct[1 0]|exact
+CHK|sm_col0|struct[0 1]|exact
+CHK|sm_wide0|struct[0 2]|exact
+CHK|sm_tall0|struct[2 0]|exact
+CHK|sm_mask|struct[0 1]|exact
+CHK|sm_mask_row|struct[1 0]|exact
+CHK|sm_mask_col|struct[0 1]|exact
+CHK|sm_end0|struct[1 0]|exact
+CHK|sm_pair_row|struct[1 2]|exact
+CHK|sm_pair_col|struct[2 1]|exact
+CHK|sm_square|struct[2 2]|exact
+CHK|sm_all_row|struct[1 4]|exact
+CHK|sm_all_col|struct[4 1]|exact
+CHK|sm_pages|struct[1 1 2]|exact
+CHK|sm_two_range0|struct[1 0]|exact
+CHK|sm_two_rows0|struct[0 2]|exact
+CHK|s0_range0|struct[1 0]|exact
+CHK|s0_brackets|struct[0 0]|exact
+CHK|s0_row0|struct[1 0]|exact
+CHK|s0_col0|struct[0 1]|exact
+CHK|s0_wide0|struct[0 2]|exact
+CHK|s0_tall0|struct[2 0]|exact
+CHK|s0_mask|struct[0 0]|exact
+CHK|s0_mask_row|struct[0 0]|exact
+CHK|s0_mask_col|struct[0 0]|exact
+CHK|s0_end0|struct[1 0]|exact
+CHK|s0_pair_row|struct[1 2]|exact
+CHK|s0_pair_col|struct[2 1]|exact
+CHK|s0_square|struct[2 2]|exact
+CHK|s0_all_row|struct[1 1]|exact
+CHK|s0_all_col|struct[1 1]|exact
+CHK|s0_pages|struct[1 1 2]|exact
+CHK|s0_two_range0|struct[1 0]|exact
+CHK|s0_two_rows0|struct[0 1]|exact
+CHK|snd_range0|struct[1 1 0]|exact
+CHK|snd_brackets|struct[0 0]|exact
+CHK|snd_row0|struct[1 1 0]|exact
+CHK|snd_col0|struct[1 1 0]|exact
+CHK|snd_wide0|struct[0 2]|exact
+CHK|snd_tall0|struct[2 0]|exact
+CHK|snd_mask|struct[1 1 0]|exact
+CHK|snd_mask_row|struct[1 1 0]|exact
+CHK|snd_mask_col|struct[1 1 0]|exact
+CHK|snd_end0|struct[1 1 0]|exact
+CHK|snd_pair_row|struct[1 1 2]|exact
+CHK|snd_pair_col|struct[1 1 2]|exact
+CHK|snd_square|struct[2 2]|exact
+CHK|snd_all_row|struct[1 1 2]|exact
+CHK|snd_all_col|struct[1 1 2]|exact
+CHK|snd_pages|struct[1 1 2]|exact
+CHK|snd_two_range0|struct[1 0]|exact
+CHK|snd_two_rows0|struct[0 2]|exact
+CHK|snd2_range0|struct[1 0]|exact
+CHK|snd2_brackets|struct[0 0]|exact
+CHK|snd2_row0|struct[1 0]|exact
+CHK|snd2_col0|struct[0 1]|exact
+CHK|snd2_wide0|struct[0 2]|exact
+CHK|snd2_tall0|struct[2 0]|exact
+CHK|snd2_mask|struct[0 1]|exact
+CHK|snd2_mask_row|struct[1 0]|exact
+CHK|snd2_mask_col|struct[0 1]|exact
+CHK|snd2_end0|struct[1 0]|exact
+CHK|snd2_pair_row|struct[1 2]|exact
+CHK|snd2_pair_col|struct[2 1]|exact
+CHK|snd2_square|struct[2 2]|exact
+CHK|snd2_all_row|struct[1 4]|exact
+CHK|snd2_all_col|struct[4 1]|exact
+CHK|snd2_pages|struct[1 1 2]|exact
+CHK|snd2_two_range0|struct[1 0]|exact
+CHK|snd2_two_rows0|struct[0 4]|exact
+CHK|arr_range0|MException[1 0]|exact
+CHK|arr_brackets|MException[0 0]|exact
+CHK|arr_row0|MException[1 0]|exact
+CHK|arr_col0|MException[1 0]|exact
+CHK|arr_wide0|MException[0 2]|exact
+CHK|arr_tall0|MException[2 0]|exact
+CHK|arr_mask|MException[1 0]|exact
+CHK|arr_mask_row|MException[1 0]|exact
+CHK|arr_mask_col|MException[1 0]|exact
+CHK|arr_end0|MException[1 0]|exact
+CHK|arr_pair_row|MException[1 2]|exact
+CHK|arr_pair_col|MException[1 2]|exact
+CHK|arr_square|MException[2 2]|exact
+CHK|arr_all_row|MException[1 2]|exact
+CHK|arr_all_col|MException[1 2]|exact
+CHK|arr_pages|MException[1 2]|exact
+CHK|arr_two_range0|MException[1 0]|exact
+CHK|arr_two_rows0|MException[0 2]|exact
+CHK|col_range0|MException[0 1]|exact
+CHK|col_brackets|MException[0 0]|exact
+CHK|col_row0|MException[0 1]|exact
+CHK|col_col0|MException[0 1]|exact
+CHK|col_wide0|MException[0 2]|exact
+CHK|col_tall0|MException[2 0]|exact
+CHK|col_mask|MException[0 1]|exact
+CHK|col_mask_row|MException[0 1]|exact
+CHK|col_mask_col|MException[0 1]|exact
+CHK|col_end0|MException[0 1]|exact
+CHK|col_pair_row|MException[2 1]|exact
+CHK|col_pair_col|MException[2 1]|exact
+CHK|col_square|MException[2 2]|exact
+CHK|col_all_row|MException[2 1]|exact
+CHK|col_all_col|MException[2 1]|exact
+CHK|col_pages|MException[2 1]|exact
+CHK|col_two_range0|MException[1 0]|exact
+CHK|col_two_rows0|MException[0 1]|exact
+CHK|mat_range0|MException[1 0]|exact
+CHK|mat_brackets|MException[0 0]|exact
+CHK|mat_row0|MException[1 0]|exact
+CHK|mat_col0|MException[0 1]|exact
+CHK|mat_wide0|MException[0 2]|exact
+CHK|mat_tall0|MException[2 0]|exact
+CHK|mat_mask|MException[0 1]|exact
+CHK|mat_mask_row|MException[1 0]|exact
+CHK|mat_mask_col|MException[0 1]|exact
+CHK|mat_end0|MException[1 0]|exact
+CHK|mat_pair_row|MException[1 2]|exact
+CHK|mat_pair_col|MException[2 1]|exact
+CHK|mat_square|MException[2 2]|exact
+CHK|mat_all_row|MException[1 4]|exact
+CHK|mat_all_col|MException[4 1]|exact
+CHK|mat_pages|MException[1 1 2]|exact
+CHK|mat_two_range0|MException[1 0]|exact
+CHK|mat_two_rows0|MException[0 2]|exact
+CHK|me_range0|MException[1 0]|exact
+CHK|me_brackets|MException[0 0]|exact
+CHK|me_row0|MException[1 0]|exact
+CHK|me_col0|MException[0 1]|exact
+CHK|me_wide0|MException[0 2]|exact
+CHK|me_tall0|MException[2 0]|exact
+CHK|me_mask|MException[0 0]|exact
+CHK|me_mask_row|MException[0 0]|exact
+CHK|me_mask_col|MException[0 0]|exact
+CHK|me_end0|MException[1 0]|exact
+CHK|me_pair_row|MException[1 2]|exact
+CHK|me_pair_col|MException[2 1]|exact
+CHK|me_square|MException[2 2]|exact
+CHK|me_all_row|MException[1 1]|exact
+CHK|me_all_col|MException[1 1]|exact
+CHK|me_pages|MException[1 1 2]|exact
+CHK|me_two_range0|MException[1 0]|exact
+CHK|me_two_rows0|MException[0 1]|exact
+CHK|nd_range0|MException[1 1 0]|exact
+CHK|nd_brackets|MException[0 0]|exact
+CHK|nd_row0|MException[1 1 0]|exact
+CHK|nd_col0|MException[1 1 0]|exact
+CHK|nd_wide0|MException[0 2]|exact
+CHK|nd_tall0|MException[2 0]|exact
+CHK|nd_mask|MException[1 1 0]|exact
+CHK|nd_mask_row|MException[1 1 0]|exact
+CHK|nd_mask_col|MException[1 1 0]|exact
+CHK|nd_end0|MException[1 1 0]|exact
+CHK|nd_pair_row|MException[1 1 2]|exact
+CHK|nd_pair_col|MException[1 1 2]|exact
+CHK|nd_square|MException[2 2]|exact
+CHK|nd_all_row|MException[1 1 2]|exact
+CHK|nd_all_col|MException[1 1 2]|exact
+CHK|nd_pages|MException[1 1 2]|exact
+CHK|nd_two_range0|MException[1 0]|exact
+CHK|nd_two_rows0|MException[0 2]|exact
+CHK|orow_range0|Oi375Obj[1 0]|exact
+CHK|orow_brackets|Oi375Obj[0 0]|exact
+CHK|orow_row0|Oi375Obj[1 0]|exact
+CHK|orow_col0|Oi375Obj[1 0]|exact
+CHK|orow_wide0|Oi375Obj[0 2]|exact
+CHK|orow_tall0|Oi375Obj[2 0]|exact
+CHK|orow_mask|Oi375Obj[1 0]|exact
+CHK|orow_mask_row|Oi375Obj[1 0]|exact
+CHK|orow_mask_col|Oi375Obj[1 0]|exact
+CHK|orow_end0|Oi375Obj[1 0]|exact
+CHK|orow_pair_row|Oi375Obj[1 2]|exact
+CHK|orow_pair_col|Oi375Obj[1 2]|exact
+CHK|orow_square|Oi375Obj[2 2]|exact
+CHK|orow_all_row|Oi375Obj[1 3]|exact
+CHK|orow_all_col|Oi375Obj[1 3]|exact
+CHK|orow_pages|Oi375Obj[1 2]|exact
+CHK|orow_two_range0|Oi375Obj[1 0]|exact
+CHK|orow_two_rows0|Oi375Obj[0 3]|exact
+CHK|ocol_range0|Oi375Obj[0 1]|exact
+CHK|ocol_brackets|Oi375Obj[0 0]|exact
+CHK|ocol_row0|Oi375Obj[0 1]|exact
+CHK|ocol_col0|Oi375Obj[0 1]|exact
+CHK|ocol_wide0|Oi375Obj[0 2]|exact
+CHK|ocol_tall0|Oi375Obj[2 0]|exact
+CHK|ocol_mask|Oi375Obj[0 1]|exact
+CHK|ocol_mask_row|Oi375Obj[0 1]|exact
+CHK|ocol_mask_col|Oi375Obj[0 1]|exact
+CHK|ocol_end0|Oi375Obj[0 1]|exact
+CHK|ocol_pair_row|Oi375Obj[2 1]|exact
+CHK|ocol_pair_col|Oi375Obj[2 1]|exact
+CHK|ocol_square|Oi375Obj[2 2]|exact
+CHK|ocol_all_row|Oi375Obj[2 1]|exact
+CHK|ocol_all_col|Oi375Obj[2 1]|exact
+CHK|ocol_pages|Oi375Obj[2 1]|exact
+CHK|ocol_two_range0|Oi375Obj[1 0]|exact
+CHK|ocol_two_rows0|Oi375Obj[0 1]|exact
+CHK|omat_range0|Oi375Obj[1 0]|exact
+CHK|omat_brackets|Oi375Obj[0 0]|exact
+CHK|omat_row0|Oi375Obj[1 0]|exact
+CHK|omat_col0|Oi375Obj[0 1]|exact
+CHK|omat_wide0|Oi375Obj[0 2]|exact
+CHK|omat_tall0|Oi375Obj[2 0]|exact
+CHK|omat_mask|Oi375Obj[0 1]|exact
+CHK|omat_mask_row|Oi375Obj[1 0]|exact
+CHK|omat_mask_col|Oi375Obj[0 1]|exact
+CHK|omat_end0|Oi375Obj[1 0]|exact
+CHK|omat_pair_row|Oi375Obj[1 2]|exact
+CHK|omat_pair_col|Oi375Obj[2 1]|exact
+CHK|omat_square|Oi375Obj[2 2]|exact
+CHK|omat_all_row|Oi375Obj[1 4]|exact
+CHK|omat_all_col|Oi375Obj[4 1]|exact
+CHK|omat_two_range0|Oi375Obj[1 0]|exact
+CHK|omat_two_rows0|Oi375Obj[0 2]|exact
+CHK|o_range0|Oi375Obj[1 0]|exact
+CHK|o_row0|Oi375Obj[1 0]|exact
+CHK|o_pair_row|Oi375Obj[1 2]|exact
+CHK|o_square|Oi375Obj[2 2]|exact
+CHK|sr_false|struct[0 0]|exact
+CHK|sc_false|struct[0 0]|exact
+CHK|sm_false|struct[0 0]|exact
+CHK|s0_false|struct[0 0]|exact
+CHK|arr_false|MException[0 0]|exact
+CHK|col_false|MException[0 0]|exact
+CHK|mat_false|MException[0 0]|exact
+CHK|me_false|MException[0 0]|exact
+CHK|sm_mask_false|struct[0 1]|exact
+CHK|conv_groot|ERR MATLAB:UnableToConvert The following error occurred converting from matlab.ui.Root to MException: / No constructor 'MException' with matching signature found.|exact
+CHK|conv_groot_first|ERR MATLAB:invalidConversion Conversion to matlab.ui.Root from MException is not possible.|exact
+CHK|conv_groot_col|ERR MATLAB:invalidConversion Conversion to matlab.ui.Root from MException is not possible.|exact
+CHK|conv_groot_horzcat|ERR MATLAB:UnableToConvert The following error occurred converting from matlab.ui.Root to MException: / No constructor 'MException' with matching signature found.|exact
+CHK|conv_groot_horzcat_first|ERR MATLAB:invalidConversion Conversion to matlab.ui.Root from MException is not possible.|exact
+CHK|conv_groot_stack|ERR MATLAB:UnableToConvert The following error occurred converting from matlab.ui.Root to MException: / No constructor 'MException' with matching signature found.|exact
+CHK|conv_groot_cat3|ERR MATLAB:UnableToConvert The following error occurred converting from matlab.ui.Root to MException: / No constructor 'MException' with matching signature found.|exact
+CHK|conv_groot_cat3_first|ERR MATLAB:invalidConversion Conversion to matlab.ui.Root from MException is not possible.|exact
+CHK|conv_handle|ERR MATLAB:UnableToConvert The following error occurred converting from function_handle to MException: / No constructor 'MException' with matching signature found.|exact
+CHK|conv_handle_first|ERR MATLAB:UnableToConvert The following error occurred converting from function_handle to MException: / No constructor 'MException' with matching signature found.|exact
+CHK|conv_table|ERR MATLAB:UnableToConvert The following error occurred converting from table to MException: / No constructor 'MException' with matching signature found.|exact
+CHK|conv_object|ERR MATLAB:UnableToConvert The following error occurred converting from Oi375Obj to MException: / No constructor 'MException' with matching signature found.|exact
+CHK|conv_object_first|Oi375Obj[1 2]|exact
+CHK|conv_categorical|ERR MATLAB:UnableToConvert The following error occurred converting from categorical to MException: / No constructor 'MException' with matching signature found.|exact
+CHK|conv_datetime|ERR MATLAB:UnableToConvert The following error occurred converting from datetime to MException: / No constructor 'MException' with matching signature found.|exact
+CHK|conv_int|ERR MATLAB:UnableToConvert The following error occurred converting from int8 to MException: / No constructor 'MException' with matching signature found.|exact
+CHK|conv_string|ERR MATLAB:UnableToConvert The following error occurred converting from string to MException: / Not enough input arguments.|exact
+CHK|join_row0|MException[1 1]|exact
+CHK|join_struct0|MException[1 1]|exact
+CHK|join_cell0|MException[1 1]|exact
+CHK|join_char0|MException[1 1]|exact
+CHK|grow_number|ERR MATLAB:UnableToConvert Unable to perform assignment because value of type 'double' is not convertible to 'MException'.|exact
+CHK|grow_groot|ERR MATLAB:UnableToConvert Unable to perform assignment because value of type 'matlab.ui.Root' is not convertible to 'MException'.|exact
+CHK|grow_char|ERR MATLAB:UnableToConvert Unable to perform assignment because value of type 'char' is not convertible to 'MException'.|exact
+CHK|grow_struct|ERR MATLAB:UnableToConvert Unable to perform assignment because value of type 'struct' is not convertible to 'MException'.|exact
+CHK|grow_exception|MException[1 2]|exact
+CHK|nargout_throw|ERR MATLAB:narginout:notValidMfile Not a valid MATLAB file.|exact
+CHK|nargin_throw|ERR MATLAB:narginout:notValidMfile Not a valid MATLAB file.|exact
+CHK|nargout_throwAsCaller|ERR MATLAB:narginout:notValidMfile Not a valid MATLAB file.|exact
+CHK|nargin_throwAsCaller|ERR MATLAB:narginout:notValidMfile Not a valid MATLAB file.|exact
+CHK|nargout_rethrow|double 0|exact
+CHK|nargin_rethrow|double 1|exact
+CHK|nargout_getReport|ERR MATLAB:narginout:notValidMfile Not a valid MATLAB file.|exact
+CHK|nargin_getReport|ERR MATLAB:narginout:notValidMfile Not a valid MATLAB file.|exact
+CHK|nargout_addCause|ERR MATLAB:narginout:notValidMfile Not a valid MATLAB file.|exact
+CHK|nargin_addCause|ERR MATLAB:narginout:notValidMfile Not a valid MATLAB file.|exact
+CHK|nargout_addCorrection|ERR MATLAB:narginout:notValidMfile Not a valid MATLAB file.|exact
+CHK|nargin_addCorrection|ERR MATLAB:narginout:notValidMfile Not a valid MATLAB file.|exact
+CHK|nargout_MException|ERR MATLAB:narginout:notValidMfile Not a valid MATLAB file.|exact
+CHK|nargin_MException|ERR MATLAB:narginout:notValidMfile Not a valid MATLAB file.|exact
+CHK|nargout_error|double 0|exact
+CHK|nargout_string|ERR MATLAB:narginout:notValidMfile Not a valid MATLAB file.|exact
+CHK|nargout_last|ERR MATLAB:narginout:notValidMfile Not a valid MATLAB file.|exact
+CHK|nargout_at_throw|ERR MATLAB:narginout:functionDoesnotExist Function throw does not exist.|exact
+CHK|nargin_at_throw|ERR MATLAB:narginout:functionDoesnotExist Function throw does not exist.|exact
+CHK|nargout_at_throwascaller|ERR MATLAB:narginout:functionDoesnotExist Function throwAsCaller does not exist.|exact
+CHK|nargout_at_getreport|ERR MATLAB:narginout:functionDoesnotExist Function getReport does not exist.|exact
+CHK|nargin_at_addcause|ERR MATLAB:narginout:functionDoesnotExist Function addCause does not exist.|exact
+CHK|nargout_at_addcorrection|ERR MATLAB:narginout:functionDoesnotExist Function addCorrection does not exist.|exact
+CHK|nargout_at_rethrow|double 0|exact
+CHK|nargin_at_rethrow|double 1|exact
+CHK|nargout_at_mexception|double -1|exact
+CHK|nargin_at_mexception|double -1|exact

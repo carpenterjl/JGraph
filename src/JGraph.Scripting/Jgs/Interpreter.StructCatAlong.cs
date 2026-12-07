@@ -33,6 +33,55 @@ internal sealed partial class Interpreter
             $"The following error occurred converting from {other} to struct:\nConversion to struct from {other} is not possible.");
     }
 
+    /// <summary>
+    /// The pieces <c>cat(dim, ...)</c> past the second dimension joins as struct arrays, or null (open item 375, ADR 0405,
+    /// measured): a lone struct is itself (<c>cat(3, s1)</c>); a double empty stands as an empty struct array of its
+    /// size, so a 0-by-0 one is left out (<c>cat(3, s1, [])</c>, <c>cat(4, [], s1, [])</c>) and any other must fit
+    /// (<c>cat(3, s1, zeros(1, 0))</c> is <c>MATLAB:catenate:dimensionMismatch</c>); <c>struct([])</c>, which has no
+    /// fields, is left out without the field check (<c>cat(3, s1, struct([]))</c> is <c>s1</c>, where
+    /// <c>struct('b', {})</c> is <c>MATLAB:catenate:structFieldBad</c>). Null when no piece is a plain struct or a
+    /// piece is anything else, which keeps ADR 0390's roads.
+    /// </summary>
+    internal static JgsValue[]? StructCatPieces(JgsValue[] pieces)
+    {
+        static bool Fieldless(JgsValue piece) =>
+            IsPlainStruct(piece) && piece.Dims is [0, 0] && piece.AsStructArray.FieldNames.Length == 0;
+
+        static bool DoubleEmpty(JgsValue piece) =>
+            piece.Type == JgsType.Array && piece.ArrayLength == 0 && !piece.IsCharMatrix && !piece.IsStringArray
+            && !piece.IsTime && !piece.IsCategorical && JgsBuiltins.ClassOf(piece, JgsDialect.Matlab) == "double";
+
+        if (pieces.Length == 0 || !Array.Exists(pieces, IsPlainStruct)
+            || !Array.TrueForAll(pieces, p => IsPlainStruct(p) || DoubleEmpty(p)))
+        {
+            return null;
+        }
+
+        JgsValue? model = Array.Find(pieces, p => IsPlainStruct(p) && !Fieldless(p));
+        List<string> fields = model is null ? [] : [.. model.AsStructArray.FieldNames];
+        var stood = new JgsValue[pieces.Length];
+        for (int i = 0; i < pieces.Length; i++)
+        {
+            JgsValue piece = pieces[i];
+            if (IsPlainStruct(piece) && !Fieldless(piece))
+            {
+                stood[i] = piece;
+                continue;
+            }
+
+            int[] dims = piece.Dims;
+            JgsValue empty = BuildStructArray([], fields, dims[0], dims.Length > 1 ? dims[1] : 1);
+            if (dims.Length > 2)
+            {
+                empty.ReshapeDims(dims);
+            }
+
+            stood[i] = empty;
+        }
+
+        return stood;
+    }
+
     /// <summary>The struct arrays joined along <paramref name="dim"/> (3 or more), as R2025b's cat joins them.</summary>
     internal JgsValue StructCatAlong(int dim, JgsValue[] pieces, int line, int col)
     {

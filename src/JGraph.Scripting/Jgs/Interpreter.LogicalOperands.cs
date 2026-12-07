@@ -112,6 +112,12 @@ internal sealed partial class Interpreter
     /// </summary>
     private static JgsValue? MatlabNotOperand(JgsValue operand, int line, int column)
     {
+        // ~me and not(me) (open item 375, ADR 0405, measured).
+        if (JgsBuiltins.ExceptionOperandRefusal(operand, null, line, column) is { } notAnException)
+        {
+            throw notAnException;
+        }
+
         if (operand.Type != JgsType.Sparse && JgsBuiltins.McAnyComplex(operand))
         {
             throw new JgsRuntimeException(line, column, "MATLAB:Not:operandsNotReal", "Operands must be real.");
@@ -270,7 +276,7 @@ internal sealed partial class Interpreter
         string? unconvertible = value.Type switch
         {
             JgsType.Cell => "cell",
-            JgsType.Struct => "struct",
+            JgsType.Struct => JgsBuiltins.IsExceptionValue(value) ? JgsBuiltins.ExceptionClassName : "struct", // me && true (open item 375, ADR 0405)
             JgsType.Function => "function_handle",
             JgsType.Table => value.AsTable.RowTimes is null ? "table" : "timetable", // open item 364 (ADR 0401), measured
             _ when value.IsStringArray => "string",

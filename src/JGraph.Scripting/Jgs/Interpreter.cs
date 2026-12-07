@@ -4227,6 +4227,12 @@ internal sealed partial class Interpreter
             return only; // [p] is p, as a bracket around one value is that value
         }
 
+        // An MException first, or a function handle beside one, takes the bracket (open item 375, ADR 0405).
+        if (Dialect.IsMatlab && ExceptionTakesBracket(rows))
+        {
+            return ConcatenateExceptions(rows, matrix);
+        }
+
         // An N-D piece, or numbers, logicals and text of more than one kind, join by R2025b's class
         // and shape rules (open item 346, ADR 0386).
         if (Dialect.ConcatenatesBrackets && Dialect.IsMatlab
@@ -4547,6 +4553,12 @@ internal sealed partial class Interpreter
         if (Dialect.ConcatenatesBrackets && elements is [{ Type: JgsType.External } only])
         {
             return only; // [p] is p, as a bracket around one value is that value
+        }
+
+        // An MException first, or a function handle beside one, takes the bracket (open item 375, ADR 0405).
+        if (Dialect.IsMatlab && ExceptionTakesBracket([elements]))
+        {
+            return ConcatenateExceptions([elements], array);
         }
 
         // An N-D piece, or numbers, logicals and text of more than one kind, join by R2025b's class
@@ -5692,6 +5704,14 @@ internal sealed partial class Interpreter
             && JgsBuiltins.EnumerationEquality(left, right, op == TokenType.EqualEqual, at.Line, at.Column) is { } named)
         {
             return named;
+        }
+
+        // MException compares element by element by value and has no other operator (open item 375, ADR 0405).
+        if (Dialect.IsMatlab && (JgsBuiltins.IsExceptionValue(left) || JgsBuiltins.IsExceptionValue(right)))
+        {
+            return op is TokenType.EqualEqual or TokenType.BangEqual
+                ? JgsBuiltins.ExceptionEquality(left, right, op == TokenType.BangEqual, at.Line, at.Column)
+                : throw JgsBuiltins.ExceptionOperandRefusal(left, right, at.Line, at.Column)!;
         }
 
         // An operator with a .NET value on either side is the type's own (ADR 0174): == and ~=
@@ -12382,6 +12402,12 @@ internal sealed partial class Interpreter
         if (value.Type == JgsType.Struct && (value.ClassName is null || JgsBuiltins.IsExceptionValue(value)) && value.IsStructArray && !value.IsNd)
         {
             return TransposedStructs(value);
+        }
+
+        // An N-D struct or MException array is refused as an N-D array is (open item 375, ADR 0405).
+        if (Dialect.IsMatlab && value.Type == JgsType.Struct && (value.ClassName is null || JgsBuiltins.IsExceptionValue(value)) && value.IsNd)
+        {
+            throw JgsBuiltins.NdTransposeRefusal(transpose.Line, transpose.Column);
         }
 
         if (value.Type != JgsType.Array)

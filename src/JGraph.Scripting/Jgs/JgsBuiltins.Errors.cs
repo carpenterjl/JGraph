@@ -225,7 +225,7 @@ internal static partial class JgsBuiltins
             ? "Not enough input arguments."
             : "No constructor 'MException' with matching signature found.";
         return new JgsRuntimeException(line, col, "MATLAB:UnableToConvert",
-            $"The following error occurred converting from {ClassOf(piece, dialect)} to MException:\n{reason}");
+            $"The following error occurred converting from {ConversionClassOf(piece, dialect)} to MException:\n{reason}"); // groot's class (open item 375, ADR 0405)
     }
 
     /// <summary>An MException with no stack — what a script builds when it calls <c>MException</c> itself.</summary>

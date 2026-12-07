@@ -1360,6 +1360,13 @@ internal static partial class JgsBuiltins
             string name = TextOf(given);
             given = interpreter.Resolver.Query(name, env).FirstOrDefault(Resolution.None).Value;
 
+            // MException's methods are no MATLAB file to R2025b (open item 375, ADR 0405).
+            if (interpreter.Dialect.IsMatlab && (given.Type != JgsType.Function || given.AsCallable is BuiltinFunction)
+                && ExceptionMethodCountRefusal(name, byName: true, line, col) is { } noFile)
+            {
+                throw noFile;
+            }
+
             // A name an import of the running code gives (P3, measured: nargin('f') under import
             // pkg.f is the member's count) - asked of the frame, where the imports are.
             if (interpreter.AnyImports && !name.Contains('.', StringComparison.Ordinal)
@@ -1389,6 +1396,19 @@ internal static partial class JgsBuiltins
         // A named handle answers for what it captured, which has a header — or a catalog entry — to read.
         if (given.Type == JgsType.Function && given.AsCallable is NamedHandle named)
         {
+            // @throw and @addCause name no function R2025b's nargin/nargout can see (open item 375, ADR 0405).
+            if (interpreter.Dialect.IsMatlab && named.Captured is BuiltinFunction captured
+                && ExceptionMethodCountRefusal(captured.Name, byName: false, line, col) is { } noFunction)
+            {
+                throw noFunction;
+            }
+
+            // nargin(@MException) and nargout(@MException) are -1 (open item 375, ADR 0405, measured).
+            if (interpreter.Dialect.IsMatlab && named.Captured is BuiltinFunction { Name: ExceptionClass })
+            {
+                return -1;
+            }
+
             given = JgsValue.Function(named.Captured);
         }
 
