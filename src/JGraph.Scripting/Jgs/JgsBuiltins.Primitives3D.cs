@@ -917,6 +917,12 @@ internal static partial class JgsBuiltins
     /// </summary>
     private static JgsValue LinePrimitive(IReadOnlyList<JgsValue> args, int line, int col)
     {
+        // A MATLAB-dialect line is R2025b's matlab.graphics.primitive.Line (open item 380, ADR 0419).
+        if (JgsRunningDialect.ThreadIsMatlab)
+        {
+            return MatlabLine380(args, line, col);
+        }
+
         // line() and line('XData', x, 'YData', y, â€¦) are the low-level form, which takes every
         // default, its colour, style and marker among them (open item 93, probe_93d).
         if (args.Count == 0 || IsTextScalar(args[0]))

@@ -32,8 +32,13 @@ internal static partial class JgsBuiltins
         DefineSilent("polarscatter", (args, line, col) => PolarScatter(args, line, col));
         DefineSilent("polarhistogram", (args, line, col) => PolarHistogram(args, line, col));
         DefineSilent("polarbubblechart", (args, line, col) => PolarBubbleChart(args, line, col));
-        DefineSilent("compass", (args, line, col) => Compass(args, line, col));
-        DefineSilent("feather", (args, line, col) => Feather(args, line, col));
+        // A MATLAB-dialect compass and feather are R2025b's compass.m and feather.m (open item 380, ADR 0419).
+        DefineSilent("compass", (args, line, col) => JgsRunningDialect.ThreadIsMatlab
+            ? MatlabCompass380(env, args, line, col)
+            : Compass(args, line, col));
+        DefineSilent("feather", (args, line, col) => JgsRunningDialect.ThreadIsMatlab
+            ? MatlabFeather380(env, args, line, col)
+            : Feather(args, line, col));
 
         // polar drew round a circle before polarplot was the name for it. It is the same chart, and
         // the only reason it is a separate registration is that a script that said polar should be
@@ -126,12 +131,6 @@ internal static partial class JgsBuiltins
         (double[] u, double[] v, IReadOnlyList<JgsValue> tail) =
             ArrowComponents("compass", rest, line, col);
 
-        // R2025b's compass is a line per arrow (open item 112).
-        if (JgsRunningDialect.ThreadIsMatlab)
-        {
-            return OnAxes(named, () => OnPolarAxes(() => MatlabArrowLines("compass", u, v, tail, line, col)));
-        }
-
         var bearings = new double[u.Length];
         var lengths = new double[u.Length];
         for (int i = 0; i < u.Length; i++)
@@ -155,12 +154,6 @@ internal static partial class JgsBuiltins
         (AxesModel? named, IReadOnlyList<JgsValue> rest) = PeelAxes(args);
         (double[] u, double[] v, IReadOnlyList<JgsValue> tail) =
             ArrowComponents("feather", rest, line, col);
-
-        // R2025b's feather is a line per arrow and a baseline (open item 112).
-        if (JgsRunningDialect.ThreadIsMatlab)
-        {
-            return OnAxes(named, () => MatlabArrowLines("feather", u, v, tail, line, col));
-        }
 
         return OnAxes(named, () => Handle(Arrows(
             "feather", Ramp1(u.Length), new double[u.Length], u, v, tail, line, col)));

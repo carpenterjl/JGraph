@@ -1,0 +1,131 @@
+CHK|fr_size|double[1 2] [4 1]|exact
+CHK|fr_isa|cell[1 2]{logical[1 1] 1;char[1 4]'line'}|exact
+CHK|fr_x1|double[1 6] [1 2 NaN 1.8 2 1.8]|exact
+CHK|fr_y1|double[1 6] [0 0 NaN 0.080000000000000002 0 -0.080000000000000002]|exact
+CHK|fr_x3|double[1 6] [3 6 NaN 5.4000000000000004 6 5.4000000000000004]|exact
+CHK|fr_base|cell[1 2]{double[1 2] [1 3];double[1 2] [0 0]}|exact
+CHK|fr_seats|double[1 4] [1 1 1 1]|exact
+CHK|fr_lims|cell[1 2]{double[1 2] [1 6];double[1 2] [-0.25 0.25]}|exact
+CHK|fr_col|cell[1 3]{double[1 2] [3 1];double[1 6] [2 0 NaN 0.40000000000000002 0 0.40000000000000002];double[1 2] [1 2]}|exact
+CHK|fr_spec|cell[3 1]{double[1 3] [1 0 0];double[1 3] [1 0 0];double[1 3] [1 0 0]}|exact
+CHK|fr_nv|cell[3 1]{double[1 1] 2;double[1 1] 2;double[1 1] 2}|exact
+CHK|fr_spec_nv|cell[3 2]{double[1 1] 2;double[1 1] 2;double[1 1] 2;char[1 1]':';char[1 1]':';char[1 1]':'}|exact
+CHK|fr_int|double[1 2] [3 1]|exact
+CHK|fr_logical|double[1 2] [3 1]|exact
+CHK|fr_empty|double[1 2] [1 1]|exact
+CHK|fr_char|MATLAB:feather:FirstNumericInput|exact
+CHK|fr_char_msg|First argument must be numeric.|exact
+CHK|fr_scalar|cell[1 1]{cell[2 1]{double[1 6] [1 3 NaN 2.6000000000000001 3 2.6000000000000001];double[1 2] [1 1]}}|exact
+CHK|fr_matrix|double[1 2] [5 1]|exact
+CHK|fr_two|double[1 2] [3 1]|exact
+CHK|fr_axes|cell[1 2]{double[1 2] [3 1];logical[1 1] 1}|exact
+CHK|cr_size|double[1 2] [3 1]|exact
+CHK|cr_isa|cell[1 2]{logical[1 1] 1;char[1 4]'line'}|exact
+CHK|cr_x2|double[1 5] [0 2 1.6000000000000001 2 1.6000000000000001]|exact
+CHK|cr_y2|double[1 5] [0 0 0.16 0 -0.16]|exact
+CHK|cr_seats|double[1 3] [1 1 1]|exact
+CHK|cr_spec|cell[1 3]{double[1 2] [2 1];double[1 3] [1 0 0];double[1 3] [1 0 0]}|exact
+CHK|cr_nv|MATLAB:compass:LengthMismatch|exact
+CHK|cr_nv_msg|X and Y must be same length.|exact
+CHK|cr_scalar|cell[1 2]{double[1 2] [1 1];double[1 5] [0 5 4 5 4]}|exact
+CHK|cr_int|double[1 2] [2 1]|exact
+CHK|cr_logical|double[1 2] [2 1]|exact
+CHK|cr_char|double[1 2] [2 1]|exact
+CHK|cr_empty|double[1 2] [0 1]|exact
+CHK|cr_none|MATLAB:narginchk:notEnoughInputs|exact
+CHK|cr_none_msg|Not enough input arguments.|exact
+CHK|cr_five|MATLAB:narginchk:tooManyInputs|exact
+CHK|cr_five_msg|Too many input arguments.|exact
+CHK|cr_three|double[1 2] [2 1]|exact
+CHK|cx_axes|cell[1 2]{logical[1 1] 1;char[1 4]'axes'}|exact
+CHK|cx_lims|cell[1 4]{double[1 2] [-3 3];double[1 2] [-3.4500000000000002 3.4500000000000002];char[1 6]'manual';char[1 6]'manual'}|exact
+CHK|cx_dar|cell[1 3]{double[1 3] [1 1 1];char[1 6]'manual';char[1 4]'auto'}|exact
+CHK|cx_vis|cell[1 5]{onoff off;onoff on;onoff on;char[1 7]'replace';logical[1 1] 0}|exact
+CHK|cx_view|double[1 2] [0 90]|exact
+CHK|cx_kids|double[1 1] 3|exact
+CHK|cx_allkids|double[1 1] 28|exact
+CHK|cx_types|char[1 140]'line,line,line,text,text,text,text,text,text,text,text,text,text,text,text,line,line,line,line,line,line,text,line,text,line,text,line,patch'|exact
+CHK|cx_hv|char[1 108]'on,on,on,off,off,off,off,off,off,off,off,off,off,off,off,off,off,off,off,off,off,off,off,off,off,off,off,off'|exact
+CHK|cx_prim|logical[1 12] [0 0 0 1 1 1 1 1 1 1 1 1]|exact
+CHK|cx_texts|char[1 54]'0/180/330/150/300/120/270/90/240/60/210/30/  3/  2/  1'|exact
+CHK|cx_textpos|double[15 3] [3.2999999999999998 0 0;-3.2999999999999998 0 0;2.8578999999999999 -1.6499999999999999 0;-2.8578999999999999 1.6499999999999999 0;1.6499999999999999 -2.8578999999999999 0;-1.6499999999999999 2.8578999999999999 0;0 -3.2999999999999998 0;0 3.2999999999999998 0;-1.6499999999999999 -2.8578999999999999 0;1.6499999999999999 2.8578999999999999 0;-2.8578999999999999 -1.6499999999999999 0;2.8578999999999999 1.6499999999999999 0;0.42449999999999999 3.0203000000000002 0;0.2853 2.0299999999999998 0;0.14610000000000001 1.0398000000000001 0]|exact
+CHK|cx_textha|char[1 98]'center,center,center,center,center,center,center,center,center,center,center,center,left,left,left'|exact
+CHK|cx_textva|char[1 104]'middle,middle,middle,middle,middle,middle,middle,middle,middle,middle,middle,middle,bottom,bottom,bottom'|exact
+CHK|cx_textfont|cell[1 3]{double[1 1] 10;char[1 4]'data';double[1 1] 10}|exact
+CHK|cx_gridn|double[1 1] 9|exact
+CHK|cx_gridls|char[1 17]'-,-,-,-,-,-,-,-,-'|exact
+CHK|cx_gridcolor|double[9 3] [0.85099999999999998 0.85099999999999998 0.85099999999999998;0.85099999999999998 0.85099999999999998 0.85099999999999998;0.85099999999999998 0.85099999999999998 0.85099999999999998;0.85099999999999998 0.85099999999999998 0.85099999999999998;0.85099999999999998 0.85099999999999998 0.85099999999999998;0.85099999999999998 0.85099999999999998 0.85099999999999998;0.85099999999999998 0.85099999999999998 0.85099999999999998;0.85099999999999998 0.85099999999999998 0.85099999999999998;0.85099999999999998 0.85099999999999998 0.85099999999999998]|exact
+CHK|cx_gridwidth|double[1 9] [1 1 1 1 1 1 1 1 1]|exact
+CHK|cx_gridpts|double[1 9] [2 2 2 2 2 2 101 101 101]|exact
+CHK|cx_gridsi|char[1 44]'none,none,none,none,none,none,none,none,none'|exact
+CHK|cx_spoke1|cell[1 2]{double[1 2] [3 -3];double[1 2] [0 0]}|exact
+CHK|cx_circle|cell[1 3]{double[1 1] 1;double[1 3] [1 0.998 0.99209999999999998];double[1 1] 1}|exact
+CHK|cx_patch|cell[1 5]{double[1 3] [1 1 1];double[1 3] [0.12939999999999999 0.12939999999999999 0.12939999999999999];double[1 1] 101;double[1 1] 3;onoff off}|div=ADR0419|diverges|cell[1 5]{double[1 3] [1 1 1];double[1 3] [0.251 0.251 0.251];double[1 1] 101;double[1 1] 3;onoff off}
+CHK|cx_lines|cell[1 3]{double[1 5] [0 3 2.3999999999999999 3 2.3999999999999999];double[1 5] [0 0 0.23999999999999999 0 -0.23999999999999999];double[1 1] 0.5}|div=ADR0419|diverges|cell[1 3]{double[1 5] [0 3 2.3999999999999999 3 2.3999999999999999];double[1 5] [0 0 0.23999999999999999 0 -0.23999999999999999];double[1 1] 1.5}
+CHK|cx_small|cell[1 3]{char[1 23]'  0.4/  0.3/  0.2/  0.1';double[1 2] [-0.40000000000000002 0.40000000000000002];double[1 2] [-0.46000000000000002 0.46000000000000002]}|exact
+CHK|cx_big|cell[1 3]{char[1 14]'  60/  40/  20';double[1 2] [-60 60];double[1 2] [-69 69]}|exact
+CHK|cx_two|cell[1 3]{char[1 19]'  2/  1.5/  1/  0.5';double[1 2] [-2 2];double[1 2] [-2.2999999999999998 2.2999999999999998]}|exact
+CHK|cx_five|cell[1 3]{char[1 19]'  5/  4/  3/  2/  1';double[1 2] [-5 5];double[1 2] [-5.75 5.75]}|exact
+CHK|cx_seven|cell[1 3]{char[1 15]'  8/  6/  4/  2';double[1 2] [-8 8];double[1 2] [-9.1999999999999993 9.1999999999999993]}|exact
+CHK|cx_hold|cell[1 6]{double[1 1] 3;double[1 1] 3;onoff on;double[1 2] [0 3];char[1 4]'auto';logical[1 1] 1}|exact
+CHK|cx_ax|cell[1 3]{logical[1 1] 1;onoff off;char[1 1]'-'}|div=ADR0419|diverges|cell[1 3]{logical[1 1] 1;onoff off;char[1 1]':'}
+CHK|cx_replot|cell[1 5]{onoff on;char[1 4]'auto';double[1 1] 1;char[1 4]'auto';double[1 2] [1 3]}|exact
+CHK|cx_spec|cell[1 3]{double[1 3] [1 0 0];char[1 2]'--';double[1 2] [1 2]}|div=ADR0419|diverges|cell[1 3]{double[1 3] [1 0 0];char[1 2]'--';double[1 2] [0 0]}
+CHK|cx_next|cell[1 2]{double[1 2] [1 1];double[1 1] 3}|exact
+CHK|ln_isa|cell[1 4]{logical[1 1] 1;logical[1 1] 0;char[1 4]'line';logical[1 1] 1}|exact
+CHK|ln_xyz|cell[1 3]{double[1 2] [0 1];double[1 2] [0 1];double[1 0]}|exact
+CHK|ln_look|cell[1 6]{double[1 3] [0.12941176470588237 0.12941176470588237 0.12941176470588237];char[1 1]'-';double[1 1] 0.5;char[1 4]'none';char[1 4]'none';char[1 4]'auto'}|div=ADR0419|diverges|cell[1 6]{double[1 3] [0.25098039215686274 0.25098039215686274 0.25098039215686274];char[1 1]'-';double[1 1] 1.5;char[1 4]'none';char[1 4]'none';char[1 4]'auto'}
+CHK|ln_fields|char[1 424]'Color,ColorMode,XData,YData,LineStyle,LineStyleMode,LineWidth,Marker,MarkerMode,MarkerSize,MarkerEdgeColor,MarkerFaceColor,Clipping,MarkerIndices,AlignVertexCenters,LineJoin,ZData,Children,Parent,Visible,HandleVisibility,ButtonDownFcn,ContextMenu,BusyAction,BeingDeleted,Interruptible,CreateFcn,DeleteFcn,Type,Tag,UserData,Selected,SelectionHighlight,HitTest,PickableParts,DisplayName,Annotation,AffectAutoLimits,SeriesIndex'|exact
+CHK|ln_get|char[1 424]'Color,ColorMode,XData,YData,LineStyle,LineStyleMode,LineWidth,Marker,MarkerMode,MarkerSize,MarkerEdgeColor,MarkerFaceColor,Clipping,MarkerIndices,AlignVertexCenters,LineJoin,ZData,Children,Parent,Visible,HandleVisibility,ButtonDownFcn,ContextMenu,BusyAction,BeingDeleted,Interruptible,CreateFcn,DeleteFcn,Type,Tag,UserData,Selected,SelectionHighlight,HitTest,PickableParts,DisplayName,Annotation,AffectAutoLimits,SeriesIndex'|exact
+CHK|ln_set|char[1 395]'Color,ColorMode,XData,YData,LineStyle,LineStyleMode,LineWidth,Marker,MarkerMode,MarkerSize,MarkerEdgeColor,MarkerFaceColor,Clipping,MarkerIndices,AlignVertexCenters,LineJoin,ZData,Children,Parent,Visible,HandleVisibility,ButtonDownFcn,ContextMenu,BusyAction,Interruptible,CreateFcn,DeleteFcn,Tag,UserData,Selected,SelectionHighlight,HitTest,PickableParts,DisplayName,AffectAutoLimits,SeriesIndex'|exact
+CHK|ln_props|char[1 424]'Color,ColorMode,XData,YData,LineStyle,LineStyleMode,LineWidth,Marker,MarkerMode,MarkerSize,MarkerEdgeColor,MarkerFaceColor,Clipping,MarkerIndices,AlignVertexCenters,LineJoin,ZData,Children,Parent,Visible,HandleVisibility,ButtonDownFcn,ContextMenu,BusyAction,BeingDeleted,Interruptible,CreateFcn,DeleteFcn,Type,Tag,UserData,Selected,SelectionHighlight,HitTest,PickableParts,DisplayName,Annotation,AffectAutoLimits,SeriesIndex'|exact
+CHK|ln_isprop|cell[1 4]{logical[1 1] 1;logical[1 1] 0;logical[1 1] 0;logical[1 1] 1}|exact
+CHK|ln_axes|cell[1 2]{double[1 1] 1;logical[1 1] 1}|exact
+CHK|ln_bare2|cell[1 2]{char[1 4]'none';double[1 3] [0.12941176470588237 0.12941176470588237 0.12941176470588237]}|div=ADR0419|diverges|cell[1 2]{char[1 4]'none';double[1 3] [0.25098039215686274 0.25098039215686274 0.25098039215686274]}
+CHK|ln_after_bare|cell[1 3]{double[1 1] 1;double[1 3] [0.066000000000000003 0.443 0.745];char[1 4]'auto'}|div=ADR0419|diverges|cell[1 3]{double[1 1] 1;double[1 3] [0 0.44705882352941179 0.74117647058823533];char[1 4]'auto'}
+CHK|ln_nv|cell[1 3]{char[1 4]'none';double[1 2] [0 1];double[1 2] [1 2]}|exact
+CHK|ln_xonly|cell[1 2]{double[1 3] [1 2 3];double[1 2] [0 1]}|div=ADR0419|diverges|char[1 26]'JGraph:line:lengthMismatch'
+CHK|ln_kept|cell[1 4]{double[1 1] 2;logical[1 1] 1;char[1 7]'replace';logical[1 1] 0}|exact
+CHK|ln_seat|cell[1 3]{double[1 3] [0.86599999999999999 0.32900000000000001 0];double[1 1] 2;char[1 4]'auto'}|div=ADR0419|diverges|cell[1 3]{double[1 3] [0.85098039215686272 0.32549019607843138 0.098039215686274508];double[1 1] 2;char[1 4]'auto'}
+CHK|ln_seat2|cell[1 2]{double[1 3] [0.92900000000000005 0.69399999999999995 0.125];double[1 1] 3}|div=ADR0419|diverges|cell[1 2]{double[1 3] [0.92941176470588238 0.69411764705882351 0.12549019607843137];double[1 1] 3}
+CHK|ln_replot|cell[1 3]{double[1 1] 1;logical[1 1] 0;double[1 1] 1}|exact
+CHK|ln_matrix|cell[1 5]{double[1 2] [2 1];double[1 2] [1 3];double[1 2] [2 4];double[1 2] [5 7];double[1 2] [1 2]}|exact
+CHK|ln_matrix_isa|logical[1 1] 1|exact
+CHK|ln_vecmat|cell[2 1]{double[1 2] [1 3];double[1 2] [2 4]}|exact
+CHK|ln_matvec|cell[2 1]{double[1 2] [1 3];double[1 2] [2 4]}|exact
+CHK|ln_rowcol|double[1 2] [1 1]|exact
+CHK|ln_mat3|cell[2 1]{double[1 2] [1 2];double[1 2] [1 2]}|exact
+CHK|ln_scalar|cell[1 2]{double[1 1] 1;double[1 1] 2}|exact
+CHK|ln_empty|double[1 2] [0 1]|exact
+CHK|ln_axes_arg|cell[1 5]{logical[1 1] 1;double[1 3] [1 0 0];logical[1 1] 1;double[1 1] 1;char[1 6]'manual'}|exact
+CHK|ln_after_given|double[1 1] 2|exact
+CHK|ln_nv_parent|cell[1 4]{logical[1 1] 1;double[1 2] [1 2];double[1 2] [5 6];double[1 1] 2}|exact
+CHK|ln_3d|cell[1 3]{logical[1 1] 1;double[1 2] [5 6];double[1 2] [0 90]}|exact
+CHK|ln_opts|cell[1 2]{double[1 3] [0 1 0];char[1 2]'--'}|exact
+CHK|ln_fresh|cell[1 5]{double[1 2] [1 3];double[1 2] [3 6];onoff off;char[1 7]'replace';double[1 1] 1}|exact
+CHK|ln_findobj|double[1 1] 1|exact
+CHK|ln_dn|cell[1 2]{char[0 0]'';onoff on}|exact
+CHK|ln_legend|cell[1 1]{char[1 5]'data1'}|exact
+CHK|ln_modes|cell[1 4]{double[1 1] 1;char[1 4]'auto';char[1 4]'auto';char[1 4]'auto'}|exact
+CHK|ln_si2|cell[1 2]{double[1 3] [0.86599999999999999 0.32900000000000001 0];double[1 3] [0.86599999999999999 0.32900000000000001 0]}|div=ADR0419|diverges|cell[1 2]{double[1 3] [0.85098039215686272 0.32549019607843138 0.098039215686274508];double[1 3] [0.85098039215686272 0.32549019607843138 0.098039215686274508]}
+CHK|ln_si_none|cell[1 2]{char[1 4]'none';double[1 3] [0.12941176470588237 0.12941176470588237 0.12941176470588237]}|div=ADR0419|diverges|cell[1 2]{char[1 4]'none';double[1 3] [0.25098039215686274 0.25098039215686274 0.25098039215686274]}
+CHK|ln_then_plot|cell[1 2]{double[1 1] 1;double[1 1] 1}|exact
+CHK|ln_hold_plot|double[1 1] 3|exact
+CHK|ln_nextplot|cell[1 2]{char[1 7]'replace';double[1 1] 3}|exact
+CHK|ln_fig_parent|MATLAB:handle_graphics:exceptions:HandleGraphicsException|exact
+CHK|ln_fig_parent_msg|Line cannot be a child of Figure.|exact
+CHK|ln_badname|MATLAB:hg:InvalidProperty|exact
+CHK|ln_badname_msg|Unrecognized property Foo for class Line.|exact
+CHK|ln_badspec|MATLAB:plot3:InvalidThirdInput|exact
+CHK|ln_badspec_msg|Invalid data argument.|exact
+CHK|ln_one|MATLAB:plot:minrhs|exact
+CHK|ln_one_msg|Not enough input arguments.|exact
+CHK|ln_plot_still_chart|cell[1 4]{logical[1 1] 1;logical[1 1] 0;double[1 1] 50;logical[1 1] 1}|exact
+CHK|ic_row|double[1 2 3] nd [0.38039215686274508 0.3843137254901961 0.38039215686274508 0.3843137254901961 0.38039215686274508 0.3843137254901961]|exact
+CHK|ic_codes|double[1 3 3] nd [1 0 0 0 1 0 0 0 1]|exact
+CHK|ic_clamp|double[1 1 3] nd [1 1 1]|exact
+CHK|ic_matrix|double[1 3] [2 2 3]|exact
+CHK|ic_matrix_vals|double[4 3] [0.38039215686274508 0.38039215686274508 0.38039215686274508;0.38823529411764707 0.38823529411764707 0.38823529411764707;0.3843137254901961 0.3843137254901961 0.3843137254901961;0.39215686274509803 0.39215686274509803 0.39215686274509803]|exact
+CHK|ic_empty|double[1 3] [0 0 3]|exact
+CHK|ic_three|cell[1 4]{double[1 2] [1 1];double[1 1] 0.59999999999999998;double[1 1] 0;double[1 1] 0}|exact
+CHK|ic_double|double[1 1 3] nd [0.37647058823529411 0.37647058823529411 0.37647058823529411]|exact

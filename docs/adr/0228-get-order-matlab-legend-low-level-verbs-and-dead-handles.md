@@ -129,13 +129,16 @@ deleted is dead — then caught two verbs that had been drawing only their last 
   ruler's `UserData` reads; R2025b's ruler has none.
 - **`xlim` and `ylim` of a datetime or duration ruler answer numbers**, not datetimes or durations.
 - **A categorical band is refused**; R2025b draws it.
-- **`SeriesIndex` `'none'` on a line or scatter is refused.**
+- **`SeriesIndex` `'none'` on a scatter is refused.**
 - **`hggroup` and `hgtransform` are not counted among the axes' children.**
 - **`legend show`, `toggle` and `boxoff` answer the legend's number**; R2025b's answer the `Legend`
   object (ADR 0051), and a `Visible` or `Box` read displays as `OnOffSwitchState` where this build's
   is a char row.
 - **Padded limits (ADR 0073) apply to a patch** as to any data: `[0.75 6.25]` where R2025b's are
   `[1 6]`.
+
+Closed since: **`SeriesIndex` `'none'` on a line was refused.** A line in MATLAB code takes it,
+gives up its seat and reads the axes' ink while its colour is automatic (ADR 0419, open item 380).
 
 ## Consequences
 

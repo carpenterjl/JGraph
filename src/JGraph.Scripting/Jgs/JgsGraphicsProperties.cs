@@ -393,8 +393,19 @@ internal static partial class JgsGraphicsProperties
     private static void AddDrawnChildren(List<GraphObject> children, AxesModel axes)
     {
         (List<JgsGraphicsGroup>? top, HashSet<GraphObject>? held) = GroupsIn(axes);
+
+        // In a MATLAB-dialect script a text stands among the series where it was made, as R2025b's
+        // children do (open item 380, ADR 0419: polar.m's rings and their labels); each list keeps
+        // its own order, restacked or not.
+        bool interleaved = JgsRunningDialect.ThreadIsMatlab;
         if (held is null)
         {
+            if (interleaved)
+            {
+                children.AddRange(ByCreation(axes.Plots, axes.Annotations, axes.Lights));
+                return;
+            }
+
             children.AddRange(axes.Plots);
             children.AddRange(axes.Annotations);
             children.AddRange(axes.Lights);
@@ -402,9 +413,20 @@ internal static partial class JgsGraphicsProperties
         }
 
         var drawn = new List<GraphObject>();
-        drawn.AddRange(axes.Plots.Where(plot => !held.Contains(plot)));
-        drawn.AddRange(axes.Annotations.Where(text => !held.Contains(text)));
-        drawn.AddRange(axes.Lights.Where(light => !held.Contains(light)));
+        if (interleaved)
+        {
+            drawn.AddRange(ByCreation(
+                [.. axes.Plots.Where(plot => !held.Contains(plot))],
+                [.. axes.Annotations.Where(text => !held.Contains(text))],
+                [.. axes.Lights.Where(light => !held.Contains(light))]));
+        }
+        else
+        {
+            drawn.AddRange(axes.Plots.Where(plot => !held.Contains(plot)));
+            drawn.AddRange(axes.Annotations.Where(text => !held.Contains(text)));
+            drawn.AddRange(axes.Lights.Where(light => !held.Contains(light)));
+        }
+
         foreach (JgsGraphicsGroup group in top ?? [])
         {
             // Before the first object made after it; a group read back from a document stands where
@@ -655,6 +677,13 @@ internal static partial class JgsGraphicsProperties
                 MoveToAxes(member, axes);
                 return;
             default:
+                // R2025b's refusal in MATLAB code: "Line cannot be a child of Figure." (open item 380, ADR 0419).
+                if (MatlabClassWord(member, full: false) is { } word)
+                {
+                    throw new JgsRuntimeException(line, col, "MATLAB:handle_graphics:exceptions:HandleGraphicsException",
+                        $"{word} cannot be a child of {JgsGraphicsCallbackValues.ClassWord(owner.Target)}.");
+                }
+
                 throw new JgsRuntimeException(line, col,
                     $"A drawn object belongs to an axes or a group, not to a {owner.TypeName}.");
         }
@@ -1723,7 +1752,10 @@ internal static partial class JgsGraphicsProperties
             Put(table, "Color",
                 entry => ColorRow(JgsBuiltins.ResolveSeriesColor((LinePlot)entry.Target)),
                 (entry, value, line, col) =>
-                    ((LinePlot)entry.Target).Color = JgsBuiltins.OptionColor(value, line, col, "line"));
+                {
+                    ((LinePlot)entry.Target).Color = JgsBuiltins.OptionColor(value, line, col, "line");
+                    NoteLineColorWritten380(entry.Target); // open item 380, ADR 0419
+                });
             Put(table, "LineStyle",
                 entry => JgsValue.Str(JgsBuiltins.DashWord(((LinePlot)entry.Target).DashStyle)),
                 (entry, value, line, col) =>

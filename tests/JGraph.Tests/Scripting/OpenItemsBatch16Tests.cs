@@ -109,13 +109,15 @@ public class OpenItemsBatch16Tests : IDisposable
     [Fact]
     public async Task AMatlabCompassIsALinePerArrowAndAFeatherAddsItsBaseline()
     {
+        // Since open item 380 (ADR 0419) through polar.m into Cartesian axes: the three arrows are
+        // the visible children, the rings and spokes hidden primitive lines beside them.
         await Runs("""
             figure('Visible', 'off');
             compass([1 2 3], [1 -1 0]);
             """);
 
-        Assert.Equal(3, JG.Gca().Plots.OfType<LinePlot>().Count());
-        Assert.True(JG.Gca().IsPolar);
+        Assert.Equal(3, JG.Gca().Plots.OfType<LinePlot>().Count(static p => !JgsBuiltins.IsPrimitiveLine380(p)));
+        Assert.False(JG.Gca().IsPolar);
 
         await Runs("""
             figure('Visible', 'off');

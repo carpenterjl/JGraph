@@ -801,6 +801,28 @@ internal static partial class JgsGraphicsProperties
             "~PickablePartsMode Position ~PositionMode Selected ~SelectedMode SelectionHighlight " +
             "~SelectionHighlightMode ~Serializable ~SerializableMode Style ~StyleMode Tag ~TagMode " +
             "^Type ~UIContextMenu UserData Visible ~VisibleMode"),
+        ("matlab.graphics.primitive.Line",
+            "AffectAutoLimits ~AffectAutoLimitsMode ~AffectsAutoLimits AlignVertexCenters " +
+            "~AlignVertexCentersMode ~ALimInclude ~ALimIncludeMode ^Annotation ~ApplicationData " +
+            "~Behavior ~BehaviorMode ^BeingDeleted BusyAction ButtonDownFcn ~ButtonDownFcnMode " +
+            "Children ~ChildrenMode ~CLimInclude ~CLimIncludeMode Clipping ~ClippingMode Color " +
+            "ColorMode ContextMenu ~Copyable CreateFcn ~CreateFcnMode ~DefaultPropMap_Internal " +
+            "DeleteFcn ~DeleteFcnMode ~Description ~DescriptionMode ~DimensionNames " +
+            "~DimensionNamesMode DisplayName ~DisplayNameMode ~Edge ~EdgeDetailLimit " +
+            "~EdgeDetailLimitMode ~EdgeDetailReductionMethod ~EdgeDetailReductionMethodMode " +
+            "~EraseMode ~ErrorCallback ~ErrorCallbackMode HandleVisibility ~HandleVisibilityMode " +
+            "~HelpTopicKey ~HelpTopicKeyMode ~HG1Erase ~HG1EraseMode HitTest ~HitTestMode ~Internal " +
+            "Interruptible ~IsContainer ~IsContainerMode ~LegendDisplay ~LegendDisplayMode LineJoin " +
+            "~LineJoinMode ~LineSmoothing ~LineSmoothingMode LineStyle LineStyleMode LineWidth " +
+            "~LineWidthMode Marker ~MarkerAnchorPointClipping ~MarkerAnchorPointClippingMode " +
+            "MarkerEdgeColor ~MarkerEdgeColorMode MarkerFaceColor ~MarkerFaceColorMode ~MarkerHandle " +
+            "MarkerIndices ~MarkerIndicesMode MarkerMode MarkerSize ~MarkerSizeMode ~NodeChildren " +
+            "~NodeParent Parent ~ParentMode PickableParts ~PickablePartsMode Selected ~SelectedMode " +
+            "~SelectionHandle SelectionHighlight ~SelectionHighlightMode ~Serializable " +
+            "~SerializableMode SeriesIndex ~SeriesIndexMode Tag ~TagMode ^Type ~UIContextMenu " +
+            "UserData Visible ~VisibleMode ~WideLineRenderMethod ~WideLineRenderMethodMode XData " +
+            "~XDataCache ~XDataMode ~XLimInclude ~XLimIncludeMode YData ~YDataCache ~YDataMode " +
+            "~YLimInclude ~YLimIncludeMode ZData ~ZDataCache ~ZDataMode ~ZLimInclude ~ZLimIncludeMode"),
         ("matlab.graphics.primitive.Patch",
             "AlignVertexCenters ~AlignVertexCentersMode ~ALimInclude ~ALimIncludeMode " +
             "AlphaDataMapping ~AlphaDataMappingMode AmbientStrength ~AmbientStrengthMode ^Annotation " +
@@ -2260,5 +2282,26 @@ internal static partial class JgsGraphicsProperties
         ("matlab.graphics.layout.Text", "Color", ""),
         ("matlab.graphics.layout.Text", "Visible", "on\toff"),
         ("matlab.graphics.layout.Text", "HandleVisibility", "on\tcallback\toff"),
+        ("matlab.graphics.primitive.Line", "Color", ""),
+        ("matlab.graphics.primitive.Line", "ColorMode", "auto\tmanual"),
+        ("matlab.graphics.primitive.Line", "LineStyle", "-\t--\t:\t-.\tnone"),
+        ("matlab.graphics.primitive.Line", "LineStyleMode", "auto\tmanual"),
+        ("matlab.graphics.primitive.Line", "Marker", "+\to\t*\t.\tx\tsquare\tdiamond\tv\t^\t>\t<\tpentagram\thexagram\t|\t_\tnone"),
+        ("matlab.graphics.primitive.Line", "MarkerMode", "auto\tmanual"),
+        ("matlab.graphics.primitive.Line", "MarkerEdgeColor", "auto\tnone"),
+        ("matlab.graphics.primitive.Line", "MarkerFaceColor", "auto\tnone"),
+        ("matlab.graphics.primitive.Line", "Clipping", "on\toff"),
+        ("matlab.graphics.primitive.Line", "AlignVertexCenters", "on\toff"),
+        ("matlab.graphics.primitive.Line", "LineJoin", "chamfer\tmiter\tround"),
+        ("matlab.graphics.primitive.Line", "Visible", "on\toff"),
+        ("matlab.graphics.primitive.Line", "HandleVisibility", "on\tcallback\toff"),
+        ("matlab.graphics.primitive.Line", "BusyAction", "queue\tcancel"),
+        ("matlab.graphics.primitive.Line", "Interruptible", "on\toff"),
+        ("matlab.graphics.primitive.Line", "Selected", "on\toff"),
+        ("matlab.graphics.primitive.Line", "SelectionHighlight", "on\toff"),
+        ("matlab.graphics.primitive.Line", "HitTest", "on\toff"),
+        ("matlab.graphics.primitive.Line", "PickableParts", "visible\tnone\tall"),
+        ("matlab.graphics.primitive.Line", "AffectAutoLimits", "on\toff"),
+        ("matlab.graphics.primitive.Line", "SeriesIndex", "none"),
     ];
 }

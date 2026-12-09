@@ -104,6 +104,9 @@ internal static partial class JgsGraphicsClasses
         // The rectangle annotation keys "rectangle"; a drawn rectangle answers the same type word
         // here but is R2025b's matlab.graphics.primitive.Rectangle (probe pa_groups).
         PatchPlot drawn when JgsBuiltins.RectangleShapeOf(drawn) is not null => "rectangleprim",
+
+        // What line makes in MATLAB code is matlab.graphics.primitive.Line (open item 380, ADR 0419).
+        PlotObject made when JgsBuiltins.IsPrimitiveLine380(made) => "lineprim",
         PiePlot => "piechart",
         _ => JgsGraphicsProperties.TypeNameOf(target),
     };

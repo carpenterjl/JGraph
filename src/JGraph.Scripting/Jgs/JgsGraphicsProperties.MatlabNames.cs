@@ -137,6 +137,10 @@ internal static partial class JgsGraphicsProperties
         "matlab.graphics.axis.decorator.NumericRuler" => "matlab.graphics.axis.decorator.CategoricalRuler",
         Chart + "categorical.Histogram" => Chart + "Histogram",
         Chart + "Histogram" => Chart + "categorical.Histogram",
+
+        // What line makes lacks the chart line's own names, which it refuses as R2025b's does (open
+        // item 380, ADR 0419); a chart line has every name the primitive one has, so only this way.
+        Primitive + "Line" => Chart + "Line",
         _ => null,
     };
 
@@ -249,6 +253,7 @@ internal static partial class JgsGraphicsProperties
         JgsGraphicsGroup { Transforms: true } => [Primitive + "Transform"],
         JgsGraphicsGroup => [Primitive + "Group"],
         JgsTextLabel => [Primitive + "Text"],
+        PlotObject drawn when JgsBuiltins.IsPrimitiveLine380(drawn) => [Primitive + "Line"], // open item 380, ADR 0419
         LinePlot { Steps: not StepMode.None } => [Chart + "Stair"],
         PlotObject animated when JgsBuiltins.AnimatedCapOf(animated) is not null => ["matlab.graphics.animation.AnimatedLine"],
         LinePlot or Line3DPlot => InPolar(target)

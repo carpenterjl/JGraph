@@ -9,9 +9,10 @@ namespace JGraph.Tests.Scripting;
 /// <summary>
 /// M56 wave D: the four verbs that draw what the object model already had. Since open item 112
 /// (ADR 0229) <c>compass</c> and <c>feather</c> are R2025b's: a line per arrow, five points each
-/// from <c>compass.m</c>'s arrow, on one colour-order seat, with <c>feather</c>'s baseline;
-/// <c>polar</c> is <c>polarplot</c> under its older name, and <c>polarbubblechart</c> is
-/// <c>bubblechart</c>'s sizing read round a circle.
+/// from <c>compass.m</c>'s arrow, on one colour-order seat, with <c>feather</c>'s baseline; since
+/// open item 380 (ADR 0419) <c>compass</c> draws through <c>polar.m</c> into Cartesian axes and both
+/// take one real argument. <c>polar</c> is <c>polarplot</c> under its older name, and
+/// <c>polarbubblechart</c> is <c>bubblechart</c>'s sizing read round a circle.
 /// </summary>
 [Collection("JG facade")]
 public class MatlabCompassFeatherTests : IDisposable
@@ -45,7 +46,8 @@ public class MatlabCompassFeatherTests : IDisposable
 
     /// <summary>
     /// A line per arrow, each the five points of compass.m's arrow turned and scaled by its reading,
-    /// read on the polar axes as angles and radii; all of them on the first one's seat.
+    /// drawn back in Cartesian coordinates on the plain axes polar.m leaves hidden; all of them on
+    /// the first one's seat.
     /// </summary>
     [Fact]
     public async Task CompassDrawsALinePerArrowFromTheMiddleOnOneSeat()
@@ -57,18 +59,46 @@ public class MatlabCompassFeatherTests : IDisposable
             disp(size(h));
             disp(get(h(1), 'Type'));
             disp(numel(get(h(1), 'XData')));
-            disp(round(get(h(2), 'YData') * 1000) / 1000);
             disp(round(get(h(2), 'XData') * 1000) / 1000);
+            disp(round(get(h(2), 'YData') * 1000) / 1000);
             disp(isequal(get(h(1), 'Color'), get(h(3), 'Color')));
             disp(get(h(3), 'SeriesIndex'));
+            disp(strcmp(get(gca, 'Visible'), 'off'));
             """);
 
         Assert.Equal(
             new[]
             {
-                "polaraxes", "[3, 1]", "line", "5", "[0, 2, 1.608, 2, 1.608]",
-                "[0, 1.571, 1.67, 1.571, 1.471]", "true", "1",
+                "axes", "[3, 1]", "line", "5", "[0, 0, -0.16, 0, 0.16]",
+                "[0, 2, 1.6, 2, 1.6]", "true", "1", "true",
             },
+            _output.NormalLines);
+    }
+
+    /// <summary>
+    /// polar.m's furniture, with hidden handles: a ring and a label per radial tick, six spokes,
+    /// twelve angle labels and the background patch; the axes squared and hidden.
+    /// </summary>
+    [Fact]
+    public async Task CompassDrawsPolarFurnitureIntoCartesianAxes()
+    {
+        await RunAsserting("""
+            figure(1);
+            c = compass(1:3);
+            ax = gca;
+            k = allchild(ax);
+            disp(numel(ax.Children));
+            disp(numel(k));
+            disp(nnz(strcmp(get(k, 'Type'), 'text')));
+            disp(nnz(strcmp(get(k, 'Type'), 'patch')));
+            disp(ax.DataAspectRatio);
+            disp(ax.XLim);
+            disp(isa(k(end - 1), 'matlab.graphics.primitive.Line'));
+            disp(get(k(end - 1), 'SeriesIndex'));
+            """);
+
+        Assert.Equal(
+            new[] { "3", "28", "15", "1", "[1, 1, 1]", "[-3, 3]", "true", "none" },
             _output.NormalLines);
     }
 
@@ -85,8 +115,8 @@ public class MatlabCompassFeatherTests : IDisposable
             disp(numel(c));
             r = get(c(1), 'YData');
             disp(round(r(2) * 1000) / 1000);
-            r = get(c(2), 'YData');
-            disp(r(2));
+            r = get(c(2), 'XData');
+            disp(round(r(2) * 1000) / 1000);
 
             figure(2);
             p = polarplot([1+1i, -2]);
@@ -94,7 +124,7 @@ public class MatlabCompassFeatherTests : IDisposable
             """);
 
         Assert.Equal(
-            new[] { "2", "1.414", "2", "[0.785, 3.142]" },
+            new[] { "2", "1", "-2", "[0.785, 3.142]" },
             _output.NormalLines);
     }
 
@@ -127,15 +157,19 @@ public class MatlabCompassFeatherTests : IDisposable
             _output.NormalLines);
     }
 
+    /// <summary>
+    /// More than R2025b's four arguments is this build's own form: a spec and name/value pairs after
+    /// the components reach every arrow, and an axes handle aims them without making it current.
+    /// </summary>
     [Fact]
     public async Task TheLineSpecAndTheOptionTailBothReachTheArrowsAndAnAxesHandleAimsThem()
     {
         await RunAsserting("""
             figure(1);
             subplot(2, 1, 1);
-            first = polaraxes;
+            first = gca;
             subplot(2, 1, 2);
-            second = polaraxes;
+            second = gca;
 
             h = compass(first, [1 1], [1 -1], 'LineWidth', 3, 'ShowArrowHead', 'off');
             disp(gca == second);
@@ -217,15 +251,41 @@ public class MatlabCompassFeatherTests : IDisposable
             _output.NormalLines);
     }
 
+    /// <summary>One real array is R2025b's <c>real(z)</c> and <c>imag(z)</c>: arrows along the x axis.</summary>
     [Fact]
-    public async Task OneComponentArrayIsNotEnoughForAnArrow()
+    public async Task OneRealArrayIsArrowsAlongTheXAxis()
+    {
+        await RunAsserting("""
+            figure(1);
+            c = compass([1 2]);
+            disp(size(c));
+            disp(round(get(c(2), 'XData') * 1000) / 1000);
+            figure(2);
+            f = feather([1 2]);
+            disp(size(f));
+            disp(round(get(f(2), 'XData') * 1000) / 1000);
+            """);
+
+        Assert.Equal(
+            new[] { "[2, 1]", "[0, 2, 1.6, 2, 1.6]", "[3, 1]", "[2, 4, NaN, 3.6, 4, 3.6]" },
+            _output.NormalLines);
+    }
+
+    /// <summary>A char is refused by feather.m in its own words, and a polar axes by polar.m.</summary>
+    [Fact]
+    public async Task FeatherRefusesTextAndCompassRefusesAPolarAxes()
     {
         string message = await RunExpectingFailure("""
             figure(1);
-            compass([1 2]);
+            feather('ab');
             """);
+        Assert.Contains("First argument must be numeric.", message, StringComparison.Ordinal);
 
-        Assert.Contains("compass(u, v)", message, StringComparison.Ordinal);
+        message = await RunExpectingFailure("""
+            figure(1);
+            compass(polaraxes, [1 2]);
+            """);
+        Assert.Contains("POLAR is not compatible with the PolarAxes class.", message, StringComparison.Ordinal);
     }
 
     [Fact]

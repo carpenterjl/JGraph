@@ -329,6 +329,19 @@ internal static partial class JgsBuiltins
 
         define("ind2rgb", (args, line, col) =>
         {
+            // ind2rgbPreProcess reads a char plane as double(a) + 1, as any plane that is not
+            // floating (open item 385, ADR 0419).
+            if (dialect == JgsDialect.Matlab && args.Count == 2 && Ind2rgbCharPlane385(args[0]) is { } codes)
+            {
+                if (codes.ArrayLength == 0)
+                {
+                    int[] empty = JgsMatrix.DimsOf(codes);
+                    return JgsMatrix.FromColumnMajorDims([], [empty[0], empty.Length > 1 ? empty[1] : 0, 3]);
+                }
+
+                args = [codes, args[1]];
+            }
+
             Arity("ind2rgb", args, 2, line, col);
             (double[] indices, int height, int width, bool fromMatrix) =
                 IndexPlane("ind2rgb", args, 0, line, col, dialect);

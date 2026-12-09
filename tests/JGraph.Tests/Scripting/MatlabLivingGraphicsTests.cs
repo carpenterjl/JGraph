@@ -382,7 +382,8 @@ public class MatlabLivingGraphicsTests : IDisposable
     [Fact]
     public void AnObjectCannotBeGivenAParentThatCannotHoldIt()
     {
-        Assert.Contains("belongs to an axes or a group",
+        // R2025b's words in MATLAB code (open item 380, ADR 0419).
+        Assert.Contains("Line cannot be a child of Figure.",
             Error("figure(1); a = plot(1:3); set(a, 'Parent', gcf);"));
     }
 

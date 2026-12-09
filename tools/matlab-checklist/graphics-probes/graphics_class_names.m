@@ -11,6 +11,7 @@ h{end+1} = f;
 h{end+1} = groot; % the root's names and order (open item 109)
 h{end+1} = ax;
 h{end+1} = plot(ax, 1:3);
+h{end+1} = line(ax, [0 1], [0 1]); % line() is a primitive line (open item 380, ADR 0419)
 h{end+1} = text(ax, 1, 1, 'a');
 h{end+1} = patch(ax, [0 1 1], [0 0 1], 'r');
 h{end+1} = surface(ax, magic(3));

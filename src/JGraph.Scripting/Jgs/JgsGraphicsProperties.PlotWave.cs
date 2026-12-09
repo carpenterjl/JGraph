@@ -154,9 +154,18 @@ internal static partial class JgsGraphicsProperties
         // MATLAB counts seats from one and has no word for "unseated"; a plot built through the raw
         // API never took a seat, and answers 0 rather than pretending to hold the first one.
         Put(table, "SeriesIndex",
-            entry => JgsValue.Number(((PlotObject)entry.Target).SeriesIndex + 1),
+            entry => IsSeriesNone380(entry.Target)
+                ? JgsValue.Str("none")
+                : JgsValue.Number(((PlotObject)entry.Target).SeriesIndex + 1),
             (entry, value, line, col) =>
             {
+                // A line's 'none' in MATLAB code: no seat, the axes' grey (open item 380, ADR 0419).
+                if (JgsRunningDialect.ThreadIsMatlab && entry.Target is LinePlot seatless
+                    && WriteSeriesIndexWord380(seatless, value, line, col))
+                {
+                    return;
+                }
+
                 double seat = Numbers("SeriesIndex", value, 1, line, col)[0];
 
                 // R2025b takes 0 as well, which reads back 0 (open item 111): no seat.
@@ -1028,9 +1037,23 @@ internal static partial class JgsGraphicsProperties
     /// </summary>
     private static void AddLineModeBlock(IDictionary<string, GraphicsProperty> table)
     {
-        AddColorMode(table,
-            entry => ((LinePlot)entry.Target).Color,
-            (entry, color) => ((LinePlot)entry.Target).Color = color);
+        // The grey of a line with no seat is automatic (open item 380, ADR 0419).
+        AddNullableMode(table, "ColorMode",
+            entry => ((LinePlot)entry.Target).Color is not null && !SeriesNoneAutoColor380(entry.Target),
+            entry =>
+            {
+                var plot = (LinePlot)entry.Target;
+                plot.Color ??= JgsBuiltins.PaletteColorFor(plot);
+                NoteLineColorWritten380(plot);
+            },
+            entry =>
+            {
+                var plot = (LinePlot)entry.Target;
+                if (!ReleaseSeriesNoneColor380(plot))
+                {
+                    plot.Color = null;
+                }
+            });
 
         AddNullableMode(table, "LineStyleMode",
             entry => ((LinePlot)entry.Target).LineStyleManual,

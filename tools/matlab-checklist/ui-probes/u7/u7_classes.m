@@ -108,6 +108,7 @@ m = {
  'uihtml', @() uihtml(uf)
  'legendtitle', @() u7_legendtitle(ax)
  'layouttext', @() u7_layouttext()
+ 'lineprim', @() line(ax, [0 1], [0 1]) % line() is a primitive line (open item 380, ADR 0419)
  };
 % superclasses leaves out the bases MATLAB builds in (isa(ax, 'matlab.graphics.axis.AbstractAxes') is
 % true and the name is not listed), so the known ones are asked about one by one.

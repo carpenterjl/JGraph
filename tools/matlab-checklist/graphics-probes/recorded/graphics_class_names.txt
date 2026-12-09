@@ -9847,3 +9847,190 @@ SET|matlab.graphics.layout.Text|Interpreter|none	tex	latex
 SET|matlab.graphics.layout.Text|Color|
 SET|matlab.graphics.layout.Text|Visible|on	off
 SET|matlab.graphics.layout.Text|HandleVisibility|on	callback	off
+matlab.graphics.primitive.Line|line|Color|0|1
+matlab.graphics.primitive.Line|line|ColorMode|0|1
+matlab.graphics.primitive.Line|line|Color_I|1|1
+matlab.graphics.primitive.Line|line|XData|0|1
+matlab.graphics.primitive.Line|line|XDataMode|1|1
+matlab.graphics.primitive.Line|line|XData_I|1|1
+matlab.graphics.primitive.Line|line|XDataCache|1|0
+matlab.graphics.primitive.Line|line|YData|0|1
+matlab.graphics.primitive.Line|line|YDataMode|1|1
+matlab.graphics.primitive.Line|line|YData_I|1|1
+matlab.graphics.primitive.Line|line|YDataCache|1|0
+matlab.graphics.primitive.Line|line|ZDataCache|1|0
+matlab.graphics.primitive.Line|line|LineStyle|0|1
+matlab.graphics.primitive.Line|line|LineStyleMode|0|1
+matlab.graphics.primitive.Line|line|LineStyle_I|1|1
+matlab.graphics.primitive.Line|line|LineWidth|0|1
+matlab.graphics.primitive.Line|line|LineWidthMode|1|1
+matlab.graphics.primitive.Line|line|LineWidth_I|1|1
+matlab.graphics.primitive.Line|line|Marker|0|1
+matlab.graphics.primitive.Line|line|MarkerMode|0|1
+matlab.graphics.primitive.Line|line|Marker_I|1|1
+matlab.graphics.primitive.Line|line|MarkerSize|0|1
+matlab.graphics.primitive.Line|line|MarkerSizeMode|1|1
+matlab.graphics.primitive.Line|line|MarkerSize_I|1|1
+matlab.graphics.primitive.Line|line|MarkerEdgeColor|0|1
+matlab.graphics.primitive.Line|line|MarkerEdgeColorMode|1|1
+matlab.graphics.primitive.Line|line|MarkerEdgeColor_I|1|1
+matlab.graphics.primitive.Line|line|MarkerFaceColor|0|1
+matlab.graphics.primitive.Line|line|MarkerFaceColorMode|1|1
+matlab.graphics.primitive.Line|line|MarkerFaceColor_I|1|1
+matlab.graphics.primitive.Line|line|Edge|1|0
+matlab.graphics.primitive.Line|line|MarkerHandle|1|0
+matlab.graphics.primitive.Line|line|SelectionHandle|1|0
+matlab.graphics.primitive.Line|line|Clipping|0|1
+matlab.graphics.primitive.Line|line|ClippingMode|1|1
+matlab.graphics.primitive.Line|line|Clipping_I|1|1
+matlab.graphics.primitive.Line|line|MarkerAnchorPointClipping|1|1
+matlab.graphics.primitive.Line|line|MarkerAnchorPointClippingMode|1|1
+matlab.graphics.primitive.Line|line|MarkerAnchorPointClipping_I|1|1
+matlab.graphics.primitive.Line|line|EdgeDetailReductionMethod|1|1
+matlab.graphics.primitive.Line|line|EdgeDetailReductionMethodMode|1|1
+matlab.graphics.primitive.Line|line|EdgeDetailReductionMethod_I|1|1
+matlab.graphics.primitive.Line|line|MarkerIndices|0|1
+matlab.graphics.primitive.Line|line|MarkerIndicesMode|1|1
+matlab.graphics.primitive.Line|line|MarkerIndices_I|1|1
+matlab.graphics.primitive.Line|line|AlignVertexCenters|0|1
+matlab.graphics.primitive.Line|line|AlignVertexCentersMode|1|1
+matlab.graphics.primitive.Line|line|AlignVertexCenters_I|1|1
+matlab.graphics.primitive.Line|line|WideLineRenderMethod|1|1
+matlab.graphics.primitive.Line|line|WideLineRenderMethodMode|1|1
+matlab.graphics.primitive.Line|line|WideLineRenderMethod_I|1|1
+matlab.graphics.primitive.Line|line|LineJoin|0|1
+matlab.graphics.primitive.Line|line|LineJoinMode|1|1
+matlab.graphics.primitive.Line|line|LineJoin_I|1|1
+matlab.graphics.primitive.Line|line|ZDataMode|1|1
+matlab.graphics.primitive.Line|line|ZData_I|1|1
+matlab.graphics.primitive.Line|line|ZData|0|1
+matlab.graphics.primitive.Line|line|LineSmoothingMode|1|1
+matlab.graphics.primitive.Line|line|LineSmoothing_I|1|1
+matlab.graphics.primitive.Line|line|LineSmoothing|1|1
+matlab.graphics.primitive.Line|line|EdgeDetailLimitMode|1|1
+matlab.graphics.primitive.Line|line|EdgeDetailLimit_I|1|1
+matlab.graphics.primitive.Line|line|EdgeDetailLimit|1|1
+matlab.graphics.primitive.Line|line|DimensionNames|1|1
+matlab.graphics.primitive.Line|line|DimensionNamesMode|1|1
+matlab.graphics.primitive.Line|line|DimensionNames_I|1|1
+matlab.graphics.primitive.Line|line|XLimIncludeMode|1|1
+matlab.graphics.primitive.Line|line|XLimInclude_I|1|1
+matlab.graphics.primitive.Line|line|XLimInclude|1|1
+matlab.graphics.primitive.Line|line|YLimIncludeMode|1|1
+matlab.graphics.primitive.Line|line|YLimInclude_I|1|1
+matlab.graphics.primitive.Line|line|YLimInclude|1|1
+matlab.graphics.primitive.Line|line|ZLimIncludeMode|1|1
+matlab.graphics.primitive.Line|line|ZLimInclude_I|1|1
+matlab.graphics.primitive.Line|line|ZLimInclude|1|1
+matlab.graphics.primitive.Line|line|CLimIncludeMode|1|1
+matlab.graphics.primitive.Line|line|CLimInclude_I|1|1
+matlab.graphics.primitive.Line|line|CLimInclude|1|1
+matlab.graphics.primitive.Line|line|ALimIncludeMode|1|1
+matlab.graphics.primitive.Line|line|ALimInclude_I|1|1
+matlab.graphics.primitive.Line|line|ALimInclude|1|1
+matlab.graphics.primitive.Line|line|ChildrenMode|1|1
+matlab.graphics.primitive.Line|line|Children_I|1|1
+matlab.graphics.primitive.Line|line|Children|0|1
+matlab.graphics.primitive.Line|line|Description|1|1
+matlab.graphics.primitive.Line|line|DescriptionMode|1|1
+matlab.graphics.primitive.Line|line|Description_I|1|1
+matlab.graphics.primitive.Line|line|Parent|0|1
+matlab.graphics.primitive.Line|line|ParentMode|1|1
+matlab.graphics.primitive.Line|line|Parent_I|1|1
+matlab.graphics.primitive.Line|line|Visible|0|1
+matlab.graphics.primitive.Line|line|VisibleMode|1|1
+matlab.graphics.primitive.Line|line|Visible_I|1|1
+matlab.graphics.primitive.Line|line|Serializable|1|1
+matlab.graphics.primitive.Line|line|SerializableMode|1|1
+matlab.graphics.primitive.Line|line|Serializable_I|1|1
+matlab.graphics.primitive.Line|line|HandleVisibility|0|1
+matlab.graphics.primitive.Line|line|HandleVisibilityMode|1|1
+matlab.graphics.primitive.Line|line|HandleVisibility_I|1|1
+matlab.graphics.primitive.Line|line|ErrorCallback|1|1
+matlab.graphics.primitive.Line|line|ErrorCallbackMode|1|1
+matlab.graphics.primitive.Line|line|ErrorCallback_I|1|1
+matlab.graphics.primitive.Line|line|Internal|1|1
+matlab.graphics.primitive.Line|line|ApplicationData|1|1
+matlab.graphics.primitive.Line|line|DefaultPropMap_Internal|1|1
+matlab.graphics.primitive.Line|line|Copyable|1|0
+matlab.graphics.primitive.Line|line|NodeParent|1|0
+matlab.graphics.primitive.Line|line|NodeChildren|1|0
+matlab.graphics.primitive.Line|line|HG1Erase|1|1
+matlab.graphics.primitive.Line|line|HG1EraseMode|1|1
+matlab.graphics.primitive.Line|line|HG1Erase_I|1|1
+matlab.graphics.primitive.Line|line|EraseMode|1|1
+matlab.graphics.primitive.Line|line|Behavior|1|1
+matlab.graphics.primitive.Line|line|BehaviorMode|1|1
+matlab.graphics.primitive.Line|line|Behavior_I|1|1
+matlab.graphics.primitive.Line|line|HelpTopicKey|1|1
+matlab.graphics.primitive.Line|line|HelpTopicKeyMode|1|1
+matlab.graphics.primitive.Line|line|HelpTopicKey_I|1|1
+matlab.graphics.primitive.Line|line|ButtonDownFcnMode|1|1
+matlab.graphics.primitive.Line|line|ButtonDownFcn_I|1|1
+matlab.graphics.primitive.Line|line|ButtonDownFcn|0|1
+matlab.graphics.primitive.Line|line|ContextMenu|0|1
+matlab.graphics.primitive.Line|line|UIContextMenu|1|1
+matlab.graphics.primitive.Line|line|BusyAction|0|1
+matlab.graphics.primitive.Line|line|BeingDeleted|0|0
+matlab.graphics.primitive.Line|line|Interruptible|0|1
+matlab.graphics.primitive.Line|line|CreateFcnMode|1|1
+matlab.graphics.primitive.Line|line|CreateFcn_I|1|1
+matlab.graphics.primitive.Line|line|CreateFcn|0|1
+matlab.graphics.primitive.Line|line|DeleteFcnMode|1|1
+matlab.graphics.primitive.Line|line|DeleteFcn_I|1|1
+matlab.graphics.primitive.Line|line|DeleteFcn|0|1
+matlab.graphics.primitive.Line|line|Type|0|0
+matlab.graphics.primitive.Line|line|TagMode|1|1
+matlab.graphics.primitive.Line|line|Tag_I|1|1
+matlab.graphics.primitive.Line|line|Tag|0|1
+matlab.graphics.primitive.Line|line|UserData|0|1
+matlab.graphics.primitive.Line|line|Selected|0|1
+matlab.graphics.primitive.Line|line|SelectedMode|1|1
+matlab.graphics.primitive.Line|line|Selected_I|1|1
+matlab.graphics.primitive.Line|line|SelectionHighlight|0|1
+matlab.graphics.primitive.Line|line|SelectionHighlightMode|1|1
+matlab.graphics.primitive.Line|line|SelectionHighlight_I|1|1
+matlab.graphics.primitive.Line|line|HitTestMode|1|1
+matlab.graphics.primitive.Line|line|HitTest_I|1|1
+matlab.graphics.primitive.Line|line|HitTest|0|1
+matlab.graphics.primitive.Line|line|PickablePartsMode|1|1
+matlab.graphics.primitive.Line|line|PickableParts_I|1|1
+matlab.graphics.primitive.Line|line|PickableParts|0|1
+matlab.graphics.primitive.Line|line|DisplayName|0|1
+matlab.graphics.primitive.Line|line|DisplayNameMode|1|1
+matlab.graphics.primitive.Line|line|DisplayName_I|1|1
+matlab.graphics.primitive.Line|line|Annotation|0|0
+matlab.graphics.primitive.Line|line|LegendDisplayMode|1|1
+matlab.graphics.primitive.Line|line|LegendDisplay_I|1|1
+matlab.graphics.primitive.Line|line|LegendDisplay|1|1
+matlab.graphics.primitive.Line|line|IsContainerMode|1|1
+matlab.graphics.primitive.Line|line|IsContainer_I|1|1
+matlab.graphics.primitive.Line|line|IsContainer|1|1
+matlab.graphics.primitive.Line|line|AffectAutoLimits|0|1
+matlab.graphics.primitive.Line|line|AffectAutoLimitsMode|1|1
+matlab.graphics.primitive.Line|line|AffectAutoLimits_I|1|1
+matlab.graphics.primitive.Line|line|AffectsAutoLimits|1|1
+matlab.graphics.primitive.Line|line|SeriesIndex|0|1
+matlab.graphics.primitive.Line|line|SeriesIndexMode|1|1
+matlab.graphics.primitive.Line|line|SeriesIndex_I|1|1
+SET|matlab.graphics.primitive.Line|Color|
+SET|matlab.graphics.primitive.Line|ColorMode|auto	manual
+SET|matlab.graphics.primitive.Line|LineStyle|-	--	:	-.	none
+SET|matlab.graphics.primitive.Line|LineStyleMode|auto	manual
+SET|matlab.graphics.primitive.Line|Marker|+	o	*	.	x	square	diamond	v	^	>	<	pentagram	hexagram	|	_	none
+SET|matlab.graphics.primitive.Line|MarkerMode|auto	manual
+SET|matlab.graphics.primitive.Line|MarkerEdgeColor|auto	none
+SET|matlab.graphics.primitive.Line|MarkerFaceColor|auto	none
+SET|matlab.graphics.primitive.Line|Clipping|on	off
+SET|matlab.graphics.primitive.Line|AlignVertexCenters|on	off
+SET|matlab.graphics.primitive.Line|LineJoin|chamfer	miter	round
+SET|matlab.graphics.primitive.Line|Visible|on	off
+SET|matlab.graphics.primitive.Line|HandleVisibility|on	callback	off
+SET|matlab.graphics.primitive.Line|BusyAction|queue	cancel
+SET|matlab.graphics.primitive.Line|Interruptible|on	off
+SET|matlab.graphics.primitive.Line|Selected|on	off
+SET|matlab.graphics.primitive.Line|SelectionHighlight|on	off
+SET|matlab.graphics.primitive.Line|HitTest|on	off
+SET|matlab.graphics.primitive.Line|PickableParts|visible	none	all
+SET|matlab.graphics.primitive.Line|AffectAutoLimits|on	off
+SET|matlab.graphics.primitive.Line|SeriesIndex|none

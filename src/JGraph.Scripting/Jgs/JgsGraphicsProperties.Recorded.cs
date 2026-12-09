@@ -38,11 +38,16 @@ internal static partial class JgsGraphicsProperties
         return false;
     }
 
-    /// <summary>Every recorded name the object's classes give it, for <c>get(h)</c>'s list.</summary>
+    /// <summary>
+    /// Every recorded name the object's classes give it, for <c>get(h)</c>'s list: a name the class
+    /// hides is left out, which a twin's defaults can bring in (open item 380, ADR 0419).
+    /// </summary>
     private static IEnumerable<string> RecordedNames(GraphObject target) =>
         JgsRunningDialect.ThreadIsMatlab && R2025bClassesOf(target) is { } classes
             ? classes.SelectMany(static cls => R2025bDefaults.ByClass.TryGetValue(cls, out var names)
                     ? names.Values.Select(static n => n.Name)
+                        .Where(n => !(R2025bNames.ByClass.TryGetValue(cls, out Dictionary<string, bool>? own)
+                            && own.TryGetValue(n, out bool hidden) && hidden))
                     : []).Distinct(StringComparer.OrdinalIgnoreCase)
             : [];
 
@@ -121,6 +126,7 @@ internal static partial class JgsGraphicsProperties
             [
                 ("matlab.graphics.axis.decorator.CategoricalRuler", "matlab.graphics.axis.decorator.NumericRuler"),
                 ("matlab.graphics.chart.primitive.categorical.Histogram", "matlab.graphics.chart.primitive.Histogram"),
+                ("matlab.graphics.primitive.Line", "matlab.graphics.chart.primitive.Line"), // open item 380, ADR 0419
             ];
             foreach ((string cls, string twin) in twins)
             {
