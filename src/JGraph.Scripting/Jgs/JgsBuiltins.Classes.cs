@@ -231,7 +231,7 @@ internal static partial class JgsBuiltins
                 bool has = target.ObjectClass.Property(name) is not null;
                 if (!target.IsObjectArray)
                 {
-                    return JgsValue.Bool(has);
+                    return JgsValue.Bool(has || JgsDynamicProperties.InstanceHas(target.AsObject, name)); // an added one too (ADR 0414)
                 }
 
                 var flags = new JgsValue[target.ArrayLength];
@@ -294,6 +294,10 @@ internal static partial class JgsBuiltins
         // matlab.metadata.Property — on a graphics handle (open item 91, probe_91b) or an object of a
         // handle class; a deleted handle answers the empty one, as R2025b's does.
         Define("findprop", (args, line, col) => FindProp(args, line, col));
+
+        // addprop(h, name): a property added to one graphics object (open item 380, ADR 0414); a
+        // dynamicprops class's own addprop answers its objects first.
+        JgsDynamicProperties.Register(env, interpreter);
 
         // superclasses(obj) or superclasses('Name'): each superclass followed by its own, a column
         // (U6, measured: {'U6Mid'; 'U6Base'; 'handle'}); a value of a built-in class has none.
@@ -419,7 +423,7 @@ internal static partial class JgsBuiltins
             JgsObject instance = obj.AsObject;
             return !instance.Deleted && instance.Class.Property(name) is { } declared && declared.Spec.Name == name
                 ? UserMetaProperty(declared)
-                : EmptyMetaProperty();
+                : (instance.Deleted ? null : JgsDynamicProperties.InstanceMetaOf(instance, name)) ?? EmptyMetaProperty(); // addprop's (ADR 0414)
         }
 
         if (obj.Type is JgsType.Number or JgsType.Array && JgsHandleRegistry.TryGetOrRoot(obj.Type == JgsType.Array ? obj.ElementAt(0) : obj, out JgsHandleEntry? entry))
@@ -650,6 +654,7 @@ internal static partial class JgsBuiltins
     private static IEnumerable<string> AddedPropertyNames(JgsValue value) =>
         value.Type is JgsType.Number && JgsHandleRegistry.TryGet(value, out JgsHandleEntry? handle)
             ? JgsGraphicsProperties.ListedAddedProperties(handle)
+            : value.Type == JgsType.Object && !value.IsObjectArray ? JgsDynamicProperties.InstanceListed(value.AsObject) // addprop's (ADR 0414)
             : [];
 
     private static JgsGraphicsProperties.MatlabMembers? HandleMembers(JgsValue value) =>

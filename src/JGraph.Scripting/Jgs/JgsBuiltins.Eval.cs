@@ -61,6 +61,7 @@ internal static partial class JgsBuiltins
         // state — a class is defined by loading a file, exactly as a function is.
         "addCause", "isobject", "properties", "methods", "metaclass", "ismethod", "superclasses",
         "findprop", // open item 91
+        "addprop", // open item 380, ADR 0414
 
         // ADR 0174: the .NET names need the session's type catalog and its warning state.
         "NET", "meta", "dotnetenv", "isjava",

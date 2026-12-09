@@ -50,6 +50,8 @@ internal static partial class JgsBuiltinClasses
         BuildResults => BuildResultsDeclaration(),
         RuntimeDependencies => RuntimeDependenciesDeclaration(),
         SecretId => SecretIdDeclaration(interpreter),
+        JgsDynamicProperties.ClassName => JgsDynamicProperties.Declaration(), // addprop's metaproperty (ADR 0414)
+        JgsDynamicProperties.DynamicPropsClass => JgsDynamicProperties.DynamicPropsDeclaration(interpreter),
         _ => null,
     };
 

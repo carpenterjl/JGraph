@@ -25,8 +25,16 @@ internal static partial class JgsGraphicsProperties
         : null;
 
     /// <summary>Whether a property, or one a script added, answers to <paramref name="name"/> on this object.</summary>
-    internal static bool Answers(JgsHandleEntry entry, string name) =>
-        TryFind(entry.Target, name, out _) || (entry.AddedProperties?.ContainsKey(name) ?? false);
+    internal static bool Answers(JgsHandleEntry entry, string name)
+    {
+        if (TryFind(entry.Target, name, out _))
+        {
+            return true;
+        }
+
+        JgsDynamicProperties.Prune(entry); // a property whose metaproperty was deleted is gone (ADR 0414)
+        return entry.AddedProperties?.ContainsKey(name) ?? false;
+    }
 
     /// <summary>The recorded members of the object's class, or null when R2025b's were not recorded.</summary>
     internal static MatlabMembers? MembersOf(GraphObject target) =>

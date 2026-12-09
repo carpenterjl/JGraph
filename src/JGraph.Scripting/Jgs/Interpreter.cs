@@ -2493,6 +2493,18 @@ internal sealed partial class Interpreter
             return;
         }
 
+        // addprop's metaproperty echoes as R2025b's handle objects do: a blank line, the name, a blank
+        // line, the display, a blank line (ADR 0414, probe pg3).
+        if (value.Type == JgsType.Object && !value.IsObjectArray && value.AsObject.Class.Name == JgsDynamicProperties.ClassName)
+        {
+            _echo(string.Empty);
+            _echo($"{name} = ");
+            _echo(string.Empty);
+            _echo(value.Display().TrimEnd('\n'));
+            _echo(string.Empty);
+            return;
+        }
+
         // An OnOffSwitchState shows as R2025b's enumerations do (open item 129): the name, a blank
         // line, the header and the members, a blank line.
         if (value.AsExternalOrNull() is OnOffSwitchStateValue states)

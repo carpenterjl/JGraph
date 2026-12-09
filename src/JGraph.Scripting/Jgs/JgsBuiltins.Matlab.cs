@@ -464,6 +464,7 @@ internal static partial class JgsBuiltins
             // A .NET object's are its properties and fields, as properties lists them (ADR 0174).
             IEnumerable<string> listed = args[0].Type == JgsType.Object
                 ? args[0].ObjectClass.ListedProperties.Select(static p => p.Spec.Name)
+                    .Concat(args[0].IsObjectArray ? [] : JgsDynamicProperties.InstanceListed(args[0].AsObject)) // addprop's last (ADR 0414)
                 : args[0].AsExternalOrNull() is NetObject net
                     ? Net.NetDisplay.MemberNames(net)
                     : IsLibValue(args[0].AsExternalOrNull())

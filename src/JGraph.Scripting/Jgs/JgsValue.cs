@@ -1744,6 +1744,11 @@ internal sealed class JgsValue
             return FormatStyle(instance);
         }
 
+        if (instance.Class.Name == JgsDynamicProperties.ClassName)
+        {
+            return JgsDynamicProperties.Format(instance); // addprop's metaproperty (ADR 0414)
+        }
+
         if (instance.Class.IsHandle && instance.Deleted)
         {
             return "  handle to deleted " + ShortClassName(instance.Class.Name) + "\n"; // R2025b's line (probe_116b)
@@ -1789,6 +1794,16 @@ internal sealed class JgsValue
                 : held.AsExternalOrNull() is OnOffSwitchStateValue { States.Length: 1 } state ? (state.AllOn ? "on" : "off") // k8_build: DebugBuild: off
                 : Summary(held) ?? Truncate(held.Display());
             sb.Append("\n    ").Append(property.Spec.Name).Append(": ").Append(shown);
+        }
+
+        // The properties addprop gave a dynamicprops object, after the class's own (ADR 0414).
+        if (JgsDynamicProperties.AnyInstanceProperties && !instance.Deleted)
+        {
+            foreach ((string name, JgsValue added) in JgsDynamicProperties.InstanceListedValues(Object(instance), 0, 0))
+            {
+                sb.Append("\n    ").Append(name).Append(": ")
+                    .Append(added.Type == JgsType.String ? "'" + Truncate(added.AsString) + "'" : Summary(added) ?? Truncate(added.Display()));
+            }
         }
 
         if (component)

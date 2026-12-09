@@ -349,6 +349,13 @@ internal sealed partial class Interpreter
             return held;
         }
 
+        // A property addprop gave this dynamicprops object (open item 388, ADR 0414).
+        if (declared is null && JgsDynamicProperties.AnyInstanceProperties
+            && JgsDynamicProperties.TryReadInstance(target, field, member.Line, member.Column, out JgsValue added))
+        {
+            return added;
+        }
+
         if (instance.Class.TryConstant(field, out JgsValue constant))
         {
             return constant;
@@ -702,6 +709,13 @@ internal sealed partial class Interpreter
         JgsClass definition = instance.Class;
         if (definition.Property(field) is not { } property)
         {
+            // A property addprop gave this dynamicprops object (open item 388, ADR 0414).
+            if (JgsDynamicProperties.AnyInstanceProperties
+                && JgsDynamicProperties.TryWriteInstance(holder, field, value, member.Line, member.Column))
+            {
+                return true;
+            }
+
             throw definition.TryMethod(field, out _)
                 ? new JgsRuntimeException(member.Line, member.Column,
                     $"'{field}' is a method of {definition.Name}, not a property, so it cannot be assigned to.")
@@ -793,6 +807,12 @@ internal sealed partial class Interpreter
         RequireLive(instance, line, col); // get and set, and a client's property access, on a deleted handle (stage K9)
         JgsClass definition = instance.Class;
         var at = new VariableExpr(field) { Line = line, Column = col };
+        if (definition.Property(field) is null && JgsDynamicProperties.AnyInstanceProperties
+            && JgsDynamicProperties.TryReadInstance(target, field, line, col, out JgsValue added))
+        {
+            return added; // addprop's (ADR 0414)
+        }
+
         ClassProperty property = definition.Property(field) ?? throw NoSuchMember(field, definition, at);
         RequireGetAccess(definition, property, field, at);
         if (!property.Constant && (definition.TryGetter(field, out _) || property.Dependent))
@@ -827,6 +847,12 @@ internal sealed partial class Interpreter
         JgsObject instance = target.AsObject;
         RequireLive(instance, line, col); // get and set, and a client's property access, on a deleted handle (stage K9)
         JgsClass definition = instance.Class;
+        if (definition.Property(field) is null && JgsDynamicProperties.AnyInstanceProperties
+            && JgsDynamicProperties.TryWriteInstance(target, field, value, line, col))
+        {
+            return; // addprop's (ADR 0414)
+        }
+
         ClassProperty property = definition.Property(field)
             ?? throw new JgsRuntimeException(line, col, "MATLAB:noPublicFieldForClass",
                 $"Unrecognized property '{field}' for class '{definition.Name}'.");

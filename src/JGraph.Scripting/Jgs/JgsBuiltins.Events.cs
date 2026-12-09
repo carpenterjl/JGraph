@@ -819,6 +819,11 @@ internal static partial class JgsBuiltins
     /// </summary>
     internal static void FireObjectBeingDestroyed(JgsObject instance)
     {
+        if (JgsDynamicProperties.AnyInstanceProperties)
+        {
+            JgsDynamicProperties.OwnerDeleted(instance); // its added properties' metaproperties go with it (ADR 0414)
+        }
+
         if (instance.Listeners is not { Count: > 0 } listeners)
         {
             return;

@@ -45,7 +45,7 @@ event.proplistener,struct,never swept; a handle object with methods of its own
 matlab.io.MatFile,struct,never swept; a handle object with methods of its own
 matlab.io.matfile.Properties,struct,never swept; the Properties of a matfile object
 matlab.metadata.Property,struct,never swept; a metaclass's property description
-matlab.metadata.DynamicProperty,struct,never swept; findprop of a property App Designer's run added to one object (open item 304)
+matlab.metadata.DynamicProperty,struct,never swept; the handle object addprop answers (open items 380 and 388; ADR 0414) and findprop of a property App Designer's run added to one object (open item 304)
 matlab.metadata.Method,struct,never swept; a metaclass's method description (open item 196)
 matlab.metadata.Event,struct,never swept; a metaclass's event description (open item 196)
 matlab.metadata.EnumerationMember,struct,never swept; a metaclass's enumeration member (open item 196)

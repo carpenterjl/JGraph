@@ -342,7 +342,7 @@ internal static partial class JgsBuiltins
         // Then the visible properties App Designer's run added, in the order added (open item 304, ADR 0396).
         foreach (string name in JgsGraphicsProperties.ListedAddedProperties(entry))
         {
-            fields.TryAdd(name, entry.AddedProperties![name]);
+            fields.TryAdd(name, JgsDynamicProperties.ReadAdded(entry, name, entry.AddedProperties![name], 0, 0)); // a GetMethod's answer (ADR 0414)
         }
 
         return JgsValue.Struct(fields);

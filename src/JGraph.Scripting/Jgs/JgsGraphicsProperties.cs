@@ -1109,9 +1109,10 @@ internal static partial class JgsGraphicsProperties
 
         if (!TryFind(entry.Target, name, out GraphicsProperty property))
         {
+            JgsDynamicProperties.Prune(entry); // a property whose metaproperty was deleted is gone (ADR 0414)
             if (entry.AddedProperties is { } added && added.TryGetValue(name, out JgsValue? held))
             {
-                return held;
+                return JgsDynamicProperties.ReadAdded(entry, name, held, line, col); // a GetMethod, a GetAccess (ADR 0414)
             }
 
             // Default, Factory and their <Class><Prop> names (open item 44).
@@ -1190,8 +1191,14 @@ internal static partial class JgsGraphicsProperties
 
         if (!TryFind(entry.Target, name, out GraphicsProperty property))
         {
+            JgsDynamicProperties.Prune(entry); // a property whose metaproperty was deleted is gone (ADR 0414)
             if (entry.AddedProperties is { } added && added.ContainsKey(name))
             {
+                if (JgsDynamicProperties.TryWriteAdded(entry, name, value, line, col))
+                {
+                    return; // a SetMethod, AbortSet; a SetAccess refuses (ADR 0414)
+                }
+
                 JgsLifetime.Pin(value); // the object holds it for as long as it likes
                 added[name] = JgsValue.Share(value); // M2: the entry holds its own wrapper (open item 38)
                 return;
