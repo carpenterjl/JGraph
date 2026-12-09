@@ -43,7 +43,7 @@ internal static partial class JgsBuiltins
         }
 
         JgsValue source = args[0];
-        if (source.Type == JgsType.Function)
+        if (source.Type == JgsType.Function || IsEmptyFunctionHandle(source)) // an empty one too (open item 388, ADR 0413)
         {
             throw NonScalarFunctionHandles(line, col);
         }

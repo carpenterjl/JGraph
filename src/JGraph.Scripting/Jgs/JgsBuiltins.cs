@@ -1042,8 +1042,10 @@ internal static partial class JgsBuiltins
                 JgsType.External => JgsValue.Number(1), // a .NET object is 1-by-1 (ADR 0174)
                 // length(m) on a containers.Map is its Count, as a double (V6.17, measured).
                 JgsType.Struct when args[0].ClassName == MapClassName => JgsValue.Number(EntryCount(args[0])),
+                // An empty struct array, an empty function handle among them, is zero long (open item 388, ADR 0413).
+                JgsType.Struct when args[0].IsStructArray && args[0].AsStructArray.Length == 0 => JgsValue.Number(0),
                 // A struct is a 1-by-1 struct array (M65), so it has a length like anything else.
-                JgsType.Struct => JgsValue.Number(System.Math.Max(args[0].Rows, args[0].Cols)),
+                JgsType.Struct =>JgsValue.Number(System.Math.Max(args[0].Rows, args[0].Cols)),
                 // An object is 1-by-1 and an array of objects its shape (open item 65).
                 JgsType.Object => JgsValue.Number(args[0].IsObjectArray ? (args[0].ArrayLength == 0 ? 0 : System.Math.Max(args[0].Rows, args[0].Cols)) : 1),
                 // A scalar is 1-by-1, so its longest dimension is 1 — the same answer size(7) gives.

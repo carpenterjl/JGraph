@@ -41,6 +41,12 @@ internal static partial class JgsBuiltins
     /// </remarks>
     private static JgsValue[] ApplyOverArrays(IReadOnlyList<JgsValue> args, int wanted, int line, int col)
     {
+        // An empty function handle is R2025b's refusal (open item 388, ADR 0413, probe p12f4).
+        if (JgsRunningDialect.ThreadIsMatlab && args.Count >= 2 && IsEmptyFunctionHandle(args[0]))
+        {
+            throw new JgsRuntimeException(line, col, "MATLAB:arrayfun:functionHandleEmpty", "Function handle must be non-empty.");
+        }
+
         if (args.Count < 2 || args[0].Type != JgsType.Function)
         {
             throw new JgsRuntimeException(line, col, "arrayfun(f, a) applies a function handle to each element.");

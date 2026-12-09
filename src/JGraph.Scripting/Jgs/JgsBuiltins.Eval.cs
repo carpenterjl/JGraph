@@ -229,6 +229,12 @@ internal static partial class JgsBuiltins
         Define("functions", (args, line, col) =>
         {
             Arity("functions", args, 1, line, col);
+            if (interpreter.Dialect.IsMatlab && IsEmptyFunctionHandle(args[0]))
+            {
+                // R2025b's refusal of an empty handle, func2str's (open item 388, ADR 0413, probe p12f1).
+                throw new JgsRuntimeException(line, col, "MATLAB:character:MustBeScalar", "Function_handle argument must be scalar.");
+            }
+
             if (args[0].Type != JgsType.Function)
             {
                 throw new JgsRuntimeException(line, col, "functions expects a function handle.");
@@ -683,6 +689,12 @@ internal static partial class JgsBuiltins
         if (args[0].Type == JgsType.Function)
         {
             return args[0].AsCallable;
+        }
+
+        // feval of an empty function handle is R2025b's refusal (open item 388, ADR 0413, probe p12f1).
+        if (interpreter.Dialect.IsMatlab && IsEmptyFunctionHandle(args[0]))
+        {
+            throw new JgsRuntimeException(line, col, "MATLAB:feval:argMustBeScalar", "Function_handle argument must be scalar.");
         }
 
         if (args[0].Type == JgsType.String)

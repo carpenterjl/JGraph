@@ -50,6 +50,12 @@ internal static class MatV73Writer
             return $"a {value.AsExternal.ClassName}, a .NET value, which a MAT-file cannot hold";
         }
 
+        // An empty function handle is an empty of its class, as R2025b writes it (open item 388, ADR 0413).
+        if (JgsBuiltins.IsEmptyFunctionHandle(value))
+        {
+            return null;
+        }
+
         string? kind = value.IsStringArray ? "a string array"
             : value.IsDatetime ? "a datetime"
             : value.IsDuration ? "a duration"
@@ -199,6 +205,11 @@ internal static class MatV73Writer
             if (value.Type == JgsType.Cell)
             {
                 return value.AsCell.Length == 0 ? Empty("cell", value.Dims, null) : Cell(value);
+            }
+
+            if (JgsBuiltins.IsEmptyFunctionHandle(value))
+            {
+                return Empty(JgsBuiltins.FunctionHandleClassName, value.Dims, null); // open item 388, ADR 0413
             }
 
             if (value.Type == JgsType.Struct)

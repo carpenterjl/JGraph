@@ -136,6 +136,7 @@ internal static partial class JgsBuiltins
             {
                 JgsType.Array => args[0].DimCount,
                 JgsType.Object or JgsType.Cell => args[0].DimCount, // an array of objects or a cell grown past two (open item 121)
+                JgsType.Struct when IsEmptyFunctionHandle(args[0]) => args[0].DimCount, // function_handle.empty(0, 2, 3) (open item 388, ADR 0413)
                 JgsType.Image when args[0].AsImage.Channels > 1 => 3,
                 _ => 2,
             });

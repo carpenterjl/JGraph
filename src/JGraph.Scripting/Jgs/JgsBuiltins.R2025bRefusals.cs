@@ -206,7 +206,10 @@ internal static partial class JgsBuiltins
         Guard("cellfun", (args, line, col) =>
             args.Count >= 2 && args[1].IsCategorical
                 ? throw new JgsRuntimeException(line, col, "MATLAB:cellfun:NotACell", "Input #2 expected to be a cell array, was categorical instead.")
-                : null);
+                // An empty function handle (open item 388, ADR 0413, probe p12f4).
+                : args.Count >= 2 && IsEmptyFunctionHandle(args[0])
+                    ? throw new JgsRuntimeException(line, col, "MATLAB:cellfun:functionHandleEmpty", "Function handle must be non-empty.")
+                    : null);
 
         // sort of a cell is a sort of names, and anything else in it is R2025b's refusal.
         Guard("sort", (args, line, col) =>

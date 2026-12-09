@@ -402,6 +402,7 @@ internal sealed class MatFileReader
             MxSparse => ReadSparse(ref at, rows, cols, isComplex),
             MxSingle when (flags & FlagSparseData) != 0 => SingleSparseRead(ReadSparse(ref at, rows, cols, isComplex)),
             MxObject => ReadObject(ref at, end, name, second, (flags & FlagDeletedHandle) != 0),
+            MxFunction when count == 0 => JgsBuiltins.EmptyFunctionHandleOfSize(dims), // no body (open item 388, ADR 0413)
             MxFunction => ReadFunction(ref at, end, name),
             MxDouble or MxSingle or MxInt8 or MxUInt8 or MxInt16 or MxUInt16
                 or MxInt32 or MxUInt32 or MxInt64 or MxUInt64 =>

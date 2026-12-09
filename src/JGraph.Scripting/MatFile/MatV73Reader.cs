@@ -145,6 +145,8 @@ internal static class MatV73Reader
                 return JgsValue.Str(string.Empty);
             case "cell":
                 return Shaped(JgsValue.Cell([]));
+            case JgsBuiltins.FunctionHandleClassName:
+                return JgsBuiltins.EmptyFunctionHandleOfSize(dims); // open item 388, ADR 0413
             case "struct":
             {
                 string[] fields = node.Attributes.TryGetValue("MATLAB_fields", out Hdf5Attribute? declared) ? [.. declared.Texts()] : [];

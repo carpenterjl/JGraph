@@ -1594,6 +1594,16 @@ internal sealed class JgsValue
     /// </summary>
     private static string? MatlabNestedSummary(JgsValue value, bool inCell)
     {
+        // An empty function handle: [] in a field when 0-by-0, else its size and class (open item 388,
+        // ADR 0413, probe p12f1: f: [], g3: [0×3 function_handle], {0×0 function_handle}).
+        if (JgsBuiltins.IsEmptyFunctionHandle(value))
+        {
+            string handleSize = JgsBuiltins.EmptyFunctionHandleSizeText(value);
+            return inCell ? handleSize + " " + JgsBuiltins.FunctionHandleClassName
+                : value.Dims is [0, 0] ? "[]"
+                : "[" + handleSize + " " + JgsBuiltins.FunctionHandleClassName + "]";
+        }
+
         int[] dims;
         string className;
         if (value.Type == JgsType.Struct && value.ClassName == JgsBuiltins.MapClassName && JgsBuiltins.IsKeyedCollection(value))

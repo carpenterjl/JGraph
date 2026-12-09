@@ -2520,7 +2520,7 @@ internal sealed partial class Interpreter
             _echo(string.Empty); // R2025b opens this echo with a blank line (probe p379b)
             _echo($"{name} =");
             _echo(string.Empty);
-            _echo("  0×0 empty <a href=\"matlab:helpPopup('function_handle')\" style=\"font-weight:bold\">function_handle</a> array");
+            _echo($"  {JgsBuiltins.EmptyFunctionHandleSizeText(value)} empty <a href=\"matlab:helpPopup('function_handle')\" style=\"font-weight:bold\">function_handle</a> array"); // any size (open item 388)
             _echo(string.Empty);
             return;
         }
@@ -4241,6 +4241,12 @@ internal sealed partial class Interpreter
             return ConcatenateExceptions(rows, matrix);
         }
 
+        // An empty function handle takes the bracket as a handle does (open item 388, ADR 0413).
+        if (Dialect.ConcatenatesBrackets && Dialect.IsMatlab && JgsBuiltins.EmptyFunctionHandleTakesBracket(rows))
+        {
+            return JoinFunctionHandles(rows, matrix);
+        }
+
         // An N-D piece, or numbers, logicals and text of more than one kind, join by R2025b's class
         // and shape rules (open item 346, ADR 0386).
         if (Dialect.ConcatenatesBrackets && Dialect.IsMatlab
@@ -4360,6 +4366,13 @@ internal sealed partial class Interpreter
     /// </summary>
     private static JgsValue JoinFunctionHandles(List<JgsValue[]> rows, Node at)
     {
+        // A string, even an empty one, is R2025b's conversion of the handle to string, asked first (open item 388, probe p12f4).
+        if (rows.Exists(static row => Array.Exists(row, static piece => piece.IsStringArray)))
+        {
+            throw new JgsRuntimeException(at.Line, at.Column, "MATLAB:invalidConversion",
+                "Conversion to string from function_handle is not possible.");
+        }
+
         JgsValue[] kept = [.. rows.SelectMany(static row => row).Where(static piece => !IsDroppedInBracket(piece))];
         if (Array.Find(kept, static piece => piece.Type != JgsType.Function) is { } other)
         {
@@ -4367,7 +4380,11 @@ internal sealed partial class Interpreter
                 $"The following error occurred converting from {JgsBuiltins.ClassOf(other, JgsDialect.Matlab)} to function_handle:\nToo many output arguments.");
         }
 
-        return kept.Length == 1 ? kept[0] : throw JgsBuiltins.NonScalarFunctionHandles(at.Line, at.Column);
+        // Nothing but empties, an empty handle among them: the empty handle of the shape they join to,
+        // which must not be wider or taller than one (open item 388, ADR 0413).
+        return kept.Length == 0 ? JgsBuiltins.JoinEmptyFunctionHandles(rows, at.Line, at.Column)
+            : kept.Length == 1 ? kept[0]
+            : throw JgsBuiltins.NonScalarFunctionHandles(at.Line, at.Column);
     }
 
     /// <summary>What a bracket with nothing in it is worth (M96b).</summary>
@@ -4567,6 +4584,13 @@ internal sealed partial class Interpreter
         if (Dialect.IsMatlab && ExceptionTakesBracket([elements]))
         {
             return ConcatenateExceptions([elements], array);
+        }
+
+        // An empty function handle takes the bracket as a handle does (open item 388, ADR 0413).
+        if (Dialect.ConcatenatesBrackets && Dialect.IsMatlab && JgsBuiltins.EmptyFunctionHandleTakesBracket([elements]))
+        {
+            // A literal of the one piece is that piece, [G03] the 0-by-3; horzcat(G03) joins it (probe p12f6).
+            return array.Elements.Count == 1 && elements.Length == 1 ? elements[0] : JoinFunctionHandles([elements], array);
         }
 
         // An N-D piece, or numbers, logicals and text of more than one kind, join by R2025b's class
@@ -8790,6 +8814,12 @@ internal sealed partial class Interpreter
             return IndexStruct(callee, call.Arguments, call, env);
         }
 
+        // G() of an empty function handle is G (open item 388, ADR 0413, probe p12f1).
+        if (Dialect.IsMatlab && call.Arguments.Count == 0 && JgsBuiltins.IsEmptyFunctionHandle(callee))
+        {
+            return callee;
+        }
+
         // S(i, j) on a sparse matrix is a subscript, arriving here for the same reason a struct array
         // and a keyed collection do: parentheses after a name read as a call until something says
         // otherwise, and until M66 nothing said so for sparse.
@@ -10996,6 +11026,16 @@ internal sealed partial class Interpreter
         if (TryClassInFront(member, env, autoCall, out JgsValue onClass))
         {
             return onClass;
+        }
+
+        // function_handle.empty(m, n) names the class, which has no builtin here (open item 388, ADR 0413).
+        if (Dialect.IsMatlab && member.Target is VariableExpr { Name: JgsBuiltins.FunctionHandleClassName }
+            && !LookUp(JgsBuiltins.FunctionHandleClassName, env, out _))
+        {
+            JgsValue handleStatic = JgsBuiltins.FunctionHandleStatic(FieldName(member, env), member.Line, member.Column);
+            return autoCall && handleStatic.AsCallable is BuiltinFunction handleMaker
+                ? handleMaker.Call([], member.Line, member.Column)
+                : handleStatic;
         }
 
         // System.Math.PI, JGTest.Members(2, 'm'): a dotted name whose head is a .NET namespace and

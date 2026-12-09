@@ -1,0 +1,200 @@
+CHK|fe1|function_handle [0 0] empty|exact
+CHK|fe2|function_handle [0 0] empty|exact
+CHK|fe3|function_handle [0 3] empty|exact
+CHK|fe4|function_handle [3 0] empty|exact
+CHK|fe5|function_handle [0 0] empty|exact
+CHK|fe6|function_handle [0 2] empty|exact
+CHK|fe7|function_handle [0 2 3] empty|exact
+CHK|fe8|function_handle [0 0 0] empty|exact
+CHK|fe9|function_handle [0 1] empty|exact
+CHK|fe10|function_handle [1 1 0] empty|exact
+CHK|fe11|function_handle [0 0] empty|exact
+CHK|fe12|function_handle [0 0] empty|exact
+CHK|fe13|function_handle [0 0] empty|exact
+CHK|fe14|function_handle [0 2] empty|exact
+CHK|fe15|function_handle [1 0] empty|exact
+CHK|fe16|function_handle [0 0] empty|exact
+CHK|fe17|ERR MATLAB:class:emptyMustBeZero / At least one dimension must be zero.|exact
+CHK|fe18|ERR MATLAB:class:emptyMustBeZero / At least one dimension must be zero.|exact
+CHK|fe19|ERR MATLAB:NonIntegerInput / Size inputs must be integers.|exact
+CHK|fe20|ERR MATLAB:class:RequireNumeric / Value must be numeric or logical.|exact
+CHK|fe21|ERR MATLAB:class:RequireNumeric / Value must be numeric or logical.|exact
+CHK|fe22|ERR MATLAB:class:RequireNumeric / Value must be numeric or logical.|exact
+CHK|fe23|ERR MATLAB:nonaninf / NaN and Inf not allowed.|exact
+CHK|fe24|ERR MATLAB:nonaninf / NaN and Inf not allowed.|exact
+CHK|fe25|ERR MATLAB:NonScalarInput / Size inputs must be scalar.|exact
+CHK|fe26|ERR MATLAB:NonIntegerInput / Size vector should be a row vector with real elements.|exact
+CHK|fe27|ERR MATLAB:class:emptyMustBeZero / At least one dimension must be zero.|exact
+CHK|fe28|ERR MATLAB:subscripting:classHasNoPropertyOrMethod / The class function_handle has no Constant property or Static method named 'foo'.|exact
+CHK|bk1|ERR MATLAB:UnableToConvert / The following error occurred converting from double to function_handle: / Too many output arguments.|exact
+CHK|bk2|ERR MATLAB:UnableToConvert / The following error occurred converting from double to function_handle: / Too many output arguments.|exact
+CHK|bk3|function_handle [0 0] empty|exact
+CHK|bk4|function_handle [1 1] sin|exact
+CHK|bk5|function_handle [1 1] sin|exact
+CHK|bk6|function_handle [0 0] empty|exact
+CHK|bk7|function_handle [1 0] empty|exact
+CHK|bk8|ERR MATLAB:UnableToConvert / The following error occurred converting from char to function_handle: / Too many output arguments.|exact
+CHK|bk9|function_handle [0 0] empty|exact
+CHK|bk10|ERR MATLAB:UnableToConvert / The following error occurred converting from cell to function_handle: / Too many output arguments.|exact
+CHK|bk11|function_handle [0 0] empty|exact
+CHK|bk12|ERR MATLAB:invalidConversion / Conversion to string from function_handle is not possible.|exact
+CHK|bk13|ERR MATLAB:UnableToConvert / The following error occurred converting from struct to function_handle: / Too many output arguments.|exact
+CHK|bk14|ERR MATLAB:err_non_scalar_function_handles / Nonscalar arrays of function handles are not allowed; use cell arrays instead.|exact
+CHK|bk15|ERR MATLAB:err_non_scalar_function_handles / Nonscalar arrays of function handles are not allowed; use cell arrays instead.|exact
+CHK|bk16|function_handle [0 0] empty|exact
+CHK|bk17|ERR MATLAB:err_non_scalar_function_handles / Nonscalar arrays of function handles are not allowed; use cell arrays instead.|exact
+CHK|bk18|function_handle [1 1] sin|exact
+CHK|bk19|ERR MATLAB:UnableToConvert / The following error occurred converting from logical to function_handle: / Too many output arguments.|exact
+CHK|bk20|ERR MATLAB:UnableToConvert / The following error occurred converting from int8 to function_handle: / Too many output arguments.|exact
+CHK|bk21|function_handle [1 0] empty|exact
+CHK|bk22|ERR MATLAB:err_non_scalar_function_handles / Nonscalar arrays of function handles are not allowed; use cell arrays instead.|exact
+CHK|bk23|ERR MATLAB:err_non_scalar_function_handles / Nonscalar arrays of function handles are not allowed; use cell arrays instead.|exact
+CHK|bk24|function_handle [0 1] empty|exact
+CHK|bk25|function_handle [1 0] empty|exact
+CHK|bk26|ERR MATLAB:err_non_scalar_function_handles / Nonscalar arrays of function handles are not allowed; use cell arrays instead.|exact
+CHK|bk27|function_handle [0 1] empty|exact
+CHK|bk28|ERR MATLAB:err_non_scalar_function_handles / Nonscalar arrays of function handles are not allowed; use cell arrays instead.|exact
+CHK|bk29|function_handle [0 0] empty|exact
+CHK|bk30|function_handle [0 0] empty|exact
+CHK|bk31|ERR MATLAB:UnableToConvert / The following error occurred converting from double to function_handle: / Too many output arguments.|exact
+CHK|bk32|ERR MATLAB:err_non_scalar_function_handles / Nonscalar arrays of function handles are not allowed; use cell arrays instead.|exact
+CHK|bk33|ERR MATLAB:err_non_scalar_function_handles / Nonscalar arrays of function handles are not allowed; use cell arrays instead.|exact
+CHK|bk34|function_handle [1 0] empty|exact
+CHK|bk35|function_handle [1 0] empty|exact
+CHK|bk36|function_handle [0 0] empty|exact
+CHK|bk37|ERR MATLAB:invalidConversion / Conversion to string from function_handle is not possible.|exact
+CHK|bk38|function_handle [1 1] @(x)x+1|exact
+CHK|bk39|ERR MATLAB:invalidConversion / Conversion to string from function_handle is not possible.|exact
+CHK|bk40|ERR MATLAB:invalidConversion / Conversion to string from function_handle is not possible.|exact
+CHK|bk41|ERR MATLAB:UnableToConvert / The following error occurred converting from double to function_handle: / Too many output arguments.|exact
+CHK|bk42|function_handle [0 3] empty|exact
+CHK|bk43|function_handle [3 0] empty|exact
+CHK|bk44|ERR MATLAB:err_non_scalar_function_handles / Nonscalar arrays of function handles are not allowed; use cell arrays instead.|exact
+CHK|bk45|function_handle [1 1] sin|exact
+CHK|bk46|function_handle [1 1] sin|exact
+CHK|bk47|ERR MATLAB:err_non_scalar_function_handles / Nonscalar arrays of function handles are not allowed; use cell arrays instead.|exact
+CHK|ct1|function_handle [0 0] empty|exact
+CHK|ct2|function_handle [1 1] sin|exact
+CHK|ct3|function_handle [0 0] empty|exact
+CHK|ct4|ERR MATLAB:err_non_scalar_function_handles / Nonscalar arrays of function handles are not allowed; use cell arrays instead.|exact
+CHK|ct5|function_handle [1 1] sin|exact
+CHK|ct6|function_handle [0 0] empty|exact
+CHK|ct7|ERR MATLAB:err_non_scalar_function_handles / Nonscalar arrays of function handles are not allowed; use cell arrays instead.|exact
+CHK|ct8|ERR MATLAB:UnableToConvert / The following error occurred converting from double to function_handle: / Too many output arguments.|exact
+CHK|ct9|ERR MATLAB:err_non_scalar_function_handles / Nonscalar arrays of function handles are not allowed; use cell arrays instead.|exact
+CHK|ct10|function_handle [0 0] empty|exact
+CHK|ct11|function_handle [0 1] empty|exact
+CHK|ct12|ERR MATLAB:err_non_scalar_function_handles / Nonscalar arrays of function handles are not allowed; use cell arrays instead.|exact
+CHK|ct13|function_handle [1 1] sin|exact
+CHK|ct14|ERR MATLAB:err_non_scalar_function_handles / Nonscalar arrays of function handles are not allowed; use cell arrays instead.|exact
+CHK|ct15|ERR MATLAB:UnableToConvert / The following error occurred converting from double to function_handle: / Too many output arguments.|exact
+CHK|ct16|ERR MATLAB:err_non_scalar_function_handles / Nonscalar arrays of function handles are not allowed; use cell arrays instead.|exact
+CHK|ct17|ERR MATLAB:err_non_scalar_function_handles / Nonscalar arrays of function handles are not allowed; use cell arrays instead.|exact
+CHK|ct18|function_handle [1 0] empty|exact
+CHK|ct19|ERR MATLAB:err_non_scalar_function_handles / Nonscalar arrays of function handles are not allowed; use cell arrays instead.|exact
+CHK|ct20|function_handle [0 0] empty|exact
+CHK|ct21|function_handle [1 0] empty|exact
+CHK|ct22|ERR MATLAB:invalidConversion / Conversion to string from function_handle is not possible.|exact
+CHK|ct23|ERR MATLAB:err_non_scalar_function_handles / Nonscalar arrays of function handles are not allowed; use cell arrays instead.|exact
+CHK|ct24|ERR MATLAB:catenate:dimensionMismatch / Dimensions of arrays being concatenated are not consistent.|exact
+CHK|ct25|ERR MATLAB:catenate:dimensionMismatch / Dimensions of arrays being concatenated are not consistent.|exact
+CHK|ct26|ERR MATLAB:catenate:dimensionMismatch / Dimensions of arrays being concatenated are not consistent.|exact
+CHK|ct27|function_handle [1 1] sin|exact
+CHK|ct28|ERR MATLAB:catenate:dimensionMismatch / Dimensions of arrays being concatenated are not consistent.|exact
+CHK|ct29|function_handle [0 0] empty|exact
+CHK|ct30|function_handle [1 1] sin|exact
+CHK|rp1|ERR MATLAB:err_non_scalar_function_handles / Nonscalar arrays of function handles are not allowed; use cell arrays instead.|exact
+CHK|rp2|ERR MATLAB:err_non_scalar_function_handles / Nonscalar arrays of function handles are not allowed; use cell arrays instead.|exact
+CHK|rp3|ERR MATLAB:err_non_scalar_function_handles / Nonscalar arrays of function handles are not allowed; use cell arrays instead.|exact
+CHK|rp4|ERR MATLAB:err_non_scalar_function_handles / Nonscalar arrays of function handles are not allowed; use cell arrays instead.|exact
+CHK|rp5|ERR MATLAB:err_non_scalar_function_handles / Nonscalar arrays of function handles are not allowed; use cell arrays instead.|exact
+CHK|rp6|ERR MATLAB:err_non_scalar_function_handles / Nonscalar arrays of function handles are not allowed; use cell arrays instead.|exact
+CHK|rp7|ERR MATLAB:err_non_scalar_function_handles / Nonscalar arrays of function handles are not allowed; use cell arrays instead.|exact
+CHK|rp8|cell [1 2] {function_handle [0 0],function_handle [0 0]}|exact
+CHK|ix1|function_handle [0 0] empty|exact
+CHK|ix2|ERR MATLAB:badsubscript / Index exceeds array bounds.|exact
+CHK|ix3|function_handle [0 1] empty|exact
+CHK|ix4|function_handle [0 0] empty|exact
+CHK|ix5|ERR MATLAB:badsubscript / Index in position 1 exceeds array bounds.|exact
+CHK|ix6|function_handle [0 3] empty|exact
+CHK|ix7|function_handle [0 1] empty|exact
+CHK|ix8|ERR MATLAB:badsubscript / The logical indices contain a true value outside of the array bounds.|exact
+CHK|ix10|ERR MATLAB:badsubscript / Index in position 1 exceeds array bounds.|exact
+CHK|ix11|ERR MATLAB:badsubscript / Index in position 2 exceeds array bounds.|exact
+CHK|ix12|function_handle [0 0] empty|exact
+CHK|ix13|ERR MATLAB:badsubscript / Index exceeds array bounds.|exact
+CHK|ix14|ERR MATLAB:badsubscript / Index in position 2 exceeds array bounds. Index must not exceed 3.|exact
+CHK|ix15|ERR MATLAB:badsubscript / Index in position 1 exceeds array bounds.|exact
+CHK|ix16|ERR MATLAB:badsubscript / Array indices must be positive integers or logical values.|exact
+CHK|ix17|ERR MATLAB:badsubscript / Array indices must be positive integers or logical values.|exact
+CHK|ix18|function_handle [0 0] empty|exact
+CHK|ix19|function_handle [0 1] empty|exact
+CHK|ix20|function_handle [1 0] empty|exact
+CHK|ix21|ERR MATLAB:badsubscript / Index in position 1 exceeds array bounds.|exact
+CHK|ix22|ERR MATLAB:badsubscript / Index exceeds array bounds.|exact
+CHK|ix23|ERR MATLAB:badsubscript / Array indices must be positive integers or logical values.|exact
+CHK|ix24|function_handle [0 1] empty|exact
+CHK|ix25|ERR MATLAB:badsubscript / Array indices must be positive integers or logical values.|exact
+CHK|ix26|function_handle [0 2] empty|exact
+CHK|ix27|function_handle [0 0] empty|exact
+CHK|ix28|ERR MATLAB:badsubscript / Index in position 1 exceeds array bounds.|exact
+CHK|q1|logical [1 1] true|exact
+CHK|q2|double [1 1] 0|exact
+CHK|q3|double [1 2] [0 3]|exact
+CHK|q4|double [1 3] [0 2 3]|exact
+CHK|q5|double [1 1] 0|exact
+CHK|q6|double [1 1] 0|exact
+CHK|q7|double [1 1] 3|exact
+CHK|q8|double [1 1] 0|exact
+CHK|q9|char [1 15] function_handle|exact
+CHK|q10|logical [1 1] true|exact
+CHK|q11|ERR MATLAB:character:MustBeScalar / Function_handle argument must be scalar.|exact
+CHK|q12|logical [1 1] true|exact
+CHK|q13|logical [1 1] false|exact
+CHK|q14|logical [1 1] true|exact
+CHK|q15|logical [1 1] true|exact
+CHK|q16|logical [1 1] false|exact
+CHK|q17|logical [1 1] false|exact
+CHK|q18|logical [1 1] false|exact
+CHK|q19|logical [1 1] false|exact
+CHK|q20|logical [1 1] true|exact
+CHK|q21|logical [1 1] true|exact
+CHK|q22|logical [1 1] true|exact
+CHK|q23|logical [1 2] [true true]|exact
+CHK|q24|double [1 1] 1|exact
+CHK|q25|logical [1 1] false|exact
+CHK|q26|logical [1 1] false|exact
+CHK|fv1|ERR MATLAB:feval:argMustBeScalar / Function_handle argument must be scalar.|exact
+CHK|fv2|ERR MATLAB:feval:argMustBeScalar / Function_handle argument must be scalar.|exact
+CHK|fv3|ERR MATLAB:cellfun:functionHandleEmpty / Function handle must be non-empty.|exact
+CHK|fv4|ERR MATLAB:arrayfun:functionHandleEmpty / Function handle must be non-empty.|exact
+CHK|fv5|ERR MATLAB:character:MustBeScalar / Function_handle argument must be scalar.|exact
+CHK|mat_v6_g|function_handle [0 0] empty|exact
+CHK|mat_v6_g3|function_handle [0 3] empty|exact
+CHK|mat_v6_g23|function_handle [0 2 3] empty|exact
+CHK|mat_v6_s|function_handle [0 0] empty|exact
+CHK|mat_v6_c|function_handle [0 0] empty|exact
+CHK|mat_v6_whos|c:cell:[1 2] g:function_handle:[0 0] g23:function_handle:[0 2 3] g3:function_handle:[0 3] s:struct:[1 1]|exact
+CHK|mat_v7_g|function_handle [0 0] empty|exact
+CHK|mat_v7_g3|function_handle [0 3] empty|exact
+CHK|mat_v7_g23|function_handle [0 2 3] empty|exact
+CHK|mat_v7_s|function_handle [0 0] empty|exact
+CHK|mat_v7_c|function_handle [0 0] empty|exact
+CHK|mat_v7_whos|c:cell:[1 2] g:function_handle:[0 0] g23:function_handle:[0 2 3] g3:function_handle:[0 3] s:struct:[1 1]|exact
+CHK|mat_v73_g|function_handle [0 0] empty|exact
+CHK|mat_v73_g3|function_handle [0 3] empty|exact
+CHK|mat_v73_g23|function_handle [0 2 3] empty|exact
+CHK|mat_v73_s|function_handle [0 0] empty|exact
+CHK|mat_v73_c|function_handle [0 0] empty|exact
+CHK|dp_g3_echo|\ng3 =\n\n  0×3 empty <a href="matlab:helpPopup('function_handle')" style="font-weight:bold">function_handle</a> array\n\n|exact
+CHK|dp_g3_disp|[]|exact
+CHK|dp_nd_echo|\nx =\n\n  0×2×3 empty <a href="matlab:helpPopup('function_handle')" style="font-weight:bold">function_handle</a> array\n\n|exact
+CHK|dp_fe_echo|\nans =\n\n  0×0 empty <a href="matlab:helpPopup('function_handle')" style="font-weight:bold">function_handle</a> array\n\n|exact
+CHK|dp_call_echo|\nans =\n\n  0×0 empty <a href="matlab:helpPopup('function_handle')" style="font-weight:bold">function_handle</a> array\n\n|exact
+CHK|dp_s_disp|    f: []\n\n|div=ADR0413|diverges|struct(f: [])\n
+CHK|dp_s_echo|\ns = \n\n  <a href="matlab:helpPopup('struct')" style="font-weight:bold">struct</a> with fields:\n\n    f: []\n\n|div=ADR0413|diverges|s = struct(f: [])\n
+CHK|dp_s2_disp|     f: []\n     h: @sin\n    g3: [0×3 function_handle]\n\n|div=ADR0413|diverges|struct(f: [], h: fn sin, g3: [0×3 function_handle])\n
+CHK|dp_c_disp|    {0×0 function_handle}\n\n|div=ADR0413|diverges|{0×0 function_handle}\n
+CHK|dp_c_echo|\nc =\n\n  1×1 <a href="matlab:helpPopup('cell')" style="font-weight:bold">cell</a> array\n\n    {0×0 function_handle}\n\n|div=ADR0413|diverges|c = {0×0 function_handle}\n
+CHK|dp_c2_disp|    {0×0 function_handle}    {@sin}    {0×3 function_handle}    {[1]}\n\n|div=ADR0413|diverges|{0×0 function_handle, fn sin, 0×3 function_handle, 1}\n
+CHK|dp_c2_echo|\nc =\n\n  1×4 <a href="matlab:helpPopup('cell')" style="font-weight:bold">cell</a> array\n\n    {0×0 function_handle}    {@sin}    {0×3 function_handle}    {[1]}\n\n|div=ADR0413|diverges|c = {0×0 function_handle, fn sin, 0×3 function_handle, 1}\n

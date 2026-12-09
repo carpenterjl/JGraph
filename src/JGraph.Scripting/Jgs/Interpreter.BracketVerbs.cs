@@ -263,6 +263,12 @@ internal static partial class JgsBuiltins
                             return JgsEmpty.Zero();
                         }
 
+                        // Function handles, an empty one among them, join by cat's own rule (open item 388, ADR 0413).
+                        if (args[0].Type == JgsType.Number && Interpreter.CatTakesFunctionHandles([.. args.Skip(1)]))
+                        {
+                            return Interpreter.CatFunctionHandles((int)args[0].AsNumber, [.. args.Skip(1)], line, col);
+                        }
+
                         // MException arrays past the second dimension (open item 375, ADR 0405).
                         if (args[0].Type == JgsType.Number && args[0].AsNumber > 2 && args[0].AsNumber == Math.Floor(args[0].AsNumber)
                             && args.Skip(1).Any(IsExceptionValue))

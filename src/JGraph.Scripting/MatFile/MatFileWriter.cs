@@ -190,6 +190,12 @@ internal static class MatFileWriter
             return null;
         }
 
+        // An empty function handle is a function element with no body (open item 388, ADR 0413).
+        if (JgsBuiltins.IsEmptyFunctionHandle(value))
+        {
+            return null;
+        }
+
         // A class name means the value is standing in for a built-in object — a containers.Map, an
         // MException. Version 5 has no element for one, and the storage underneath is an
         // implementation detail that would come back as a bare number, so the name is what the
@@ -262,6 +268,17 @@ internal static class MatFileWriter
             }
 
             WriteNested(session, w, JgsValue.Str(value.TimeTag!.Format));
+            w.Flush();
+            return buffer.ToArray();
+        }
+
+        // An empty function handle: R2025b writes the function class, its size and its name, and
+        // nothing after them (open item 388, ADR 0413; probe p12f_save, -v6 and -v7 alike).
+        if (JgsBuiltins.IsEmptyFunctionHandle(value))
+        {
+            WriteFlags(w, MxFunction);
+            WriteDimensions(w, value.Dims);
+            WriteName(w, name);
             w.Flush();
             return buffer.ToArray();
         }

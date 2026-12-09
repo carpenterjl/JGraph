@@ -19,6 +19,12 @@ internal sealed partial class Interpreter
     /// </summary>
     private JgsValue IndexStruct(JgsValue target, IReadOnlyList<Expr> subscripts, Node at, JgsEnvironment env)
     {
+        // An empty function handle picks as an array does and stays one (open item 388, ADR 0413).
+        if (Dialect.IsMatlab && JgsBuiltins.IsEmptyFunctionHandle(target))
+        {
+            return subscripts.Count == 0 ? target : IndexEmptyFunctionHandle(target, subscripts, at, env);
+        }
+
         // An element of a metaclass's member list is still a matlab.metadata.Method (open item 196, ADR 0353).
         JgsValue picked = IndexStructElements(target, subscripts, at, env);
         if (JgsBuiltins.IsMetadataValue(target))
