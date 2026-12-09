@@ -138,7 +138,7 @@ public static class GifEncoder
 
     /// <summary>
     /// Writes frames of indices as R2025b's writegif and its wgifc write them (open items 344 and 352,
-    /// ADRs 0380 and 0000), measured byte by byte. A new file is the header with the screen size, a
+    /// ADRs 0380 and 0389), measured byte by byte. A new file is the header with the screen size, a
     /// packed byte of <c>0xF0</c> and the table's size, the background index and the global table
     /// (each level <c>floor(255 * x)</c>, padded to its power of two with zeros); then the comment
     /// block, the Netscape loop block when the count is zero or more, and each frame. A frame is its

@@ -227,20 +227,17 @@ internal sealed partial class Interpreter
     internal DialectContext EnterDialect(JgsDialect dialect)
     {
         JgsDialect previous = _running.Current;
-        _running.Current = dialect;
-        JgsRunningDialect.Enter(); // code is running on this thread until the token goes (ADR 0362)
-        return new DialectContext(this, previous);
+        // Code is running on this thread until the token goes (ADR 0362), and the thread reads what it
+        // read before when it goes - another session's code around this one included (ADR 0412).
+        JgsRunningDialect.Saved saved = _running.Enter(dialect);
+        return new DialectContext(this, previous, saved);
     }
 
     /// <summary>The token <see cref="EnterDialect"/> hands out; disposing it restores the caller's dialect.</summary>
-    internal readonly struct DialectContext(Interpreter interpreter, JgsDialect previous) : IDisposable
+    internal readonly struct DialectContext(Interpreter interpreter, JgsDialect previous, JgsRunningDialect.Saved saved) : IDisposable
     {
         /// <inheritdoc />
-        public void Dispose()
-        {
-            interpreter._running.Current = previous;
-            JgsRunningDialect.Leave();
-        }
+        public void Dispose() => interpreter._running.Leave(previous, saved);
     }
 
     /// <summary>

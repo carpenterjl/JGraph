@@ -90,6 +90,7 @@ public sealed class JgsScriptEngine : IScriptEngine, IJgsDebuggable, IScriptRepl
         names.AddRange(JgsBuiltins.ComponentMetadataBuiltinNames);
         names.AddRange(JgsBuiltins.MpsCacheBuiltinNames);
         names.Sort(StringComparer.Ordinal);
+        globals.Builtins.Dialect?.End(); // the probe session is over: the thread reads what it read before (ADR 0412)
         return names;
     }
 

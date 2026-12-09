@@ -227,8 +227,23 @@ internal sealed class JgsReplSession : IScriptSession, IScriptAppRunner, IScript
         JgsCellAssignment.Compose(variable, row, column, text, _dialect);
 
     /// <inheritdoc />
-    public IReadOnlyList<ScriptVariable> GetVariables() =>
-        _disposed ? Array.Empty<ScriptVariable>() : JgsRunner.SnapshotGlobals(_environment, _pristine);
+    public IReadOnlyList<ScriptVariable> GetVariables()
+    {
+        if (_disposed)
+        {
+            return Array.Empty<ScriptVariable>();
+        }
+
+        using JgsRunningDialect.HostScope hosted = Hosted(); // the pane shows the session's display, on whichever thread asks (ADR 0412)
+        return JgsRunner.SnapshotGlobals(_environment, _pristine);
+    }
+
+    /// <summary>
+    /// The session's dialect for host work on this thread until the scope ends (open item 328, ADR 0412):
+    /// a statement, a component's call, an idle drain and the workspace listing read the session's
+    /// dialect whatever another session built on the thread since left there.
+    /// </summary>
+    private JgsRunningDialect.HostScope Hosted() => _interpreter.RunningDialect.Host();
 
     /// <inheritdoc />
     public void Clear()
@@ -241,6 +256,7 @@ internal sealed class JgsReplSession : IScriptSession, IScriptAppRunner, IScript
         ReleaseWorkspace();
         JG.Reset();
         JgsHandleRegistry.Clear();
+        _interpreter.RunningDialect.End(); // the old workspace's session is over (ADR 0412)
         Build();
     }
 
@@ -252,6 +268,7 @@ internal sealed class JgsReplSession : IScriptSession, IScriptAppRunner, IScript
             _disposed = true;
             JgsCallbackDispatcher.Install(null);
             ReleaseWorkspace();
+            _interpreter.RunningDialect.End(); // no thread reads the session's dialect after it (open item 328, ADR 0412)
         }
 
         return ValueTask.CompletedTask;
@@ -277,6 +294,7 @@ internal sealed class JgsReplSession : IScriptSession, IScriptAppRunner, IScript
         }
 
         _dispatcher.StatementThreadId = Environment.CurrentManagedThreadId;
+        using JgsRunningDialect.HostScope hosted = Hosted();
         try
         {
             _globals.BeginRun(null, null);
@@ -327,6 +345,7 @@ internal sealed class JgsReplSession : IScriptSession, IScriptAppRunner, IScript
         // hook stays in while it is active (W11), so a breakpoint pauses a typed statement too.
         _runHookInstalled = hook is not null;
         _interpreter.DebugHook = hook ?? ActiveHook;
+        using JgsRunningDialect.HostScope hosted = Hosted();
         try
         {
             hook?.RunStarting(_interpreter, _environment);
@@ -355,6 +374,7 @@ internal sealed class JgsReplSession : IScriptSession, IScriptAppRunner, IScript
         ObjectDisposedException.ThrowIf(_disposed, this);
         Interlocked.Exchange(ref _busy, 1);
         _dispatcher.StatementThreadId = Environment.CurrentManagedThreadId;
+        using JgsRunningDialect.HostScope hosted = Hosted(); // a builtin the client calls answers in the component's dialect (ADR 0412)
         try
         {
             _globals.BeginRun(null, null);
@@ -408,7 +428,11 @@ internal sealed class JgsReplSession : IScriptSession, IScriptAppRunner, IScript
         ArgumentNullException.ThrowIfNull(fullFileName);
         ObjectDisposedException.ThrowIf(_disposed, this);
         string key = System.IO.Path.GetFullPath(fullFileName);
-        return ScriptThread.Run(() => DesignRun.Capture(_globals, key));
+        return ScriptThread.Run(() =>
+        {
+            using JgsRunningDialect.HostScope hosted = Hosted();
+            return DesignRun.Capture(_globals, key);
+        });
     }
 
     /// <inheritdoc />
@@ -417,7 +441,11 @@ internal sealed class JgsReplSession : IScriptSession, IScriptAppRunner, IScript
         ArgumentNullException.ThrowIfNull(fullFileName);
         ObjectDisposedException.ThrowIf(_disposed, this);
         string key = System.IO.Path.GetFullPath(fullFileName);
-        return ScriptThread.Run(() => Designer.DesignRun.CheckComponent(_interpreter, key), cancellationToken);
+        return ScriptThread.Run(() =>
+        {
+            using JgsRunningDialect.HostScope hosted = Hosted();
+            return Designer.DesignRun.CheckComponent(_interpreter, key);
+        }, cancellationToken);
     }
 
     /// <inheritdoc />
@@ -426,7 +454,11 @@ internal sealed class JgsReplSession : IScriptSession, IScriptAppRunner, IScript
         ArgumentNullException.ThrowIfNull(files);
         ObjectDisposedException.ThrowIf(_disposed, this);
         // On the script thread, as a statement runs: the analysis reads the interpreter's path and built-ins.
-        return ScriptThread.Run(() => JgsBuiltins.AnalyzeDependencies(_environment, _interpreter, _globals, files, topOnly), cancellationToken);
+        return ScriptThread.Run(() =>
+        {
+            using JgsRunningDialect.HostScope hosted = Hosted();
+            return JgsBuiltins.AnalyzeDependencies(_environment, _interpreter, _globals, files, topOnly);
+        }, cancellationToken);
     }
 
     /// <inheritdoc />
@@ -461,6 +493,7 @@ internal sealed class JgsReplSession : IScriptSession, IScriptAppRunner, IScript
     {
         Interlocked.Exchange(ref _busy, 1);
         _dispatcher.StatementThreadId = Environment.CurrentManagedThreadId;
+        using JgsRunningDialect.HostScope hosted = Hosted();
         try
         {
             _globals.BeginRun(null, null);

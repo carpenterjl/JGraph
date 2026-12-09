@@ -901,6 +901,7 @@ public sealed partial class DesignRuntime : IDisposable
         {
             _disposed = true;
             JgsHandleRegistry.Release(Figure);
+            _interpreter.RunningDialect.End(); // the designer's thread reads MATLAB no longer for it (open item 328, ADR 0412)
         }
     }
 
@@ -1224,7 +1225,7 @@ public sealed partial class DesignRuntime : IDisposable
     private Scope Enter()
     {
         ObjectDisposedException.ThrowIf(_disposed, this);
-        var scope = new Scope(JgsCallbackDispatcher.Isolate(), ScriptComponentFrames.HoldOnThisThread());
+        var scope = new Scope(JgsCallbackDispatcher.Isolate(), ScriptComponentFrames.HoldOnThisThread(), _interpreter.RunningDialect.Host());
         var fields = new Dictionary<string, JgsValue>(StringComparer.Ordinal);
         foreach ((DesignComponent component, GraphObject target) in _objects)
         {
@@ -1235,12 +1236,13 @@ public sealed partial class DesignRuntime : IDisposable
         return scope;
     }
 
-    private sealed class Scope(IDisposable isolation, IDisposable hold) : IDisposable
+    private sealed class Scope(IDisposable isolation, IDisposable hold, JgsRunningDialect.HostScope dialect) : IDisposable
     {
         public void Dispose()
         {
             hold.Dispose();
             isolation.Dispose();
+            dialect.Dispose(); // the design's MATLAB dialect for its work, whatever the thread read before (ADR 0412)
         }
     }
 

@@ -91,6 +91,7 @@ internal static class JgsRunner
         };
         JgsCallbackDispatcher.Install(dispatcher);
         Interpreter? ran = null; // the uncaught error's -batch report reads its stack (open item 357, ADR 0391)
+        JgsRunningDialect.HostScope hosted = default; // the run's dialect for its host work: the snapshot, the error report (ADR 0412)
 
         try
         {
@@ -106,6 +107,7 @@ internal static class JgsRunner
             var interpreter = new Interpreter(environment, cancellationToken, hook,
                 echo: line => globals.print(line), dialect);
             ran = interpreter;
+            hosted = interpreter.RunningDialect.Host();
 
             // ME.stack names the file a frame ran in (V6). A -batch run hands its code over with no
             // source id so its diagnostics stay bare; the stack still has the run's file to name.
@@ -224,6 +226,14 @@ internal static class JgsRunner
             globals.CloseAllFiles(); // whatever fopen left open dies with the run
             globals.StopEchoServers(); // and echotcpip's and echoudp's servers
             globals.StopNativeHost(); // and the native host with every library it loaded (ADR 0180)
+
+            // The session ends with a plain run, and the thread no longer reads its dialect (open item 328,
+            // ADR 0412); a debugged run's workspace stays with its debug session.
+            hosted.Dispose();
+            if (hook is null)
+            {
+                ran?.RunningDialect.End();
+            }
         }
     }
 
