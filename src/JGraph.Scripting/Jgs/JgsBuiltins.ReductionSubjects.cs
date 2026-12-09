@@ -117,7 +117,9 @@ internal static partial class JgsBuiltins
             throw new JgsRuntimeException(line, col, id, words);
         }
 
-        if (subject.Type is JgsType.Cell or JgsType.Struct)
+        // A struct-backed class (a distribution object, a keyed collection, a tagged stand-in) answers
+        // through the definition this wrapper stands in front of; only a plain struct is refused here.
+        if (subject.Type == JgsType.Cell || (subject.Type == JgsType.Struct && IsPlainStructOperand(subject)))
         {
             // median and mode sort what they are given (median.m, mode.m): sort's own refusals.
             if (name is "median" or "mode")
