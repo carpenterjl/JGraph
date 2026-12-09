@@ -208,6 +208,26 @@ internal sealed partial class Interpreter
                     return LevelKind.Continue;
                 }
 
+                // p{c}.Layout.Row = 1 (open item 383, ADR 0417): a slot named by inert subscripts - a
+                // variable, an expression of them, several of them - is read now, as a literal is
+                // above; it was taken for a new slot and the value it held was replaced by a struct.
+                if (!nothing && Dialect.IsMatlab && InertCellSlot(held!, brace, env, out bool whole383) is { } named383
+                    && !(named383.Type == JgsType.Array && named383.ArrayLength == 0 && !named383.IsStringArray)
+                    && !(rest > 0 && chain[level + 1] is MemberExpr && IsEmptyDotHolder(named383)))
+                {
+                    // p{c, k}.A.B = v, p{mask}.A.B = v: the ordinary roads write through one number
+                    // only, so otherwise the slot's value is read into the scratch slot, written there,
+                    // and put back whole.
+                    if (whole383)
+                    {
+                        start = CopyForBinding(named383);
+                        return LevelKind.Create;
+                    }
+
+                    next = named383;
+                    return LevelKind.Continue;
+                }
+
                 // c{end}(end).p = 1 (open item 127): an end in the brace is the cell's own, and the
                 // slot it names is read as a literal one would be.
                 if (!nothing && Dialect.IsMatlab && brace.Indices.Count == 1 && MentionsEnd(brace.Indices[0])
@@ -522,6 +542,54 @@ internal sealed partial class Interpreter
         }
 
         return false;
+    }
+
+    /// <summary>
+    /// The one value a brace on a cell names when every subscript is inert (it runs no script code,
+    /// so reading it here and again on the road that writes evaluates nothing that can tell), or null
+    /// when the subscripts may run code, name no slot or name more than one (open item 383, ADR 0417).
+    /// </summary>
+    private JgsValue? InertCellSlot(JgsValue cell, BraceIndexExpr brace, JgsEnvironment env, out bool whole)
+    {
+        whole = brace.Indices.Count > 1;
+        if (cell.Type != JgsType.Cell || brace.Indices.Count == 0 || !AllInert(brace.Indices, env))
+        {
+            return null;
+        }
+
+        JgsValue[] slots = cell.AsCell;
+        if (slots.Length == 0)
+        {
+            return null;
+        }
+
+        // The subscripts are read over the cell's positions, so end, several subscripts and a mask
+        // name what they name on any other read.
+        var positions = new double[slots.Length];
+        for (int i = 0; i < positions.Length; i++)
+        {
+            positions[i] = i;
+        }
+
+        try
+        {
+            JgsValue grid = slots.Length == 1 ? OneElementArray(JgsValue.Number(0)) : JgsMatrix.FromColumnMajorDims(positions, cell.Dims);
+            JgsValue named = IndexInto(grid, brace.Indices, brace, env);
+            if (named.Type == JgsType.Array && named.ArrayLength == 1 && !named.IsStringArray)
+            {
+                named = named.ElementAt(0); // a mask's pick is a 1-by-1 array
+                whole = true;
+            }
+
+            return named is { Type: JgsType.Number } at
+                && at.AsNumber >= 0 && at.AsNumber < slots.Length
+                ? slots[(int)at.AsNumber]
+                : null;
+        }
+        catch (JgsRuntimeException)
+        {
+            return null; // past the end or not a position: a new slot, created below
+        }
     }
 
     /// <summary>What one step reads, where a peek can see it without running anything.</summary>

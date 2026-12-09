@@ -5772,6 +5772,12 @@ internal sealed partial class Interpreter
                 : throw JgsBuiltins.ExceptionOperandRefusal(left, right, at.Line, at.Column)!;
         }
 
+        // A plain struct has no operators (open item 384, ADR 0417).
+        if (Dialect.IsMatlab && JgsBuiltins.PlainStructOperandRefusal(op, left, right, at.Line, at.Column) is { } structRefusal)
+        {
+            throw structRefusal;
+        }
+
         // An operator with a .NET value on either side is the type's own (ADR 0174): == and ~=
         // through op_Equality where the type defines one, reference identity otherwise.
         if (left.Type == JgsType.External || right.Type == JgsType.External)
@@ -8785,7 +8791,7 @@ internal sealed partial class Interpreter
 
                 // Same shape rule as any other gather (M96b), so c([]) is a 0-by-0 cell rather than
                 // the 1-by-0 row the fresh cell is minted as.
-                return OrientGather(JgsValue.Cell(selected), callee, index);
+                return MatlabLinearPickShape(OrientGather(JgsValue.Cell(selected), callee, index), callee, index); // ADR 0417
             }
 
             return JgsValue.Cell([JgsValue.Share(elements[ToIndex(index, elements.Length, call.Line, call.Column)])]);
@@ -9077,7 +9083,8 @@ internal sealed partial class Interpreter
 
         // x(a:s:b) on a packed array is a copy when the run can be proved (ADR 0159); the proof
         // failing hands the same evaluated bounds to the general gather below.
-        if (JgsAffineIndex.Enabled && target.IsPacked && subscripts[0] is RangeExpr affineRange)
+        // An N-D array's pages are kept in MATLAB code by the general gather (open item 384, ADR 0417).
+        if (JgsAffineIndex.Enabled && target.IsPacked && subscripts[0] is RangeExpr affineRange && !(target.IsNd && Dialect.IsMatlab))
         {
             SubscriptSlot slot = EvaluateSlot(affineRange, [length], 0, env);
             return slot.IsAffine
@@ -9769,7 +9776,12 @@ internal sealed partial class Interpreter
     /// all-number array gathers by index. Both spellings are 0-based (ADR 0028). Gathering a string
     /// yields a string.
     /// </summary>
-    private JgsValue GatherOrIndex(JgsValue target, JgsValue index, int line, int column)
+    private JgsValue GatherOrIndex(JgsValue target, JgsValue index, int line, int column) =>
+        target.Type == JgsType.String || index.Type != JgsType.Array && index.Type != JgsType.Bool
+            ? GatherOrIndexCore(target, index, line, column)
+            : MatlabLinearPickShape(GatherOrIndexCore(target, index, line, column), target, index); // open item 384, ADR 0417
+
+    private JgsValue GatherOrIndexCore(JgsValue target, JgsValue index, int line, int column)
     {
         bool isString = target.Type == JgsType.String;
         int length = isString ? target.AsString.Length : target.ArrayLength;

@@ -61,6 +61,7 @@ internal sealed partial class Interpreter
     /// </summary>
     internal JgsValue ExceptionCatAlong(int dim, JgsValue[] pieces, int line, int col)
     {
+        JgsBuiltins.RefuseDoubleBesideHandle(pieces, line, col); // cat(3, 1, groot, me) (open item 384, ADR 0417)
         var joined = new JgsValue[pieces.Length];
         bool seen = false;
         for (int i = 0; i < pieces.Length; i++)
@@ -108,6 +109,7 @@ internal sealed partial class Interpreter
     /// </summary>
     private JgsValue ConcatenateExceptions(List<JgsValue[]> rows, Node at)
     {
+        JgsBuiltins.RefuseDoubleBesideHandle(rows.SelectMany(static row => row), at.Line, at.Column); // [1, groot, me] (open item 384, ADR 0417)
         var kept = new List<IReadOnlyList<JgsValue>>(rows.Count);
         bool seen = false;
         foreach (JgsValue[] row in rows)

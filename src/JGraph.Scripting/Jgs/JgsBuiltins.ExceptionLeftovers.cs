@@ -22,6 +22,19 @@ internal static partial class JgsBuiltins
         bool rightIs = IsExceptionValue(right);
         int[] leftSize = SizeDims(left);
         int[] rightSize = SizeDims(right);
+
+        // A string array of any size is one value to MException's eq (open item 384, ADR 0417, measured: me ==
+        // strings(0), me == ["a" "b"] and "a" == me are a 1-by-1 false, MException.empty == "a" a 0-by-0, and
+        // [me m2] == "a" or == strings(1, 2) MATLAB:dimagree).
+        if (leftIs != rightIs && (leftIs ? right : left).IsStringArray)
+        {
+            int[] own = leftIs ? leftSize : rightSize;
+            int elements = own.Aggregate(1, static (a, d) => a * d);
+            return elements == 0 ? McLogicalAnswer([], own)
+                : elements == 1 ? McLogicalAnswer([negate], own)
+                : throw new JgsRuntimeException(line, col, "MATLAB:dimagree", "Matrix dimensions must agree.");
+        }
+
         if (!(leftIs && rightIs))
         {
             int[] other = leftIs ? rightSize : leftSize;

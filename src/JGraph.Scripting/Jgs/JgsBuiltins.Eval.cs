@@ -1473,6 +1473,12 @@ internal static partial class JgsBuiltins
                 return 1; // what R2025b answers for both, though the forwarder takes and answers any number
 
             case BuiltinFunction builtin:
+                // R2025b's own count for a name measured against it (open item 384, ADR 0417).
+                if (interpreter.Dialect.IsMatlab && MeasuredMatlabInputCounts.TryGetValue(builtin.Name, out int measured))
+                {
+                    return measured;
+                }
+
                 if (JgsBuiltinCatalog.Find(builtin.Name) is { } info)
                 {
                     // The catalog spells an open-ended tail by ending the last parameter's name in an

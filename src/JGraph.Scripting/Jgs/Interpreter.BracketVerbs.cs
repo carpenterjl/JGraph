@@ -137,6 +137,12 @@ internal sealed partial class Interpreter
             return StructCatAlong(dim, pieces, line, col);
         }
 
+        // MException arrays past the second dimension: cell2mat of an N-D cell of them (open item 384, ADR 0417).
+        if (dim > 2 && Array.TrueForAll(pieces, JgsBuiltins.IsExceptionValue))
+        {
+            return ExceptionCatAlong(dim, pieces, line, col);
+        }
+
         if (dim > 2 && StructCatRefusal(pieces, line, col) is { } structRefusal)
         {
             throw structRefusal;
@@ -181,6 +187,13 @@ internal static partial class JgsBuiltins
                 if (JgsRunningDialect.ThreadIsMatlab && args.Count == 1 && CellToMatRefusal(args[0], line, col) is { } refusal)
                 {
                     throw refusal; // open item 341, ADR 0377
+                }
+
+                // A cell of MExceptions is joined as cell2mat.m joins it, an N-D one too (open item 384, ADR 0417).
+                if (JgsRunningDialect.ThreadIsMatlab && args.Count == 1 && args[0].Type == JgsType.Cell
+                    && args[0].AsCell.Length > 0 && Array.TrueForAll(args[0].AsCell, IsExceptionValue))
+                {
+                    return CellContentsChecked(interpreter, args[0], line, col);
                 }
 
                 // A piece with the zero-imaginary flag keeps it in the join (open item 330, ADR 0370),

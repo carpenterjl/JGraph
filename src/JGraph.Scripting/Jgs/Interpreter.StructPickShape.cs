@@ -57,4 +57,54 @@ internal sealed partial class Interpreter
 
         return indexDims;
     }
+
+    /// <summary>
+    /// The numeric engine's and a cell's linear pick in MATLAB code, put in R2025b's shape where the two-dimensional
+    /// rule it was gathered by differs (open item 384, ADR 0417): a scalar's picks take the subscript's shape
+    /// (<c>x([1; 1])</c> is 2-by-1, <c>x(zeros(0, 1))</c> 0-by-1), a lone <c>false</c> picks a 0-by-0, and an N-D
+    /// subscript or an N-D array with one dimension that is not 1 keep their pages (<c>m(ones(1, 1, 2))</c> is
+    /// 1-by-1-by-2, <c>zeros(1, 1, 2)</c>'s <c>(1:0)</c> 1-by-1-by-0). Every other pick keeps the shape it had. An
+    /// empty pick out of a boxed logical array is a logical empty, as the packed lane's is.
+    /// </summary>
+    private JgsValue MatlabLinearPickShape(JgsValue result, JgsValue target, JgsValue index)
+    {
+        if (!Dialect.IsMatlab || result.Type is not (JgsType.Array or JgsType.Cell))
+        {
+            return result;
+        }
+
+        int count = result.ArrayLength;
+        if (count == 0 && result.Type == JgsType.Array && !result.IsPacked && result.PackedKind != JgsPackedKind.Bool
+            && target.Type == JgsType.Array && !target.IsPacked && JgsBuiltins.IsLogicalValue(target))
+        {
+            int[] emptyDims = result.Dims;
+            result = JgsValue.Shaped([], 0, 0, JgsPackedKind.Bool);
+            result.ReshapeDims(emptyDims);
+        }
+
+        if (count == 1)
+        {
+            return result;
+        }
+
+        bool shaped = target.Type is JgsType.Array or JgsType.Cell;
+        bool indexArray = index.Type == JgsType.Array;
+        bool loneMask = indexArray ? index.ArrayLength == 1 && JgsBuiltins.IsLogicalValue(index) : index.Type == JgsType.Bool;
+        bool scalarTarget = !shaped || (!target.IsNd && target.Rows == 1 && target.Cols == 1);
+        bool pages = (shaped && target.IsNd) || (indexArray && index.IsNd);
+        if (!scalarTarget && !loneMask && !pages)
+        {
+            return result;
+        }
+
+        int[] targetDims = shaped ? target.Dims : [1, 1];
+        int[] shape = LinearPickShape(targetDims, index, count);
+        int[] now = result.Dims;
+        if (!shape.AsSpan().SequenceEqual(now))
+        {
+            result.ReshapeDims(shape);
+        }
+
+        return result;
+    }
 }

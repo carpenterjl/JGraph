@@ -64,7 +64,11 @@ internal sealed partial class Interpreter
                     JgsType.Cell => TableFromCell(piece,
                         band is null && bands.Count > 0 && bands[0].ColumnCount == CellWidth(piece) ? bands[0].ColumnNames : null,
                         band?.ColumnCount ?? 0, at),
-                    _ => throw new JgsRuntimeException(at.Line, at.Column, "All input arguments must be tables or cell arrays."),
+                    // A row holding a table refuses in horzcat's words, a row without one is joined by its own
+                    // class first and refused in vertcat's (open item 384, ADR 0417, measured).
+                    _ => throw new JgsRuntimeException(at.Line, at.Column,
+                        Dialect.IsMatlab ? JgsBuiltins.TableBracketRefusalId(Array.Exists(row, static p => p.Type == JgsType.Table)) : string.Empty,
+                        "All input arguments must be tables or cell arrays."),
                 };
                 band = band is null ? next : JoinTablesAcross(band, next, at);
             }

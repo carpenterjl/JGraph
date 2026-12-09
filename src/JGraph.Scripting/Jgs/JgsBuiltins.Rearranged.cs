@@ -147,6 +147,12 @@ internal static partial class JgsBuiltins
                         args[0], boxes, inner.Call(WithFirst(args, PositionsLike(args[0])), line, col));
                 }
 
+                // transpose(s) of an N-D struct or MException array refuses as s' does (open item 384, ADR 0417).
+                if (dialect.IsMatlab && name is ("transpose" or "ctranspose") && args.Count == 1 && args[0].IsNd && IsPlainStructArray(args[0]))
+                {
+                    throw NdTransposeRefusal(line, col);
+                }
+
                 if (gathersPositions && args.Count > 0 && IsPlainStructArray(args[0]))
                 {
                     return GatheredStructs(args[0], inner.Call(WithFirst(args, StructPositionsLike(args[0])), line, col));

@@ -1,0 +1,210 @@
+CHK|s_gfx_d2|1 0 2|exact
+CHK|s_gfx_d1|1 0 T1|exact
+CHK|s_h_d1|Oi383Handle 3|exact
+CHK|s_h_d2|Oi383Handle 4|exact
+CHK|s_v_d1|Oi383Value 3|exact
+CHK|s_v_d2|Oi383Value 4|exact
+CHK|s_s_d1|struct 3 2|exact
+CHK|s_s_d2|struct 4 2|exact
+CHK|s_t_d1|datetime 2001|exact
+CHK|s_t_fmt|datetime 2001|exact
+CHK|s_two_subs|Oi383Value 6|exact
+CHK|s_expr_sub|Oi383Value 7|exact
+CHK|s_empty_slot|Oi383Value struct 8|exact
+CHK|s_new_slot|struct 9|exact
+CHK|s_field_v|Oi383Value 10|exact
+CHK|s_field_gfx|1 0 1|exact
+CHK|s_nested|Oi383Value 11|exact
+CHK|s_obj_array|Oi383Value 12|exact
+CHK|s_cell_sub|Oi383Value 13|exact
+CHK|s_end_sub|Oi383Value 14|exact
+CHK|s_mask_sub|Oi383Value 15|exact
+CHK|f_gfx_d2|1 0 1|exact
+CHK|f_h_d2|Oi383Handle 4|exact
+CHK|f_v_d1|Oi383Value 3|exact
+CHK|f_v_d2|Oi383Value 4|exact
+CHK|f_s_d2|struct 5 2|exact
+CHK|f_t_d1|datetime 2001|exact
+CHK|pick_scalar_col|double[2 1]|exact
+CHK|pick_scalar_row|double[1 2]|exact
+CHK|pick_scalar_false|double[0 0]|exact
+CHK|pick_scalar_empty|double[0 0]|exact
+CHK|pick_scalar_range0|double[1 0]|exact
+CHK|pick_scalar_z01|double[0 1]|exact
+CHK|pick_scalar_page|double[1 1 2]|exact
+CHK|pick_row_false|double[0 0]|exact
+CHK|pick_row_falsemask|double[1 0]|exact
+CHK|pick_row_falsecol|double[1 0]|exact
+CHK|pick_row_page|double[1 2]|exact
+CHK|pick_mat_false|double[0 0]|exact
+CHK|pick_mat_page|double[1 1 2]|exact
+CHK|pick_mat_col|double[2 1]|exact
+CHK|pick_mat_row|double[1 2]|exact
+CHK|pick_mat_range0|double[1 0]|exact
+CHK|pick_mat_z01|double[0 1]|exact
+CHK|pick_mat_mask|double 8|exact
+CHK|pick_mat_maskrow|double[1 2]|exact
+CHK|pick_page_range0|double[1 1 0]|exact
+CHK|pick_page_col|double[1 1 2]|exact
+CHK|pick_page_row|double[1 1 2]|exact
+CHK|pick_page_false|double[0 0]|exact
+CHK|pick_page_page|double[1 1 2]|exact
+CHK|pick_page_range|double[1 1 2]|exact
+CHK|pick_cell_false|cell[0 0]|exact
+CHK|pick_cell_page|cell[1 2]|exact
+CHK|pick_cell_col|cell[1 2]|exact
+CHK|pick_cellm_page|cell[1 1 2]|exact
+CHK|pick_cellm_false|cell[0 0]|exact
+CHK|pick_cellm_row|cell[1 2]|exact
+CHK|pick_omat_page|Oi375Obj[1 1 2]|exact
+CHK|pick_omat_false|Oi375Obj[0 0]|exact
+CHK|pick_omat_row|Oi375Obj[1 2]|exact
+CHK|pick_omat_col|Oi375Obj[2 1]|exact
+CHK|pick_orow_false|Oi375Obj[0 0]|exact
+CHK|pick_orow_page|Oi375Obj[1 2]|exact
+CHK|pick_orow_col|Oi375Obj[1 2]|exact
+CHK|pick_os_col|Oi375Obj[2 1]|exact
+CHK|pick_os_false|Oi375Obj[0 0]|exact
+CHK|pick_os_page|Oi375Obj[1 1 2]|exact
+CHK|pick_L_range0|logical[1 0] zeros(1,0)|exact
+CHK|pick_L_empty|logical[0 0] []|exact
+CHK|pick_Lm_range0|logical[1 0] zeros(1,0)|exact
+CHK|pick_Lm_z01|logical[0 1] zeros(0,1)|exact
+CHK|pick_L_false|logical[0 0] []|exact
+CHK|pick_L_two|logical[1 2] [true true]|exact
+CHK|s_eq|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|s_ne|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|s_lt|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|s_gt|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|s_le|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|s_ge|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|s_not|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|s_plus|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|s_minus|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|s_times|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|s_etimes|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|s_div|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|s_ldiv|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|s_pow|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|s_epow|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|s_and|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|s_or|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|s_uminus|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|s_uplus|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|s_eq_char|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|s_eq_cell|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|s_eq_empty|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|s_eq_int|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|s_eq_fh|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|s_eq_obj|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|s_eq_arr|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|s_eq_none|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|s_eq_fn|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|s_ne_fn|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|s_lt_fn|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|s_plus_fn|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|s_not_fn|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|s_uminus_fn|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|s_xor|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|s_andand|ERR MATLAB:invalidConversion Conversion to logical from struct is not possible.|exact
+CHK|s_isequal|logical[1 1] true|exact
+CHK|s_eq_me|logical[1 1] false|exact
+CHK|me_eq_s|logical[1 1] false|exact
+CHK|s_eq_str|ERR MATLAB:string:ComparisonNotDefined Comparison between struct and string is not supported.|exact
+CHK|s_ne_str|ERR MATLAB:string:ComparisonNotDefined Comparison between struct and string is not supported.|exact
+CHK|str_eq_s|ERR MATLAB:string:ComparisonNotDefined Comparison between string and struct is not supported.|exact
+CHK|s_lt_str|ERR MATLAB:string:ComparisonNotDefined Comparison between struct and string is not supported.|exact
+CHK|s_eq_strarr|ERR MATLAB:string:ComparisonNotDefined Comparison between struct and string is not supported.|exact
+CHK|s_eq_dt|ERR MATLAB:datetime:InvalidComparison Comparison is not defined between struct and datetime arrays.|exact
+CHK|s_ne_dt|ERR MATLAB:datetime:InvalidComparison Comparison is not defined between struct and datetime arrays.|exact
+CHK|dt_eq_s|ERR MATLAB:datetime:InvalidComparison Comparison is not defined between datetime and struct arrays.|exact
+CHK|s_lt_dt|ERR MATLAB:datetime:InvalidComparison Comparison is not defined between struct and datetime arrays.|exact
+CHK|s_eq_dur|ERR MATLAB:duration:InvalidComparison Comparison is not defined between struct and duration arrays.|exact
+CHK|tr_snd|ERR MATLAB:transpose:NDArray TRANSPOSE does not support N-D arrays. Use PAGETRANSPOSE/PAGECTRANSPOSE to transpose pages or PERMUTE to reorder dimensions of N-D arrays.|exact
+CHK|ctr_snd|ERR MATLAB:transpose:NDArray TRANSPOSE does not support N-D arrays. Use PAGETRANSPOSE/PAGECTRANSPOSE to transpose pages or PERMUTE to reorder dimensions of N-D arrays.|exact
+CHK|tr_mnd|ERR MATLAB:transpose:NDArray TRANSPOSE does not support N-D arrays. Use PAGETRANSPOSE/PAGECTRANSPOSE to transpose pages or PERMUTE to reorder dimensions of N-D arrays.|exact
+CHK|ctr_mnd|ERR MATLAB:transpose:NDArray TRANSPOSE does not support N-D arrays. Use PAGETRANSPOSE/PAGECTRANSPOSE to transpose pages or PERMUTE to reorder dimensions of N-D arrays.|exact
+CHK|tr_srow|struct[2 1]|exact
+CHK|c2m_nd|MException[1 1 2]|exact
+CHK|c2m_nd2|MException[1 2 2]|exact
+CHK|c2m_row|MException[1 2]|exact
+CHK|c2m_col|MException[2 1]|exact
+CHK|c2m_one|MException[1 1]|exact
+CHK|c2m_nd2_ids|oi384:a,oi384:b,oi384:a,oi384:b|exact
+CHK|tb_me|ERR MATLAB:table:horzcat:InvalidInput All input arguments must be tables or cell arrays.|exact
+CHK|tb_me_v|ERR MATLAB:table:vertcat:InvalidInput All input arguments must be tables or cell arrays.|exact
+CHK|tb_5|ERR MATLAB:table:horzcat:InvalidInput All input arguments must be tables or cell arrays.|exact
+CHK|tb_5_v|ERR MATLAB:table:vertcat:InvalidInput All input arguments must be tables or cell arrays.|exact
+CHK|tb_struct|ERR MATLAB:table:horzcat:InvalidInput All input arguments must be tables or cell arrays.|exact
+CHK|tb_me_h|ERR MATLAB:table:horzcat:InvalidInput All input arguments must be tables or cell arrays.|exact
+CHK|tb_me_vc|ERR MATLAB:table:vertcat:InvalidInput All input arguments must be tables or cell arrays.|exact
+CHK|tb_me_c1|ERR MATLAB:table:vertcat:InvalidInput All input arguments must be tables or cell arrays.|exact
+CHK|tb_me_c2|ERR MATLAB:table:horzcat:InvalidInput All input arguments must be tables or cell arrays.|exact
+CHK|me_tb|ERR MATLAB:UnableToConvert The following error occurred converting from table to MException: / No constructor 'MException' with matching signature found.|exact
+CHK|h_one_groot_me|ERR MATLAB:graphics:CannotConvertDoubleToHandle Cannot convert double value 1 to a handle|exact
+CHK|h_groot_one_me|ERR MATLAB:graphics:CannotConvertDoubleToHandle Cannot convert double value 1 to a handle|exact
+CHK|h_one_groot_me_v|ERR MATLAB:graphics:CannotConvertDoubleToHandle Cannot convert double value 1 to a handle|exact
+CHK|h_half_groot_me|ERR MATLAB:graphics:CannotConvertDoubleToHandle Cannot convert double value 2.5 to a handle|exact
+CHK|h_one_groot_me_h|ERR MATLAB:graphics:CannotConvertDoubleToHandle Cannot convert double value 1 to a handle|exact
+CHK|h_one_groot_me_c3|ERR MATLAB:graphics:CannotConvertDoubleToHandle Cannot convert double value 1 to a handle|exact
+CHK|h_char_groot_me|ERR MATLAB:invalidConversion Conversion to matlab.ui.Root from char is not possible.|exact
+CHK|h_groot_me_one|ERR MATLAB:invalidConversion Conversion to matlab.ui.Root from MException is not possible.|exact
+CHK|h_me_one_groot|ERR MATLAB:UnableToConvert The following error occurred converting from double to MException: / No constructor 'MException' with matching signature found.|exact
+CHK|h_me_groot_one|ERR MATLAB:UnableToConvert The following error occurred converting from matlab.ui.Root to MException: / No constructor 'MException' with matching signature found.|exact
+CHK|h_empty_groot_me|ERR MATLAB:invalidConversion Conversion to matlab.ui.Root from MException is not possible.|exact
+CHK|h_one_me|ERR MATLAB:UnableToConvert The following error occurred converting from double to MException: / No constructor 'MException' with matching signature found.|exact
+CHK|h_fignum_ax_me|ERR MATLAB:invalidConversion Conversion to matlab.graphics.axis.Axes from MException is not possible.|exact
+CHK|h_fignum_groot_me|ERR MATLAB:invalidConversion Conversion to matlab.ui.Root from MException is not possible.|exact
+CHK|me_eq_str0|logical[1 1] false|exact
+CHK|me_ne_str0|logical[1 1] true|exact
+CHK|me_eq_str01|logical[1 1] false|exact
+CHK|me_eq_str|logical[1 1] false|exact
+CHK|me_eq_strrow|logical[1 1] false|exact
+CHK|me_eq_str22|logical[1 1] false|exact
+CHK|str_eq_me|logical[1 1] false|exact
+CHK|str0_eq_me|logical[1 1] false|exact
+CHK|arr_eq_str|ERR MATLAB:dimagree Matrix dimensions must agree.|exact
+CHK|arr_eq_str12|ERR MATLAB:dimagree Matrix dimensions must agree.|exact
+CHK|arr_ne_str0|ERR MATLAB:dimagree Matrix dimensions must agree.|exact
+CHK|none_eq_str|logical[0 0] []|exact
+CHK|none_eq_str0|logical[0 0] []|exact
+CHK|nargin_error|double -1|exact
+CHK|nargin_warning|double -1|exact
+CHK|nargin_fprintf|double -1|exact
+CHK|nargin_sprintf|double -1|exact
+CHK|nargin_zeros|double -1|exact
+CHK|nargin_ones|double -1|exact
+CHK|nargin_max|double 4|exact
+CHK|nargin_min|double 4|exact
+CHK|nargin_size|double -1|exact
+CHK|nargin_numel|double -1|exact
+CHK|nargin_plot|double -1|exact
+CHK|nargin_cellfun|double -1|exact
+CHK|nargin_assert|double -1|exact
+CHK|nargin_strcat|double -1|exact
+CHK|nargin_horzcat|double -1|exact
+CHK|nargin_vertcat|double -1|exact
+CHK|nargin_cat|double -1|exact
+CHK|nargin_sum|double 4|exact
+CHK|nargin_prod|double 4|exact
+CHK|nargin_feval|double -1|exact
+CHK|nargin_deal|double -1|exact
+CHK|nargin_figure|double -1|exact
+CHK|nargin_struct|double 1|exact
+CHK|nargin_cell|double -1|exact
+CHK|nargin_mat2str|double -2|exact
+CHK|nargin_repmat|double -3|exact
+CHK|nargin_regexprep|double -1|exact
+CHK|nargin_strsplit|double -3|exact
+CHK|nargin_datetime|double -2|exact
+CHK|nargin_table|double -1|exact
+CHK|nargin_disp|double 1|exact
+CHK|nargin_isempty|double 1|exact
+CHK|nargin_num2str|double 2|exact
+CHK|nargin_rethrow|double 1|exact
+CHK|nargin_eval|double 2|exact
+CHK|nargin_input|double 2|exact
+CHK|nargin_fieldnames|double 1|exact
+CHK|nargin_isfield|double 2|exact
+CHK|nargin_h_error|double -1|exact
+CHK|nargin_h_zeros|double -1|exact

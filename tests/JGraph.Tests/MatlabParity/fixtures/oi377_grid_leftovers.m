@@ -18,12 +18,11 @@ g = uigridlayout(uf, [3 7], 'ColumnWidth', repmat({'1x'}, 1, 7), 'RowHeight', {'
 p = cell(1, 7);
 for c = 1:7
     if mod(c, 2) == 1
-        h = uipanel(g);
+        p{c} = uipanel(g);
     else
-        h = uibutton(g);
+        p{c} = uibutton(g);
     end
-    h.Layout.Row = 1; h.Layout.Column = c;
-    p{c} = h;
+    p{c}.Layout.Row = 1; p{c}.Layout.Column = c;
 end
 bg = uibuttongroup(g, 'Title', 'B'); bg.Layout.Row = 2; bg.Layout.Column = 2;
 tg = uitabgroup(g); tg.Layout.Row = 2; tg.Layout.Column = 4; tb = uitab(tg, 'Title', 'A');
