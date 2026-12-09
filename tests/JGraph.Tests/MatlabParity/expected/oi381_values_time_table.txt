@@ -1,0 +1,402 @@
+CHK|iq_d_date|logical [1 1] true|exact
+CHK|iq_d_sdate|logical [1 1] true|exact
+CHK|iq_d_cdate|logical [1 1] true|exact
+CHK|iq_date_d|logical [1 1] true|exact
+CHK|iq_sdate_d|logical [1 1] true|exact
+CHK|iq_d_ddate|logical [1 1] true|exact
+CHK|iq_d_ddate2|logical [1 1] false|exact
+CHK|iq_d_abc|logical [1 1] false  WARN MATLAB:datetime:AutoConvertStrings|exact
+CHK|iq_d_hms|logical [1 1] false|exact
+CHK|iq_d_blank|logical [1 1] false|exact
+CHK|iq_d_num|logical [1 1] false|exact
+CHK|iq_dv_c2|logical [1 1] true|exact
+CHK|iq_dv_s2|ERR MATLAB:datetime:AutoConvertStringScalar / Multiple timestamps represented as text are not converted automatically. Convert using the datetime function, and optionally specify the 'Format' parameter.|exact
+CHK|iq_dv_date|logical [1 1] false|exact
+CHK|iq_d_d_date|logical [1 1] true|exact
+CHK|iq_u_hms|logical [1 1] true|exact
+CHK|iq_u_shms|logical [1 1] true|exact
+CHK|iq_u_chms|logical [1 1] true|exact
+CHK|iq_hms_u|logical [1 1] true|exact
+CHK|iq_u_hms2|logical [1 1] false|exact
+CHK|iq_u_abc|ERR MATLAB:duration:AutoConvertString / Unable to convert the text 'abc' to a duration value because its format was not recognized.|exact
+CHK|iq_u_num|logical [1 1] false|exact
+CHK|iq_uv_c2|logical [1 1] true|exact
+CHK|iq_uv_s2|logical [1 1] true|exact
+CHK|iq_u_date|ERR MATLAB:duration:AutoConvertString / Unable to convert the text '2020-01-01' to a duration value because its format was not recognized.|exact
+CHK|iqn_d_date|logical [1 1] true|exact
+CHK|iqn_u_hms|logical [1 1] true|exact
+CHK|iqn_nat_nan|logical [1 1] false|exact
+CHK|iqn_nat_blank|logical [1 1] true|exact
+CHK|iqn_nanu_nan|logical [1 1] true|exact
+CHK|iq_nat_blank|logical [1 1] false|exact
+CHK|mx_d_date|datetime [1 1] ms=662774400000 tz=|exact
+CHK|mn_d_date|datetime [1 1] ms=631152000000 tz=|exact
+CHK|mx_date_d|datetime [1 1] ms=662774400000 tz=|exact
+CHK|mx_d_sdate|datetime [1 1] ms=662774400000 tz=|exact
+CHK|mx_d_cdate|datetime [1 1] ms=662774400000 tz=|exact
+CHK|mx_d_cdate2|datetime [1 2] ms=[662774400000 631152000000] tz=|exact
+CHK|mx_dv_date|datetime [1 2] ms=[631195200000 631238400000] tz=|exact
+CHK|mx_d_abc|ERR MATLAB:datetime:AutoConvertString / Unable to convert the text 'abc' to a datetime value because its format was not recognized.|exact
+CHK|mx_d_hms|ERR MATLAB:datetime:CompareTimeOfDay / Comparison between datetime and duration is not supported. To compare time of day, use the HOURS function, for example /  /     hours(datetime('now')) < 12 /  / or the TIMEOFDAY function, for example /  /     timeofday(datetime('now')) < '12:30:00'|exact
+CHK|mx_d_blank|datetime [1 1] ms=631152000000 tz=|exact
+CHK|mx_d_ddate|datetime [1 1] ms=631238400000 tz=|exact
+CHK|mn_d_ddate|datetime [1 1] ms=631152000000 tz=|exact
+CHK|mx_u_hms|duration [1 1] ms=7200000|exact
+CHK|mn_u_hms|duration [1 1] ms=1800000|exact
+CHK|mx_hms_u|duration [1 1] ms=7200000|exact
+CHK|mx_u_shms|duration [1 1] ms=7200000|exact
+CHK|mx_u_chms|duration [1 1] ms=7200000|exact
+CHK|mx_u_abc|ERR MATLAB:duration:AutoConvertString / Unable to convert the text 'abc' to a duration value because its format was not recognized.|exact
+CHK|mx_uv_c2|duration [1 2] ms=[3600000 10800000]|exact
+CHK|mx_u_date|ERR MATLAB:duration:AutoConvertString / Unable to convert the text '2020-01-01' to a duration value because its format was not recognized.|exact
+CHK|mx_u_blank|duration [1 1] ms=3600000|exact
+CHK|mx_d_c|ERR MATLAB:datetime:InvalidComparison / Comparison is not defined between datetime and cell arrays.|exact
+CHK|mx_d_dim|ERR MATLAB:datetime:TwoInWithDimCaseNotSupported / Dimension argument is not supported when two input arrays are provided.|exact
+CHK|mx_u_e_txt|ERR MATLAB:duration:MinMaxUnknownOption / Argument must be 'all', 'linear', or missing value condition specified as 'omitmissing' or 'includemissing'.|exact
+CHK|gs_lt_mdy|logical [1 1] true  WARN MATLAB:datetime:AmbiguousDateString|exact
+CHK|gs_eq_mdy|logical [1 1] false  WARN MATLAB:datetime:AmbiguousDateString|exact
+CHK|gs_minus_mdy|duration [1 1] ms=-86400000  WARN MATLAB:datetime:AmbiguousDateString|exact
+CHK|gs_mdy_minus|duration [1 1] ms=86400000  WARN MATLAB:datetime:AmbiguousDateString|exact
+CHK|gs_plus_mdy|ERR MATLAB:datetime:DatetimeAdditionNotDefined / Addition is not defined between datetime arrays.  WARN MATLAB:datetime:AmbiguousDateString|exact
+CHK|gs_lt_mdy13|logical [1 1] true|exact
+CHK|gs_lt_mdy2|logical [1 1] true  WARN MATLAB:datetime:AmbiguousDateString|exact
+CHK|gs_eq_mdy3|logical [1 1] true  WARN MATLAB:datetime:AmbiguousDateString|exact
+CHK|gs_eq_mon|logical [1 1] false|exact
+CHK|gs_minus_mon|duration [1 1] ms=31536000000|exact
+CHK|gs_lt_mon|logical [1 1] false|exact
+CHK|gs_plus_mon|ERR MATLAB:datetime:DatetimeAdditionNotDefined / Addition is not defined between datetime arrays.|exact
+CHK|gs_eq_mon2|logical [1 1] true|exact
+CHK|gs_eq_slash|ERR MATLAB:datetime:AutoConvertString / Unable to convert the text '2020/01/01' to a datetime value because its format was not recognized.|exact
+CHK|gs_eq_dmy|logical [1 1] false|exact
+CHK|gs_eq_mdyt|logical [1 1] false  WARN MATLAB:datetime:AmbiguousDateString|exact
+CHK|gs_eq_mdyt2|logical [1 1] false  WARN MATLAB:datetime:AmbiguousDateString|exact
+CHK|gs_eq_mdyam|logical [1 1] false  WARN MATLAB:datetime:AmbiguousDateString|exact
+CHK|gs_eq_iso|logical [1 1] true|exact
+CHK|gs_eq_monfull|logical [1 1] true|exact
+CHK|gs_c_mdy|logical [1 2] [true false]  WARN MATLAB:datetime:AmbiguousDateString|exact
+CHK|gs_s_mdy|logical [1 1] true  WARN MATLAB:datetime:AmbiguousDateString|exact
+CHK|gs_s_mon|logical [1 1] true|exact
+CHK|gs_dv_mdy|logical [1 2] [false true]  WARN MATLAB:datetime:AmbiguousDateString|exact
+CHK|gs_dz_mdy|duration [1 1] ms=-86400000  WARN MATLAB:datetime:AmbiguousDateString|exact
+CHK|gs_df_mdy|logical [1 1] false|exact
+CHK|gs_iq_mdy|logical [1 1] true  WARN MATLAB:datetime:AmbiguousDateString|exact
+CHK|gs_mx_mon|datetime [1 1] ms=662774400000 tz=|exact
+CHK|gs_mdy_ymd|ERR MATLAB:datetime:AutoConvertString / Unable to convert the text '2020/1/2' to a datetime value because its format was not recognized.|exact
+CHK|gs_dmy_dot|duration [1 1] ms=-86400000|exact
+CHK|dm_dv_c3|ERR MATLAB:dimagree / Matrix dimensions must agree.|exact
+CHK|dm_dv_c3eq|ERR MATLAB:dimagree / Matrix dimensions must agree.|exact
+CHK|dm_dv_c3m|ERR MATLAB:dimagree / Matrix dimensions must agree.|exact
+CHK|dm_dv_c3p|ERR MATLAB:dimagree / Matrix dimensions must agree.|exact
+CHK|dm_dv_h3|ERR MATLAB:datetime:CompareTimeOfDay / Comparison between datetime and duration is not supported. To compare time of day, use the HOURS function, for example /  /     hours(datetime('now')) < 12 /  / or the TIMEOFDAY function, for example /  /     timeofday(datetime('now')) < '12:30:00'|exact
+CHK|dm_dv3_c2|ERR MATLAB:dimagree / Matrix dimensions must agree.|exact
+CHK|dm_uv_c3|ERR MATLAB:sizeDimensionsMustMatch / Arrays have incompatible sizes for this operation.|exact
+CHK|dm_uv_c3eq|ERR MATLAB:sizeDimensionsMustMatch / Arrays have incompatible sizes for this operation.|exact
+CHK|dm_uv_col|logical [3 2] [false false;true false;true true]|exact
+CHK|dm_dvc_c3|logical [2 3] [false true true;false false true]|exact
+CHK|dm_dv_col|logical [3 2] [false false;true false;true true]|exact
+CHK|dm_dv_dv3|ERR MATLAB:dimagree / Matrix dimensions must agree.|exact
+CHK|tb_bitand_u_t|ERR MATLAB:Bitand:operandsNotNumeric / Operands to BIT Ops must be numeric.|exact
+CHK|tb_bitand_t_u|ERR MATLAB:Bitand:operandsNotNumeric / Operands to BIT Ops must be numeric.|exact
+CHK|tb_bitand_d_t|ERR MATLAB:Bitand:operandsNotNumeric / Operands to BIT Ops must be numeric.|exact
+CHK|tb_bitand_t_d|ERR MATLAB:Bitand:operandsNotNumeric / Operands to BIT Ops must be numeric.|exact
+CHK|tb_bitand_c_t|ERR MATLAB:Bitand:operandsNotNumeric / Operands to BIT Ops must be numeric.|exact
+CHK|tb_bitand_cd_t|ERR MATLAB:Bitand:operandsNotNumeric / Operands to BIT Ops must be numeric.|exact
+CHK|tb_bitand_t_1|ERR MATLAB:Bitand:operandsNotNumeric / Operands to BIT Ops must be numeric.|exact
+CHK|tb_bitand_u_tt|ERR MATLAB:Bitand:operandsNotNumeric / Operands to BIT Ops must be numeric.|exact
+CHK|tb_bitor_u_t|ERR MATLAB:Bitor:operandsNotNumeric / Operands to BIT Ops must be numeric.|exact
+CHK|tb_bitxor_u_t|ERR MATLAB:bitxor:operandsNotNumeric / Operands to BIT Ops must be numeric.|exact
+CHK|tb_kron_u_t|ERR MATLAB:table:UndefinedFunction / Undefined function 'reshape' for input arguments of type 'table'.|exact
+CHK|tb_kron_t_u|ERR MATLAB:table:UndefinedFunction / Undefined function 'reshape' for input arguments of type 'table'.|exact
+CHK|tb_kron_u_tt|ERR MATLAB:table:UndefinedFunction / Undefined function 'reshape' for input arguments of type 'timetable'.|exact
+CHK|tb_kron_tt_u|ERR MATLAB:table:UndefinedFunction / Undefined function 'reshape' for input arguments of type 'timetable'.|exact
+CHK|tb_kron_d_t|ERR MATLAB:table:UndefinedFunction / Undefined function 'reshape' for input arguments of type 'table'.|exact
+CHK|tb_kron_d_tt|ERR MATLAB:table:UndefinedFunction / Undefined function 'reshape' for input arguments of type 'timetable'.|exact
+CHK|tb_kron_c_t|ERR MATLAB:table:UndefinedFunction / Undefined function 'reshape' for input arguments of type 'table'.|exact
+CHK|tb_kron_1_t|ERR MATLAB:table:UndefinedFunction / Undefined function 'reshape' for input arguments of type 'table'.|exact
+CHK|tb_kron_1_tt|ERR MATLAB:table:UndefinedFunction / Undefined function 'reshape' for input arguments of type 'timetable'.|exact
+CHK|tb_cat_u_t|ERR MATLAB:duration:cat:InvalidConcatenation / All inputs must be duration, double, or text arrays convertible to duration.|exact
+CHK|tb_cat_t_u|ERR MATLAB:table:horzcat:InvalidInput / All input arguments must be tables or cell arrays.|exact
+CHK|tb_vcat_u_t|ERR MATLAB:duration:cat:InvalidConcatenation / All inputs must be duration, double, or text arrays convertible to duration.|exact
+CHK|tb_cat_d_t|ERR MATLAB:datetime:cat:InvalidConcatenation / All inputs must be datetimes or date/time character vectors or date/time strings.|exact
+CHK|tb_cat_t_d|ERR MATLAB:table:horzcat:InvalidInput / All input arguments must be tables or cell arrays.|exact
+CHK|tb_cat_u_tt|ERR MATLAB:duration:cat:InvalidConcatenation / All inputs must be duration, double, or text arrays convertible to duration.|exact
+CHK|tb_cat_c_t|ERR MATLAB:categorical:cat:TypeMismatch / Unable to concatenate a table array and a categorical array.|exact
+CHK|tb_cat_cd_t|ERR MATLAB:calendarDuration:cat:InvalidConcatenation / All inputs must be calendarDuration or duration arrays.|exact
+CHK|tb_hcat_u_t|ERR MATLAB:duration:cat:InvalidConcatenation / All inputs must be duration, double, or text arrays convertible to duration.|exact
+CHK|tb_max_u_e_t|ERR MATLAB:table:math:TabularOption / Argument at position 2 cannot be of type 'table'.|exact
+CHK|tb_min_u_e_t|ERR MATLAB:table:math:TabularOption / Argument at position 2 cannot be of type 'table'.|exact
+CHK|tb_max_d_e_t|ERR MATLAB:datetime:UnknownNaNFlagAllLinearFlag / Argument must be 'all', 'linear' option, or missing value condition specified as 'omitmissing' or 'includemissing'.|exact
+CHK|tb_max_u_e_tt|ERR MATLAB:table:math:TabularOption / Argument at position 2 cannot be of type 'timetable'.|exact
+CHK|tb_max_1_e_t|ERR MATLAB:table:math:TabularOption / Argument at position 2 cannot be of type 'table'.|exact
+CHK|tb_mean_d_t|ERR MATLAB:datetime:InvalidVecDim / Dimension argument must be a positive integer scalar, a vector of unique positive integers, or 'all'.|exact
+CHK|tb_mean_u_t|ERR MATLAB:table:math:TabularOption / Argument at position 2 cannot be of type 'table'.|exact
+CHK|tb_mean_1_t|ERR MATLAB:table:math:TabularOption / Argument at position 2 cannot be of type 'table'.|exact
+CHK|tb_mean_d_tt|ERR MATLAB:datetime:InvalidVecDim / Dimension argument must be a positive integer scalar, a vector of unique positive integers, or 'all'.|exact
+CHK|tb_median_d_t|ERR MATLAB:datetime:InvalidVecDim / Dimension argument must be a positive integer scalar, a vector of unique positive integers, or 'all'.|exact
+CHK|tb_mean_d_s|datetime [1 1] ms=631152000000 tz=|exact
+CHK|tb_mean_d_c|ERR MATLAB:datetime:InvalidVecDim / Dimension argument must be a positive integer scalar, a vector of unique positive integers, or 'all'.|exact
+CHK|rl_rs_char|ERR MATLAB:math:mustBeFloat / Invalid data type. Argument must be double or single.|exact
+CHK|rl_rs_str|ERR MATLAB:validators:mustBeReal / Invalid argument at position 1. Value must be real.|exact
+CHK|rl_rs_log|ERR MATLAB:math:mustBeFloat / Invalid data type. Argument must be double or single.|exact
+CHK|rl_rs_cell|ERR MATLAB:validators:mustBeReal / Invalid argument at position 1. Value must be real.|exact
+CHK|rl_rs_struct|ERR MATLAB:validators:mustBeReal / Invalid argument at position 1. Value must be real.|exact
+CHK|rl_rs_dt|ERR MATLAB:validators:mustBeReal / Invalid argument at position 1. Value must be real.|exact
+CHK|rl_rs_du|ERR MATLAB:math:mustBeFloat / Invalid data type. Argument must be double or single.|exact
+CHK|rl_rs_cat|ERR MATLAB:validators:mustBeReal / Invalid argument at position 1. Value must be real.|exact
+CHK|rl_rs_cd|ERR MATLAB:math:mustBeFloat / Invalid data type. Argument must be double or single.|exact
+CHK|rl_rs_i8|ERR MATLAB:math:mustBeFloat / Invalid data type. Argument must be double or single.|exact
+CHK|rl_rs_s|single [1 1] 2|exact
+CHK|rl_rs_neg|ERR MATLAB:realsqrt:complexResult / Realsqrt produced complex result.|exact
+CHK|rl_rs_cplx|ERR MATLAB:validators:mustBeReal / Invalid argument at position 1. Value must be real.|exact
+CHK|rl_rs_t|table [1 1] [Var1] : double [1 1] 2|exact
+CHK|rl_rs_echar|ERR MATLAB:math:mustBeFloat / Invalid data type. Argument must be double or single.|exact
+CHK|rl_rl_char|ERR MATLAB:math:mustBeFloat / Invalid data type. Argument must be double or single.|exact
+CHK|rl_rl_str|ERR MATLAB:validators:mustBeReal / Invalid argument at position 1. Value must be real.|exact
+CHK|rl_rl_log|ERR MATLAB:math:mustBeFloat / Invalid data type. Argument must be double or single.|exact
+CHK|rl_rl_cell|ERR MATLAB:validators:mustBeReal / Invalid argument at position 1. Value must be real.|exact
+CHK|rl_rl_struct|ERR MATLAB:validators:mustBeReal / Invalid argument at position 1. Value must be real.|exact
+CHK|rl_rl_dt|ERR MATLAB:validators:mustBeReal / Invalid argument at position 1. Value must be real.|exact
+CHK|rl_rl_du|ERR MATLAB:math:mustBeFloat / Invalid data type. Argument must be double or single.|exact
+CHK|rl_rl_cat|ERR MATLAB:validators:mustBeReal / Invalid argument at position 1. Value must be real.|exact
+CHK|rl_rl_cd|ERR MATLAB:math:mustBeFloat / Invalid data type. Argument must be double or single.|exact
+CHK|rl_rl_i8|ERR MATLAB:math:mustBeFloat / Invalid data type. Argument must be double or single.|exact
+CHK|rl_rl_neg|ERR MATLAB:reallog:complexResult / Reallog produced complex result.|exact
+CHK|rl_rl_t|table [1 1] [Var1] : double [1 1] 1.38629436111989|exact
+CHK|rl_np_char|double [1 1] 7|exact
+CHK|rl_np_str|ERR MATLAB:math:mustBeNumericCharOrLogical / Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|rl_np_log|double [1 1] 0|exact
+CHK|rl_np_cell|ERR MATLAB:math:mustBeNumericCharOrLogical / Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|rl_np_struct|ERR MATLAB:math:mustBeNumericCharOrLogical / Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|rl_np_dt|ERR MATLAB:math:mustBeNumericCharOrLogical / Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|rl_np_du|ERR MATLAB:math:mustBeFloat / Invalid data type. Argument must be double or single.|exact
+CHK|rl_np_cat|ERR MATLAB:math:mustBeNumericCharOrLogical / Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|rl_np_cd|ERR MATLAB:math:mustBeNumericCharOrLogical / Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|rl_np_i8|int8 [1 1] 3|exact
+CHK|rl_np_u16|uint16 [1 1] 10|exact
+CHK|rl_np_s|single [1 1] 3|exact
+CHK|rl_np_cplx|double [1 1] 3|exact
+CHK|rl_np_t|table [1 1] [Var1] : double [1 1] 3|exact
+CHK|rl_np_echar|double [0 0] []|exact
+CHK|rl_np_lgv|double [1 2] [0 0]|exact
+CHK|rl_gl_str|ERR MATLAB:math:mustBeFloat / Invalid data type. Argument must be double or single.|exact
+CHK|rl_gl_char|ERR MATLAB:math:mustBeFloat / Invalid data type. Argument must be double or single.|exact
+CHK|rl_gl_log|ERR MATLAB:math:mustBeFloat / Invalid data type. Argument must be double or single.|exact
+CHK|rl_gl_cell|ERR MATLAB:math:mustBeFloat / Invalid data type. Argument must be double or single.|exact
+CHK|rl_gl_dt|ERR MATLAB:math:mustBeFloat / Invalid data type. Argument must be double or single.|exact
+CHK|rl_gl_du|ERR MATLAB:math:mustBeFloat / Invalid data type. Argument must be double or single.|exact
+CHK|rl_gl_i8|ERR MATLAB:math:mustBeFloat / Invalid data type. Argument must be double or single.|exact
+CHK|rl_ps_str|ERR MATLAB:math:mustBeFloat / Invalid data type. Argument must be double or single.|exact
+CHK|rl_ps_char|ERR MATLAB:math:mustBeFloat / Invalid data type. Argument must be double or single.|exact
+CHK|rl_ps_log|ERR MATLAB:math:mustBeFloat / Invalid data type. Argument must be double or single.|exact
+CHK|rl_ps_cell|ERR MATLAB:math:mustBeFloat / Invalid data type. Argument must be double or single.|exact
+CHK|rl_ps_dt|ERR MATLAB:math:mustBeFloat / Invalid data type. Argument must be double or single.|exact
+CHK|rl_ps_du|ERR MATLAB:math:mustBeFloat / Invalid data type. Argument must be double or single.|exact
+CHK|rl_ps_i8|ERR MATLAB:math:mustBeFloat / Invalid data type. Argument must be double or single.|exact
+CHK|rl_ps_k_str|ERR MATLAB:math:mustBeFloat / Invalid data type. Argument must be double or single.|exact
+CHK|rl_ps_str_k|ERR MATLAB:math:mustBeFloat / Invalid data type. Argument must be double or single.|exact
+CHK|rl_ps_k_char|ERR MATLAB:math:mustBeFloat / Invalid data type. Argument must be double or single.|exact
+CHK|cv_c_s2|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the size of the left side is 1-by-1 and the size of the right side is 1-by-1-by-2.|exact
+CHK|cv_c_zz|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the size of the left side is 1-by-1 and the size of the right side is 1-by-2.|exact
+CHK|cv_c_z|char [1 3] 'azc'|exact
+CHK|cv_c_z1|char [1 3] 'azc'|exact
+CHK|cv_c_zz1|ERR MATLAB:matrix:singleSubscriptNumelMismatch / Unable to perform assignment because the left and right sides have a different number of elements.|exact
+CHK|cv_c_zzr|char [1 3] 'azz'|exact
+CHK|cv_c_s2r|char [1 3] 'ayz'|exact
+CHK|cv_c_sec|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the size of the left side is 1-by-1 and the size of the right side is 1-by-5.|exact
+CHK|cv_c_sec1|ERR MATLAB:matrix:singleSubscriptNumelMismatch / Unable to perform assignment because the left and right sides have a different number of elements.|exact
+CHK|cv_c_secr|char [1 7] 'a1 secg'|exact
+CHK|cv_c_hr|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the size of the left side is 1-by-1 and the size of the right side is 1-by-4.|exact
+CHK|cv_c_cat|char [1 3] 'aqc'|exact
+CHK|cv_c_cat1|char [1 3] 'aqc'|exact
+CHK|cv_c_catl|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the size of the left side is 1-by-1 and the size of the right side is 1-by-2.|exact
+CHK|cv_c_dt|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the size of the left side is 1-by-1 and the size of the right side is 1-by-11.|exact
+CHK|cv_c_dtr|char [1 14] 'a01-Jan-2020aa'|exact
+CHK|cv_c_cd|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the size of the left side is 1-by-1 and the size of the right side is 1-by-3.|exact
+CHK|cv_c_num|char [1 3] 'aAc'|exact
+CHK|cv_c_i8|char [1 3] 'aBc'|exact
+CHK|cv_c_true|ERR MATLAB:invalidConversion / Conversion to char from logical is not possible.|exact
+CHK|cv_c_cell|ERR MATLAB:invalidConversion / Conversion to char from cell is not possible.|exact
+CHK|cv_c_mx|char [2 2] 'aczd'|exact
+CHK|cv_c_mx2|char [2 2] 'yczd'|exact
+CHK|cv_c_mxs|char [2 2] 'aybz'|exact
+CHK|cv_c_grow|char [1 5] 'abc z'|exact
+CHK|cv_c_new|string [1 3] [(missing),(missing),z]|exact
+CHK|cv_s_num|string [1 2] [a,5]|exact
+CHK|cv_s_numv|string [1 3] [a,5,6]|exact
+CHK|cv_s_pi|string [1 2] [a,3.1416]|exact
+CHK|cv_s_true|string [1 2] [a,true]|exact
+CHK|cv_s_i8|string [1 2] [a,3]|exact
+CHK|cv_s_cplx|string [1 2] [a,1+2i]|exact
+CHK|cv_s_char|string [1 2] [a,xyz]|exact
+CHK|cv_s_charm|string [1 2] [xy,zw]|exact
+CHK|cv_s_hr|string [1 2] [a,1 hr]|exact
+CHK|cv_s_dt|string [1 2] [a,01-Jan-2020]|exact
+CHK|cv_s_cat|string [1 2] [a,q]|exact
+CHK|cv_s_cd|string [1 2] [a,1mo]|exact
+CHK|cv_s_cell|string [1 2] [a,x]|exact
+CHK|cv_s_cell2|string [1 2] [x,y]|exact
+CHK|cv_s_cellnum|string [1 2] [a,1]|exact
+CHK|cv_s_nan|string [1 2] [a,(missing)]|exact
+CHK|cv_s_grow|string [1 3] [a,(missing),7]|exact
+CHK|cv_s_brace|ERR MATLAB:string:UnsupportedCurlyAsgnValue / Curly brace assignment into a string expects a character vector.|exact
+CHK|cv_s_bracec|string [1 2] [a,xyz]|exact
+CHK|cv_s_braced|ERR MATLAB:string:UnsupportedCurlyAsgnValue / Curly brace assignment into a string expects a character vector.|exact
+CHK|cv_s_struct|ERR MATLAB:UnableToConvert / Unable to perform assignment because value of type 'struct' is not convertible to 'string'. CAUSE MATLAB:invalidConversion / Conversion to string from struct is not possible.|exact
+CHK|cv_d_c|duration [1 2] ms=[3600000 3600000]|exact
+CHK|cv_d_s|duration [1 2] ms=[3600000 10800000]|exact
+CHK|cv_d_n|duration [1 2] ms=[3600000 432000000]|exact
+CHK|cv_dt_c|datetime [1 2] ms=[631152000000 668131200000] tz=|exact
+CHK|cv_dt_s|datetime [1 2] ms=[631152000000 668131200000] tz=|exact
+CHK|cv_dt_n|ERR MATLAB:datetime:InvalidNumericAssignment / You cannot assign numeric values to a datetime array. Assign to the array's Year, Month, Day, Hour, Minute, or Second properties, or use datetime(x,'ConvertFrom',...) to create datetime values for assignment.|exact
+CHK|cv_cat_s|categorical [1 2] [a,a]|exact
+CHK|cv_cat_c|categorical [1 2] [a,zz]|exact
+CHK|cv_n_s|double [1 3] [1 5 3]|exact
+CHK|cv_n_sx|double [1 3] [1 NaN 3]|exact
+CHK|cv_n_c|double [1 3] [1 97 3]|exact
+CHK|cv_n_hr|ERR MATLAB:UnableToConvert / Unable to perform assignment because value of type 'duration' is not convertible to 'double'. CAUSE MATLAB:duration:InvalidNumericConversion / Undefined function 'double' for input arguments of type 'duration'. To convert from durations to numeric, use the SECONDS, MINUTES, HOURS, DAYS, or YEARS functions.|exact
+CHK|cv_n_dt|ERR MATLAB:UnableToConvert / Unable to perform assignment because value of type 'datetime' is not convertible to 'double'. CAUSE MATLAB:datetime:InvalidNumericConversion / Undefined function 'double' for input arguments of type 'datetime'. To convert from datetimes to numeric, first subtract off a datetime origin, then convert to numeric using the SECONDS, MINUTES, HOURS, DAYS, or YEARS functions.|exact
+CHK|cv_n_cat|double [1 3] [1 1 3]|exact
+CHK|cv_l_s|ERR MATLAB:UnableToConvert / Unable to perform assignment because value of type 'string' is not convertible to 'logical'. CAUSE MATLAB:invalidConversion / Conversion to logical from string is not possible.|exact
+CHK|cv_i8_s|ERR MATLAB:UnableToConvert / Unable to perform assignment because value of type 'string' is not convertible to 'int8'. CAUSE MATLAB:invalidConversion / Conversion to int8 from string is not possible.|exact
+CHK|cv_chsc|char [2 1] 'ab'|exact
+CHK|cv_chs1|char [1 2] 'zz'|exact
+CHK|dm_p_h3|ERR MATLAB:dimagree / Matrix dimensions must agree.|exact
+CHK|dm_h3_p|ERR MATLAB:dimagree / Matrix dimensions must agree.|exact
+CHK|dm_m_h3|ERR MATLAB:dimagree / Matrix dimensions must agree.|exact
+CHK|dm_m_d3|ERR MATLAB:dimagree / Matrix dimensions must agree.|exact
+CHK|dm_eq_d3|ERR MATLAB:dimagree / Matrix dimensions must agree.|exact
+CHK|dm_ne_d3|ERR MATLAB:dimagree / Matrix dimensions must agree.|exact
+CHK|dm_u_u3|ERR MATLAB:sizeDimensionsMustMatch / Arrays have incompatible sizes for this operation.|exact
+CHK|dm_u_u3m|ERR MATLAB:sizeDimensionsMustMatch / Arrays have incompatible sizes for this operation.|exact
+CHK|dm_u_lt|ERR MATLAB:sizeDimensionsMustMatch / Arrays have incompatible sizes for this operation.|exact
+CHK|dm_dz|ERR MATLAB:dimagree / Matrix dimensions must agree.|exact
+CHK|dm_dv_s3|ERR MATLAB:datetime:AutoConvertStringScalar / Multiple timestamps represented as text are not converted automatically. Convert using the datetime function, and optionally specify the 'Format' parameter.|exact
+CHK|dm_dv_cm|logical [2 2] [false false;false false]|exact
+CHK|dm_d22_c3|ERR MATLAB:dimagree / Matrix dimensions must agree.|exact
+CHK|dm_mx_dv_c3|ERR MATLAB:sizeDimensionsMustMatch / Arrays have incompatible sizes for this operation.|exact
+CHK|dm_mx_dv_d3|ERR MATLAB:sizeDimensionsMustMatch / Arrays have incompatible sizes for this operation.|exact
+CHK|dm_mx_uv_c3|ERR MATLAB:sizeDimensionsMustMatch / Arrays have incompatible sizes for this operation.|exact
+CHK|tb_vcat_t_u|ERR MATLAB:table:vertcat:InvalidInput / All input arguments must be tables or cell arrays.|exact
+CHK|tb_vcat_t_d|ERR MATLAB:table:vertcat:InvalidInput / All input arguments must be tables or cell arrays.|exact
+CHK|tb_vcat_d_t|ERR MATLAB:datetime:cat:InvalidConcatenation / All inputs must be datetimes or date/time character vectors or date/time strings.|exact
+CHK|tb_vcat_c_t|ERR MATLAB:categorical:cat:TypeMismatch / Unable to concatenate a table array and a categorical array.|exact
+CHK|tb_vcat_cd_t|ERR MATLAB:calendarDuration:cat:InvalidConcatenation / All inputs must be calendarDuration or duration arrays.|exact
+CHK|tb_cat_tt_u|ERR MATLAB:table:horzcat:InvalidInput / All input arguments must be tables or cell arrays.|exact
+CHK|tb_cat_c_tt|ERR MATLAB:categorical:cat:TypeMismatch / Unable to concatenate a timetable array and a categorical array.|exact
+CHK|tb_cat_d_tt|ERR MATLAB:datetime:cat:InvalidConcatenation / All inputs must be datetimes or date/time character vectors or date/time strings.|exact
+CHK|tb_cat_u_e_t|ERR MATLAB:duration:cat:InvalidConcatenation / All inputs must be duration, double, or text arrays convertible to duration.|exact
+CHK|tb_cat3|ERR MATLAB:duration:cat:InvalidConcatenation / All inputs must be duration, double, or text arrays convertible to duration.|exact
+CHK|tb_cat1|ERR MATLAB:duration:cat:InvalidConcatenation / All inputs must be duration, double, or text arrays convertible to duration.|exact
+CHK|tb_bit_u_1|ERR MATLAB:Bitand:operandsNotNumeric / Operands to BIT Ops must be numeric.|exact
+CHK|tb_bit_d_1|ERR MATLAB:Bitand:operandsNotNumeric / Operands to BIT Ops must be numeric.|exact
+CHK|tb_bit_c_1|ERR MATLAB:Bitand:operandsNotNumeric / Operands to BIT Ops must be numeric.|exact
+CHK|tb_bit_cell|ERR MATLAB:Bitand:operandsNotNumeric / Operands to BIT Ops must be numeric.|exact
+CHK|tb_bit_s_t|ERR MATLAB:Bitand:operandsNotNumeric / Operands to BIT Ops must be numeric.|exact
+CHK|tb_bit_t_t|ERR MATLAB:Bitand:operandsNotNumeric / Operands to BIT Ops must be numeric.|exact
+CHK|tb_bitshift_t|ERR MATLAB:bitshift:numericArg / Inputs must be numeric.|exact
+CHK|tb_bitcmp_t|ERR MATLAB:bitcmp:firstArgNotInt / Invalid data type. First argument must be integer or double.|exact
+CHK|tb_max_1_e_t2|ERR MATLAB:table:math:TabularOption / Argument at position 2 cannot be of type 'table'.|exact
+CHK|tb_min_1_e_t|ERR MATLAB:table:math:TabularOption / Argument at position 2 cannot be of type 'table'.|exact
+CHK|tb_max_1_t|table [1 1] [Var1] : double [1 1] 2|exact
+CHK|tb_max_u_t|ERR MATLAB:duration:InvalidComparison / Comparison is not defined between duration and table arrays.|exact
+CHK|tb_mean_1_s_t|ERR MATLAB:table:math:TabularOption / Argument at position 3 cannot be of type 'table'.|exact
+CHK|tb_mean_u_s_t|ERR MATLAB:table:math:TabularOption / Argument at position 3 cannot be of type 'table'.|exact
+CHK|tb_mean_d_s_t|ERR MATLAB:datetime:UnknownMeanOption / Argument must be missing value condition specified as 'omitmissing', 'includemissing', or 'native', or 'default'.|exact
+CHK|tb_median_u_t|ERR MATLAB:table:math:TabularOption / Argument at position 2 cannot be of type 'table'.|exact
+CHK|tb_median_1_t|ERR MATLAB:table:math:TabularOption / Argument at position 2 cannot be of type 'table'.|exact
+CHK|tb_mean_d_1t|datetime [1 1] ms=631152000000 tz=|exact
+CHK|tb_mean_d_x|ERR MATLAB:datetime:InvalidVecDim / Dimension argument must be a positive integer scalar, a vector of unique positive integers, or 'all'.|exact
+CHK|tb_mean_d_str|ERR MATLAB:datetime:UnknownMeanOptionAllFlag / Argument must be 'all', missing value condition specified as 'omitmissing', 'includemissing', or 'native', or 'default'.|exact
+CHK|tb_mean_d_ch|ERR MATLAB:datetime:UnknownMeanOptionAllFlag / Argument must be 'all', missing value condition specified as 'omitmissing', 'includemissing', or 'native', or 'default'.|exact
+CHK|tb_mean_d_st|ERR MATLAB:datetime:InvalidVecDim / Dimension argument must be a positive integer scalar, a vector of unique positive integers, or 'all'.|exact
+CHK|tb_mean_d_u|ERR MATLAB:datetime:InvalidVecDim / Dimension argument must be a positive integer scalar, a vector of unique positive integers, or 'all'.|exact
+CHK|tb_mean_d_neg|ERR MATLAB:datetime:InvalidVecDim / Dimension argument must be a positive integer scalar, a vector of unique positive integers, or 'all'.|exact
+CHK|tb_mode_d_t|ERR MATLAB:datetime:InvalidVecDim / Dimension argument must be a positive integer scalar, a vector of unique positive integers, or 'all'.|exact
+CHK|tb_sum_u_t|ERR MATLAB:table:math:TabularOption / Argument at position 2 cannot be of type 'table'.|exact
+CHK|tb_kron_t_t|ERR MATLAB:table:UndefinedFunction / Undefined function 'reshape' for input arguments of type 'table'.|exact
+CHK|tb_kron_tt_tt|ERR MATLAB:table:UndefinedFunction / Undefined function 'reshape' for input arguments of type 'timetable'.|exact
+CHK|tb_kron_t_tt|ERR MATLAB:table:UndefinedFunction / Undefined function 'reshape' for input arguments of type 'table'.|exact
+CHK|tb_kron_tt_t|ERR MATLAB:table:UndefinedFunction / Undefined function 'reshape' for input arguments of type 'timetable'.|exact
+CHK|cs_grow|logical [1 3] [true true false]|exact
+CHK|cs_grow2|logical [1 3] [false true false]|exact
+CHK|cs_nan|logical [1 2] [false true]|exact
+CHK|cv2_s_hr2|string [1 2] [a,1 hr]|exact
+CHK|cv2_s_hrv|string [1 3] [a,1 hr,2 hr]|exact
+CHK|cv2_s_dtf|string [1 2] [a,2020-01-01]|exact
+CHK|cv2_s_dtt|string [1 2] [a,01-Jan-2020 10:00:00]|exact
+CHK|cv2_s_nat|logical [1 2] [false true]|exact
+CHK|cv2_s_hrnan|string [1 2] [a,(missing)]|exact
+CHK|cv2_s_min|string [1 2] [a,90 min]|exact
+CHK|cv2_s_neg|string [1 2] [a,-0.5]|exact
+CHK|cv2_s_big|string [1 2] [a,123456789]|exact
+CHK|cv2_s_sgl|string [1 2] [a,3.1416]|exact
+CHK|cv2_s_e|string [1 2] [a,1e-20]|exact
+CHK|cv2_s_inf|string [1 2] [a,-Inf]|exact
+CHK|cv2_s_fls|string [1 2] [a,false]|exact
+CHK|cv2_s_u8|string [1 2] [a,200]|exact
+CHK|cv2_s_cellm|ERR MATLAB:matrix:singleSubscriptNumelMismatch / Unable to perform assignment because the left and right sides have a different number of elements.|exact
+CHK|cv2_s_new|string [1 2] [5,q]|exact
+CHK|cv2_s_brace_s|ERR MATLAB:string:UnsupportedCurlyAsgnValue / Curly brace assignment into a string expects a character vector.|exact
+CHK|cv2_s_brace_c|ERR MATLAB:string:UnsupportedCurlyAsgnValue / Curly brace assignment into a string expects a character vector.|exact
+CHK|cv2_s_brace_l|ERR MATLAB:string:UnsupportedCurlyAsgnValue / Curly brace assignment into a string expects a character vector.|exact
+CHK|cv2_s_brace_cat|ERR MATLAB:string:UnsupportedCurlyAsgnValue / Curly brace assignment into a string expects a character vector.|exact
+CHK|cv2_s_brace_m|ERR MATLAB:string:UnsupportedCurlyAsgnValue / Curly brace assignment into a string expects a character vector.|exact
+CHK|cv2_c_cd2|char [1 6] 'a1moef'|exact
+CHK|cv2_c_cdq|ERR MATLAB:matrix:singleSubscriptNumelMismatch / Unable to perform assignment because the left and right sides have a different number of elements.|exact
+CHK|cv2_c_cat2|char [1 3] 'aqw'|exact
+CHK|cv2_c_s1x1x2|char [1 3] 'aab'|exact
+CHK|cv2_c_s2r|ERR MATLAB:matrix:singleSubscriptNumelMismatch / Unable to perform assignment because the left and right sides have a different number of elements.|exact
+CHK|cv2_c_sc|char [1 4] 'aabd'|exact
+CHK|cv2_c_cc|char [1 4] 'aabd'|exact
+CHK|cv2_c_cc2|char [1 4] 'aabd'|exact
+CHK|cv2_c_cc3|char [1 4] 'aabd'|exact
+CHK|cv2_c_sec2|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the size of the left side is 1-by-2 and the size of the right side is 1-by-5.|exact
+CHK|cv2_c_sec5|char [1 7] 'a1 secg'|exact
+CHK|cv2_c_dt2|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the size of the left side is 1-by-1 and the size of the right side is 1-by-11.|exact
+CHK|cv2_c_s3|char [1 3 2] 'abcxxx'|exact
+CHK|cv2_c_smiss|ERR MATLAB:UnableToConvert / Unable to perform assignment because value of type 'string' is not convertible to 'char'. CAUSE MATLAB:string:CannotConvertMissingElementToChar / Conversion of element 1 from <missing> to character vector is not supported.|exact
+CHK|cv2_c_smiss2|ERR MATLAB:UnableToConvert / Unable to perform assignment because value of type 'string' is not convertible to 'char'. CAUSE MATLAB:string:CannotConvertMissingElementToChar / Conversion of element 1 from <missing> to character vector is not supported.|exact
+CHK|cv2_c_nat|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the size of the left side is 1-by-1 and the size of the right side is 1-by-3.|exact
+CHK|cv2_c_unan|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the size of the left side is 1-by-1 and the size of the right side is 1-by-6.|exact
+CHK|cv2_m_s2|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the size of the left side is 1-by-1 and the size of the right side is 1-by-1-by-2.|exact
+CHK|cv2_m_zz|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the size of the left side is 1-by-1 and the size of the right side is 1-by-2.|exact
+CHK|cv2_c_cmat|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the size of the left side is 1-by-1 and the size of the right side is 2-by-1.|exact
+CHK|cv2_c_crow|ERR MATLAB:subsassigndimmismatch / Unable to perform assignment because the size of the left side is 1-by-1 and the size of the right side is 1-by-2.|exact
+CHK|gm1|duration [1 1] ms=-86400000  WARN MATLAB:datetime:AmbiguousDateString|exact
+CHK|gm2|duration [1 1] ms=-1036800000|exact
+CHK|gm3|duration [1 1] ms=-86400000  WARN MATLAB:datetime:AmbiguousDateString|exact
+CHK|gm4|duration [1 1] ms=0  WARN MATLAB:datetime:AmbiguousDateString|exact
+CHK|gm5|duration [1 1] ms=31536000000|exact
+CHK|gm6|duration [1 1] ms=0|exact
+CHK|gm7|ERR MATLAB:datetime:AutoConvertString / Unable to convert the text '2020/01/01' to a datetime value because its format was not recognized.|exact
+CHK|gm8|duration [1 1] ms=-36000000|exact
+CHK|gm9|duration [1 1] ms=-122400000  WARN MATLAB:datetime:AmbiguousDateString|exact
+CHK|gm10|duration [1 1] ms=-122400000  WARN MATLAB:datetime:AmbiguousDateString|exact
+CHK|gm11|duration [1 1] ms=-122400000  WARN MATLAB:datetime:AmbiguousDateString|exact
+CHK|gm12|duration [1 1] ms=0|exact
+CHK|gm13|duration [1 1] ms=0|exact
+CHK|gm14|ERR MATLAB:datetime:AutoConvertString / Unable to convert the text '2020/1/2' to a datetime value because its format was not recognized.|exact
+CHK|gm15|duration [1 1] ms=-86400000|exact
+CHK|gm16|duration [1 1] ms=-1036800000|exact
+CHK|gm17|duration [1 1] ms=-122400000|exact
+CHK|gm18|ERR MATLAB:datetime:AutoConvertString / Unable to convert the text 'Jan 2 2020' to a datetime value because its format was not recognized.|exact
+CHK|gm19|duration [1 1] ms=-86400000|exact
+CHK|gm20|duration [1 1] ms=-122400000|exact
+CHK|gm21|ERR MATLAB:datetime:AutoConvertString / Unable to convert the text 'Thursday, January 2, 2020' to a datetime value because its format was not recognized.|exact
+CHK|gm22|duration [1 1] ms=63113817600000  WARN MATLAB:datetime:AmbiguousDateString|exact
+CHK|gm23|ERR MATLAB:datetime:AutoConvertString / Unable to convert the text '20200102' to a datetime value because its format was not recognized.|exact
+CHK|gm24|duration [1 1] ms=-86400000|exact
+CHK|gm25|ERR MATLAB:datetime:AutoConvertString / Unable to convert the text 'Jan-02-2020' to a datetime value because its format was not recognized.|exact
+CHK|gm26|ERR MATLAB:datetime:AutoConvertString / Unable to convert the text '02 Jan 2020' to a datetime value because its format was not recognized.|exact
+CHK|gm27|ERR MATLAB:datetime:AutoConvertString / Unable to convert the text '2 January 2020' to a datetime value because its format was not recognized.|exact
+CHK|gm28|duration [1 1] ms=-133200000  WARN MATLAB:datetime:AmbiguousDateString|exact
+CHK|gm29|duration [1 1] ms=1000|exact
+CHK|gm30|duration [1 1] ms=86400000|exact
+CHK|gm31|ERR MATLAB:datetime:AutoConvertString / Unable to convert the text '2020.01.02' to a datetime value because its format was not recognized.|exact
+CHK|gm32|ERR MATLAB:datetime:AutoConvertString / Unable to convert the text '01-02-2020' to a datetime value because its format was not recognized.|exact
+CHK|gm33|ERR MATLAB:datetime:AutoConvertString / Unable to convert the text '13-01-2020' to a datetime value because its format was not recognized.|exact
+CHK|gm34|duration [1 1] ms=31500000000|exact
+CHK|gm35|duration [1 1] ms=-165600000  WARN MATLAB:datetime:AmbiguousDateString|exact
+CHK|gm36|ERR MATLAB:datetime:AutoConvertString / Unable to convert the text '10:00' to a datetime value because its format was not recognized.|exact
+CHK|gm37|ERR MATLAB:datetime:AutoConvertString / Unable to convert the text 'abc' to a datetime value because its format was not recognized.|exact
+CHK|gm38|ERR MATLAB:datetime:AutoConvertString / Unable to convert the text '2020' to a datetime value because its format was not recognized.|exact

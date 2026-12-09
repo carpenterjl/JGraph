@@ -12201,8 +12201,11 @@ internal sealed partial class Interpreter
 
             if (value.Type != JgsType.String)
             {
-                throw new JgsRuntimeException(brace.Line, brace.Column,
-                    "Curly brace assignment into a string expects a character vector.");
+                throw Dialect.IsMatlab
+                    ? new JgsRuntimeException(brace.Line, brace.Column, "MATLAB:string:UnsupportedCurlyAsgnValue", // open item 381, ADR 0418
+                        "Curly brace assignment into a string expects a character vector.")
+                    : new JgsRuntimeException(brace.Line, brace.Column,
+                        "Curly brace assignment into a string expects a character vector.");
             }
 
             return IndexWrite(brace.Target, brace.Indices, TokenType.Assign, value, brace, env);

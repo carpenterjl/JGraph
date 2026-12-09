@@ -68,6 +68,17 @@ internal sealed partial class Interpreter
             return rhs;
         }
 
+        // A non-empty time, calendar duration or categorical written into a string array is what string makes of it,
+        // and a string array, time or categorical written into a char matrix is char's block of it (open item 381, ADR 0418).
+        if (Dialect.IsMatlab && target.IsStringArray && IsTextConvertedWrite381(rhs))
+        {
+            rhs = ConvertedByBuiltin381("string", rhs, at);
+        }
+        else if (Dialect.IsMatlab && target.IsCharMatrix && !target.IsStringArray && (IsTextConvertedWrite381(rhs) || (rhs.IsStringArray && rhs.ArrayLength > 0)))
+        {
+            return IntoNumericArray(target, CharWritten381(rhs, at), at);
+        }
+
         // A datetime or a duration takes text, its own kind, and (a duration) a count of days, in
         // milliseconds (V6, #128, #129; Interpreter.TimeWrites.cs).
         if (target.IsTime)
@@ -255,9 +266,35 @@ internal sealed partial class Interpreter
         ? JgsValue.Str(value.AsBool ? "true" : "false")
         : JgsBuiltins.StringElementOf(value);
 
-    private static JgsRuntimeException NotConvertible(string from, string to, Node at) =>
-        new(at.Line, at.Column, "MATLAB:UnableToConvert", // R2025b's identifier (open item 320, measured: x = "a"; x(2) = struct(...))
-            $"Unable to perform assignment because value of type '{from}' is not convertible to '{to}'.");
+    private static JgsRuntimeException NotConvertible(string from, string to, Node at, (string Id, string Message)? cause = null)
+    {
+        string message = $"Unable to perform assignment because value of type '{from}' is not convertible to '{to}'.";
+        if (!JgsRunningDialect.ThreadIsMatlab)
+        {
+            return new(at.Line, at.Column, "MATLAB:UnableToConvert", message); // R2025b's identifier (open item 320)
+        }
+
+        // R2025b's refusal carries the conversion's own error as its cause (open item 381, ADR 0418; probe p12d7).
+        (string causeId, string causeText) = cause ?? ConversionCause381(from, to);
+        JgsValue thrown = JgsBuiltins.MakeException("MATLAB:UnableToConvert", message);
+        thrown.WritableStruct()["cause"] = JgsValue.Cell([JgsBuiltins.MakeException(causeId, causeText)]);
+        return new(at.Line, at.Column, "MATLAB:UnableToConvert", message) { Carried = thrown };
+    }
+
+    /// <summary>
+    /// The cause of R2025b's <c>MATLAB:UnableToConvert</c>: a time or calendar duration into a double array is its
+    /// class's <c>InvalidNumericConversion</c>, every other pair <c>MATLAB:invalidConversion</c> (probe p12d7).
+    /// </summary>
+    private static (string Id, string Message) ConversionCause381(string from, string to) => (from, to) switch
+    {
+        ("duration", "double") => ("MATLAB:duration:InvalidNumericConversion",
+            "Undefined function 'double' for input arguments of type 'duration'. To convert from durations to numeric, use the SECONDS, MINUTES, HOURS, DAYS, or YEARS functions."),
+        ("datetime", "double") => ("MATLAB:datetime:InvalidNumericConversion",
+            "Undefined function 'double' for input arguments of type 'datetime'. To convert from datetimes to numeric, first subtract off a datetime origin, then convert to numeric using the SECONDS, MINUTES, HOURS, DAYS, or YEARS functions."),
+        ("calendarDuration", "double") => ("MATLAB:calendarDuration:InvalidNumericConversion",
+            "Undefined function 'double' for input arguments of type 'calendarDuration'. To convert from calendar durations to numeric, use the SPLIT function or else use the CALDAYS, CALWEEKS, CALMONTHS, CALQUARTERS, or CALYEARS functions."),
+        _ => ("MATLAB:invalidConversion", $"Conversion to {to} from {from} is not possible."),
+    };
 
     /// <summary>MATLAB's word for a value's class, for the messages that name one.</summary>
     private static string MatlabClassWord(JgsValue value) => value switch
@@ -364,11 +401,13 @@ internal sealed partial class Interpreter
             return rhs;
         }
 
-        char[] written = CharsWritten(rhs, at);
+        // A string array, time or categorical is char's block of it in MATLAB code (open item 381, ADR 0418).
+        JgsValue asChars = Dialect.IsMatlab ? CharWritten381(rhs, at) : rhs;
+        char[] written = CharsWritten(asChars, at);
         int[] picks = WritePicks(index, text.Length, at);
-        if (subscripts.Count == 2 && written.Length != 1 && !rhs.IsStringArray)
+        if (subscripts.Count == 2 && written.Length != 1 && !asChars.IsStringArray)
         {
-            RefuseMisfit([1, picks.Length], WrittenDims(rhs), false, at); // c(1, k) fits the block (ADR 0354)
+            RefuseMisfit([1, picks.Length], WrittenDims(asChars), false, at); // c(1, k) fits the block (ADR 0354)
         }
 
         if (written.Length != 1 && written.Length != picks.Length)
@@ -423,11 +462,14 @@ internal sealed partial class Interpreter
             // A string spreads its characters over the slots (c(2:3) = "xy" is measured to work); a
             // missing string has none to give.
             var builder = new StringBuilder();
+            int k = 0;
             foreach (JgsValue element in rhs.BoxedElements())
             {
+                k++;
                 if (JgsBuiltins.IsMissingText(element.AsString))
                 {
-                    throw NotConvertible("string", "char", at);
+                    throw NotConvertible("string", "char", at, ("MATLAB:string:CannotConvertMissingElementToChar", // ADR 0418
+                        $"Conversion of element {k} from <missing> to character vector is not supported."));
                 }
 
                 builder.Append(element.AsString);

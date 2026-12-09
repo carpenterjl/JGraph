@@ -202,6 +202,7 @@ internal static partial class JgsBuiltins
         RegisterR2025bRefusals(env, interpreter, host); // open item 123: over every wrapper of the verbs it guards
         RegisterReductionSubjects(env); // open item 387 (ADR 0415): a reduction's string, cell, struct, char or integer subject in MATLAB code
         RegisterTableMath(env, interpreter, host); // open item 364 (ADR 0401): last, a table argument to the math verbs, each variable to the verb as the session has it
+        WrapTimeTextVerbs381(env); // open item 381 (ADR 0418): over the table math, isequal/max/min of a time beside text, bit verbs and mean beside a table, realsqrt/reallog/nextpow2 checks
 
         // refreshdata belongs with the handle verbs and is registered here only because it is the one
         // of them that reads a workspace, which is a thing only the interpreter knows about.

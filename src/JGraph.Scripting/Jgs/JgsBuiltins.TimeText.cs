@@ -29,6 +29,11 @@ internal static partial class JgsBuiltins
     internal static bool TimeTextOperands(TokenType op, ref JgsValue left, ref JgsValue right, int line, int col)
     {
         bool changed = TimeTextOperandsRead(op, ref left, ref right, line, col);
+        if (TimeSizeMismatch381(op, left, right, line, col) is { } mismatch)
+        {
+            throw mismatch;
+        }
+
         if (IsTimeComparison(op) && left.IsTime && right.IsTime && left.IsDatetime == right.IsDatetime
             && !IsCalendarDuration(left) && !IsCalendarDuration(right))
         {
@@ -265,7 +270,7 @@ internal static partial class JgsBuiltins
 
         JgsTimeTag tag = template.TimeTag!;
         double[] values = DatetimeTexts(s, isBlank, isInf, tag.Format)
-            ?? DatetimeTexts(s, isBlank, isInf, null)
+            ?? GuessedDatetimeTexts381(s, isBlank)
             ?? throw (n == 1
                 ? new JgsRuntimeException(line, col, "MATLAB:datetime:AutoConvertString",
                     $"Unable to convert the text '{s[0]}' to a datetime value because its format was not recognized.")
@@ -300,6 +305,14 @@ internal static partial class JgsBuiltins
             else if (isInf[i])
             {
                 values[i] = s[i].StartsWith('-') ? double.NegativeInfinity : double.PositiveInfinity;
+            }
+            else if (format is not null && JgsTimeGuess.Supports(format) && !string.Equals(s[i].Trim(), "NaT", StringComparison.OrdinalIgnoreCase))
+            {
+                // The display format read as ICU's strict parser reads it: 'MM/dd/yyyy' takes '1/2/2020' (open item 381, ADR 0418).
+                if (!JgsTimeGuess.TryParse(s[i].Trim(), format, out values[i]))
+                {
+                    return null;
+                }
             }
             else if (!JgsTime.TryParse(s[i], format, out values[i]))
             {

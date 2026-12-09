@@ -100,7 +100,9 @@ internal sealed partial class Interpreter
 
         // An empty calendarDuration into a char is char's 0-by-0 of it, refused by size where it is written
         // (open item 373, ADR 0410; probe p11b5 cs30).
-        if (JgsBuiltins.IsCalendarDuration(rhs) && held.Type == JgsType.String && EmptyCharShapeOf(rhs) is not null)
+        // A non-empty one is char's text of it, written as text is ('abcdef'(2:4) = calmonths(1) writes '1mo';
+        // open item 381, ADR 0418; probe p12d5 cv2_c_cd2).
+        if (JgsBuiltins.IsCalendarDuration(rhs) && (held.Type == JgsType.String || held.IsCharMatrix))
         {
             return;
         }

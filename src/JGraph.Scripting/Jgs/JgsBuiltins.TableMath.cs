@@ -1388,6 +1388,13 @@ internal static partial class JgsBuiltins
         bool isBinary = varargin.Length == 1 || !(varargin.Length == 0 || TmIsEmptyMatrix(varargin[0]));
         if (!IsTabularValue(a) && !(isBinary && IsTabularValue(varargin[0]) && !TableMathYields(a, varargin[0])))
         {
+            // max(x, [], t) reaches the tabular method when x is a number or a duration, which refuses the table among
+            // its options (open item 381, ADR 0418; probe p12d1 tb_max_u_e_t, p12d5 tb_min_1_e_t). A datetime answers first.
+            if (!isBinary && varargin.Length > 1 && !a.IsDatetime && !a.IsCategorical && !IsCalendarDuration(a))
+            {
+                TmRefuseTabularOptions(varargin[1..], line, col);
+            }
+
             return null;
         }
 

@@ -384,8 +384,9 @@ internal static partial class JgsBuiltins
         // categorical/times (open item 355, ADR 0390).
         if (left.Type == JgsType.Table || right.Type == JgsType.Table)
         {
+            // The first tabular operand names its class: a timetable is 'timetable' (open item 381, ADR 0418).
             throw new JgsRuntimeException(line, col, "MATLAB:table:UndefinedFunction",
-                "Undefined function 'reshape' for input arguments of type 'table'.");
+                $"Undefined function 'reshape' for input arguments of type '{ClassOf(left.Type == JgsType.Table ? left : right, JgsDialect.Matlab)}'.");
         }
 
         if (left.IsCategorical || right.IsCategorical)

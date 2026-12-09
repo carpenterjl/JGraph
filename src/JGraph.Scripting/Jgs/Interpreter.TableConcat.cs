@@ -47,6 +47,11 @@ internal sealed partial class Interpreter
     /// <summary>Each bracket row is joined across, then the rows are stacked — the order the brackets say.</summary>
     private JgsValue ConcatenateTables(List<JgsValue[]> rows, Node at)
     {
+        if (Dialect.IsMatlab)
+        {
+            RefuseTimeBesideTable381(rows, at);
+        }
+
         var bands = new List<Table>();
         foreach (JgsValue[] row in rows)
         {
@@ -92,6 +97,63 @@ internal sealed partial class Interpreter
 
         return JgsValue.Table(result);
     }
+
+    /// <summary>
+    /// A duration, datetime, calendar duration or categorical that leads a bracket holding a table (open item 381,
+    /// ADR 0418; probes p12d1, p12d5): R2025b's concatenation dispatches to the leftmost of those classes, the row's
+    /// join first and then the stack, and that class refuses the table in its own words. A table that leads is the
+    /// table's own refusal, which <see cref="ConcatenateTables(List{JgsValue[]}, Node)"/> gives.
+    /// </summary>
+    private static void RefuseTimeBesideTable381(List<JgsValue[]> rows, Node at)
+    {
+        static bool Leads(JgsValue p) => p.Type == JgsType.Table || p.IsTime || p.IsCategorical || JgsBuiltins.IsCalendarDuration(p);
+
+        JgsValue? firstTable = null;
+        JgsValue? lead = null;
+        foreach (JgsValue[] row in rows)
+        {
+            JgsValue? rowLead = null;
+            JgsValue? rowTable = null;
+            foreach (JgsValue piece in row)
+            {
+                if (JgsEmpty.IsEmptyArray(piece) || !Leads(piece))
+                {
+                    continue;
+                }
+
+                rowLead ??= piece;
+                if (piece.Type == JgsType.Table)
+                {
+                    rowTable ??= piece;
+                }
+            }
+
+            if (rowLead is { } l && l.Type != JgsType.Table && rowTable is { } t)
+            {
+                throw TimeBesideTable381(l, t, at);
+            }
+
+            lead ??= rowLead;
+            firstTable ??= rowTable;
+        }
+
+        if (lead is { } first && first.Type != JgsType.Table && firstTable is { } table)
+        {
+            throw TimeBesideTable381(first, table, at);
+        }
+    }
+
+    private static JgsRuntimeException TimeBesideTable381(JgsValue lead, JgsValue table, Node at) => lead switch
+    {
+        { IsDuration: true } => new(at.Line, at.Column, "MATLAB:duration:cat:InvalidConcatenation",
+            "All inputs must be duration, double, or text arrays convertible to duration."),
+        { IsDatetime: true } => new(at.Line, at.Column, "MATLAB:datetime:cat:InvalidConcatenation",
+            "All inputs must be datetimes or date/time character vectors or date/time strings."),
+        { IsCategorical: true } => new(at.Line, at.Column, "MATLAB:categorical:cat:TypeMismatch",
+            $"Unable to concatenate a {JgsBuiltins.ClassOf(table, JgsDialect.Matlab)} array and a categorical array."),
+        _ => new(at.Line, at.Column, "MATLAB:calendarDuration:cat:InvalidConcatenation",
+            "All inputs must be calendarDuration or duration arrays."),
+    };
 
     private static int CellWidth(JgsValue cell) =>
         cell.AsCell.Length == 0 ? 0 : cell.AsCell.Length / Math.Max(cell.Rows, 1);
