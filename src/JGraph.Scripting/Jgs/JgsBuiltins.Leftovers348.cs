@@ -205,7 +205,7 @@ internal static partial class JgsBuiltins
     /// </summary>
     private static AxesModel? TileInContainer348(TiledLayoutModel layout)
     {
-        if (JgsGraphicsProperties.ContainerOfLayout348(layout) is not { Figure: { } figure } container)
+        if (JgsGraphicsProperties.ContainerOfLayout348(layout.Root) is not { Figure: { } figure } container) // a nest's panel (open item 380)
         {
             return null;
         }

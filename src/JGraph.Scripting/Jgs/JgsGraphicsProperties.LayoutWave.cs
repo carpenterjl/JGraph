@@ -375,6 +375,12 @@ internal static partial class JgsGraphicsProperties
             entry => Place(entry).Colorbar?.LayoutSide is { } side ? JgsValue.Str(side) : JgsValue.Number(Place(entry).Tile),
             (entry, value, line, col) =>
             {
+                // R2025b's refusals, in its words (open item 380, ADR 0416).
+                if (JgsRunningDialect.ThreadIsMatlab && TileRefusal380(value, line, col) is { } refusal)
+                {
+                    throw refusal;
+                }
+
                 if (value.Type == JgsType.String)
                 {
                     string side = value.AsString.ToLowerInvariant();

@@ -36,7 +36,7 @@ internal static partial class JgsGraphicsProperties
     /// </summary>
     internal static TiledLayoutModel? LayoutHolding(AxesModel axes) =>
         JgsRunningDialect.ThreadIsMatlab && axes.Container is null
-        && axes.Parent is FigureModel { TiledLayout: { } layout } && layout.Tiles.Contains(axes)
+        && axes.Parent is FigureModel { TiledLayout: { } root } && root.LayoutOf(axes) is { } layout // a nested one's too (open item 380)
             ? layout
             : JgsRunningDialect.ThreadIsMatlab ? ContainerLayoutHolding348(axes) : null; // a panel's layout (open item 348, ADR 0382)
 
@@ -55,9 +55,10 @@ internal static partial class JgsGraphicsProperties
 
         var free = new List<AxesModel>();
         bool placed = false;
+        var tiles = new HashSet<AxesModel>(layout.AllTiles, ReferenceEqualityComparer.Instance); // nested layouts' too (open item 380)
         foreach (AxesModel axes in figure.TopLevelAxes())
         {
-            if (layout.Tiles.Contains(axes))
+            if (tiles.Contains(axes))
             {
                 continue;
             }
@@ -88,10 +89,17 @@ internal static partial class JgsGraphicsProperties
     private static IEnumerable<GraphObject> LayoutChildren(TiledLayoutModel layout)
     {
         var held = new List<(long At, GraphObject Child)>();
-        UiContainerModel? holder = ContainerOfLayout348(layout); // a panel's or a tab's layout (open item 348, ADR 0382)
+        UiContainerModel? holder = ContainerOfLayout348(layout.Root); // a panel's or a tab's layout (open item 348, ADR 0382)
+
+        // The layouts in its tiles, by when each was made (open item 380, ADR 0416; probe pa).
+        foreach (TiledLayoutModel inner in layout.Nested)
+        {
+            held.Add((inner.CreationOrder, inner));
+        }
+
         foreach (AxesModel tile in layout.Tiles)
         {
-            bool inFigure = tile.Parent is FigureModel figure && ReferenceEquals(figure.TiledLayout, layout) && tile.Container is null;
+            bool inFigure = tile.Parent is FigureModel figure && ReferenceEquals(figure.TiledLayout, layout.Root) && tile.Container is null;
             bool inHolder = holder is not null && tile.Parent is FigureModel && ReferenceEquals(tile.Container, holder);
             if (!inFigure && !inHolder)
             {

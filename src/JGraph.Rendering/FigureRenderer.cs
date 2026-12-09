@@ -72,6 +72,7 @@ public sealed class FigureRenderer
         if (figure.TiledLayout is { Visible: true } layout)
         {
             DrawLayoutText(layout, context, content);
+            DrawNestedLayoutText(layout, context, content); // the layouts in its tiles (open item 380)
         }
 
         // The containers (app-building plan, U2): where each panel lies, from the figure's frame and
@@ -190,6 +191,52 @@ public sealed class FigureRenderer
                 HorizontalAlignment.Center,
                 VerticalAlignment.Middle,
                 rotationDegrees: -90);
+        }
+    }
+
+    /// <summary>
+    /// The text of each layout nested in <paramref name="layout"/>'s tiles, at any depth, that is shown:
+    /// in the bands its arrangement measured when it measured them, else in its own bands (open item 380).
+    /// </summary>
+    private static void DrawNestedLayoutText(TiledLayoutModel layout, IRenderContext context, Rect2D content)
+    {
+        foreach (TiledLayoutModel inner in layout.Nested)
+        {
+            if (!inner.Visible)
+            {
+                continue;
+            }
+
+            if (inner.TextBoxes is { } boxes)
+            {
+                DrawInBand(inner.Title, inner.TitleStyle, boxes.Title, 0);
+                DrawInBand(inner.Subtitle, inner.SubtitleStyle, boxes.Subtitle, 0);
+                DrawInBand(inner.XLabel, inner.XLabelStyle, boxes.XLabel, 0);
+                DrawInBand(inner.YLabel, inner.YLabelStyle, boxes.YLabel, -90);
+            }
+            else
+            {
+                DrawLayoutText(inner, context, content);
+            }
+
+            DrawNestedLayoutText(inner, context, content);
+        }
+
+        void DrawInBand(string text, TextStyle style, Rect2D fraction, double rotation)
+        {
+            if (text.Length == 0 || fraction.Width <= 0 || fraction.Height <= 0)
+            {
+                return;
+            }
+
+            Rect2D band = Place(fraction, content);
+            context.DrawText(
+                text,
+                new Point2D(band.Left + (band.Width / 2), band.Top + (band.Height / 2)),
+                style,
+                HorizontalAlignment.Center,
+                VerticalAlignment.Middle,
+                rotationDegrees: rotation);
         }
     }
 

@@ -9,12 +9,14 @@ namespace JGraph.Core.Model;
 /// <para>
 /// It exists because MATLAB reaches a tile's place through a nested object rather than through a
 /// property on the axes, and a script that says <c>ax.Layout.Tile = 3</c> is saying something this
-/// build can act on.
+/// build can act on. A layout nested in a layout's tile answers with one too (<c>t2.Layout</c>, open
+/// item 380), a view of the nested layout's own place.
 /// </para>
 /// </summary>
 public sealed class TiledLayoutOptionsModel : GraphObject
 {
-    private readonly AxesModel _axes;
+    private readonly AxesModel? _axes;
+    private readonly TiledLayoutModel? _nested;
 
     public TiledLayoutOptionsModel(AxesModel axes, ColorbarModel? colorbar = null)
     {
@@ -23,9 +25,20 @@ public sealed class TiledLayoutOptionsModel : GraphObject
         Name = "Tile";
     }
 
-    /// <summary>The axes this describes the place of.</summary>
+    /// <summary>The place of a layout nested in a layout's tile (open item 380).</summary>
+    public TiledLayoutOptionsModel(TiledLayoutModel nested)
+    {
+        _nested = nested ?? throw new ArgumentNullException(nameof(nested));
+        Name = "Tile";
+    }
+
+    /// <summary>The axes this describes the place of; null for a nested layout's place.</summary>
     [Browsable(false)]
-    public AxesModel Axes => _axes;
+    public AxesModel? Axes => _axes;
+
+    /// <summary>The nested layout this describes the place of; null for an axes' place.</summary>
+    [Browsable(false)]
+    public TiledLayoutModel? NestedLayout => _nested;
 
     /// <summary>A colorbar with its own outer placement, when this is furniture's layout.</summary>
     [Browsable(false)]
@@ -45,11 +58,18 @@ public sealed class TiledLayoutOptionsModel : GraphObject
     [Category("Layout")]
     public int Tile
     {
-        get => _axes.LayoutTile ?? 0;
+        get => _nested?.LayoutTile ?? _axes!.LayoutTile ?? 0;
         set
         {
+            if (_nested is not null)
+            {
+                _nested.LayoutTile = value;
+                Rearrange();
+                return;
+            }
+
             if (Colorbar is not null) Colorbar.LayoutSide = null;
-            _axes.LayoutTile = value;
+            _axes!.LayoutTile = value;
             Rearrange();
         }
     }
@@ -58,10 +78,18 @@ public sealed class TiledLayoutOptionsModel : GraphObject
     [Category("Layout"), DisplayName("Row span")]
     public int RowSpan
     {
-        get => _axes.LayoutRowSpan;
+        get => _nested?.LayoutRowSpan ?? _axes!.LayoutRowSpan;
         set
         {
-            _axes.LayoutRowSpan = value;
+            if (_nested is not null)
+            {
+                _nested.LayoutRowSpan = value;
+            }
+            else
+            {
+                _axes!.LayoutRowSpan = value;
+            }
+
             Rearrange();
         }
     }
@@ -70,13 +98,30 @@ public sealed class TiledLayoutOptionsModel : GraphObject
     [Category("Layout"), DisplayName("Column span")]
     public int ColumnSpan
     {
-        get => _axes.LayoutColumnSpan;
+        get => _nested?.LayoutColumnSpan ?? _axes!.LayoutColumnSpan;
         set
         {
-            _axes.LayoutColumnSpan = value;
+            if (_nested is not null)
+            {
+                _nested.LayoutColumnSpan = value;
+            }
+            else
+            {
+                _axes!.LayoutColumnSpan = value;
+            }
+
             Rearrange();
         }
     }
 
-    private void Rearrange() => (_axes.Parent as FigureModel)?.TiledLayout?.Arrange();
+    private void Rearrange()
+    {
+        if (_nested is not null)
+        {
+            _nested.Arrange(); // the whole nest, from its outermost layout
+            return;
+        }
+
+        (_axes!.Parent as FigureModel)?.TiledLayout?.Arrange();
+    }
 }

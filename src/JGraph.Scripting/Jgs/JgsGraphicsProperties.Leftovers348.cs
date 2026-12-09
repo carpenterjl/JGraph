@@ -284,7 +284,7 @@ internal static partial class JgsGraphicsProperties
             }
         }
 
-        foreach (TiledLayoutModel layout in layouts)
+        foreach (TiledLayoutModel layout in layouts.SelectMany(static l => l.SelfAndNested)) // and the layouts in its tiles (open item 380)
         {
             live.Add(layout);
             foreach (JgsLayoutText text in JgsLayoutText.Existing(layout))
@@ -296,7 +296,7 @@ internal static partial class JgsGraphicsProperties
 
     /// <summary>The layout a panel's or a tab's axes is a tile of, or null.</summary>
     private static TiledLayoutModel? ContainerLayoutHolding348(AxesModel axes) =>
-        axes.Container is { } container && LayoutIn348(container) is { } layout && layout.Tiles.Contains(axes)
+        axes.Container is { } container && LayoutIn348(container)?.LayoutOf(axes) is { } layout // a nested one's too (open item 380)
             ? layout
             : null;
 
@@ -318,7 +318,7 @@ internal static partial class JgsGraphicsProperties
         bool placed = false;
         foreach (AxesModel one in axes)
         {
-            if (layout.Tiles.Contains(one))
+            if (layout.AllTiles.Contains(one)) // a nested layout's too (open item 380)
             {
                 continue;
             }

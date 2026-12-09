@@ -31,6 +31,7 @@ internal static partial class JgsBuiltins
         if (location is { } asked)
         {
             cursor.Value = asked;
+            TakeNestedCells380(layout, asked, rowSpan, columnSpan); // a nested layout there goes (open item 380)
         }
         else if (layout.Flow)
         {
@@ -47,7 +48,7 @@ internal static partial class JgsBuiltins
         }
 
         AxesModel placed = TileInContainer348(layout) // a panel's layout (open item 348, ADR 0382)
-            ?? (layout.Parent is FigureModel home && !ReferenceEquals(home, JG.CurrentFigure)
+            ?? (HomeFigure380(layout) is { } home && !ReferenceEquals(home, JG.CurrentFigure) // a nest's figure (open item 380)
                 ? home.AddAxes()
                 : JG.NewAxes());
         placed.LayoutTile = cursor.Value;
@@ -131,9 +132,39 @@ internal static partial class JgsBuiltins
     /// Deletes a tiled layout: its tiles leave the figure, their legends and colour bars with them, and
     /// the figure forgets it (open item 343, ADR 0376).
     /// </summary>
-    internal static void RemoveLayout(TiledLayoutModel layout)
+    internal static void RemoveLayout(TiledLayoutModel layout) => RemoveLayout(layout, rearrange: true);
+
+    private static void RemoveLayout(TiledLayoutModel layout, bool rearrange)
     {
         GraphObjectLifecycle.NotifyDeleting(layout);
+
+        // The layouts in its tiles go first, with their tiles (open item 380, ADR 0416).
+        foreach (TiledLayoutModel inner in layout.Nested.ToList())
+        {
+            RemoveLayout(inner, rearrange: false);
+        }
+
+        if (layout.Outer is { } outer)
+        {
+            if ((HomeFigure380(layout) ?? JgsGraphicsProperties.ContainerOfLayout348(layout.Root)?.Figure) is { } nestFigure)
+            {
+                foreach (AxesModel tile in layout.Tiles.Where(t => ReferenceEquals(t.Parent, nestFigure)).ToList())
+                {
+                    nestFigure.Axes.Remove(tile);
+                }
+            }
+
+            outer.Unnest(layout);
+            JgsLayoutText.Forget(layout);
+            layout.Clear();
+            if (rearrange)
+            {
+                outer.Arrange();
+            }
+
+            return;
+        }
+
         if (layout.Parent is FigureModel figure)
         {
             foreach (AxesModel tile in layout.Tiles.Where(t => ReferenceEquals(t.Parent, figure) && t.Container is null).ToList())

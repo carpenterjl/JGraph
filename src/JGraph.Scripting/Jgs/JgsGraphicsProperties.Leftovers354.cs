@@ -21,6 +21,7 @@ internal static partial class JgsGraphicsProperties
 
         AddLeftovers369(type, table); // open item 369, ADR 0403
         AddLeftovers372(type, table); // open item 372, ADR 0409
+        AddNestedLayout380(type, table); // open item 380, ADR 0416
     }
 
     // --- a 3-D line's colour and sources -----------------------------------------------------------------

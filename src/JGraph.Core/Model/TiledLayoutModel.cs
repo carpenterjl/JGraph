@@ -83,6 +83,13 @@ public sealed class TiledLayoutModel : GraphObject
     private const double LabelBand = 0.05;
 
     private readonly List<AxesModel> _tiles = [];
+    private readonly List<TiledLayoutModel> _nested = [];
+
+    private int _layoutTile = 1;
+    private int _layoutRowSpan = 1;
+    private int _layoutColumnSpan = 1;
+    private TiledLayoutOptionsModel? _layoutOptions;
+    private LayoutTextBoxes? _textBoxes;
 
     private int _rows = 1;
     private int _columns = 1;
@@ -224,6 +231,107 @@ public sealed class TiledLayoutModel : GraphObject
     [Browsable(false)]
     public IReadOnlyList<AxesModel> Tiles => _tiles;
 
+    /// <summary>
+    /// The layouts standing in this one's tiles (<c>tiledlayout(t, m, n)</c>, open item 380), in the
+    /// order they were made. Each lays its own tiles out in the cell it holds here.
+    /// </summary>
+    [Browsable(false)]
+    public IReadOnlyList<TiledLayoutModel> Nested => _nested;
+
+    /// <summary>The layout this one stands in a tile of, or null for a layout in a figure or a panel.</summary>
+    [Browsable(false)]
+    public TiledLayoutModel? Outer => Parent is TiledLayoutModel outer && outer._nested.Contains(this) ? outer : null;
+
+    /// <summary>The outermost layout of the nest this one is in: itself when it stands in no layout.</summary>
+    [Browsable(false)]
+    public TiledLayoutModel Root
+    {
+        get
+        {
+            TiledLayoutModel layout = this;
+            while (layout.Outer is { } outer)
+            {
+                layout = outer;
+            }
+
+            return layout;
+        }
+    }
+
+    /// <summary>Which tile of <see cref="Outer"/> a nested layout stands in, counting from one (<c>t2.Layout.Tile</c>).</summary>
+    [Browsable(false)]
+    public int LayoutTile
+    {
+        get => _layoutTile;
+        set => SetProperty(ref _layoutTile, System.Math.Max(1, value), InvalidationKind.Layout);
+    }
+
+    /// <summary>How many rows of <see cref="Outer"/> a nested layout covers.</summary>
+    [Browsable(false)]
+    public int LayoutRowSpan
+    {
+        get => _layoutRowSpan;
+        set => SetProperty(ref _layoutRowSpan, System.Math.Max(1, value), InvalidationKind.Layout);
+    }
+
+    /// <inheritdoc cref="LayoutRowSpan" />
+    [Browsable(false)]
+    public int LayoutColumnSpan
+    {
+        get => _layoutColumnSpan;
+        set => SetProperty(ref _layoutColumnSpan, System.Math.Max(1, value), InvalidationKind.Layout);
+    }
+
+    /// <summary>A nested layout's place in its outer layout, the object <c>t2.Layout</c> answers with.</summary>
+    [Browsable(false)]
+    public TiledLayoutOptionsModel LayoutOptions => _layoutOptions ??= new TiledLayoutOptionsModel(this);
+
+    /// <summary>
+    /// Where the four pieces of shared text are drawn, in figure fractions with Y downward, when an
+    /// arrangement measured them (a MATLAB-dialect nested layout, open item 380); null draws them in the
+    /// bands of <see cref="TopBand"/> and its siblings.
+    /// </summary>
+    [Browsable(false)]
+    public LayoutTextBoxes? TextBoxes
+    {
+        get => _textBoxes;
+        set => SetProperty(ref _textBoxes, value, InvalidationKind.Render);
+    }
+
+    /// <summary>Every tile of this layout and of the layouts nested in it, at any depth.</summary>
+    [Browsable(false)]
+    public IEnumerable<AxesModel> AllTiles => _tiles.Concat(_nested.SelectMany(static n => n.AllTiles));
+
+    /// <summary>This layout and every layout nested in it, at any depth, outer first.</summary>
+    [Browsable(false)]
+    public IEnumerable<TiledLayoutModel> SelfAndNested => _nested.SelectMany(static n => n.SelfAndNested).Prepend(this);
+
+    /// <summary>The layout of this nest whose own tile <paramref name="axes"/> is, or null.</summary>
+    public TiledLayoutModel? LayoutOf(AxesModel axes) =>
+        SelfAndNested.FirstOrDefault(layout => layout._tiles.Contains(axes));
+
+    /// <summary>Stands <paramref name="inner"/> in one of this layout's tiles (<c>tiledlayout(t, ...)</c>).</summary>
+    public void Nest(TiledLayoutModel inner)
+    {
+        ArgumentNullException.ThrowIfNull(inner);
+        if (!_nested.Contains(inner))
+        {
+            _nested.Add(inner);
+        }
+
+        Adopt(inner);
+        Invalidate(InvalidationKind.Layout);
+    }
+
+    /// <summary>Takes a nested layout out of this one, which is what deleting it does.</summary>
+    public void Unnest(TiledLayoutModel inner)
+    {
+        if (_nested.Remove(inner))
+        {
+            Invalidate(InvalidationKind.Layout);
+        }
+    }
+
     /// <summary>How many cells the grid holds.</summary>
     [Browsable(false)]
     public int TileCount => _rows * _columns;
@@ -294,17 +402,38 @@ public sealed class TiledLayoutModel : GraphObject
     /// </summary>
     public void Arrange()
     {
+        // A nested layout's cell is its outer layout's to give, so the whole nest lays out from the
+        // top (open item 380).
+        if (Outer is not null)
+        {
+            Root.Arrange();
+            return;
+        }
+
         if (ArrangeOverride?.Invoke(this) == true)
         {
             return;
         }
 
+        ArrangeOwn();
+    }
+
+    /// <summary>This layout's own arithmetic for its tiles, then each nested layout in the cell it holds.</summary>
+    private void ArrangeOwn()
+    {
         foreach (AxesModel tile in _tiles)
         {
             if (tile.LayoutTile is { } cell)
             {
                 tile.NormalizedBounds = BoundsFor(cell, tile.LayoutRowSpan, tile.LayoutColumnSpan);
             }
+        }
+
+        foreach (TiledLayoutModel inner in _nested)
+        {
+            inner.TextBoxes = null;
+            inner.Bounds = BoundsFor(inner.LayoutTile, inner.LayoutRowSpan, inner.LayoutColumnSpan);
+            inner.ArrangeOwn();
         }
     }
 
@@ -371,3 +500,9 @@ public sealed class TiledLayoutModel : GraphObject
     private Rect2D Band(double from, double height) => new(
         _bounds.Left, _bounds.Top + (from * _bounds.Height), _bounds.Width, height * _bounds.Height);
 }
+
+/// <summary>
+/// The bands a layout's title, subtitle and two labels are drawn in, as figure fractions with Y
+/// downward; an empty rectangle draws nothing (open item 380).
+/// </summary>
+public sealed record LayoutTextBoxes(Rect2D Title, Rect2D Subtitle, Rect2D XLabel, Rect2D YLabel);

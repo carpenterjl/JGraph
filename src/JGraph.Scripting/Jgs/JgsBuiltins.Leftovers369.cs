@@ -32,7 +32,7 @@ internal static partial class JgsBuiltins
     /// </summary>
     private static void SelectLayoutFigure369(TiledLayoutModel? layout)
     {
-        if (!JgsRunningDialect.ThreadIsMatlab || layout?.Parent is not FigureModel home
+        if (!JgsRunningDialect.ThreadIsMatlab || layout?.Root.Parent is not FigureModel home // a nest's figure (open item 380)
             || (JG.CurrentFigureNumberOrZero > 0 && ReferenceEquals(JG.CurrentFigure, home))
             || !JgsHandleRegistry.EntryFor(home).HandleVisible)
         {
@@ -55,12 +55,13 @@ internal static partial class JgsBuiltins
     /// </summary>
     private static int PastSpans369(TiledLayoutModel layout, int tile)
     {
-        if (!JgsRunningDialect.ThreadIsMatlab || layout.Parent is not FigureModel home)
+        if (!JgsRunningDialect.ThreadIsMatlab || layout.Root.Parent is not FigureModel home)
         {
             return tile;
         }
 
-        var covered = new HashSet<int>();
+        // The cells a nested layout stands in are taken too (open item 380, ADR 0416; probe pd).
+        var covered = NestedCells380(layout);
         foreach (AxesModel placed in layout.Tiles)
         {
             if (placed.LayoutTile is not { } first || !home.Axes.Contains(placed)

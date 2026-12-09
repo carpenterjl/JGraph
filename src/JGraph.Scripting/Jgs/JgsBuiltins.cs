@@ -1818,6 +1818,12 @@ internal static partial class JgsBuiltins
                 return inContainer;
             }
 
+            // A tiled layout for its parent: a layout in a tile (open item 380, ADR 0416).
+            if (TiledLayoutInLayout380(args, line, col) is { } inLayout)
+            {
+                return inLayout;
+            }
+
             (FigureModel figure, IReadOnlyList<JgsValue> rest) = PeelLayoutParent(args);
             var layout = new TiledLayoutModel();
 
@@ -1871,8 +1877,8 @@ internal static partial class JgsBuiltins
             (TiledLayoutModel? named, IReadOnlyList<JgsValue> rest) = PeelLayout(args);
             TiledLayoutModel layout = named ?? CurrentLayout();
             SelectLayoutFigure369(named);
-            if (named is not null && !ReferenceEquals(named, JG.CurrentFigure.TiledLayout)
-                && JgsGraphicsProperties.ContainerOfLayout348(named) is null) // a panel's layout (open item 348, ADR 0382)
+            if (named is not null && !ReferenceEquals(named.Root, JG.CurrentFigure.TiledLayout) // a nested one's nest (open item 380)
+                && JgsGraphicsProperties.ContainerOfLayout348(named.Root) is null) // a panel's layout (open item 348, ADR 0382)
             {
                 throw new JgsRuntimeException(line, col,
                     "nexttile(t, …) names a layout that is not the current figure's.");
