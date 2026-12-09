@@ -44,8 +44,8 @@ u9b_chk('int64_max_plus', @() intmax('int64') + 1 == intmax('int64'));
 u9b_chk('int64_min_neg', @() -intmin('int64') == intmax('int64'));
 u9b_chk('int64_max_to_int32', @() int32(intmax('int64')));
 fprintf('CHK|int64_max_below_2p63|%s|div=ADR0355\n', u9b_text(intmax('int64') < 2^63));
-fprintf('CHK|int64_max_text|%s|div=ADR0355\n', sprintf('%d', intmax('int64')));
-fprintf('CHK|uint64_max_text|%s|div=ADR0355\n', num2str(intmax('uint64')));
+fprintf('CHK|int64_max_text|%s|exact\n', sprintf('%d', intmax('int64'))); % ADR 0415 closed ADR 0355's row
+fprintf('CHK|uint64_max_text|%s|exact\n', num2str(intmax('uint64'))); % ADR 0415 closed ADR 0355's row
 
 % --- 272: x.^0.5 and x.^-1 ----------------------------------------------------------------
 corners = [0, -0, Inf, NaN, 1, 2, 4, 0.1, realmin, realmin / 4, 4.9406564584124654e-324, realmax, 1e300];

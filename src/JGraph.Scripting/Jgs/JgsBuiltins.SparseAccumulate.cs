@@ -147,7 +147,14 @@ internal static partial class JgsBuiltins
 
         // --- a sparse answer ---
         (int[] rowsAt, int[]? colsAt) = AccumSubscripts(args[0], line, col);
-        if (rowsAt.Length == 0 && colsAt is null && args[0].Type != JgsType.Cell && SubscriptColumns(args[0]) > 2)
+
+        // Three or more subscript vectors in a cell are read as the dense road reads them first
+        // (open item 387, ADR 0415), then refused as three columns are.
+        JgsValue? cellAsMatrix = rowsAt.Length == 0 && colsAt is null && args[0].Type == JgsType.Cell && args[0].AsCell.Length > 2
+            ? AccumCellSubscripts([args[0], values, .. args.Skip(2).Take(1)], line, col)[0]
+            : null;
+        if (rowsAt.Length == 0 && colsAt is null && SubscriptColumns(cellAsMatrix ?? args[0]) > 2
+            && (args[0].Type != JgsType.Cell || cellAsMatrix is not null))
         {
             throw new JgsRuntimeException(line, col, "MATLAB:accumarray:nonmatrixSparseOutput",
                 "First input may not have more than 2 columns for sparse output.");
@@ -312,7 +319,9 @@ internal static partial class JgsBuiltins
         if (subs.Type == JgsType.Cell)
         {
             JgsValue[] parts = subs.AsCell;
-            if (parts.Length is < 1 or > 2 || Array.Exists(parts, static p => p.Type is not (JgsType.Array or JgsType.Number) || p.IsCharMatrix))
+            // Each a numeric vector, not logical (open item 387, ADR 0415): the dense road refuses the rest in R2025b's words.
+            if (parts.Length is < 1 or > 2 || Array.Exists(parts, static p => p.Type is not (JgsType.Array or JgsType.Number) || p.IsCharMatrix
+                || IsLogicalValue(p) || (p.Type == JgsType.Array && p.ArrayLength > 0 && SizeDims(p) is not [1, _] and not [_, 1])))
             {
                 return ([], null);
             }

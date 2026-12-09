@@ -143,7 +143,8 @@ rectangular solve carries `MATLAB:rankDeficientMatrix`.
   holds neither; `intmax('int64') < 2^63` is false here (`int64_max_below_2p63`).
 - **An int64 or uint64 past 2^53 prints as a double**: `sprintf('%d', intmax('int64'))` is
   `9.223372e+18` and `num2str(intmax('uint64'))` `1.844674407370955e+19` (`int64_max_text`,
-  `uint64_max_text`; ADRs 0069 and 0156).
+  `uint64_max_text`; ADRs 0069 and 0156). *Closed by ADR 0415:* sprintf's integer conversions and
+  num2str print a class's end as its digits, and both rows are exact.
 - **`integral(..., 'Vectorized', v)` is taken**; R2025b refuses the name (`integral_vectorized`).
 
 ## Still open

@@ -149,8 +149,10 @@ public class MatlabNonZeroCountsM143Tests : IDisposable
     [Fact]
     public async Task Nnz_StillRefusesWhatIsNotANumber()
     {
-        string message = await Failure("nnz('hi');");
-        Assert.Contains("nnz expects a number or numeric array", message);
-        Assert.Contains("string", message);
+        // A char row counts its non-zero codes, as R2025b's nnz('hi') is 2; a cell is refused in
+        // R2025b's words (open item 387, ADR 0415).
+        await RunAsserting("assert(nnz('hi') == 2);");
+        string message = await Failure("nnz({1});");
+        Assert.Contains("Argument must be numeric, char, or logical", message);
     }
 }

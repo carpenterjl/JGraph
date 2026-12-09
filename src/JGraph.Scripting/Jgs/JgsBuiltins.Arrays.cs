@@ -1176,6 +1176,26 @@ internal static partial class JgsBuiltins
     /// </summary>
     private static JgsValue MatlabAccumArray(IReadOnlyList<JgsValue> args, int line, int col)
     {
+        // A cell of subscript vectors is the matrix of their columns (open item 387, ADR 0415).
+        if (args[0].Type == JgsType.Cell)
+        {
+            int vectors = args[0].AsCell.Length;
+            args = AccumCellSubscripts(args, line, col);
+
+            // Two or more empty vectors and no size are R2025b's 0-by-0 ({zeros(0,1), zeros(0,1)}).
+            if (vectors > 1 && args[0].Type == JgsType.Array && args[0].ArrayLength == 0
+                && (args.Count < 3 || (args[2].Type == JgsType.Array && args[2].ArrayLength == 0)))
+            {
+                JgsValue none = MatlabAccumArray(args, line, col);
+                if (none.Type == JgsType.Array && none.ArrayLength == 0)
+                {
+                    none.Reshape(0, 0);
+                }
+
+                return none;
+            }
+        }
+
         JgsValue subs = args[0];
 
         // A packed column of subscripts beside one packed value a row, with nothing else asked: one

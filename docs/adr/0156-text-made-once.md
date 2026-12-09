@@ -204,7 +204,8 @@ char row's arithmetic under `+`.
 - `string` of an `int64` or `uint64` beyond 2^53: JGraph holds the value as a double and writes
   `string(intmax('int64'))` as `9.223372036854776e+18` where R2025b writes every digit
   (`m156_text`, `cls_int64_max`, `cls_uint64_max`, `div=ADR0156`). Narrow integer storage is
-  outside the plan.
+  outside the plan. *Closed by ADR 0415:* `string` writes a class's end as its digits, and both
+  rows are exact; a value between 2^53 and the end is still the held double's.
 - A string whose text spells the missing sentinel: `"<miss" + "ing>" + "x"` is the missing string
   in JGraph, whose missing string is that text, and `"<missing>x"` in R2025b (`m156_text`,
   `chain_sentinel_text`, `div=ADR0156`).

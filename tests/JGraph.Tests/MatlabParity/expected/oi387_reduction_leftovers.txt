@@ -1,0 +1,1025 @@
+CHK|t_sum_1|ERR MATLAB:sum:wrongInput Invalid data type. First argument must be numeric or logical.|exact
+CHK|t_sum_2|ERR MATLAB:sum:wrongInput Invalid data type. First argument must be numeric or logical.|exact
+CHK|t_sum_3|ERR MATLAB:sum:wrongInput Invalid data type. First argument must be numeric or logical.|exact
+CHK|t_sum_4|ERR MATLAB:sum:wrongInput Invalid data type. First argument must be numeric or logical.|exact
+CHK|t_sum_5|double [1 1] real=1 sparse=0 re=294 im=0|exact
+CHK|t_sum_6|double [1 1] real=1 sparse=0 re=97 im=0|exact
+CHK|t_sum_7|double [1 1] real=1 sparse=0 re=0 im=0|exact
+CHK|t_sum_8|ERR MATLAB:sum:wrongInput Invalid data type. First argument must be numeric or logical.|exact
+CHK|t_sum_9|ERR MATLAB:sum:wrongInput Invalid data type. First argument must be numeric or logical.|exact
+CHK|t_sum_10|double [1 2] real=1 sparse=0 re=[196 198] im=[0 0]|exact
+CHK|t_sum_dim|ERR MATLAB:sum:wrongInput Invalid data type. First argument must be numeric or logical.|exact
+CHK|t_sum_cdim|double [1 1] real=1 sparse=0 re=294 im=0|exact
+CHK|t_prod_1|ERR MATLAB:prod:wrongInput Invalid data type. First argument must be numeric or logical.|exact
+CHK|t_prod_2|ERR MATLAB:prod:wrongInput Invalid data type. First argument must be numeric or logical.|exact
+CHK|t_prod_3|ERR MATLAB:prod:wrongInput Invalid data type. First argument must be numeric or logical.|exact
+CHK|t_prod_4|ERR MATLAB:prod:wrongInput Invalid data type. First argument must be numeric or logical.|exact
+CHK|t_prod_5|ERR MATLAB:prod:charInput PROD does not work with char inputs.|exact
+CHK|t_prod_6|double [1 1] real=1 sparse=0 re=97 im=0|exact
+CHK|t_prod_7|ERR MATLAB:prod:charInput PROD does not work with char inputs.|exact
+CHK|t_prod_8|ERR MATLAB:prod:wrongInput Invalid data type. First argument must be numeric or logical.|exact
+CHK|t_prod_9|ERR MATLAB:prod:wrongInput Invalid data type. First argument must be numeric or logical.|exact
+CHK|t_prod_10|ERR MATLAB:prod:charInput PROD does not work with char inputs.|exact
+CHK|t_prod_dim|ERR MATLAB:prod:wrongInput Invalid data type. First argument must be numeric or logical.|exact
+CHK|t_prod_cdim|ERR MATLAB:prod:charInput PROD does not work with char inputs.|exact
+CHK|t_mean_1|ERR MATLAB:sum:wrongInput Invalid data type. First argument must be numeric or logical.|exact
+CHK|t_mean_2|ERR MATLAB:sum:wrongInput Invalid data type. First argument must be numeric or logical.|exact
+CHK|t_mean_3|ERR MATLAB:sum:wrongInput Invalid data type. First argument must be numeric or logical.|exact
+CHK|t_mean_4|ERR MATLAB:sum:wrongInput Invalid data type. First argument must be numeric or logical.|exact
+CHK|t_mean_5|double [1 1] real=1 sparse=0 re=98 im=0|exact
+CHK|t_mean_6|double [1 1] real=1 sparse=0 re=97 im=0|exact
+CHK|t_mean_7|double [1 1] real=1 sparse=0 re=NaN im=0|exact
+CHK|t_mean_8|ERR MATLAB:sum:wrongInput Invalid data type. First argument must be numeric or logical.|exact
+CHK|t_mean_9|ERR MATLAB:sum:wrongInput Invalid data type. First argument must be numeric or logical.|exact
+CHK|t_mean_10|double [1 2] real=1 sparse=0 re=[98 99] im=[0 0]|exact
+CHK|t_mean_dim|ERR MATLAB:sum:wrongInput Invalid data type. First argument must be numeric or logical.|exact
+CHK|t_mean_cdim|double [1 1] real=1 sparse=0 re=98 im=0|exact
+CHK|t_median_1|ERR MATLAB:median:wrongInput Invalid data type. First argument must be numeric.|exact
+CHK|t_median_2|ERR MATLAB:median:wrongInput Invalid data type. First argument must be numeric.|exact
+CHK|t_median_3|ERR MATLAB:median:wrongInput Invalid data type. First argument must be numeric.|exact
+CHK|t_median_4|ERR MATLAB:median:wrongInput Invalid data type. First argument must be numeric.|exact
+CHK|t_median_5|char [1 1] codes=98|exact
+CHK|t_median_6|char [1 1] codes=97|exact
+CHK|t_median_7|ERR MATLAB:NaN:invalidInputClass Argument following "like" must be a variable with a data type that supports NAN, such as a double or single variable.|exact
+CHK|t_median_8|ERR MATLAB:sort:InputType Input argument must be a cell array of character vectors.|exact
+CHK|t_median_9|ERR MATLAB:UndefinedFunction Undefined function 'sort' for input arguments of type 'struct'.|exact
+CHK|t_median_10|double [1 2] real=1 sparse=0 re=[98 99] im=[0 0]|exact
+CHK|t_median_dim|ERR MATLAB:median:wrongInput Invalid data type. First argument must be numeric.|exact
+CHK|t_median_cdim|char [1 1] codes=98|exact
+CHK|t_mode_1|ERR MATLAB:mode:wrongInput Invalid data type. First argument must be numeric.|exact
+CHK|t_mode_2|ERR MATLAB:mode:wrongInput Invalid data type. First argument must be numeric.|exact
+CHK|t_mode_3|ERR MATLAB:mode:wrongInput Invalid data type. First argument must be numeric.|exact
+CHK|t_mode_4|ERR MATLAB:mode:wrongInput Invalid data type. First argument must be numeric.|exact
+CHK|t_mode_5|char [1 1] codes=97|exact
+CHK|t_mode_6|char [1 1] codes=97|exact
+CHK|t_mode_7|ERR MATLAB:NaN:invalidInputClass Argument following "like" must be a variable with a data type that supports NAN, such as a double or single variable.|exact
+CHK|t_mode_8|ERR MATLAB:sort:InputType Input argument must be a cell array of character vectors.|exact
+CHK|t_mode_9|ERR MATLAB:UndefinedFunction Undefined function 'sort' for input arguments of type 'struct'.|exact
+CHK|t_mode_10|char [1 2] codes=[97 98]|exact
+CHK|t_mode_dim|ERR MATLAB:mode:wrongInput Invalid data type. First argument must be numeric.|exact
+CHK|t_mode_cdim|char [1 1] codes=97|exact
+CHK|t_cumsum_1|ERR MATLAB:cumsum:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|t_cumsum_2|ERR MATLAB:cumsum:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|t_cumsum_3|ERR MATLAB:cumsum:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|t_cumsum_4|ERR MATLAB:cumsum:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|t_cumsum_5|ERR MATLAB:cumsum:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|t_cumsum_6|ERR MATLAB:cumsum:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|t_cumsum_7|ERR MATLAB:cumsum:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|t_cumsum_8|ERR MATLAB:cumsum:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|t_cumsum_9|ERR MATLAB:cumsum:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|t_cumsum_10|ERR MATLAB:cumsum:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|t_cumsum_dim|ERR MATLAB:cumsum:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|t_cumsum_cdim|ERR MATLAB:cumsum:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|t_cumprod_1|ERR MATLAB:cumprod:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|t_cumprod_2|ERR MATLAB:cumprod:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|t_cumprod_3|ERR MATLAB:cumprod:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|t_cumprod_4|ERR MATLAB:cumprod:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|t_cumprod_5|ERR MATLAB:cumprod:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|t_cumprod_6|ERR MATLAB:cumprod:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|t_cumprod_7|ERR MATLAB:cumprod:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|t_cumprod_8|ERR MATLAB:cumprod:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|t_cumprod_9|ERR MATLAB:cumprod:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|t_cumprod_10|ERR MATLAB:cumprod:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|t_cumprod_dim|ERR MATLAB:cumprod:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|t_cumprod_cdim|ERR MATLAB:cumprod:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|t_cummax_1|ERR MATLAB:cummax:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|t_cummax_2|ERR MATLAB:cummax:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|t_cummax_3|ERR MATLAB:cummax:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|t_cummax_4|ERR MATLAB:cummax:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|t_cummax_5|ERR MATLAB:cummax:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|t_cummax_6|ERR MATLAB:cummax:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|t_cummax_7|ERR MATLAB:cummax:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|t_cummax_8|ERR MATLAB:cummax:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|t_cummax_9|ERR MATLAB:cummax:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|t_cummax_10|ERR MATLAB:cummax:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|t_cummax_dim|ERR MATLAB:cummax:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|t_cummax_cdim|ERR MATLAB:cummax:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|t_cummin_1|ERR MATLAB:cummin:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|t_cummin_2|ERR MATLAB:cummin:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|t_cummin_3|ERR MATLAB:cummin:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|t_cummin_4|ERR MATLAB:cummin:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|t_cummin_5|ERR MATLAB:cummin:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|t_cummin_6|ERR MATLAB:cummin:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|t_cummin_7|ERR MATLAB:cummin:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|t_cummin_8|ERR MATLAB:cummin:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|t_cummin_9|ERR MATLAB:cummin:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|t_cummin_10|ERR MATLAB:cummin:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|t_cummin_dim|ERR MATLAB:cummin:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|t_cummin_cdim|ERR MATLAB:cummin:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|t_var_1|ERR MATLAB:sum:wrongInput Invalid data type. First argument must be numeric or logical.|exact
+CHK|t_var_2|ERR MATLAB:sum:wrongInput Invalid data type. First argument must be numeric or logical.|exact
+CHK|t_var_3|ERR MATLAB:sum:wrongInput Invalid data type. First argument must be numeric or logical.|exact
+CHK|t_var_4|ERR MATLAB:sum:wrongInput Invalid data type. First argument must be numeric or logical.|exact
+CHK|t_var_5|double [1 1] real=1 sparse=0 re=1 im=0|exact
+CHK|t_var_6|double [1 1] real=1 sparse=0 re=0 im=0|exact
+CHK|t_var_7|ERR MATLAB:NaN:invalidInputClass Argument following "like" must be a variable with a data type that supports NAN, such as a double or single variable.|exact
+CHK|t_var_8|ERR MATLAB:sum:wrongInput Invalid data type. First argument must be numeric or logical.|exact
+CHK|t_var_9|ERR MATLAB:sum:wrongInput Invalid data type. First argument must be numeric or logical.|exact
+CHK|t_var_10|double [1 2] real=1 sparse=0 re=[2 2] im=[0 0]|exact
+CHK|t_var_dim|ERR MATLAB:sum:wrongInput Invalid data type. First argument must be numeric or logical.|exact
+CHK|t_var_cdim|ERR MATLAB:var:invalidWgts W must be a double or single vector of nonnegative weights, or a scalar 0 or 1.|exact
+CHK|t_std_1|ERR MATLAB:sum:wrongInput Invalid data type. First argument must be numeric or logical.|exact
+CHK|t_std_2|ERR MATLAB:sum:wrongInput Invalid data type. First argument must be numeric or logical.|exact
+CHK|t_std_3|ERR MATLAB:sum:wrongInput Invalid data type. First argument must be numeric or logical.|exact
+CHK|t_std_4|ERR MATLAB:sum:wrongInput Invalid data type. First argument must be numeric or logical.|exact
+CHK|t_std_5|double [1 1] real=1 sparse=0 re=1 im=0|exact
+CHK|t_std_6|double [1 1] real=1 sparse=0 re=0 im=0|exact
+CHK|t_std_7|ERR MATLAB:NaN:invalidInputClass Argument following "like" must be a variable with a data type that supports NAN, such as a double or single variable.|exact
+CHK|t_std_8|ERR MATLAB:sum:wrongInput Invalid data type. First argument must be numeric or logical.|exact
+CHK|t_std_9|ERR MATLAB:sum:wrongInput Invalid data type. First argument must be numeric or logical.|exact
+CHK|t_std_10|double [1 2] real=1 sparse=0 re=[1.4142135623730951 1.4142135623730951] im=[0 0]|exact
+CHK|t_std_dim|ERR MATLAB:sum:wrongInput Invalid data type. First argument must be numeric or logical.|exact
+CHK|t_std_cdim|ERR MATLAB:var:invalidWgts W must be a double or single vector of nonnegative weights, or a scalar 0 or 1.|exact
+CHK|t_max_1|ERR MATLAB:max:wrongInput First input array is an invalid data type.|exact
+CHK|t_max_2|ERR MATLAB:max:wrongInput First input array is an invalid data type.|exact
+CHK|t_max_3|ERR MATLAB:max:wrongInput First input array is an invalid data type.|exact
+CHK|t_max_4|ERR MATLAB:max:wrongInput First input array is an invalid data type.|exact
+CHK|t_max_5|double [1 1] real=1 sparse=0 re=99 im=0|exact
+CHK|t_max_6|double [1 1] real=1 sparse=0 re=97 im=0|exact
+CHK|t_max_7|double [0 0] real=1 sparse=0 re=zeros(1,0) im=zeros(1,0)|exact
+CHK|t_max_8|ERR MATLAB:max:wrongInput First input array is an invalid data type.|exact
+CHK|t_max_9|ERR MATLAB:max:wrongInput First input array is an invalid data type.|exact
+CHK|t_max_10|double [1 2] real=1 sparse=0 re=[99 100] im=[0 0]|exact
+CHK|t_max_dim|ERR MATLAB:max:wrongInput First input array is an invalid data type.|exact
+CHK|t_max_cdim|double [1 3] real=1 sparse=0 re=[97 98 99] im=[0 0 0]|exact
+CHK|t_min_1|ERR MATLAB:min:wrongInput First input array is an invalid data type.|exact
+CHK|t_min_2|ERR MATLAB:min:wrongInput First input array is an invalid data type.|exact
+CHK|t_min_3|ERR MATLAB:min:wrongInput First input array is an invalid data type.|exact
+CHK|t_min_4|ERR MATLAB:min:wrongInput First input array is an invalid data type.|exact
+CHK|t_min_5|double [1 1] real=1 sparse=0 re=97 im=0|exact
+CHK|t_min_6|double [1 1] real=1 sparse=0 re=97 im=0|exact
+CHK|t_min_7|double [0 0] real=1 sparse=0 re=zeros(1,0) im=zeros(1,0)|exact
+CHK|t_min_8|ERR MATLAB:min:wrongInput First input array is an invalid data type.|exact
+CHK|t_min_9|ERR MATLAB:min:wrongInput First input array is an invalid data type.|exact
+CHK|t_min_10|double [1 2] real=1 sparse=0 re=[97 98] im=[0 0]|exact
+CHK|t_min_dim|ERR MATLAB:min:wrongInput First input array is an invalid data type.|exact
+CHK|t_min_cdim|double [1 3] real=1 sparse=0 re=[2 2 2] im=[0 0 0]|exact
+CHK|t_any_1|ERR MATLAB:any:wrongInput Invalid data type. First argument must be numeric or logical.|exact
+CHK|t_any_2|ERR MATLAB:any:wrongInput Invalid data type. First argument must be numeric or logical.|exact
+CHK|t_any_3|ERR MATLAB:any:wrongInput Invalid data type. First argument must be numeric or logical.|exact
+CHK|t_any_4|ERR MATLAB:any:wrongInput Invalid data type. First argument must be numeric or logical.|exact
+CHK|t_any_5|logical [1 1] real=1 sparse=0 re=1 im=0|exact
+CHK|t_any_6|logical [1 1] real=1 sparse=0 re=1 im=0|exact
+CHK|t_any_7|logical [1 1] real=1 sparse=0 re=0 im=0|exact
+CHK|t_any_8|ERR MATLAB:any:wrongInput Invalid data type. First argument must be numeric or logical.|exact
+CHK|t_any_9|ERR MATLAB:any:wrongInput Invalid data type. First argument must be numeric or logical.|exact
+CHK|t_any_10|logical [1 2] real=1 sparse=0 re=[1 1] im=[0 0]|exact
+CHK|t_any_dim|ERR MATLAB:any:wrongInput Invalid data type. First argument must be numeric or logical.|exact
+CHK|t_any_cdim|logical [1 1] real=1 sparse=0 re=1 im=0|exact
+CHK|t_all_1|ERR MATLAB:all:wrongInput Invalid data type. First argument must be numeric or logical.|exact
+CHK|t_all_2|ERR MATLAB:all:wrongInput Invalid data type. First argument must be numeric or logical.|exact
+CHK|t_all_3|ERR MATLAB:all:wrongInput Invalid data type. First argument must be numeric or logical.|exact
+CHK|t_all_4|ERR MATLAB:all:wrongInput Invalid data type. First argument must be numeric or logical.|exact
+CHK|t_all_5|logical [1 1] real=1 sparse=0 re=1 im=0|exact
+CHK|t_all_6|logical [1 1] real=1 sparse=0 re=1 im=0|exact
+CHK|t_all_7|logical [1 1] real=1 sparse=0 re=1 im=0|exact
+CHK|t_all_8|ERR MATLAB:all:wrongInput Invalid data type. First argument must be numeric or logical.|exact
+CHK|t_all_9|ERR MATLAB:all:wrongInput Invalid data type. First argument must be numeric or logical.|exact
+CHK|t_all_10|logical [1 2] real=1 sparse=0 re=[1 1] im=[0 0]|exact
+CHK|t_all_dim|ERR MATLAB:all:wrongInput Invalid data type. First argument must be numeric or logical.|exact
+CHK|t_all_cdim|logical [1 1] real=1 sparse=0 re=1 im=0|exact
+CHK|t_diff_1|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|t_diff_2|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|t_diff_3|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|t_diff_4|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|t_diff_5|double [1 2] real=1 sparse=0 re=[1 1] im=[0 0]|exact
+CHK|t_diff_6|double [0 0] real=1 sparse=0 re=zeros(1,0) im=zeros(1,0)|exact
+CHK|t_diff_7|double [0 0] real=1 sparse=0 re=zeros(1,0) im=zeros(1,0)|exact
+CHK|t_diff_8|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|t_diff_9|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|t_diff_10|double [1 2] real=1 sparse=0 re=[2 2] im=[0 0]|exact
+CHK|t_diff_dim|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|t_diff_cdim|double [1 1] real=1 sparse=0 re=0 im=0|exact
+CHK|t_bounds_1|ERR MATLAB:min:wrongInput First input array is an invalid data type.|exact
+CHK|t_bounds_2|ERR MATLAB:min:wrongInput First input array is an invalid data type.|exact
+CHK|t_bounds_3|ERR MATLAB:min:wrongInput First input array is an invalid data type.|exact
+CHK|t_bounds_4|ERR MATLAB:min:wrongInput First input array is an invalid data type.|exact
+CHK|t_bounds_5|double [1 1] real=1 sparse=0 re=97 im=0|exact
+CHK|t_bounds_6|double [1 1] real=1 sparse=0 re=97 im=0|exact
+CHK|t_bounds_7|double [0 0] real=1 sparse=0 re=zeros(1,0) im=zeros(1,0)|exact
+CHK|t_bounds_8|ERR MATLAB:min:wrongInput First input array is an invalid data type.|exact
+CHK|t_bounds_9|ERR MATLAB:min:wrongInput First input array is an invalid data type.|exact
+CHK|t_bounds_10|double [1 2] real=1 sparse=0 re=[97 98] im=[0 0]|exact
+CHK|t_bounds_dim|ERR MATLAB:min:wrongInput First input array is an invalid data type.|exact
+CHK|t_bounds_cdim|double [1 1] real=1 sparse=0 re=97 im=0|exact
+CHK|t_nnz_1|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|t_nnz_2|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|t_nnz_3|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|t_nnz_4|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|t_nnz_5|double [1 1] real=1 sparse=0 re=3 im=0|exact
+CHK|t_nnz_6|double [1 1] real=1 sparse=0 re=1 im=0|exact
+CHK|t_nnz_7|double [1 1] real=1 sparse=0 re=0 im=0|exact
+CHK|t_nnz_8|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|t_nnz_9|ERR MATLAB:math:mustBeNumericCharOrLogical Invalid data type. Argument must be numeric, char, or logical.|exact
+CHK|t_nnz_10|double [1 1] real=1 sparse=0 re=4 im=0|exact
+CHK|t_nnz_dim|ERR MATLAB:maxrhs Too many input arguments.|exact
+CHK|t_nnz_cdim|ERR MATLAB:maxrhs Too many input arguments.|exact
+CHK|t_sum_strall|double [1 1] real=1 sparse=0 re=6 im=0|exact
+CHK|t_sum_strdbl|double [1 1] real=1 sparse=0 re=200 im=0|exact
+CHK|t_prod_strnat|int8 [1 1] real=1 sparse=0 re=127 im=0|exact
+CHK|t_mean_stromit|double [1 1] real=1 sparse=0 re=2 im=0|exact
+CHK|t_median_stromit|double [1 1] real=1 sparse=0 re=2 im=0|exact
+CHK|t_cumsum_strrev|double [1 3] real=1 sparse=0 re=[6 5 3] im=[0 0 0]|exact
+CHK|t_max_strdim|double [1 1] real=1 sparse=0 re=7 im=0|exact
+CHK|t_var_strall|double [1 1] real=1 sparse=0 re=2.333333333333333 im=0|exact
+CHK|t_any_strall|logical [1 1] real=1 sparse=0 re=1 im=0|exact
+CHK|t_max_two|ERR MATLAB:max:wrongSecondInputText Invalid second argument. To specify an additional argument, use max(A,[],...).|exact
+CHK|t_max_two_str|ERR MATLAB:max:secondInputDimAll Invalid second argument. To operate over all elements of the input array, use max(A,[],"all").|exact
+CHK|vi_var_1|ERR MATLAB:var:integerClass Invalid data type. First input argument must be single or double.|exact
+CHK|vi_std_1|ERR MATLAB:var:integerClass Invalid data type. First input argument must be single or double.|exact
+CHK|vi_var1_1|ERR MATLAB:var:integerClass Invalid data type. First input argument must be single or double.|exact
+CHK|vi_varw_1|ERR MATLAB:var:integerClass Invalid data type. First input argument must be single or double.|exact
+CHK|vi_stdall_1|ERR MATLAB:var:integerClass Invalid data type. First input argument must be single or double.|exact
+CHK|vi_varnan_1|ERR MATLAB:var:integerClass Invalid data type. First input argument must be single or double.|exact
+CHK|vi_varbad_1|ERR MATLAB:var:integerClass Invalid data type. First input argument must be single or double.|exact
+CHK|vi_varwv_1|ERR MATLAB:var:integerClass Invalid data type. First input argument must be single or double.|exact
+CHK|vi_varwvd_1|ERR MATLAB:var:invalidWgts W must be a double or single vector of nonnegative weights, or a scalar 0 or 1.|exact
+CHK|vi_var_2|ERR MATLAB:var:integerClass Invalid data type. First input argument must be single or double.|exact
+CHK|vi_std_2|ERR MATLAB:var:integerClass Invalid data type. First input argument must be single or double.|exact
+CHK|vi_var1_2|ERR MATLAB:var:integerClass Invalid data type. First input argument must be single or double.|exact
+CHK|vi_varw_2|ERR MATLAB:var:integerClass Invalid data type. First input argument must be single or double.|exact
+CHK|vi_stdall_2|ERR MATLAB:var:integerClass Invalid data type. First input argument must be single or double.|exact
+CHK|vi_varnan_2|ERR MATLAB:var:integerClass Invalid data type. First input argument must be single or double.|exact
+CHK|vi_varbad_2|ERR MATLAB:var:integerClass Invalid data type. First input argument must be single or double.|exact
+CHK|vi_varwv_2|ERR MATLAB:var:integerClass Invalid data type. First input argument must be single or double.|exact
+CHK|vi_varwvd_2|ERR MATLAB:var:invalidWgts W must be a double or single vector of nonnegative weights, or a scalar 0 or 1.|exact
+CHK|vi_var_3|ERR MATLAB:var:integerClass Invalid data type. First input argument must be single or double.|exact
+CHK|vi_std_3|ERR MATLAB:var:integerClass Invalid data type. First input argument must be single or double.|exact
+CHK|vi_var1_3|ERR MATLAB:var:integerClass Invalid data type. First input argument must be single or double.|exact
+CHK|vi_varw_3|ERR MATLAB:var:integerClass Invalid data type. First input argument must be single or double.|exact
+CHK|vi_stdall_3|ERR MATLAB:var:integerClass Invalid data type. First input argument must be single or double.|exact
+CHK|vi_varnan_3|ERR MATLAB:var:integerClass Invalid data type. First input argument must be single or double.|exact
+CHK|vi_varbad_3|ERR MATLAB:var:integerClass Invalid data type. First input argument must be single or double.|exact
+CHK|vi_varwv_3|ERR MATLAB:var:integerClass Invalid data type. First input argument must be single or double.|exact
+CHK|vi_varwvd_3|ERR MATLAB:var:invalidWgts W must be a double or single vector of nonnegative weights, or a scalar 0 or 1.|exact
+CHK|vi_var_4|ERR MATLAB:var:integerClass Invalid data type. First input argument must be single or double.|exact
+CHK|vi_std_4|ERR MATLAB:var:integerClass Invalid data type. First input argument must be single or double.|exact
+CHK|vi_var1_4|ERR MATLAB:var:integerClass Invalid data type. First input argument must be single or double.|exact
+CHK|vi_varw_4|ERR MATLAB:var:integerClass Invalid data type. First input argument must be single or double.|exact
+CHK|vi_stdall_4|ERR MATLAB:var:integerClass Invalid data type. First input argument must be single or double.|exact
+CHK|vi_varnan_4|ERR MATLAB:var:integerClass Invalid data type. First input argument must be single or double.|exact
+CHK|vi_varbad_4|ERR MATLAB:var:integerClass Invalid data type. First input argument must be single or double.|exact
+CHK|vi_varwv_4|ERR MATLAB:var:integerClass Invalid data type. First input argument must be single or double.|exact
+CHK|vi_varwvd_4|ERR MATLAB:var:invalidWgts W must be a double or single vector of nonnegative weights, or a scalar 0 or 1.|exact
+CHK|vi_var_5|ERR MATLAB:var:integerClass Invalid data type. First input argument must be single or double.|exact
+CHK|vi_std_5|ERR MATLAB:var:integerClass Invalid data type. First input argument must be single or double.|exact
+CHK|vi_var1_5|ERR MATLAB:var:integerClass Invalid data type. First input argument must be single or double.|exact
+CHK|vi_varw_5|ERR MATLAB:var:integerClass Invalid data type. First input argument must be single or double.|exact
+CHK|vi_stdall_5|ERR MATLAB:var:integerClass Invalid data type. First input argument must be single or double.|exact
+CHK|vi_varnan_5|ERR MATLAB:var:integerClass Invalid data type. First input argument must be single or double.|exact
+CHK|vi_varbad_5|ERR MATLAB:var:integerClass Invalid data type. First input argument must be single or double.|exact
+CHK|vi_varwv_5|ERR MATLAB:var:integerClass Invalid data type. First input argument must be single or double.|exact
+CHK|vi_varwvd_5|ERR MATLAB:var:invalidWgts W must be a double or single vector of nonnegative weights, or a scalar 0 or 1.|exact
+CHK|vi_var_6|ERR MATLAB:var:integerClass Invalid data type. First input argument must be single or double.|exact
+CHK|vi_std_6|ERR MATLAB:var:integerClass Invalid data type. First input argument must be single or double.|exact
+CHK|vi_var1_6|ERR MATLAB:var:integerClass Invalid data type. First input argument must be single or double.|exact
+CHK|vi_varw_6|ERR MATLAB:var:integerClass Invalid data type. First input argument must be single or double.|exact
+CHK|vi_stdall_6|ERR MATLAB:var:integerClass Invalid data type. First input argument must be single or double.|exact
+CHK|vi_varnan_6|ERR MATLAB:var:integerClass Invalid data type. First input argument must be single or double.|exact
+CHK|vi_varbad_6|ERR MATLAB:var:integerClass Invalid data type. First input argument must be single or double.|exact
+CHK|vi_varwv_6|ERR MATLAB:var:integerClass Invalid data type. First input argument must be single or double.|exact
+CHK|vi_varwvd_6|double [1 1] real=1 sparse=0 re=1 im=0|exact
+CHK|vi_var_7|double [1 1] real=1 sparse=0 re=0 im=0|exact
+CHK|vi_std_7|double [1 1] real=1 sparse=0 re=0 im=0|exact
+CHK|vi_var1_7|double [1 1] real=1 sparse=0 re=0 im=0|exact
+CHK|vi_varw_7|double [1 1] real=1 sparse=0 re=0 im=0|exact
+CHK|vi_stdall_7|double [1 1] real=1 sparse=0 re=0 im=0|exact
+CHK|vi_varnan_7|double [1 1] real=1 sparse=0 re=0 im=0|exact
+CHK|vi_varbad_7|ERR MATLAB:var:unknownFlag Invalid option. Option must be 'omitnan', 'includenan', 'omitmissing' or 'includemissing'.|exact
+CHK|vi_varwv_7|double [1 1] real=1 sparse=0 re=0 im=0|exact
+CHK|vi_varwvd_7|ERR MATLAB:var:invalidWgts W must be a double or single vector of nonnegative weights, or a scalar 0 or 1.|exact
+CHK|vi_var_8|double [1 1] real=1 sparse=0 re=1 im=0|exact
+CHK|vi_std_8|double [1 1] real=1 sparse=0 re=1 im=0|exact
+CHK|vi_var1_8|double [1 1] real=1 sparse=0 re=0.66666666666666663 im=0|exact
+CHK|vi_varw_8|double [1 1] real=1 sparse=0 re=1 im=0|exact
+CHK|vi_stdall_8|double [1 1] real=1 sparse=0 re=1 im=0|exact
+CHK|vi_varnan_8|double [1 1] real=1 sparse=0 re=1 im=0|exact
+CHK|vi_varbad_8|ERR MATLAB:var:unknownFlag Invalid option. Option must be 'omitnan', 'includenan', 'omitmissing' or 'includemissing'.|exact
+CHK|vi_varwv_8|double [1 1] real=1 sparse=0 re=0.66666666666666663 im=0|exact
+CHK|vi_varwvd_8|ERR MATLAB:var:unknownFlag Invalid option. Option must be 'omitnan', 'includenan', 'omitmissing' or 'includemissing'.|exact
+CHK|vi_var_9|single [1 1] real=1 sparse=0 re=2.3333334922790527 im=0|exact
+CHK|vi_std_9|single [1 1] real=1 sparse=0 re=1.5275253057479858 im=0|exact
+CHK|vi_var1_9|single [1 1] real=1 sparse=0 re=1.5555557012557983 im=0|exact
+CHK|vi_varw_9|single [1 1] real=1 sparse=0 re=2.3333334922790527 im=0|exact
+CHK|vi_stdall_9|single [1 1] real=1 sparse=0 re=1.5275253057479858 im=0|exact
+CHK|vi_varnan_9|single [1 1] real=1 sparse=0 re=2.3333334922790527 im=0|exact
+CHK|vi_varbad_9|ERR MATLAB:var:unknownFlag Invalid option. Option must be 'omitnan', 'includenan', 'omitmissing' or 'includemissing'.|exact
+CHK|vi_varwv_9|single [1 1] real=1 sparse=0 re=1.5555555820465088 im=0|exact
+CHK|vi_two_out|ERR MATLAB:var:integerClass Invalid data type. First input argument must be single or double.|exact
+CHK|vi_std_two_out|ERR MATLAB:var:integerClass Invalid data type. First input argument must be single or double.|exact
+CHK|cr_cumsum_1|ERR MATLAB:cumsum:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|cr_cumsum_1_d2|ERR MATLAB:cumsum:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|cr_cumsum_1_rev|ERR MATLAB:cumsum:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|cr_cumsum_2|ERR MATLAB:cumsum:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|cr_cumsum_2_d2|ERR MATLAB:cumsum:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|cr_cumsum_2_rev|ERR MATLAB:cumsum:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|cr_cumsum_3|ERR MATLAB:cumsum:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|cr_cumsum_3_d2|ERR MATLAB:cumsum:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|cr_cumsum_3_rev|ERR MATLAB:cumsum:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|cr_cumsum_4|ERR MATLAB:cumsum:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|cr_cumsum_4_d2|ERR MATLAB:cumsum:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|cr_cumsum_4_rev|ERR MATLAB:cumsum:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|cr_cumsum_lg|double [1 3] real=1 sparse=0 re=[1 1 2] im=[0 0 0]|exact
+CHK|cr_cumsum_i8|int8 [1 3] real=1 sparse=0 re=[100 127 77] im=[0 0 0]|exact
+CHK|cr_cumsum_cell|ERR MATLAB:cumsum:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|cr_cumprod_1|ERR MATLAB:cumprod:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|cr_cumprod_1_d2|ERR MATLAB:cumprod:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|cr_cumprod_1_rev|ERR MATLAB:cumprod:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|cr_cumprod_2|ERR MATLAB:cumprod:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|cr_cumprod_2_d2|ERR MATLAB:cumprod:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|cr_cumprod_2_rev|ERR MATLAB:cumprod:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|cr_cumprod_3|ERR MATLAB:cumprod:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|cr_cumprod_3_d2|ERR MATLAB:cumprod:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|cr_cumprod_3_rev|ERR MATLAB:cumprod:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|cr_cumprod_4|ERR MATLAB:cumprod:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|cr_cumprod_4_d2|ERR MATLAB:cumprod:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|cr_cumprod_4_rev|ERR MATLAB:cumprod:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|cr_cumprod_lg|double [1 3] real=1 sparse=0 re=[1 0 0] im=[0 0 0]|exact
+CHK|cr_cumprod_i8|int8 [1 3] real=1 sparse=0 re=[100 127 -128] im=[0 0 0]|exact
+CHK|cr_cumprod_cell|ERR MATLAB:cumprod:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|cr_cummax_1|ERR MATLAB:cummax:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|cr_cummax_1_d2|ERR MATLAB:cummax:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|cr_cummax_1_rev|ERR MATLAB:cummax:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|cr_cummax_2|ERR MATLAB:cummax:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|cr_cummax_2_d2|ERR MATLAB:cummax:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|cr_cummax_2_rev|ERR MATLAB:cummax:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|cr_cummax_3|ERR MATLAB:cummax:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|cr_cummax_3_d2|ERR MATLAB:cummax:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|cr_cummax_3_rev|ERR MATLAB:cummax:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|cr_cummax_4|ERR MATLAB:cummax:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|cr_cummax_4_d2|ERR MATLAB:cummax:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|cr_cummax_4_rev|ERR MATLAB:cummax:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|cr_cummax_lg|logical [1 3] real=1 sparse=0 re=[1 1 1] im=[0 0 0]|exact
+CHK|cr_cummax_i8|int8 [1 3] real=1 sparse=0 re=[100 100 100] im=[0 0 0]|exact
+CHK|cr_cummax_cell|ERR MATLAB:cummax:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|cr_cummin_1|ERR MATLAB:cummin:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|cr_cummin_1_d2|ERR MATLAB:cummin:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|cr_cummin_1_rev|ERR MATLAB:cummin:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|cr_cummin_2|ERR MATLAB:cummin:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|cr_cummin_2_d2|ERR MATLAB:cummin:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|cr_cummin_2_rev|ERR MATLAB:cummin:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|cr_cummin_3|ERR MATLAB:cummin:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|cr_cummin_3_d2|ERR MATLAB:cummin:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|cr_cummin_3_rev|ERR MATLAB:cummin:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|cr_cummin_4|ERR MATLAB:cummin:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|cr_cummin_4_d2|ERR MATLAB:cummin:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|cr_cummin_4_rev|ERR MATLAB:cummin:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|cr_cummin_lg|logical [1 3] real=1 sparse=0 re=[1 0 0] im=[0 0 0]|exact
+CHK|cr_cummin_i8|int8 [1 3] real=1 sparse=0 re=[100 100 -50] im=[0 0 0]|exact
+CHK|cr_cummin_cell|ERR MATLAB:cummin:wrongInput Invalid data type. First input argument must be numeric or logical.|exact
+CHK|md_1|char [1 1] codes=98|exact
+CHK|md_1_d1|char [1 3] codes=[97 98 99]|exact
+CHK|md_1_d2|char [1 1] codes=98|exact
+CHK|md_1_d3|char [1 3] codes=[97 98 99]|exact
+CHK|md_1_all|char [1 1] codes=98|exact
+CHK|md_1_omit|char [1 1] codes=98|exact
+CHK|mean_1|double [1 1] real=1 sparse=0 re=98 im=0|exact
+CHK|mean_1_n|ERR MATLAB:sum:nativeAccumOnChar Native accumulation on char array is not supported.|exact
+CHK|sn_1|ERR MATLAB:sum:nativeAccumOnChar Native accumulation on char array is not supported.|exact
+CHK|sn_1_d2|ERR MATLAB:sum:nativeAccumOnChar Native accumulation on char array is not supported.|exact
+CHK|sn_1_all|ERR MATLAB:sum:nativeAccumOnChar Native accumulation on char array is not supported.|exact
+CHK|sd_1|double [1 1] real=1 sparse=0 re=294 im=0|exact
+CHK|sdf_1|double [1 1] real=1 sparse=0 re=294 im=0|exact
+CHK|pn_1|ERR MATLAB:prod:charInput PROD does not work with char inputs.|exact
+CHK|md_2|char [1 1] codes=97|exact
+CHK|md_2_d1|char [1 1] codes=97|exact
+CHK|md_2_d2|char [1 1] codes=97|exact
+CHK|md_2_d3|char [1 1] codes=97|exact
+CHK|md_2_all|char [1 1] codes=97|exact
+CHK|md_2_omit|char [1 1] codes=97|exact
+CHK|mean_2|double [1 1] real=1 sparse=0 re=97 im=0|exact
+CHK|mean_2_n|ERR MATLAB:sum:nativeAccumOnChar Native accumulation on char array is not supported.|exact
+CHK|sn_2|ERR MATLAB:sum:nativeAccumOnChar Native accumulation on char array is not supported.|exact
+CHK|sn_2_d2|ERR MATLAB:sum:nativeAccumOnChar Native accumulation on char array is not supported.|exact
+CHK|sn_2_all|ERR MATLAB:sum:nativeAccumOnChar Native accumulation on char array is not supported.|exact
+CHK|sd_2|double [1 1] real=1 sparse=0 re=97 im=0|exact
+CHK|sdf_2|double [1 1] real=1 sparse=0 re=97 im=0|exact
+CHK|pn_2|ERR MATLAB:prod:charInput PROD does not work with char inputs.|exact
+CHK|md_3|ERR MATLAB:NaN:invalidInputClass Argument following "like" must be a variable with a data type that supports NAN, such as a double or single variable.|exact
+CHK|md_3_d1|ERR MATLAB:NaN:invalidInputClass Argument following "like" must be a variable with a data type that supports NAN, such as a double or single variable.|exact
+CHK|md_3_d2|ERR MATLAB:NaN:invalidInputClass Argument following "like" must be a variable with a data type that supports NAN, such as a double or single variable.|exact
+CHK|md_3_d3|ERR MATLAB:NaN:invalidInputClass Argument following "like" must be a variable with a data type that supports NAN, such as a double or single variable.|exact
+CHK|md_3_all|ERR MATLAB:NaN:invalidInputClass Argument following "like" must be a variable with a data type that supports NAN, such as a double or single variable.|exact
+CHK|md_3_omit|ERR MATLAB:NaN:invalidInputClass Argument following "like" must be a variable with a data type that supports NAN, such as a double or single variable.|exact
+CHK|mean_3|double [1 1] real=1 sparse=0 re=NaN im=0|exact
+CHK|mean_3_n|ERR MATLAB:sum:nativeAccumOnChar Native accumulation on char array is not supported.|exact
+CHK|sn_3|ERR MATLAB:sum:nativeAccumOnChar Native accumulation on char array is not supported.|exact
+CHK|sn_3_d2|ERR MATLAB:sum:nativeAccumOnChar Native accumulation on char array is not supported.|exact
+CHK|sn_3_all|ERR MATLAB:sum:nativeAccumOnChar Native accumulation on char array is not supported.|exact
+CHK|sd_3|double [1 1] real=1 sparse=0 re=0 im=0|exact
+CHK|sdf_3|double [1 1] real=1 sparse=0 re=0 im=0|exact
+CHK|pn_3|ERR MATLAB:prod:charInput PROD does not work with char inputs.|exact
+CHK|md_4|double [1 2] real=1 sparse=0 re=[98 99] im=[0 0]|exact
+CHK|md_4_d1|double [1 2] real=1 sparse=0 re=[98 99] im=[0 0]|exact
+CHK|md_4_d2|double [2 1] real=1 sparse=0 re=[97.5 99.5] im=[0 0]|exact
+CHK|md_4_d3|char [2 2] codes=[97 99 98 100]|exact
+CHK|md_4_all|double [1 1] real=1 sparse=0 re=98.5 im=0|exact
+CHK|md_4_omit|double [1 2] real=1 sparse=0 re=[98 99] im=[0 0]|exact
+CHK|mean_4|double [1 2] real=1 sparse=0 re=[98 99] im=[0 0]|exact
+CHK|mean_4_n|ERR MATLAB:sum:nativeAccumOnChar Native accumulation on char array is not supported.|exact
+CHK|sn_4|ERR MATLAB:sum:nativeAccumOnChar Native accumulation on char array is not supported.|exact
+CHK|sn_4_d2|ERR MATLAB:sum:nativeAccumOnChar Native accumulation on char array is not supported.|exact
+CHK|sn_4_all|ERR MATLAB:sum:nativeAccumOnChar Native accumulation on char array is not supported.|exact
+CHK|sd_4|double [1 2] real=1 sparse=0 re=[196 198] im=[0 0]|exact
+CHK|sdf_4|double [1 2] real=1 sparse=0 re=[196 198] im=[0 0]|exact
+CHK|pn_4|ERR MATLAB:prod:charInput PROD does not work with char inputs.|exact
+CHK|md_5|double [1 1] real=1 sparse=0 re=98.5 im=0|exact
+CHK|md_5_d1|char [1 4] codes=[97 98 99 100]|exact
+CHK|md_5_d2|double [1 1] real=1 sparse=0 re=98.5 im=0|exact
+CHK|md_5_d3|char [1 4] codes=[97 98 99 100]|exact
+CHK|md_5_all|double [1 1] real=1 sparse=0 re=98.5 im=0|exact
+CHK|md_5_omit|double [1 1] real=1 sparse=0 re=98.5 im=0|exact
+CHK|mean_5|double [1 1] real=1 sparse=0 re=98.5 im=0|exact
+CHK|mean_5_n|ERR MATLAB:sum:nativeAccumOnChar Native accumulation on char array is not supported.|exact
+CHK|sn_5|ERR MATLAB:sum:nativeAccumOnChar Native accumulation on char array is not supported.|exact
+CHK|sn_5_d2|ERR MATLAB:sum:nativeAccumOnChar Native accumulation on char array is not supported.|exact
+CHK|sn_5_all|ERR MATLAB:sum:nativeAccumOnChar Native accumulation on char array is not supported.|exact
+CHK|sd_5|double [1 1] real=1 sparse=0 re=394 im=0|exact
+CHK|sdf_5|double [1 1] real=1 sparse=0 re=394 im=0|exact
+CHK|pn_5|ERR MATLAB:prod:charInput PROD does not work with char inputs.|exact
+CHK|md_6|char [1 2] codes=[99 100]|exact
+CHK|md_6_d1|char [1 2] codes=[99 100]|exact
+CHK|md_6_d2|double [3 1] real=1 sparse=0 re=[97.5 99.5 101.5] im=[0 0 0]|exact
+CHK|md_6_d3|char [3 2] codes=[97 99 101 98 100 102]|exact
+CHK|md_6_all|double [1 1] real=1 sparse=0 re=99.5 im=0|exact
+CHK|md_6_omit|char [1 2] codes=[99 100]|exact
+CHK|mean_6|double [1 2] real=1 sparse=0 re=[99 100] im=[0 0]|exact
+CHK|mean_6_n|ERR MATLAB:sum:nativeAccumOnChar Native accumulation on char array is not supported.|exact
+CHK|sn_6|ERR MATLAB:sum:nativeAccumOnChar Native accumulation on char array is not supported.|exact
+CHK|sn_6_d2|ERR MATLAB:sum:nativeAccumOnChar Native accumulation on char array is not supported.|exact
+CHK|sn_6_all|ERR MATLAB:sum:nativeAccumOnChar Native accumulation on char array is not supported.|exact
+CHK|sd_6|double [1 2] real=1 sparse=0 re=[297 300] im=[0 0]|exact
+CHK|sdf_6|double [1 2] real=1 sparse=0 re=[297 300] im=[0 0]|exact
+CHK|pn_6|ERR MATLAB:prod:charInput PROD does not work with char inputs.|exact
+CHK|md_7|char [1 1] codes=98|exact
+CHK|md_7_d1|char [1 1] codes=98|exact
+CHK|md_7_d2|char [3 1] codes=[99 97 98]|exact
+CHK|md_7_d3|char [3 1] codes=[99 97 98]|exact
+CHK|md_7_all|char [1 1] codes=98|exact
+CHK|md_7_omit|char [1 1] codes=98|exact
+CHK|mean_7|double [1 1] real=1 sparse=0 re=98 im=0|exact
+CHK|mean_7_n|ERR MATLAB:sum:nativeAccumOnChar Native accumulation on char array is not supported.|exact
+CHK|sn_7|ERR MATLAB:sum:nativeAccumOnChar Native accumulation on char array is not supported.|exact
+CHK|sn_7_d2|ERR MATLAB:sum:nativeAccumOnChar Native accumulation on char array is not supported.|exact
+CHK|sn_7_all|ERR MATLAB:sum:nativeAccumOnChar Native accumulation on char array is not supported.|exact
+CHK|sd_7|double [1 1] real=1 sparse=0 re=294 im=0|exact
+CHK|sdf_7|double [1 1] real=1 sparse=0 re=294 im=0|exact
+CHK|pn_7|ERR MATLAB:prod:charInput PROD does not work with char inputs.|exact
+CHK|sn_lg|logical [1 1] real=1 sparse=0 re=1 im=0|exact
+CHK|sn_lg0|logical [1 1] real=1 sparse=0 re=0 im=0|exact
+CHK|pn_lg|logical [1 1] real=1 sparse=0 re=0 im=0|exact
+CHK|md_lg|logical [1 1] real=1 sparse=0 re=1 im=0|exact
+CHK|md_i8|int8 [1 1] real=1 sparse=0 re=3 im=0|exact
+CHK|mean_lg_n|double [1 1] real=1 sparse=0 re=0.33333333333333331 im=0|div=ADR0415|diverges|double [1 1] real=1 sparse=0 re=0.66666666666666663 im=0
+CHK|md_char_vecdim|double [1 1] real=1 sparse=0 re=99.5 im=0|exact
+CHK|md_char_w|ERR MATLAB:weights:InvalidData Weighting scheme is only supported when the first argument is double or single arrays.|exact
+CHK|ac_cell_1|double [2 2] real=1 sparse=0 re=[10 20 30 0] im=[0 0 0 0]|exact
+CHK|ac_cell_1_sz|double [3 3] real=1 sparse=0 re=[10 20 0 30 0 0 0 0 0] im=[0 0 0 0 0 0 0 0 0]|exact
+CHK|ac_cell_1_fun|double [2 2] real=1 sparse=0 re=[10 20 30 -1] im=[0 0 0 0]|exact
+CHK|ac_cell_1_sc|double [2 2] real=1 sparse=0 re=[5 5 5 0] im=[0 0 0 0]|exact
+CHK|ac_cell_1_sp|double [2 2] real=1 sparse=1 re=[10 20 30 0] im=[0 0 0 0]|exact
+CHK|ac_cell_2|double [2 2] real=1 sparse=0 re=[10 20 30 0] im=[0 0 0 0]|exact
+CHK|ac_cell_2_sz|double [3 3] real=1 sparse=0 re=[10 20 0 30 0 0 0 0 0] im=[0 0 0 0 0 0 0 0 0]|exact
+CHK|ac_cell_2_fun|double [2 2] real=1 sparse=0 re=[10 20 30 -1] im=[0 0 0 0]|exact
+CHK|ac_cell_2_sc|double [2 2] real=1 sparse=0 re=[5 5 5 0] im=[0 0 0 0]|exact
+CHK|ac_cell_2_sp|double [2 2] real=1 sparse=1 re=[10 20 30 0] im=[0 0 0 0]|exact
+CHK|ac_cell_3|double [2 1] real=1 sparse=0 re=[40 20] im=[0 0]|exact
+CHK|ac_cell_3_sz|ERR MATLAB:accumarray:badSzInputVecInd If the first input is a column vector, then the third input must be of the form [N 1].|exact
+CHK|ac_cell_3_fun|double [2 1] real=1 sparse=0 re=[30 20] im=[0 0]|exact
+CHK|ac_cell_3_sc|double [2 1] real=1 sparse=0 re=[10 5] im=[0 0]|exact
+CHK|ac_cell_3_sp|double [2 1] real=1 sparse=1 re=[40 20] im=[0 0]|exact
+CHK|ac_cell_4|double [2 1] real=1 sparse=0 re=[40 20] im=[0 0]|exact
+CHK|ac_cell_4_sz|ERR MATLAB:accumarray:badSzInputVecInd If the first input is a column vector, then the third input must be of the form [N 1].|exact
+CHK|ac_cell_4_fun|double [2 1] real=1 sparse=0 re=[30 20] im=[0 0]|exact
+CHK|ac_cell_4_sc|double [2 1] real=1 sparse=0 re=[10 5] im=[0 0]|exact
+CHK|ac_cell_4_sp|double [2 1] real=1 sparse=1 re=[40 20] im=[0 0]|exact
+CHK|ac_cell_5|double [2 2] real=1 sparse=0 re=[10 20 30 0] im=[0 0 0 0]|exact
+CHK|ac_cell_5_sz|double [3 3] real=1 sparse=0 re=[10 20 0 30 0 0 0 0 0] im=[0 0 0 0 0 0 0 0 0]|exact
+CHK|ac_cell_5_fun|double [2 2] real=1 sparse=0 re=[10 20 30 -1] im=[0 0 0 0]|exact
+CHK|ac_cell_5_sc|double [2 2] real=1 sparse=0 re=[5 5 5 0] im=[0 0 0 0]|exact
+CHK|ac_cell_5_sp|double [2 2] real=1 sparse=1 re=[10 20 30 0] im=[0 0 0 0]|exact
+CHK|ac_cell_6|double [2 2 2] real=1 sparse=0 re=[0 20 30 0 10 0 0 0] im=[0 0 0 0 0 0 0 0]|exact
+CHK|ac_cell_6_sz|ERR MATLAB:accumarray:badSzInputCellInd Third input must be a full row vector with one element for each cell of the first input.|exact
+CHK|ac_cell_6_fun|double [2 2 2] real=1 sparse=0 re=[-1 20 30 -1 10 -1 -1 -1] im=[0 0 0 0 0 0 0 0]|exact
+CHK|ac_cell_6_sc|double [2 2 2] real=1 sparse=0 re=[0 5 5 0 5 0 0 0] im=[0 0 0 0 0 0 0 0]|exact
+CHK|ac_cell_6_sp|ERR MATLAB:accumarray:nonmatrixSparseOutput First input may not have more than 2 columns for sparse output.|exact
+CHK|ac_cell_7|ERR MATLAB:accumarray:badCellIndInput Cells of first input must contain real, full, numeric vectors of equal length.|exact
+CHK|ac_cell_7_sz|ERR MATLAB:accumarray:badCellIndInput Cells of first input must contain real, full, numeric vectors of equal length.|exact
+CHK|ac_cell_7_fun|ERR MATLAB:accumarray:badCellIndInput Cells of first input must contain real, full, numeric vectors of equal length.|exact
+CHK|ac_cell_7_sc|ERR MATLAB:accumarray:badCellIndInput Cells of first input must contain real, full, numeric vectors of equal length.|exact
+CHK|ac_cell_7_sp|ERR MATLAB:accumarray:badCellIndInput Cells of first input must contain real, full, numeric vectors of equal length.|exact
+CHK|ac_cell_8|ERR MATLAB:accumarray:badIndInput First input must be a real, full, numeric matrix or a cell vector.|exact
+CHK|ac_cell_8_sz|ERR MATLAB:accumarray:badIndInput First input must be a real, full, numeric matrix or a cell vector.|exact
+CHK|ac_cell_8_fun|ERR MATLAB:accumarray:badIndInput First input must be a real, full, numeric matrix or a cell vector.|exact
+CHK|ac_cell_8_sc|ERR MATLAB:accumarray:badIndInput First input must be a real, full, numeric matrix or a cell vector.|exact
+CHK|ac_cell_8_sp|ERR MATLAB:accumarray:badIndInput First input must be a real, full, numeric matrix or a cell vector.|exact
+CHK|ac_cell_9|ERR MATLAB:accumarray:badCellIndInput Cells of first input must contain real, full, numeric vectors of equal length.|exact
+CHK|ac_cell_9_sz|ERR MATLAB:accumarray:badCellIndInput Cells of first input must contain real, full, numeric vectors of equal length.|exact
+CHK|ac_cell_9_fun|ERR MATLAB:accumarray:badCellIndInput Cells of first input must contain real, full, numeric vectors of equal length.|exact
+CHK|ac_cell_9_sc|ERR MATLAB:accumarray:badCellIndInput Cells of first input must contain real, full, numeric vectors of equal length.|exact
+CHK|ac_cell_9_sp|ERR MATLAB:accumarray:badCellIndInput Cells of first input must contain real, full, numeric vectors of equal length.|exact
+CHK|ac_cell_10|double [2 2] real=1 sparse=0 re=[10 20 30 0] im=[0 0 0 0]|exact
+CHK|ac_cell_10_sz|double [3 3] real=1 sparse=0 re=[10 20 0 30 0 0 0 0 0] im=[0 0 0 0 0 0 0 0 0]|exact
+CHK|ac_cell_10_fun|double [2 2] real=1 sparse=0 re=[10 20 30 -1] im=[0 0 0 0]|exact
+CHK|ac_cell_10_sc|double [2 2] real=1 sparse=0 re=[5 5 5 0] im=[0 0 0 0]|exact
+CHK|ac_cell_10_sp|double [2 2] real=1 sparse=1 re=[10 20 30 0] im=[0 0 0 0]|exact
+CHK|ac_cell_11|ERR MATLAB:accumarray:badCellIndInput Cells of first input must contain real, full, numeric vectors of equal length.|exact
+CHK|ac_cell_11_sz|ERR MATLAB:accumarray:badCellIndInput Cells of first input must contain real, full, numeric vectors of equal length.|exact
+CHK|ac_cell_11_fun|ERR MATLAB:accumarray:badCellIndInput Cells of first input must contain real, full, numeric vectors of equal length.|exact
+CHK|ac_cell_11_sc|ERR MATLAB:accumarray:badCellIndInput Cells of first input must contain real, full, numeric vectors of equal length.|exact
+CHK|ac_cell_11_sp|ERR MATLAB:accumarray:badCellIndInput Cells of first input must contain real, full, numeric vectors of equal length.|exact
+CHK|ac_cell_12|ERR MATLAB:accumarray:nonPosIntIndValues First input must contain positive integer subscripts.|exact
+CHK|ac_cell_12_sz|ERR MATLAB:accumarray:nonPosIntIndValues First input must contain positive integer subscripts.|exact
+CHK|ac_cell_12_fun|ERR MATLAB:accumarray:nonPosIntIndValues First input must contain positive integer subscripts.|exact
+CHK|ac_cell_12_sc|ERR MATLAB:accumarray:nonPosIntIndValues First input must contain positive integer subscripts.|exact
+CHK|ac_cell_13|ERR MATLAB:accumarray:nonPosIntIndValues First input must contain positive integer subscripts.|exact
+CHK|ac_cell_13_sz|ERR MATLAB:accumarray:nonPosIntIndValues First input must contain positive integer subscripts.|exact
+CHK|ac_cell_13_fun|ERR MATLAB:accumarray:nonPosIntIndValues First input must contain positive integer subscripts.|exact
+CHK|ac_cell_13_sc|ERR MATLAB:accumarray:nonPosIntIndValues First input must contain positive integer subscripts.|exact
+CHK|ac_cell_14|ERR MATLAB:accumarray:badCellIndInput Cells of first input must contain real, full, numeric vectors of equal length.|exact
+CHK|ac_cell_14_sz|ERR MATLAB:accumarray:badCellIndInput Cells of first input must contain real, full, numeric vectors of equal length.|exact
+CHK|ac_cell_14_fun|ERR MATLAB:accumarray:badCellIndInput Cells of first input must contain real, full, numeric vectors of equal length.|exact
+CHK|ac_cell_14_sc|ERR MATLAB:accumarray:badCellIndInput Cells of first input must contain real, full, numeric vectors of equal length.|exact
+CHK|ac_cell_14_sp|ERR MATLAB:accumarray:badCellIndInput Cells of first input must contain real, full, numeric vectors of equal length.|exact
+CHK|ac_cell_15|ERR MATLAB:accumarray:badSizeValInputCellInd Second input must be a vector with the same number of elements as each cell in the first input, or a scalar.|exact
+CHK|ac_cell_15_sz|ERR MATLAB:accumarray:badSizeValInputCellInd Second input must be a vector with the same number of elements as each cell in the first input, or a scalar.|exact
+CHK|ac_cell_15_fun|ERR MATLAB:accumarray:badSizeValInputCellInd Second input must be a vector with the same number of elements as each cell in the first input, or a scalar.|exact
+CHK|ac_cell_15_sc|double [0 0] real=1 sparse=0 re=zeros(1,0) im=zeros(1,0)|exact
+CHK|ac_cell_15_sp|ERR MATLAB:accumarray:badSizeValInputCellInd Second input must be a vector with the same number of elements as each cell in the first input, or a scalar.|exact
+CHK|ac_cell_16|ERR MATLAB:accumarray:badCellIndInput Cells of first input must contain real, full, numeric vectors of equal length.|exact
+CHK|ac_cell_16_sz|ERR MATLAB:accumarray:badCellIndInput Cells of first input must contain real, full, numeric vectors of equal length.|exact
+CHK|ac_cell_16_fun|ERR MATLAB:accumarray:badCellIndInput Cells of first input must contain real, full, numeric vectors of equal length.|exact
+CHK|ac_cell_16_sc|ERR MATLAB:accumarray:badCellIndInput Cells of first input must contain real, full, numeric vectors of equal length.|exact
+CHK|ac_cell_16_sp|ERR MATLAB:accumarray:badCellIndInput Cells of first input must contain real, full, numeric vectors of equal length.|exact
+CHK|ac_cell_17|double [2 2] real=1 sparse=0 re=[10 20 30 0] im=[0 0 0 0]|exact
+CHK|ac_cell_17_sz|double [3 3] real=1 sparse=0 re=[10 20 0 30 0 0 0 0 0] im=[0 0 0 0 0 0 0 0 0]|exact
+CHK|ac_cell_17_fun|double [2 2] real=1 sparse=0 re=[10 20 30 -1] im=[0 0 0 0]|exact
+CHK|ac_cell_17_sc|double [2 2] real=1 sparse=0 re=[5 5 5 0] im=[0 0 0 0]|exact
+CHK|ac_cell_17_sp|double [2 2] real=1 sparse=1 re=[10 20 30 0] im=[0 0 0 0]|exact
+CHK|ac_cell_18|double [2 2] real=1 sparse=0 re=[10 20 30 0] im=[0 0 0 0]|exact
+CHK|ac_cell_18_sz|double [3 3] real=1 sparse=0 re=[10 20 0 30 0 0 0 0 0] im=[0 0 0 0 0 0 0 0 0]|exact
+CHK|ac_cell_18_fun|double [2 2] real=1 sparse=0 re=[10 20 30 -1] im=[0 0 0 0]|exact
+CHK|ac_cell_18_sc|double [2 2] real=1 sparse=0 re=[5 5 5 0] im=[0 0 0 0]|exact
+CHK|ac_cell_18_sp|double [2 2] real=1 sparse=1 re=[10 20 30 0] im=[0 0 0 0]|exact
+CHK|ac_cell_rowv|double [2 2] real=1 sparse=0 re=[10 20 30 0] im=[0 0 0 0]|exact
+CHK|ac_cell_badv|ERR MATLAB:accumarray:badSizeValInputCellInd Second input must be a vector with the same number of elements as each cell in the first input, or a scalar.|exact
+CHK|ac_cell_i8v|int8 [2 2] real=1 sparse=0 re=[10 20 30 0] im=[0 0 0 0]|exact
+CHK|ac_cell_col_sz|double [4 1] real=1 sparse=0 re=[40 20 0 0] im=[0 0 0 0]|exact
+CHK|ac_cell_col_szbad|ERR MATLAB:accumarray:badSzInputVecInd If the first input is a column vector, then the third input must be of the form [N 1].|exact
+CHK|ac_cell_3d|double [2 2 2] real=1 sparse=0 re=[10 0 0 0 0 20 30 0] im=[0 0 0 0 0 0 0 0]|exact
+CHK|ac_cell_3d_sz|double [2 3 2] real=1 sparse=0 re=[10 0 0 0 0 0 0 20 30 0 0 0] im=[0 0 0 0 0 0 0 0 0 0 0 0]|exact
+CHK|ac_cell_cellfun|cell [2 2]|exact
+CHK|ac_cell_mean|double [2 2] real=1 sparse=0 re=[10 20 30 NaN] im=[0 0 0 0]|exact
+CHK|sp_1_1|"9223372036854775807"|exact
+CHK|sp_1_2|"9223372036854775807"|exact
+CHK|sp_1_3|"9223372036854775807"|exact
+CHK|sp_1_4|"7fffffffffffffff"|exact
+CHK|sp_1_5|"7FFFFFFFFFFFFFFF"|exact
+CHK|sp_1_6|"777777777777777777777"|exact
+CHK|sp_1_7|"9.223372e+18"|exact
+CHK|sp_1_8|"9.22337e+18"|exact
+CHK|sp_1_9|"9223372036854775808.000000"|exact
+CHK|sp_1_10|"9223372036854775808.000"|exact
+CHK|sp_1_11|"9223372036854775807"|exact
+CHK|sp_1_12|"9223372036854775807      !"|exact
+CHK|sp_1_13|"+9223372036854775807"|exact
+CHK|sp_1_14|"9223372036854775807"|exact
+CHK|sp_1_15|"9.223372e+18"|exact
+CHK|sp_1_16|"9.223372e+18"|exact
+CHK|sp_1_17|"9223372036854775807"|exact
+CHK|sp_1_18|"9223372036854775807"|exact
+CHK|sp_1_19|"9.22337E+18"|exact
+CHK|sp_1_20|"9.223372E+18"|exact
+CHK|sp_1_21|"9223372036854775808"|exact
+CHK|sp_1_22|"0000009223372036854775807"|exact
+CHK|sp_1_23|"0x7fffffffffffffff"|exact
+CHK|sp_1_24|"0777777777777777777777"|exact
+CHK|sp_1_25|" 9223372036854775807"|exact
+CHK|sp_1_26|"9223372036854775807"|exact
+CHK|ns_1|"9223372036854775807"|exact
+CHK|ms_1|"9223372036854775807"|exact
+CHK|ic_1|"9223372036854775807"|exact
+CHK|st_1|"9223372036854775807"|exact
+CHK|fp_1|"9223372036854775807\n"|exact
+CHK|nf_1|"9223372036854775807,"|div=ADR0415|diverges|"9.223372e+18,"
+CHK|sp_2_1|"-9223372036854775808"|exact
+CHK|sp_2_2|"-9223372036854775808"|exact
+CHK|sp_2_3|"-9.223372e+18"|exact
+CHK|sp_2_4|"-9.223372e+18"|exact
+CHK|sp_2_5|"-9.223372e+18"|exact
+CHK|sp_2_6|"-9.223372e+18"|exact
+CHK|sp_2_7|"-9.223372e+18"|exact
+CHK|sp_2_8|"-9.22337e+18"|exact
+CHK|sp_2_9|"-9223372036854775808.000000"|exact
+CHK|sp_2_10|"-9223372036854775808.000"|exact
+CHK|sp_2_11|"-9223372036854775808"|exact
+CHK|sp_2_12|"-9223372036854775808     !"|exact
+CHK|sp_2_13|"-9223372036854775808"|exact
+CHK|sp_2_14|"-9223372036854775808"|exact
+CHK|sp_2_15|"-9.223372e+18"|exact
+CHK|sp_2_16|"-9.223372e+18"|exact
+CHK|sp_2_17|"-9223372036854775808"|exact
+CHK|sp_2_18|"-9.223372e+18"|exact
+CHK|sp_2_19|"-9.22337E+18"|exact
+CHK|sp_2_20|"-9.223372E+18"|exact
+CHK|sp_2_21|"-9223372036854775808"|exact
+CHK|sp_2_22|"-000009223372036854775808"|exact
+CHK|sp_2_23|"-9.223372e+18"|exact
+CHK|sp_2_24|"-9.223372e+18"|exact
+CHK|sp_2_25|"-9223372036854775808"|exact
+CHK|sp_2_26|"-9223372036854775808"|exact
+CHK|ns_2|"-9223372036854775808"|exact
+CHK|ms_2|"-9223372036854775808"|exact
+CHK|ic_2|"-9223372036854775808"|exact
+CHK|st_2|"-9223372036854775808"|exact
+CHK|fp_2|"-9223372036854775808\n"|exact
+CHK|nf_2|"-9223372036854775808,"|exact
+CHK|sp_3_1|"1152921504606846976"|exact
+CHK|sp_3_2|"1152921504606846976"|exact
+CHK|sp_3_3|"1152921504606846976"|exact
+CHK|sp_3_4|"1000000000000000"|exact
+CHK|sp_3_5|"1000000000000000"|exact
+CHK|sp_3_6|"100000000000000000000"|exact
+CHK|sp_3_7|"1.152922e+18"|exact
+CHK|sp_3_8|"1.15292e+18"|exact
+CHK|sp_3_9|"1152921504606846976.000000"|exact
+CHK|sp_3_10|"1152921504606846976.000"|exact
+CHK|sp_3_11|"1152921504606846976"|exact
+CHK|sp_3_12|"1152921504606846976      !"|exact
+CHK|sp_3_13|"+1152921504606846976"|exact
+CHK|sp_3_14|"1152921504606846976"|exact
+CHK|sp_3_15|"1.152922e+18"|exact
+CHK|sp_3_16|"1.152922e+18"|exact
+CHK|sp_3_17|"1152921504606846976"|exact
+CHK|sp_3_18|"1152921504606846976"|exact
+CHK|sp_3_19|"1.15292E+18"|exact
+CHK|sp_3_20|"1.152922E+18"|exact
+CHK|sp_3_21|"1152921504606846976"|exact
+CHK|sp_3_22|"0000001152921504606846976"|exact
+CHK|sp_3_23|"0x1000000000000000"|exact
+CHK|sp_3_24|"0100000000000000000000"|exact
+CHK|sp_3_25|" 1152921504606846976"|exact
+CHK|sp_3_26|"1152921504606846976"|exact
+CHK|ns_3|"1152921504606846976"|exact
+CHK|ms_3|"1152921504606846976"|exact
+CHK|ic_3|"1152921504606846976"|exact
+CHK|st_3|"1152921504606846976"|exact
+CHK|fp_3|"1152921504606846976\n"|exact
+CHK|nf_3|"1152921504606846976,"|exact
+CHK|sp_4_1|"-4611686018427387904"|exact
+CHK|sp_4_2|"-4611686018427387904"|exact
+CHK|sp_4_3|"-4.611686e+18"|exact
+CHK|sp_4_4|"-4.611686e+18"|exact
+CHK|sp_4_5|"-4.611686e+18"|exact
+CHK|sp_4_6|"-4.611686e+18"|exact
+CHK|sp_4_7|"-4.611686e+18"|exact
+CHK|sp_4_8|"-4.61169e+18"|exact
+CHK|sp_4_9|"-4611686018427387904.000000"|exact
+CHK|sp_4_10|"-4611686018427387904.000"|exact
+CHK|sp_4_11|"-4611686018427387904"|exact
+CHK|sp_4_12|"-4611686018427387904     !"|exact
+CHK|sp_4_13|"-4611686018427387904"|exact
+CHK|sp_4_14|"-4611686018427387904"|exact
+CHK|sp_4_15|"-4.611686e+18"|exact
+CHK|sp_4_16|"-4.611686e+18"|exact
+CHK|sp_4_17|"-4611686018427387904"|exact
+CHK|sp_4_18|"-4.611686e+18"|exact
+CHK|sp_4_19|"-4.61169E+18"|exact
+CHK|sp_4_20|"-4.611686E+18"|exact
+CHK|sp_4_21|"-4611686018427387904"|exact
+CHK|sp_4_22|"-000004611686018427387904"|exact
+CHK|sp_4_23|"-4.611686e+18"|exact
+CHK|sp_4_24|"-4.611686e+18"|exact
+CHK|sp_4_25|"-4611686018427387904"|exact
+CHK|sp_4_26|"-4611686018427387904"|exact
+CHK|ns_4|"-4611686018427387904"|exact
+CHK|ms_4|"-4611686018427387904"|exact
+CHK|ic_4|"-4611686018427387904"|exact
+CHK|st_4|"-4611686018427387904"|exact
+CHK|fp_4|"-4611686018427387904\n"|exact
+CHK|nf_4|"-4611686018427387904,"|exact
+CHK|sp_5_1|"1.844674e+19"|exact
+CHK|sp_5_2|"1.844674e+19"|exact
+CHK|sp_5_3|"18446744073709551615"|exact
+CHK|sp_5_4|"ffffffffffffffff"|exact
+CHK|sp_5_5|"FFFFFFFFFFFFFFFF"|exact
+CHK|sp_5_6|"1777777777777777777777"|exact
+CHK|sp_5_7|"1.844674e+19"|exact
+CHK|sp_5_8|"1.84467e+19"|exact
+CHK|sp_5_9|"18446744073709551616.000000"|exact
+CHK|sp_5_10|"18446744073709551616.000"|exact
+CHK|sp_5_11|"1.844674e+19"|exact
+CHK|sp_5_12|"1.844674e+19             !"|exact
+CHK|sp_5_13|"+1.844674e+19"|exact
+CHK|sp_5_14|"1.84e+19"|exact
+CHK|sp_5_15|"1.844674e+19"|exact
+CHK|sp_5_16|"1.844674e+19"|exact
+CHK|sp_5_17|"1.844674e+19"|exact
+CHK|sp_5_18|"18446744073709551615"|exact
+CHK|sp_5_19|"1.84467E+19"|exact
+CHK|sp_5_20|"1.844674E+19"|exact
+CHK|sp_5_21|"18446744073709551616"|exact
+CHK|sp_5_22|"00000000000001.844674e+19"|exact
+CHK|sp_5_23|"0xffffffffffffffff"|exact
+CHK|sp_5_24|"01777777777777777777777"|exact
+CHK|sp_5_25|" 1.844674e+19"|exact
+CHK|sp_5_26|"2e+19"|exact
+CHK|ns_5|"18446744073709551615"|exact
+CHK|ms_5|"18446744073709551615"|exact
+CHK|ic_5|"18446744073709551615"|exact
+CHK|st_5|"18446744073709551615"|exact
+CHK|fp_5|"1.844674e+19\n"|exact
+CHK|nf_5|"1.844674e+19,"|exact
+CHK|sp_6_1|"9.223372e+18"|exact
+CHK|sp_6_2|"9.223372e+18"|exact
+CHK|sp_6_3|"9223372036854777856"|exact
+CHK|sp_6_4|"8000000000000800"|exact
+CHK|sp_6_5|"8000000000000800"|exact
+CHK|sp_6_6|"1000000000000000004000"|exact
+CHK|sp_6_7|"9.223372e+18"|exact
+CHK|sp_6_8|"9.22337e+18"|exact
+CHK|sp_6_9|"9223372036854777856.000000"|exact
+CHK|sp_6_10|"9223372036854777856.000"|exact
+CHK|sp_6_11|"9.223372e+18"|exact
+CHK|sp_6_12|"9.223372e+18             !"|exact
+CHK|sp_6_13|"+9.223372e+18"|exact
+CHK|sp_6_14|"9.22e+18"|exact
+CHK|sp_6_15|"9.223372e+18"|exact
+CHK|sp_6_16|"9.223372e+18"|exact
+CHK|sp_6_17|"9.223372e+18"|exact
+CHK|sp_6_18|"9223372036854777856"|exact
+CHK|sp_6_19|"9.22337E+18"|exact
+CHK|sp_6_20|"9.223372E+18"|exact
+CHK|sp_6_21|"9223372036854777856"|exact
+CHK|sp_6_22|"00000000000009.223372e+18"|exact
+CHK|sp_6_23|"0x8000000000000800"|exact
+CHK|sp_6_24|"01000000000000000004000"|exact
+CHK|sp_6_25|" 9.223372e+18"|exact
+CHK|sp_6_26|"9e+18"|exact
+CHK|ns_6|"9223372036854777856"|exact
+CHK|ms_6|"9223372036854777856"|exact
+CHK|ic_6|"9223372036854777856"|exact
+CHK|st_6|"9223372036854777856"|exact
+CHK|fp_6|"9.223372e+18\n"|exact
+CHK|nf_6|"9.223372e+18,"|exact
+CHK|sp_7_1|"1.844674e+19"|exact
+CHK|sp_7_2|"1.844674e+19"|exact
+CHK|sp_7_3|"18446744073709549568"|exact
+CHK|sp_7_4|"fffffffffffff800"|exact
+CHK|sp_7_5|"FFFFFFFFFFFFF800"|exact
+CHK|sp_7_6|"1777777777777777774000"|exact
+CHK|sp_7_7|"1.844674e+19"|exact
+CHK|sp_7_8|"1.84467e+19"|exact
+CHK|sp_7_9|"18446744073709549568.000000"|exact
+CHK|sp_7_10|"18446744073709549568.000"|exact
+CHK|sp_7_11|"1.844674e+19"|exact
+CHK|sp_7_12|"1.844674e+19             !"|exact
+CHK|sp_7_13|"+1.844674e+19"|exact
+CHK|sp_7_14|"1.84e+19"|exact
+CHK|sp_7_15|"1.844674e+19"|exact
+CHK|sp_7_16|"1.844674e+19"|exact
+CHK|sp_7_17|"1.844674e+19"|exact
+CHK|sp_7_18|"18446744073709549568"|exact
+CHK|sp_7_19|"1.84467E+19"|exact
+CHK|sp_7_20|"1.844674E+19"|exact
+CHK|sp_7_21|"18446744073709549568"|exact
+CHK|sp_7_22|"00000000000001.844674e+19"|exact
+CHK|sp_7_23|"0xfffffffffffff800"|exact
+CHK|sp_7_24|"01777777777777777774000"|exact
+CHK|sp_7_25|" 1.844674e+19"|exact
+CHK|sp_7_26|"2e+19"|exact
+CHK|ns_7|"18446744073709549568"|exact
+CHK|ms_7|"18446744073709549568"|exact
+CHK|ic_7|"18446744073709549568"|exact
+CHK|st_7|"18446744073709549568"|exact
+CHK|fp_7|"1.844674e+19\n"|exact
+CHK|nf_7|"1.844674e+19,"|exact
+CHK|sp_8_1|"123"|exact
+CHK|sp_8_2|"123"|exact
+CHK|sp_8_3|"123"|exact
+CHK|sp_8_4|"7b"|exact
+CHK|sp_8_5|"7B"|exact
+CHK|sp_8_6|"173"|exact
+CHK|sp_8_7|"1.230000e+02"|exact
+CHK|sp_8_8|"123"|exact
+CHK|sp_8_9|"123.000000"|exact
+CHK|sp_8_10|"123.000"|exact
+CHK|sp_8_11|"       123"|exact
+CHK|sp_8_12|"123                      !"|exact
+CHK|sp_8_13|"+123"|exact
+CHK|sp_8_14|"  123"|exact
+CHK|sp_8_15|"{"|exact
+CHK|sp_8_16|"{"|exact
+CHK|sp_8_17|"123"|exact
+CHK|sp_8_18|"123"|exact
+CHK|sp_8_19|"123"|exact
+CHK|sp_8_20|"1.230000E+02"|exact
+CHK|sp_8_21|"123"|exact
+CHK|sp_8_22|"0000000000000000000000123"|exact
+CHK|sp_8_23|"0x7b"|exact
+CHK|sp_8_24|"0173"|exact
+CHK|sp_8_25|" 123"|exact
+CHK|sp_8_26|"123"|exact
+CHK|ns_8|"123"|exact
+CHK|ms_8|"123"|exact
+CHK|ic_8|"123"|exact
+CHK|st_8|"123"|exact
+CHK|fp_8|"123\n"|exact
+CHK|nf_8|"123,"|exact
+CHK|sp_9_1|"92233720368547758077"|exact
+CHK|sp_9_2|"92233720368547758077"|exact
+CHK|sp_9_3|"92233720368547758077"|exact
+CHK|sp_9_4|"7fffffffffffffff7"|exact
+CHK|sp_9_5|"7FFFFFFFFFFFFFFF7"|exact
+CHK|sp_9_6|"7777777777777777777777"|exact
+CHK|sp_9_7|"9.223372e+187.000000e+00"|exact
+CHK|sp_9_8|"9.22337e+187"|exact
+CHK|sp_9_9|"9223372036854775808.0000007.000000"|exact
+CHK|sp_9_10|"9223372036854775808.0007.000"|exact
+CHK|sp_9_11|"9223372036854775807         7"|exact
+CHK|sp_9_12|"9223372036854775807      !7                        !"|exact
+CHK|sp_9_13|"+9223372036854775807+7"|exact
+CHK|sp_9_14|"9223372036854775807   07"|exact
+CHK|sp_9_15|codes 57 46 50 50 51 51 55 50 101 43 49 56 7|exact
+CHK|sp_9_16|codes 57 46 50 50 51 51 55 50 101 43 49 56 7|exact
+CHK|sp_9_17|"92233720368547758077"|exact
+CHK|sp_9_18|"92233720368547758077"|exact
+CHK|sp_9_19|"9.22337E+187"|exact
+CHK|sp_9_20|"9.223372E+187.000000E+00"|exact
+CHK|sp_9_21|"92233720368547758087"|exact
+CHK|sp_9_22|"00000092233720368547758070000000000000000000000007"|exact
+CHK|sp_9_23|"0x7fffffffffffffff0x7"|exact
+CHK|sp_9_24|"077777777777777777777707"|exact
+CHK|sp_9_25|" 9223372036854775807 7"|exact
+CHK|sp_9_26|"92233720368547758077"|exact
+CHK|ns_9|"9223372036854775807                    7"|exact
+CHK|ms_9|"[9223372036854775807 7]"|exact
+CHK|ic_9|"9223372036854775807                    7"|exact
+CHK|st_9|"9223372036854775807,7"|exact
+CHK|fp_9|"9223372036854775807\n7\n"|exact
+CHK|nf_9|"9223372036854775807,                  7,"|div=ADR0415|diverges|"9.223372e+18,           7,"
+CHK|sp_10_1|"-5"|exact
+CHK|sp_10_2|"-5"|exact
+CHK|sp_10_3|"-5.000000e+00"|exact
+CHK|sp_10_4|"-5.000000e+00"|exact
+CHK|sp_10_5|"-5.000000e+00"|exact
+CHK|sp_10_6|"-5.000000e+00"|exact
+CHK|sp_10_7|"-5.000000e+00"|exact
+CHK|sp_10_8|"-5"|exact
+CHK|sp_10_9|"-5.000000"|exact
+CHK|sp_10_10|"-5.000"|exact
+CHK|sp_10_11|"        -5"|exact
+CHK|sp_10_12|"-5                       !"|exact
+CHK|sp_10_13|"-5"|exact
+CHK|sp_10_14|"  -05"|exact
+CHK|sp_10_15|"-5.000000e+00"|exact
+CHK|sp_10_16|"-5.000000e+00"|exact
+CHK|sp_10_17|"-5"|exact
+CHK|sp_10_18|"-5.000000e+00"|exact
+CHK|sp_10_19|"-5"|exact
+CHK|sp_10_20|"-5.000000E+00"|exact
+CHK|sp_10_21|"-5"|exact
+CHK|sp_10_22|"-000000000000000000000005"|exact
+CHK|sp_10_23|"-5.000000e+00"|exact
+CHK|sp_10_24|"-5.000000e+00"|exact
+CHK|sp_10_25|"-5"|exact
+CHK|sp_10_26|"-5"|exact
+CHK|ns_10|"-5"|exact
+CHK|ms_10|"-5"|exact
+CHK|ic_10|"-5"|exact
+CHK|st_10|"-5"|exact
+CHK|fp_10|"-5\n"|exact
+CHK|nf_10|"-5,"|exact
+CHK|sp_11_1|"5"|exact
+CHK|sp_11_2|"5"|exact
+CHK|sp_11_3|"5"|exact
+CHK|sp_11_4|"5"|exact
+CHK|sp_11_5|"5"|exact
+CHK|sp_11_6|"5"|exact
+CHK|sp_11_7|"5.000000e+00"|exact
+CHK|sp_11_8|"5"|exact
+CHK|sp_11_9|"5.000000"|exact
+CHK|sp_11_10|"5.000"|exact
+CHK|sp_11_11|"         5"|exact
+CHK|sp_11_12|"5                        !"|exact
+CHK|sp_11_13|"+5"|exact
+CHK|sp_11_14|"   05"|exact
+CHK|sp_11_15|codes 5|exact
+CHK|sp_11_16|codes 5|exact
+CHK|sp_11_17|"5"|exact
+CHK|sp_11_18|"5"|exact
+CHK|sp_11_19|"5"|exact
+CHK|sp_11_20|"5.000000E+00"|exact
+CHK|sp_11_21|"5"|exact
+CHK|sp_11_22|"0000000000000000000000005"|exact
+CHK|sp_11_23|"0x5"|exact
+CHK|sp_11_24|"05"|exact
+CHK|sp_11_25|" 5"|exact
+CHK|sp_11_26|"5"|exact
+CHK|ns_11|"5"|exact
+CHK|ms_11|"5"|exact
+CHK|ic_11|"5"|exact
+CHK|st_11|"5"|exact
+CHK|fp_11|"5\n"|exact
+CHK|nf_11|"5,"|exact
+CHK|sp_12_1|"9007199254740994"|exact
+CHK|sp_12_2|"9007199254740994"|exact
+CHK|sp_12_3|"9007199254740994"|exact
+CHK|sp_12_4|"20000000000002"|exact
+CHK|sp_12_5|"20000000000002"|exact
+CHK|sp_12_6|"400000000000000002"|exact
+CHK|sp_12_7|"9.007199e+15"|exact
+CHK|sp_12_8|"9.0072e+15"|exact
+CHK|sp_12_9|"9007199254740994.000000"|exact
+CHK|sp_12_10|"9007199254740994.000"|exact
+CHK|sp_12_11|"9007199254740994"|exact
+CHK|sp_12_12|"9007199254740994         !"|exact
+CHK|sp_12_13|"+9007199254740994"|exact
+CHK|sp_12_14|"9007199254740994"|exact
+CHK|sp_12_15|"9.007199e+15"|exact
+CHK|sp_12_16|"9.007199e+15"|exact
+CHK|sp_12_17|"9007199254740994"|exact
+CHK|sp_12_18|"9007199254740994"|exact
+CHK|sp_12_19|"9.0072E+15"|exact
+CHK|sp_12_20|"9.007199E+15"|exact
+CHK|sp_12_21|"9007199254740994"|exact
+CHK|sp_12_22|"0000000009007199254740994"|exact
+CHK|sp_12_23|"0x20000000000002"|exact
+CHK|sp_12_24|"0400000000000000002"|exact
+CHK|sp_12_25|" 9007199254740994"|exact
+CHK|sp_12_26|"9007199254740994"|exact
+CHK|ns_12|"9007199254740994"|exact
+CHK|ms_12|"9007199254740994"|exact
+CHK|ic_12|"9007199254740994"|exact
+CHK|st_12|"9007199254740994"|exact
+CHK|fp_12|"9007199254740994\n"|exact
+CHK|nf_12|"9007199254740994,"|exact
+CHK|sp_13_1|"-92233720368547758089223372036854775807"|exact
+CHK|sp_13_2|"-92233720368547758089223372036854775807"|exact
+CHK|sp_13_3|"-9.223372e+189223372036854775807"|exact
+CHK|sp_13_4|"-9.223372e+187fffffffffffffff"|exact
+CHK|sp_13_5|"-9.223372e+187FFFFFFFFFFFFFFF"|exact
+CHK|sp_13_6|"-9.223372e+18777777777777777777777"|exact
+CHK|sp_13_7|"-9.223372e+189.223372e+18"|exact
+CHK|sp_13_8|"-9.22337e+189.22337e+18"|exact
+CHK|sp_13_9|"-9223372036854775808.0000009223372036854775808.000000"|exact
+CHK|sp_13_10|"-9223372036854775808.0009223372036854775808.000"|exact
+CHK|sp_13_11|"-92233720368547758089223372036854775807"|exact
+CHK|sp_13_12|"-9223372036854775808     !9223372036854775807      !"|exact
+CHK|sp_13_13|"-9223372036854775808+9223372036854775807"|exact
+CHK|sp_13_14|"-92233720368547758089223372036854775807"|exact
+CHK|sp_13_15|"-9.223372e+189.223372e+18"|exact
+CHK|sp_13_16|"-9.223372e+189.223372e+18"|exact
+CHK|sp_13_17|"-92233720368547758089223372036854775807"|exact
+CHK|sp_13_18|"-9.223372e+189223372036854775807"|exact
+CHK|sp_13_19|"-9.22337E+189.22337E+18"|exact
+CHK|sp_13_20|"-9.223372E+189.223372E+18"|exact
+CHK|sp_13_21|"-92233720368547758089223372036854775808"|exact
+CHK|sp_13_22|"-0000092233720368547758080000009223372036854775807"|exact
+CHK|sp_13_23|"-9.223372e+180x7fffffffffffffff"|exact
+CHK|sp_13_24|"-9.223372e+180777777777777777777777"|exact
+CHK|sp_13_25|"-9223372036854775808 9223372036854775807"|exact
+CHK|sp_13_26|"-92233720368547758089223372036854775807"|exact
+CHK|ns_13|ERR MATLAB:strrep:MultiRowInput Char inputs must be row vectors.|exact
+CHK|ms_13|"[-9223372036854775808;9223372036854775807]"|exact
+CHK|ic_13|ERR MATLAB:strrep:MultiRowInput Char inputs must be row vectors.|exact
+CHK|st_13|"-9223372036854775808,9223372036854775807"|exact
+CHK|fp_13|"-9223372036854775808\n9223372036854775807\n"|exact
+CHK|nf_13|ERR MATLAB:strrep:MultiRowInput Char inputs must be row vectors.|exact
+CHK|sp_14_1|"9.223372e+18"|exact
+CHK|sp_14_2|"9.223372e+18"|exact
+CHK|sp_14_3|"9223372036854775808"|exact
+CHK|sp_14_4|"8000000000000000"|exact
+CHK|sp_14_5|"8000000000000000"|exact
+CHK|sp_14_6|"1000000000000000000000"|exact
+CHK|sp_14_7|"9.223372e+18"|exact
+CHK|sp_14_8|"9.22337e+18"|exact
+CHK|sp_14_9|"9223372036854775808.000000"|exact
+CHK|sp_14_10|"9223372036854775808.000"|exact
+CHK|sp_14_11|"9.223372e+18"|exact
+CHK|sp_14_12|"9.223372e+18             !"|exact
+CHK|sp_14_13|"+9.223372e+18"|exact
+CHK|sp_14_14|"9.22e+18"|exact
+CHK|sp_14_15|"9.223372e+18"|exact
+CHK|sp_14_16|"9.223372e+18"|exact
+CHK|sp_14_17|"9.223372e+18"|exact
+CHK|sp_14_18|"9223372036854775808"|exact
+CHK|sp_14_19|"9.22337E+18"|exact
+CHK|sp_14_20|"9.223372E+18"|exact
+CHK|sp_14_21|"9223372036854775808"|exact
+CHK|sp_14_22|"00000000000009.223372e+18"|exact
+CHK|sp_14_23|"0x8000000000000000"|exact
+CHK|sp_14_24|"01000000000000000000000"|exact
+CHK|sp_14_25|" 9.223372e+18"|exact
+CHK|sp_14_26|"9e+18"|exact
+CHK|ns_14|"9223372036854775808"|exact
+CHK|ms_14|"9223372036854775808"|exact
+CHK|ic_14|"9223372036854775808"|exact
+CHK|st_14|"9223372036854775808"|exact
+CHK|fp_14|"9.223372e+18\n"|exact
+CHK|nf_14|"9.223372e+18,"|exact
+CHK|mix_1|"1152921504606846976 ab 9.223372e+18"|exact
+CHK|mix_2|"9223372036854775807!2!"|exact
+CHK|mix_3|"9223372036854775807,2.500000e+00,1.844674e+19,"|exact
+CHK|mix_4|"18446744073709551615,-9.223372e+18,"|exact
+CHK|mix_5|"   9223372036854775807!"|exact

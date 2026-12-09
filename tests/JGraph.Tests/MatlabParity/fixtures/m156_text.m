@@ -60,8 +60,8 @@ chk('cls_uint32', wrap(join(string(uint32([0 4294967295])), ' ')), 'exact');
 chk('cls_int64_small', wrap(join(string(int64([-9007199254740992 123456789012 9007199254740992])), ' ')), 'exact');
 % An int64 beyond 2^53 is held as a double, and a single is written as num2str writes a double
 % where R2025b writes the single's double value to fourteen digits: both older than item 09.
-chk('cls_int64_max', wrap(string(intmax('int64'))), 'div=ADR0156');
-chk('cls_uint64_max', wrap(string(intmax('uint64'))), 'div=ADR0156');
+chk('cls_int64_max', wrap(string(intmax('int64'))), 'exact'); % ADR 0415 closed ADR 0156's row
+chk('cls_uint64_max', wrap(string(intmax('uint64'))), 'exact'); % ADR 0415 closed ADR 0156's row
 chk('cls_single', wrap(join(string(single([pi 0.1 1e10 16777217 -2.5 1e-5])), ' ')), 'exact');
 chk('cls_logical', wrap(join(string([true false true]), ' ')), 'exact');
 

@@ -75,9 +75,18 @@ internal static class JgsSprintf
 
         void AddEmpty() => Add(JgsValue.Str(string.Empty), EmptyGroup);
 
+        // The arguments of class int64 or uint64, by group (open item 387, ADR 0415): their integer
+        // conversions write the class's end where the double holding the value passes it.
+        Dictionary<int, JgsNumericClass>? wide = null;
+
         foreach (JgsValue given in args)
         {
             group++;
+            if (given.NumericClass is JgsNumericClass.Int64 or JgsNumericClass.UInt64
+                && given.Type is JgsType.Number or JgsType.Array && !given.IsCharMatrix && !given.IsStringArray)
+            {
+                (wide ??= [])[group] = given.NumericClass;
+            }
 
             // A sparse matrix prints as the values it stands for, where R2025b refuses one
             // (MATLAB:printf:invalidInputAttribute): an accepted superset (open item 331, ADR 0369).
@@ -151,7 +160,7 @@ internal static class JgsSprintf
         do
         {
             int before = at;
-            Emit(sb, format, stream, ref at, stopWhenExhausted: true, matlabRules: true, groups, strings);
+            Emit(sb, format, stream, ref at, stopWhenExhausted: true, matlabRules: true, groups, strings, wide);
             if (at == before)
             {
                 break; // the format consumes nothing — one pass is the whole answer
@@ -187,7 +196,8 @@ internal static class JgsSprintf
     /// each value came from, or <see cref="EmptyGroup"/> for an empty argument.
     /// </summary>
     private static void Emit(StringBuilder sb, string format, List<JgsValue> args, ref int argIndex,
-        bool stopWhenExhausted, bool matlabRules, List<int>? groups = null, HashSet<int>? strings = null)
+        bool stopWhenExhausted, bool matlabRules, List<int>? groups = null, HashSet<int>? strings = null,
+        Dictionary<int, JgsNumericClass>? wide = null)
     {
         bool positional = false;
         for (int i = 0; i < format.Length; i++)
@@ -431,8 +441,11 @@ internal static class JgsSprintf
                 continue;
             }
 
-            JgsValue arg = position >= 0 ? args[position] : args[argIndex++];
-            sb.Append(Render(verb, spec, arg, matlabRules));
+            int at = position >= 0 ? position : argIndex++;
+            JgsValue arg = args[at];
+            JgsNumericClass wideClass = wide is not null && groups is not null && at < groups.Count
+                && wide.TryGetValue(groups[at], out JgsNumericClass found) ? found : JgsNumericClass.Double;
+            sb.Append(Render(verb, spec, arg, matlabRules, wideClass));
         }
 
         if (positional)
@@ -516,7 +529,8 @@ internal static class JgsSprintf
     }
 
     /// <summary>One value written the way its specifier asks, width and all.</summary>
-    private static string Render(char verb, in Spec spec, JgsValue arg, bool matlabRules)
+    private static string Render(char verb, in Spec spec, JgsValue arg, bool matlabRules,
+        JgsNumericClass wideClass = JgsNumericClass.Double)
     {
         if (matlabRules && arg.Type == JgsType.Complex)
         {
@@ -569,13 +583,33 @@ internal static class JgsSprintf
             throw new FormatException($"sprintf \"%{verb}\" needs a number, but got a {arg.TypeName}.");
         }
 
-        return RenderNumber(verb, spec, arg.AsNumber, matlabRules);
+        return RenderNumber(verb, spec, arg.AsNumber, matlabRules, wideClass);
     }
 
     /// <summary>One number written the way a numeric specifier asks, width and all.</summary>
     [MethodImpl(MethodImplOptions.AggressiveOptimization)]
-    private static string RenderNumber(char verb, in Spec spec, double value, bool matlabRules)
+    private static string RenderNumber(char verb, in Spec spec, double value, bool matlabRules,
+        JgsNumericClass wideClass = JgsNumericClass.Double)
     {
+        // An int64 or uint64 value is held in a double, so the class's end reads as the power of two
+        // past it: intmax('int64') is 2^63 here. R2025b's integer conversions write the class's own
+        // end (sprintf('%d', intmax('int64')) is 9223372036854775807, '%x' of intmax('uint64')
+        // ffffffffffffffff); a uint64 past intmax('int64') under %d or %i is still %e, and the float
+        // conversions write the double (open item 387, ADR 0415).
+        if (matlabRules && wideClass != JgsNumericClass.Double && verb is 'd' or 'i' or 'u' or 'o' or 'x' or 'X')
+        {
+            bool unsignedVerb = verb is 'u' or 'o' or 'x' or 'X';
+            if (wideClass == JgsNumericClass.Int64 && value >= 9223372036854775808.0)
+            {
+                return RenderInteger(verb, spec, value, unsignedVerb, long.MaxValue);
+            }
+
+            if (wideClass == JgsNumericClass.UInt64 && unsignedVerb && value >= 18446744073709551616.0)
+            {
+                return RenderInteger(verb, spec, value, unsignedVerb, ulong.MaxValue);
+            }
+        }
+
         // Infinity and NaN are written the way MATLAB writes them, whichever numeric specifier asked
         // for them: .NET spells the first one "Infinity", and the integer specifiers would try to cast
         // it to a whole number and answer a large negative one. A sign flag reaches the infinities but
@@ -649,12 +683,16 @@ internal static class JgsSprintf
 
     /// <summary><c>%d %i %u %o %x %X</c>: the digits, a precision that is a minimum digit count, and <c>#</c>'s prefix.</summary>
     [MethodImpl(MethodImplOptions.AggressiveOptimization)]
-    private static string RenderInteger(char verb, in Spec spec, double value, bool unsigned)
+    private static string RenderInteger(char verb, in Spec spec, double value, bool unsigned, ulong? exact = null)
     {
         bool negative = false;
         ulong magnitude;
         double rounded = Math.Round(value, MidpointRounding.AwayFromZero);
-        if (unsigned)
+        if (exact is { } given)
+        {
+            magnitude = given; // a 64-bit class's end, a double cannot hold it (ADR 0415)
+        }
+        else if (unsigned)
         {
             // Outside MATLAB's rules a negative can still arrive here: %u answers its magnitude and the
             // base conversions answer its bits, which is what C writes and what JGS has always written.

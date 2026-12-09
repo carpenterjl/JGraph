@@ -105,15 +105,16 @@ public class MatlabScalarArgumentTests : IDisposable
     [Fact]
     public Task SomethingThatIsNotANumberIsStillRefusedByName() => RunAsserting("""
         ok = 0;
+        assert(sum('abc') == 294); % char is its codes, as in R2025b (open item 387)
         try
-            sum('abc');
+            sum("abc");
         catch err
-            ok = ok + 1;
+            ok = ok + strcmp(err.identifier, 'MATLAB:sum:wrongInput');
         end
         try
             sum({1, 2});
         catch err
-            ok = ok + 1;
+            ok = ok + strcmp(err.identifier, 'MATLAB:sum:wrongInput');
         end
         assert(ok == 2);
         """);

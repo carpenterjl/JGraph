@@ -131,6 +131,13 @@ internal static partial class JgsBuiltins
                 return JgsValue.StringArray([], input.Rows, input.Cols);
             }
 
+            // An int64 or uint64 array is written in its class's digits, past flintmax too (open
+            // item 387, ADR 0415).
+            if (WideIntegerStrings(input) is { } wideStrings)
+            {
+                return wideStrings;
+            }
+
             return input.Type switch
             {
                 JgsType.String => JgsValue.StringScalar(input.AsString),

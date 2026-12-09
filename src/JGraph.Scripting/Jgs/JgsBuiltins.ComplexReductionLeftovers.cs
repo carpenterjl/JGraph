@@ -66,7 +66,10 @@ internal static partial class JgsBuiltins
         if (text)
         {
             int length = subject.Type == JgsType.String ? subject.AsString.Length : subject.ArrayLength;
-            if (length != 1)
+
+            // One character asked for 'native' is refused too (open item 387, ADR 0415: prod('a', 'native')).
+            bool native = args.Skip(1).Any(static a => IsTextScalar(a) && TextOf(a).Equals("native", StringComparison.OrdinalIgnoreCase));
+            if (length != 1 || native)
             {
                 throw new JgsRuntimeException(line, col, "MATLAB:prod:charInput", "PROD does not work with char inputs.");
             }

@@ -225,7 +225,10 @@ internal static partial class JgsBuiltins
 
             return JoinText(args, line, col);
         });
-        Define("num2str", (args, line, col) => NumberText(FirstWithoutZeroImag(args), line, col)); // num2str and mat2str write complex(1, 0) as 1 (R2025b; ADR 0364)
+        Define("num2str", (args, line, col) =>
+            (args.Count == 1 || (args.Count == 2 && args[1].Type is JgsType.Number or JgsType.Array && !args[1].IsCharMatrix && !args[1].IsStringArray)
+                ? WideIntegerWholeText(args[0]) : null) // an int64 or uint64 array is int2str's (open item 387, ADR 0415)
+            ?? NumberText(FirstWithoutZeroImag(args), line, col)); // num2str and mat2str write complex(1, 0) as 1 (R2025b; ADR 0364)
 
         // num2str writes a number for a person to read; mat2str writes one for the language to read
         // back, which is why it keeps the brackets and the semicolons (M52 wave E).
@@ -235,7 +238,9 @@ internal static partial class JgsBuiltins
         env.Builtins.Register("mat2str", JgsValue.Function(
             new BuiltinFunction("mat2str", (args, line, col) => MatrixText(FirstWithoutZeroImag(args), line, col))
             { KeepsStringArguments = true }));
-        Define("int2str", (args, line, col) => WholeNumberText(args, line, col));
+        Define("int2str", (args, line, col) =>
+            (args.Count == 1 ? WideIntegerWholeText(args[0]) : null) // open item 387, ADR 0415
+            ?? WholeNumberText(args, line, col));
 
         // str2double reads MATLAB's spelling of a number and nothing else — see NumberSpelledBy for
         // what that admits. A value that is not text is NaN, not an error: NaN is the answer the
